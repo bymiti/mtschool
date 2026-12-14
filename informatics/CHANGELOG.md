@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to **TinTưởng** are documented here. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning: 4-digit MAJOR.MINOR.PATCH.MICRO.
+All notable changes to **mtinformatics** are documented here. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning: 4-digit MAJOR.MINOR.PATCH.MICRO.
 
 ## [Unreleased]
 
@@ -18,6 +18,7 @@ All notable changes to **TinTưởng** are documented here. Format: [Keep a Chan
 ### Changed
 
 - The site addresses the reader as "em". Common data-structure and algorithm names (stack, queue, hash table, heap, segment tree, BFS, the sort names and the rest of `english` in `src/lib/i18n/glossary.js`) are written in English, and the curriculum titles that held them changed to match ("Stack và queue", "Merge sort và quicksort"); URLs and saved practice progress are unchanged.
+- The site is renamed from TinTưởng to mtinformatics: the repo moved to `bymiti/mtinformatics` and the site now lives at `https://bymiti.github.io/mtinformatics/`. The sister sites moved to `bymiti` too: ToánTốt is now mtmath, LíLẽ is mtphysics, HoáHợp is mtchemistry and SinhSôi is mtbiology. Practice progress saved at the old address does not carry over to the new one.
 - The site is renamed from AlgorithmAlly to TinTưởng and now lives at `https://tiennm99dev.github.io/tintuong/`. Practice progress saved under either earlier name (AlgorithmAlly or AlgoAtlas) moves to the new storage key on the first visit.
 - The site is renamed from AlgoAtlas to AlgorithmAlly and now lives at `https://tiennm99dev.github.io/algorithmally/`. Practice progress saved under the old name moves to the new storage key on the first visit.
 - Lessons register themselves: `registry.js` discovers every `copy.en.js` and orders them by the curriculum.

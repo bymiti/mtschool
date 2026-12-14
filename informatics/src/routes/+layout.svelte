@@ -27,7 +27,7 @@
   }
 </script>
 
-<!-- TinTưởng has no grades: its readers are THPT students and older, so the whole site takes
+<!-- mtinformatics has no grades: its readers are THPT students and older, so the whole site takes
      the focused THPT band. -->
 <div
   data-band="thpt"
@@ -94,12 +94,12 @@
       >
       <span aria-hidden="true">·</span>
       <a
-        href="https://github.com/tiennm99/tintuong/blob/main/LICENSE"
+        href="https://github.com/bymiti/mtinformatics/blob/main/LICENSE"
         class="focus-ring rounded text-teal-700 hover:underline">Apache-2.0</a
       >
       <span aria-hidden="true">·</span>
       <a
-        href="https://github.com/tiennm99/tintuong"
+        href="https://github.com/bymiti/mtinformatics"
         class="focus-ring rounded text-teal-700 hover:underline">{copy.lessonChrome.sourceLink}</a
       >
     </div>

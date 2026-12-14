@@ -181,7 +181,7 @@ describe('PracticeBlock', () => {
     const q = question(1);
     click(/** @type {HTMLInputElement} */ (q.querySelectorAll('input[type="radio"]')[1]));
     submit(q);
-    expect(localStorage.getItem('tintuong:practice:remember')).toBe('[1]');
+    expect(localStorage.getItem('mtinformatics:practice:remember')).toBe('[1]');
     unmount(/** @type {any} */ (app));
     document.body.innerHTML = '';
     render('remember');
@@ -189,7 +189,7 @@ describe('PracticeBlock', () => {
     expect(question(1).textContent).toContain('Đã giải');
     click(buttonIn(document.body, 'Làm lại từ đầu'));
     expect(text()).toContain('Đã giải 0/5');
-    expect(localStorage.getItem('tintuong:practice:remember')).toBeNull();
+    expect(localStorage.getItem('mtinformatics:practice:remember')).toBeNull();
   });
 
   it.each(['algorithmally', 'algoatlas'])(
@@ -198,18 +198,18 @@ describe('PracticeBlock', () => {
       localStorage.setItem(`${old}:practice:legacy`, '[0, 2]');
       render('legacy');
       expect(text()).toContain('Đã giải 2/5');
-      expect(localStorage.getItem('tintuong:practice:legacy')).toBe('[0, 2]');
+      expect(localStorage.getItem('mtinformatics:practice:legacy')).toBe('[0, 2]');
       expect(localStorage.getItem(`${old}:practice:legacy`)).toBeNull();
     },
   );
 
   it('keeps new-key progress over leftover old keys', () => {
-    localStorage.setItem('tintuong:practice:both', '[1]');
+    localStorage.setItem('mtinformatics:practice:both', '[1]');
     localStorage.setItem('algorithmally:practice:both', '[0, 2]');
     localStorage.setItem('algoatlas:practice:both', '[3]');
     render('both');
     expect(text()).toContain('Đã giải 1/5');
-    expect(localStorage.getItem('tintuong:practice:both')).toBe('[1]');
+    expect(localStorage.getItem('mtinformatics:practice:both')).toBe('[1]');
     expect(localStorage.getItem('algorithmally:practice:both')).toBeNull();
     expect(localStorage.getItem('algoatlas:practice:both')).toBeNull();
   });
@@ -219,16 +219,16 @@ describe('PracticeBlock', () => {
     localStorage.setItem('algoatlas:practice:older', '[0, 2]');
     render('older');
     expect(text()).toContain('Đã giải 1/5');
-    expect(localStorage.getItem('tintuong:practice:older')).toBe('[1]');
+    expect(localStorage.getItem('mtinformatics:practice:older')).toBe('[1]');
     expect(localStorage.getItem('algorithmally:practice:older')).toBeNull();
     expect(localStorage.getItem('algoatlas:practice:older')).toBeNull();
   });
 
   it('ignores unreadable stored progress', () => {
-    localStorage.setItem('tintuong:practice:bad', '{"x":1}');
+    localStorage.setItem('mtinformatics:practice:bad', '{"x":1}');
     render('bad');
     expect(text()).toContain('Đã giải 0/5');
-    localStorage.setItem('tintuong:practice:range', '[0, 9, -1, 0, "2"]');
+    localStorage.setItem('mtinformatics:practice:range', '[0, 9, -1, 0, "2"]');
     unmount(/** @type {any} */ (app));
     render('range');
     expect(text()).toContain('Đã giải 1/5');

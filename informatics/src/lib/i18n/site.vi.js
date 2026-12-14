@@ -1,8 +1,8 @@
 export const site = {
-  title: 'TinTưởng',
+  title: 'mtinformatics',
   tagline: 'Học cấu trúc dữ liệu và thuật toán bằng cách chạy từng bước',
   description:
-    'TinTưởng là chuyến tham quan có tương tác qua các cấu trúc dữ liệu và thuật toán. Mỗi bài chạy thuật toán thật trên đầu vào do em chọn: tiến từng bước, lùi lại và xem chi phí tăng dần.',
+    'mtinformatics là chuyến tham quan có tương tác qua các cấu trúc dữ liệu và thuật toán. Mỗi bài chạy thuật toán thật trên đầu vào do em chọn: tiến từng bước, lùi lại và xem chi phí tăng dần.',
 };
 
 export const hub = {
@@ -55,7 +55,7 @@ export const stub = {
   /** @type {Record<import('$lib/curriculum/index.js').LessonKind, string>} */
   kinds: { theory: 'Lý thuyết', practice: 'Luyện tập', review: 'Ôn tập' },
   /** @param {string} title */
-  metaDescription: (title) => `${title} là bài học TinTưởng đã lên kế hoạch nhưng chưa viết.`,
+  metaDescription: (title) => `${title} là bài học mtinformatics đã lên kế hoạch nhưng chưa viết.`,
   notice: 'Bài này đã có trong kế hoạch nhưng chưa được viết. Dưới đây là những gì bài sẽ có.',
   keyIdeasTitle: 'Bài này sẽ có',
   interactiveTitle: 'Phần tương tác dự kiến',
@@ -70,7 +70,7 @@ export const moved = {
 export const notFound = {
   title: 'Không tìm thấy trang',
   body: 'Đường dẫn có thể đã cũ hoặc bị gõ sai. Mọi bài học đều cách trang chủ một cú nhấp chuột.',
-  home: 'Về trang chủ TinTưởng',
+  home: 'Về trang chủ mtinformatics',
   /** @param {number} status */
   other: (status) => `Đã có lỗi xảy ra (mã ${status}). Hãy thử tải lại trang.`,
 };

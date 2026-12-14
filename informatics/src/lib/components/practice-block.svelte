@@ -17,7 +17,7 @@
 
   const c = t().practice;
   const headingId = $props.id();
-  const storageKey = $derived(`tintuong:practice:${id}`);
+  const storageKey = $derived(`mtinformatics:practice:${id}`);
   // The site was called AlgorithmAlly and, before that, AlgoAtlas. Progress saved under either
   // name moves to the new key once, newest name first, so a fresher save wins.
   const legacyKeys = $derived([`algorithmally:practice:${id}`, `algoatlas:practice:${id}`]);

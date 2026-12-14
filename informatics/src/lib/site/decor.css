@@ -1,4 +1,4 @@
-/* TinTưởng's decoration data. The theme in app.css maps these per age band; nothing here
+/* mtinformatics's decoration data. The theme in app.css maps these per age band; nothing here
    styles an element directly. */
 :root {
   --tile-line: url('./decor/tile-line.svg');

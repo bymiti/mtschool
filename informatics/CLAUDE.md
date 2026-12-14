@@ -1,4 +1,4 @@
-# TinTưởng
+# mtinformatics
 
 Read `README.md` before any work: it covers the lessons, development, deploy and
 architecture. To write the lessons of a topic, use the `write-lesson` skill.

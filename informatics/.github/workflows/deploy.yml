@@ -44,7 +44,7 @@ jobs:
       - name: Build
         run: npm run build
         env:
-          SITE_BASE: /tintuong
+          SITE_BASE: /mtinformatics
 
       - name: Chunk sizes
         run: npm run size-report
