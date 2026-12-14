@@ -55,15 +55,15 @@ describe('solved store', () => {
   });
 
   it('maps a renamed base to its old keys, newest first', () => {
-    expect(legacyKeys('/toantot/lop-6/so-hoc/bai/')).toEqual([
+    expect(legacyKeys('/mtmath/lop-6/so-hoc/bai/')).toEqual([
       '/mathmate/lop-6/so-hoc/bai/',
       '/mathmax/lop-6/so-hoc/bai/',
     ]);
-    expect(legacyKeys('/tintuong/x/')).toEqual(['/algorithmally/x/', '/algoatlas/x/']);
-    expect(legacyKeys('/lile/x/')).toEqual(['/physicsfriend/x/', '/physmax/x/']);
-    expect(legacyKeys('/hoahop/x/')).toEqual(['/chemcoach/x/', '/chemmax/x/']);
-    expect(legacyKeys('/sinhsoi/x/')).toEqual(['/biobuddy/x/', '/biomax/x/']);
-    expect(legacyKeys('/toantot')).toEqual(['/mathmate', '/mathmax']);
+    expect(legacyKeys('/mtinformatics/x/')).toEqual(['/algorithmally/x/', '/algoatlas/x/']);
+    expect(legacyKeys('/mtphysics/x/')).toEqual(['/physicsfriend/x/', '/physmax/x/']);
+    expect(legacyKeys('/mtchemistry/x/')).toEqual(['/chemcoach/x/', '/chemmax/x/']);
+    expect(legacyKeys('/mtbiology/x/')).toEqual(['/biobuddy/x/', '/biomax/x/']);
+    expect(legacyKeys('/mtmath')).toEqual(['/mathmate', '/mathmax']);
     expect(legacyKeys('/mathmate/x/')).toEqual([]);
     expect(legacyKeys('/other/x/')).toEqual([]);
     expect(legacyKeys('/lop-6/x/')).toEqual([]);
@@ -72,17 +72,17 @@ describe('solved store', () => {
   it('moves progress from the English-era key once', () => {
     const s = memoryStorage();
     s.setItem('practice:/mathmate/lop-6/a/', JSON.stringify([0, 2]));
-    expect(loadSolved('/toantot/lop-6/a/', 5, s)).toEqual([0, 2]);
-    expect(s.data.get('practice:/toantot/lop-6/a/')).toBe('[0,2]');
+    expect(loadSolved('/mtmath/lop-6/a/', 5, s)).toEqual([0, 2]);
+    expect(s.data.get('practice:/mtmath/lop-6/a/')).toBe('[0,2]');
     expect(s.data.has('practice:/mathmate/lop-6/a/')).toBe(false);
-    expect(loadSolved('/toantot/lop-6/a/', 5, s)).toEqual([0, 2]);
+    expect(loadSolved('/mtmath/lop-6/a/', 5, s)).toEqual([0, 2]);
   });
 
   it('moves progress from the oldest key once', () => {
     const s = memoryStorage();
     s.setItem('practice:/biomax/lop-6/a/', JSON.stringify([1]));
-    expect(loadSolved('/sinhsoi/lop-6/a/', 5, s)).toEqual([1]);
-    expect(s.data.get('practice:/sinhsoi/lop-6/a/')).toBe('[1]');
+    expect(loadSolved('/mtbiology/lop-6/a/', 5, s)).toEqual([1]);
+    expect(s.data.get('practice:/mtbiology/lop-6/a/')).toBe('[1]');
     expect(s.data.has('practice:/biomax/lop-6/a/')).toBe(false);
   });
 
@@ -90,8 +90,8 @@ describe('solved store', () => {
     const s = memoryStorage();
     s.setItem('practice:/mathmax/lop-6/a/', JSON.stringify([0]));
     s.setItem('practice:/mathmate/lop-6/a/', JSON.stringify([3]));
-    expect(loadSolved('/toantot/lop-6/a/', 5, s)).toEqual([3]);
-    expect(s.data.get('practice:/toantot/lop-6/a/')).toBe('[3]');
+    expect(loadSolved('/mtmath/lop-6/a/', 5, s)).toEqual([3]);
+    expect(s.data.get('practice:/mtmath/lop-6/a/')).toBe('[3]');
     expect(s.data.has('practice:/mathmate/lop-6/a/')).toBe(false);
     expect(s.data.has('practice:/mathmax/lop-6/a/')).toBe(false);
   });
@@ -100,8 +100,8 @@ describe('solved store', () => {
     const s = memoryStorage();
     s.setItem('practice:/mathmax/lop-6/a/', JSON.stringify([0]));
     s.setItem('practice:/mathmate/lop-6/a/', JSON.stringify([2]));
-    s.setItem('practice:/toantot/lop-6/a/', JSON.stringify([1]));
-    expect(loadSolved('/toantot/lop-6/a/', 5, s)).toEqual([1]);
+    s.setItem('practice:/mtmath/lop-6/a/', JSON.stringify([1]));
+    expect(loadSolved('/mtmath/lop-6/a/', 5, s)).toEqual([1]);
     expect(s.data.has('practice:/mathmate/lop-6/a/')).toBe(true);
   });
 

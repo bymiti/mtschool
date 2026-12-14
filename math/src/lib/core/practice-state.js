@@ -16,11 +16,11 @@ const PREFIX = 'practice:';
  * @type {Record<string, string[]>}
  */
 const RENAMED_BASES = {
-  toantot: ['mathmate', 'mathmax'],
-  tintuong: ['algorithmally', 'algoatlas'],
-  lile: ['physicsfriend', 'physmax'],
-  hoahop: ['chemcoach', 'chemmax'],
-  sinhsoi: ['biobuddy', 'biomax'],
+  mtmath: ['mathmate', 'mathmax'],
+  mtinformatics: ['algorithmally', 'algoatlas'],
+  mtphysics: ['physicsfriend', 'physmax'],
+  mtchemistry: ['chemcoach', 'chemmax'],
+  mtbiology: ['biobuddy', 'biomax'],
 };
 
 /** @typedef {Pick<Storage, 'getItem' | 'setItem'> & Partial<Pick<Storage, 'removeItem'>>} SimpleStorage */
