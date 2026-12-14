@@ -94,12 +94,12 @@
       >
       <span aria-hidden="true">·</span>
       <a
-        href="https://github.com/tiennm99dev/tintuong/blob/main/LICENSE"
+        href="https://github.com/tiennm99/tintuong/blob/main/LICENSE"
         class="focus-ring rounded text-teal-700 hover:underline">Apache-2.0</a
       >
       <span aria-hidden="true">·</span>
       <a
-        href="https://github.com/tiennm99dev/tintuong"
+        href="https://github.com/tiennm99/tintuong"
         class="focus-ring rounded text-teal-700 hover:underline">{copy.lessonChrome.sourceLink}</a
       >
     </div>

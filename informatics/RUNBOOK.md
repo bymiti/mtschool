@@ -4,7 +4,7 @@
 
 Production deploys from `main` via `.github/workflows/deploy.yml`.
 
-- Live URL: `https://tiennm99dev.github.io/tintuong/`
+- Live URL: `https://tiennm99.github.io/tintuong/`
 - Build: `npm run build` (SvelteKit static, output in `build/`)
 - Mechanism: `actions/upload-pages-artifact` + `actions/deploy-pages`; Pages source is set to "GitHub Actions"
 - Concurrency: `pages-deploy` group, cancel-in-progress disabled so a retry never aborts an in-flight rollback

@@ -2,7 +2,7 @@
 
 Learn data structures and algorithms by stepping through them. Every lesson runs the real algorithm on input you control — play, pause, rewind, and watch the cost add up. The site is built for desktop screens first.
 
-Live: https://tiennm99dev.github.io/tintuong/
+Live: https://tiennm99.github.io/tintuong/
 
 ## Lessons
 
@@ -53,7 +53,7 @@ Size budget: no client JS chunk may pass 60 KB gzip. CI runs `npm run size-repor
 
 ## Architecture
 
-- **Static site**: SvelteKit + `@sveltejs/adapter-static`, every route prerendered, `paths.base = '/tintuong'` (override with `SITE_BASE`), prerender origin `https://tiennm99dev.github.io` (override with `SITE_ORIGIN`). `/sitemap.xml` lists the home page, every topic hub and every lesson.
+- **Static site**: SvelteKit + `@sveltejs/adapter-static`, every route prerendered, `paths.base = '/tintuong'` (override with `SITE_BASE`), prerender origin `https://tiennm99.github.io` (override with `SITE_ORIGIN`). `/sitemap.xml` lists the home page, every topic hub and every lesson.
 - **Language**: JavaScript only. Types live in JSDoc and are checked by `svelte-check` (`checkJs` + `strict`).
 - **Styling**: Tailwind 4 via `@tailwindcss/vite`. The shared visualizer palette (`state-compare`, `state-sorted`, `state-path`, …) is defined in `@theme` in `src/app.css`.
 - **Algorithm engines** (`src/lib/algo-engine/`): pure, DOM-free modules. Each algorithm runs once and returns a trace — an array of immutable frames carrying the data state, highlighted indices, running counters, and the pseudocode line. Rewinding is just showing an earlier frame.
