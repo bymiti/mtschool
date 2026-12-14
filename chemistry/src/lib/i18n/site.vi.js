@@ -1,9 +1,9 @@
 export const site = {
-  title: 'HoáHợp',
-  repo: 'https://github.com/tiennm99/hoahop',
+  title: 'mtchemistry',
+  repo: 'https://github.com/bymiti/mtchemistry',
   tagline: 'Hoá học tương tác cho học sinh lớp 6-12',
   description:
-    'HoáHợp giúp học sinh lớp 6-12 học Hoá học theo sách Kết nối tri thức với cuộc sống qua mô hình tương tác: bảng tuần hoàn, mô hình nguyên tử, phân tử, cân bằng phương trình và thang pH.',
+    'mtchemistry giúp học sinh lớp 6-12 học Hoá học theo sách Kết nối tri thức với cuộc sống qua mô hình tương tác: bảng tuần hoàn, mô hình nguyên tử, phân tử, cân bằng phương trình và thang pH.',
 };
 
 export const home = {
