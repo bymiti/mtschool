@@ -33,11 +33,11 @@ npm run preview       # Serve build/
 
 CI (`.github/workflows/ci.yml`) chạy lint, format:check, check, test, build và size-report cho mỗi push/PR; deploy chạy lại toàn bộ các bước đó trước khi lên GitHub Pages từ `main`. Cấu hình và phiên bản action nằm trong `.github/workflows/deploy.yml`; xem `RUNBOOK.md` để rollback / chuyển domain.
 
-Live URL: https://tiennm99dev.github.io/toantot/
+Live URL: https://tiennm99.github.io/toantot/
 
 ## Architecture
 
-- **Static**: SvelteKit + `@sveltejs/adapter-static`, cấu hình trong `vite.config.js`: `paths.base` là `/<tên package>` (`/toantot`; đổi bằng `SITE_BASE`), `paths.origin` là host xuất bản (`https://tiennm99dev.github.io`; đổi bằng `SITE_ORIGIN`), output `build/`, `static/404.html` cho GitHub Pages. `/sitemap.xml` liệt kê trang chủ, mọi trang lớp, chương, mạch kiến thức và bài học.
+- **Static**: SvelteKit + `@sveltejs/adapter-static`, cấu hình trong `vite.config.js`: `paths.base` là `/<tên package>` (`/toantot`; đổi bằng `SITE_BASE`), `paths.origin` là host xuất bản (`https://tiennm99.github.io`; đổi bằng `SITE_ORIGIN`), output `build/`, `static/404.html` cho GitHub Pages. `/sitemap.xml` liệt kê trang chủ, mọi trang lớp, chương, mạch kiến thức và bài học.
 - **CSP**: chế độ `hash` — mỗi trang prerender có thẻ meta CSP với hash của script inline; `style-src` cho phép `'unsafe-inline'` vì Svelte và KaTeX ghi style inline.
 - **Styling**: Tailwind 4 (PostCSS qua `@tailwindcss/postcss`) + Be Vietnam Pro (woff2 qua `@fontsource`). `src/app.css` nạp Tailwind bằng `@import 'tailwindcss'`; tick palette `colors.pair.{1,2,3,4}` vẫn khai báo trong `tailwind.config.js` và được nạp qua `@config`.
 - **Language**: JavaScript only (Svelte 5, JSDoc qua `jsconfig.json` với `checkJs: true`).

@@ -1,6 +1,6 @@
 export const site = {
   title: 'ToánTốt',
-  repo: 'https://github.com/tiennm99dev/toantot',
+  repo: 'https://github.com/tiennm99/toantot',
   tagline: 'Toán tương tác cho học sinh lớp 1-12',
   description:
     'ToánTốt giúp học sinh lớp 1-12 học toán theo sách Kết nối tri thức với cuộc sống qua tương tác: kéo, thử nghiệm và minh hoạ trực quan.',
