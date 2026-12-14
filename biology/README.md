@@ -10,7 +10,7 @@ Mọi bài trong sách đều có trang; bài chưa soạn hiện dạng "Sắp 
 - `/te-bao/`, `/di-truyen/`, `/sinh-thai/`, ... gom chương của một mạch kiến thức qua mọi lớp.
 - `/_gallery/` (noindex) hiển thị mọi thành phần trực quan để rà soát.
 
-Live URL: https://tiennm99dev.github.io/sinhsoi/
+Live URL: https://tiennm99.github.io/sinhsoi/
 
 ## Develop
 
@@ -37,11 +37,11 @@ CI (`.github/workflows/ci.yml`) chạy lint, format:check, check, test, build v�
 
 ## Architecture
 
-SinhSôi là site anh em của [ToánTốt](https://github.com/tiennm99dev/toantot) và dùng chung phần lõi với nó.
+SinhSôi là site anh em của [ToánTốt](https://github.com/tiennm99/toantot) và dùng chung phần lõi với nó.
 
-- **Phần dùng chung (đồng bộ)**: `src/lib/core/`, các engine `src/lib/*-engine/`, `src/routes/`, `src/params/`, `scripts/`, config, workflow và skill soạn bài được chép từ ToánTốt bằng `scripts/sync-core.sh` của ToánTốt. Mỗi file có dòng ghi chú "Synced from tiennm99dev/toantot"; commit nguồn nằm trong `CORE_VERSION`. Không sửa các file này ở đây: sửa ở ToánTốt, commit, rồi chạy `scripts/sync-core.sh <đường dẫn tới sinhsoi>` trong ToánTốt.
+- **Phần dùng chung (đồng bộ)**: `src/lib/core/`, các engine `src/lib/*-engine/`, `src/routes/`, `src/params/`, `scripts/`, config, workflow và skill soạn bài được chép từ ToánTốt bằng `scripts/sync-core.sh` của ToánTốt. Mỗi file có dòng ghi chú "Synced from tiennm99/toantot"; commit nguồn nằm trong `CORE_VERSION`. Không sửa các file này ở đây: sửa ở ToánTốt, commit, rồi chạy `scripts/sync-core.sh <đường dẫn tới sinhsoi>` trong ToánTốt.
 - **Phần riêng của SinhSôi**: `src/lib/curriculum/lop-6.json` … `lop-12.json` và `strands.json` (sinh một lần từ manifest bằng `node scripts/import-curriculum.js --grades 6-12 <manifest>`, sau đó sửa tay), `src/lib/curriculum/curriculum.test.js`, `src/lib/curriculum/legacy-redirects.js` (rỗng), `src/lib/i18n/site.vi.js` (tên site, các mạch kiến thức), `src/lib/domain/`, `src/lib/lessons/`, `src/lib/glossary/lop-6.js` … `lop-12.js` (dữ liệu trang "Thuật ngữ" `/thuat-ngu/`, mỗi lớp một file; luật do `src/lib/core/glossary.js` đặt và `glossary.test.js` kiểm tra) và `static/`.
-- **Static**: SvelteKit + `@sveltejs/adapter-static`, cấu hình trong `vite.config.js`: `paths.base` là `/sinhsoi` (tên package; đổi bằng `SITE_BASE`), `paths.origin` là `https://tiennm99dev.github.io` (đổi bằng `SITE_ORIGIN`), CSP chế độ `hash`, Tailwind 4, Be Vietnam Pro, KaTeX render sẵn lúc prerender. `/sitemap.xml` liệt kê trang chủ, mọi trang lớp, chương, mạch kiến thức và bài học.
+- **Static**: SvelteKit + `@sveltejs/adapter-static`, cấu hình trong `vite.config.js`: `paths.base` là `/sinhsoi` (tên package; đổi bằng `SITE_BASE`), `paths.origin` là `https://tiennm99.github.io` (đổi bằng `SITE_ORIGIN`), CSP chế độ `hash`, Tailwind 4, Be Vietnam Pro, KaTeX render sẵn lúc prerender. `/sitemap.xml` liệt kê trang chủ, mọi trang lớp, chương, mạch kiến thức và bài học.
 - **Language**: JavaScript only (Svelte 5 runes, JSDoc qua `jsconfig.json` với `checkJs: true`).
 - **Thành phần Sinh học** (`src/lib/domain/`): mỗi thành phần có engine thuần (không DOM) kèm test Vitest và một demo `<tên>.gallery.svelte` hiện ở `/_gallery/`. Props được mô tả bằng JSDoc ở đầu mỗi file `.svelte`.
 
@@ -58,7 +58,7 @@ SinhSôi là site anh em của [ToánTốt](https://github.com/tiennm99dev/toant
 
 ## Adding a lesson
 
-Hợp đồng của một bài học (thư mục, schema `content.vi.js`, số lượng tối thiểu, kiểm tra trước khi merge) là của ToánTốt và giống hệt ở đây: xem [phần "Adding a lesson" trong README của ToánTốt](https://github.com/tiennm99dev/toantot#adding-a-lesson). Agent soạn bài theo brief đồng bộ ở `.claude/skills/write-lesson/SKILL.md`.
+Hợp đồng của một bài học (thư mục, schema `content.vi.js`, số lượng tối thiểu, kiểm tra trước khi merge) là của ToánTốt và giống hệt ở đây: xem [phần "Adding a lesson" trong README của ToánTốt](https://github.com/tiennm99/toantot#adding-a-lesson). Agent soạn bài theo brief đồng bộ ở `.claude/skills/write-lesson/SKILL.md`.
 
 Ở SinhSôi:
 

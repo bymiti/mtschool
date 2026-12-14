@@ -1,6 +1,6 @@
 export const site = {
   title: 'SinhSôi',
-  repo: 'https://github.com/tiennm99dev/sinhsoi',
+  repo: 'https://github.com/tiennm99/sinhsoi',
   tagline: 'Sinh học tương tác cho học sinh lớp 6-12',
   description:
     'SinhSôi giúp học sinh lớp 6-12 học Sinh học theo sách Kết nối tri thức với cuộc sống qua mô hình tương tác: sơ đồ tế bào và cơ quan, bảng Punnett, phả hệ, lưới thức ăn, dịch mã DNA và đồ thị quần thể.',
