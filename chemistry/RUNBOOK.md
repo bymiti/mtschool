@@ -10,6 +10,12 @@ Production deploys from `main` via GitHub Actions (`.github/workflows/deploy.yml
 - Pages source: GitHub Actions (`build_type=workflow`)
 - Concurrency: `pages-deploy` group, cancel-in-progress disabled
 
+## CI
+
+- A push to `main` is gated by `.github/workflows/deploy.yml` alone: version files agree, lint, format:check, check, test, `stubs -- --strict`, build, size-report. Any failure stops the deploy, so the live site keeps the previous version.
+- `.github/workflows/ci.yml` runs the same steps on pull requests only.
+- Local equivalent: `npm ci`, then `npm run lint && npm run format:check && npm run check && npm test && npm run stubs -- --strict && npm run build && npm run size-report`
+
 ## Rollback
 
 GitHub Pages keeps the last successful deployment. To roll back:
@@ -27,9 +33,14 @@ Shared code (core, routes, scripts, configs, workflows) comes from `bymiti/mtmat
 
 1. Change and commit it in mtmath.
 2. From a clean mtmath checkout: `scripts/sync-core.sh <path to mtchemistry>`.
-3. Here: `npm install`, then lint, format:check, check, test and build; commit with the new `CORE_VERSION`.
+3. Here: `npm install`, then lint, format:check, check, test, stubs, build and size-report; commit the sync on its own with the new `CORE_VERSION`.
+4. When a grade 6-9 chapter changed on mtphysics, mtchemistry or mtbiology, run `node scripts/build-sister-chapters.js <mtphysics> <mtchemistry> <mtbiology>` from mtmath and commit `src/lib/curriculum/sister-chapters.json` in each site.
 
 Never edit a file carrying the "Synced from bymiti/mtmath" header in this repo.
+
+## Dependency holds
+
+`typescript` stays at 6 and `prettier-plugin-svelte` at 4.1. The ranges are synced from mtmath, whose `RUNBOOK.md` gives the reasons. Use `npm update` here, never `npm install <package>@latest`.
 
 ## Things to NOT do
 
