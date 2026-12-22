@@ -22,7 +22,6 @@ export { add, dot, len, scale, sub };
 const ORIGIN = { x: 0, y: 0 };
 const EPS = 1e-9;
 
-/** @param {V} u */
 /**
  * Whether a point lies inside a board's box (edges included).
  * @param {V} p
@@ -31,6 +30,7 @@ const EPS = 1e-9;
 export const inBox = (p, box) =>
   p.x >= box.xMin && p.x <= box.xMax && p.y >= box.yMin && p.y <= box.yMax;
 
+/** @param {V} u */
 export const isZero = (u) => Math.abs(u.x) < EPS && Math.abs(u.y) < EPS;
 
 /** Cross product u × v (zero exactly when u and v are parallel). @param {V} u @param {V} v */

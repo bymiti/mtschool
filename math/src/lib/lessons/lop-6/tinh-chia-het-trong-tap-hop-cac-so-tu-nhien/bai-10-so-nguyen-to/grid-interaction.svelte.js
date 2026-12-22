@@ -29,7 +29,7 @@ export function createGridState(buildAnnouncement) {
   // eslint-disable-next-line svelte/prefer-svelte-reactivity
   let crossings = $state.raw(new Map());
   let rippling = $state(false);
-  /** @type {number[]} */
+  /** @type {ReturnType<typeof setTimeout>[]} */
   let pendingTimeouts = $state([]);
   let announcement = $state('');
   let focusIndex = $state(0);
@@ -76,24 +76,22 @@ export function createGridState(buildAnnouncement) {
     }
 
     rippling = true;
-    /** @type {number[]} */
+    /** @type {ReturnType<typeof setTimeout>[]} */
     const newTids = [];
 
     for (let i = 0; i < multiples.length; i++) {
       const cell = multiples[i];
       const isLast = i === multiples.length - 1;
-      const tid = /** @type {number} */ (
-        setTimeout(() => {
-          // eslint-disable-next-line svelte/prefer-svelte-reactivity
-          const next = new Map(crossings);
-          next.set(cell, [...(next.get(cell) ?? []), n]);
-          crossings = next;
-          if (isLast) {
-            rippling = false;
-            announcement = buildAnnouncement(n, multiples);
-          }
-        }, i * STAGGER_MS)
-      );
+      const tid = setTimeout(() => {
+        // eslint-disable-next-line svelte/prefer-svelte-reactivity
+        const next = new Map(crossings);
+        next.set(cell, [...(next.get(cell) ?? []), n]);
+        crossings = next;
+        if (isLast) {
+          rippling = false;
+          announcement = buildAnnouncement(n, multiples);
+        }
+      }, i * STAGGER_MS);
       newTids.push(tid);
     }
 

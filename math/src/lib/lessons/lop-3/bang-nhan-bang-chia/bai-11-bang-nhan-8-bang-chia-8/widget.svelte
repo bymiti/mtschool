@@ -55,8 +55,10 @@
         onclick={() => {
           count += 1;
           passFocus(more, fewer);
-        }}>Thêm 1 con</button
+        }}
       >
+        Thêm 1 con
+      </button>
       <button
         type="button"
         class="{big} {button.quiet}"
@@ -65,8 +67,10 @@
         onclick={() => {
           count -= 1;
           passFocus(fewer, more);
-        }}>Bớt 1 con</button
+        }}
       >
+        Bớt 1 con
+      </button>
     </div>
 
     <div
@@ -83,6 +87,6 @@
   {/if}
 
   <!-- Both decks stay mounted so a child who switches keeps the boxes of each. -->
-  <div class:hidden={mode !== 'nhan'}><MemoryCards op="nhan" seed={1} /></div>
-  <div class:hidden={mode !== 'chia'}><MemoryCards op="chia" seed={2} /></div>
+  <div class={[mode !== 'nhan' && 'hidden']}><MemoryCards op="nhan" seed={1} /></div>
+  <div class={[mode !== 'chia' && 'hidden']}><MemoryCards op="chia" seed={2} /></div>
 </div>

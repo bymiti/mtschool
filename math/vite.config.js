@@ -66,6 +66,11 @@ export default defineConfig({
     slimCurriculum(),
     sveltekit({
       preprocess: [vitePreprocess(), openGraphText()],
+      compilerOptions: {
+        // The components use {@const} and use: actions throughout. Svelte 5 deprecates
+        // both but keeps them working; every other warning fails `npm run check`.
+        warningFilter: ({ code }) => !['const_tag_deprecated', 'action_deprecated'].includes(code),
+      },
       adapter: adapter(),
       // origin is the live host that url.origin reports while prerendering, so the
       // sitemap and canonical links name absolute URLs; SITE_ORIGIN overrides it like SITE_BASE does base.

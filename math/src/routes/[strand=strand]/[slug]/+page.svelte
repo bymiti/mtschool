@@ -16,7 +16,7 @@
 <svelte:head>
   <title>{moved.title} — {site.title}</title>
   <meta http-equiv="refresh" content="0; url={href}" />
-  <link rel="canonical" href={new URL(href, page.url).href} />
+  <link rel="canonical" href={new URL(href, page.url.href).href} />
   <meta name="robots" content="noindex" />
 </svelte:head>
 

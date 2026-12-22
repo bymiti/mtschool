@@ -277,7 +277,8 @@ describe('answers recomputed from the prompt', () => {
       const n = counts.reduce((s, c) => s + c, 0);
       const ans = value(q.answer);
       let ok;
-      if (q.prompt.includes('khoảng biến thiên')) ok = ends.at(-1)[1] - ends[0][0] === ans;
+      if (q.prompt.includes('khoảng biến thiên'))
+        ok = ends[ends.length - 1][1] - ends[0][0] === ans;
       else if (q.prompt.includes('tứ phân vị')) {
         const quart = (/** @type {number} */ target) => {
           let cum = 0;

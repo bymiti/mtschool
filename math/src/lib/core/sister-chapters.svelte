@@ -2,14 +2,15 @@
   import { sisterHref, subjectOf } from './sister-sites.js';
   import { focusRing } from './ui.js';
 
+  /** @typedef {{ title: string, lessons: string, path: string }} SisterChapter */
+  /** @typedef {Record<string, Array<{ site: string, chapters: SisterChapter[] }>>} SisterChapters */
+
   /**
    * The chapters of the grade's Khoa học tự nhiên book that sister sites hold,
    * each with its lesson range because chapter numerals differ between sites.
    * Renders nothing for a grade without an entry. The data is site-owned
    * (`#lib/curriculum/sister-chapters.json`) and written by
    * `scripts/build-sister-chapters.js`.
-   * @typedef {{ title: string, lessons: string, path: string }} SisterChapter
-   * @typedef {Record<string, Array<{ site: string, chapters: SisterChapter[] }>>} SisterChapters
    * @type {{ grade: number; data: SisterChapters }}
    */
   let { grade, data } = $props();

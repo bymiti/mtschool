@@ -111,8 +111,10 @@
     >
       {#key dropKey}
         <div
-          class="fall absolute left-1/2 top-2 -translate-x-1/2 rounded-xl bg-indigo-600 px-5 py-2 text-3xl font-bold tabular-nums text-white shadow-lg"
-          class:falling
+          class={[
+            'fall absolute left-1/2 top-2 -translate-x-1/2 rounded-xl bg-indigo-600 px-5 py-2 text-3xl font-bold tabular-nums text-white shadow-lg',
+            falling && 'falling',
+          ]}
           style="--fall-time: {speed === 'tu-do' ? 0 : SPEEDS[speed]}s"
           onanimationend={onFallen}
           aria-label="Số đang rơi: {current}"

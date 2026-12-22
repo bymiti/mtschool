@@ -124,13 +124,13 @@ function agrees(id, q) {
     case 'dem-hinh': {
       if (v?.type !== 'figure') return false;
       if (q.prompt.startsWith('Cần')) {
-        const [rows, cols] = nums(v.figure.say);
+        const [rows, cols] = nums(v.figure.say ?? '');
         return Number(right) === rows * cols;
       }
       const lines = (v.figure.strokes ?? []).length;
       const corners = (v.figure.shapes ?? [[]])[0].length;
       const asksTriangles = q.prompt.includes('tam giác');
-      const diagonal = v.figure.say.includes('đường chéo');
+      const diagonal = v.figure.say?.includes('đường chéo');
       if (diagonal) return Number(right) === (asksTriangles ? 2 : 1);
       // A shape cut into n pieces side by side holds n + (n - 1) + ... + 1 of its own kind.
       const n = lines + 1;
@@ -262,7 +262,7 @@ describe('review skills of the term', () => {
     for (const seed of SEEDS) {
       const q = skill?.make(rng(seed));
       if (q?.visual?.type !== 'figure' || !q.prompt.startsWith('Cần')) continue;
-      const [rows, cols] = nums(q.visual.figure.say);
+      const [rows, cols] = nums(q.visual.figure.say ?? '');
       if (rows === cols) bad.push(q.visual.figure.say);
     }
     expect(bad).toEqual([]);
