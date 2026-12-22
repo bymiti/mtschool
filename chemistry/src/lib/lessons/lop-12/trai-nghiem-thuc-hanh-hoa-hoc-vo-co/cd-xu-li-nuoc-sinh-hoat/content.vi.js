@@ -300,6 +300,7 @@ export default {
       prompt:
         'Viết công thức hoá học của acid tạo thành khi chlorine tác dụng với nước, có tính oxi hoá mạnh, giúp diệt khuẩn.',
       accept: ['HClO', 'HOCl'],
+      caseSensitive: true,
       hints: ['$\\mathrm{Cl_2 + H_2O \\rightleftharpoons HCl + \\ ?}$', 'Đó là hypochlorous acid.'],
       solution:
         '$\\mathrm{Cl_2 + H_2O \\rightleftharpoons HCl + HClO}$; hypochlorous acid $\\mathrm{HClO}$ có tính oxi hoá mạnh, diệt vi khuẩn.',

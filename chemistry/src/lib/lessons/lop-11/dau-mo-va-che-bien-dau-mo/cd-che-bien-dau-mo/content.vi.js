@@ -291,6 +291,7 @@ export default {
       prompt:
         'Hoàn thành phương trình cracking: $\\mathrm{C_{10}H_{22} \\longrightarrow C_7H_{16} + \\ ?}$. Viết công thức phân tử của alkene tạo thành.',
       accept: ['C3H6', 'propene', 'propylene', 'C₃H₆'],
+      caseSensitive: true,
       hints: ['Số nguyên tử C và H ở hai vế bằng nhau.'],
       solution:
         'Alkene có $10 - 7 = 3$ nguyên tử C và $22 - 16 = 6$ nguyên tử H: $\\mathrm{C_3H_6}$ (propylene).',

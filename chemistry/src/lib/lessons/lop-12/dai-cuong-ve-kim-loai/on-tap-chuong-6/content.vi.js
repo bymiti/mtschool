@@ -208,6 +208,7 @@ export default {
       prompt:
         'Hoà tan hoàn toàn $3{,}6$ g một kim loại M (hoá trị II) trong dung dịch $\\mathrm{H_2SO_4}$ loãng dư, thu được $3{,}7185$ L khí $\\mathrm{H_2}$ (đkc). Viết kí hiệu hoá học của M.',
       accept: ['Mg', 'magnesium'],
+      caseSensitive: true,
       hints: [
         '$n_{\\mathrm{M}} = n_{\\mathrm{H_2}} = \\dfrac{3{,}7185}{24{,}79}$.',
         'Tính $M = \\dfrac{m}{n}$ rồi tra bảng tuần hoàn.',

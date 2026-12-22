@@ -256,6 +256,7 @@ export default {
       prompt:
         'Gỉ sắt có thành phần chính là oxide ngậm nước của sắt(III). Viết công thức của oxide sắt(III) trong gỉ sắt (không kể nước).',
       accept: ['Fe2O3', 'Fe₂O₃'],
+      caseSensitive: true,
       hints: ['Sắt có hoá trị III, oxygen có hoá trị II.'],
       solution:
         'Gỉ sắt có thành phần chính là $\\mathrm{Fe_2O_3 \\cdot nH_2O}$, oxide là $\\mathrm{Fe_2O_3}$.',

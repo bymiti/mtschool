@@ -342,7 +342,8 @@ export default {
       type: 'text',
       prompt:
         'Đống ủ có quá nhiều phân gà (C/N thấp) bốc mùi khai. Khí có mùi khai đó là khí gì? (Viết tên hoặc công thức.)',
-      accept: ['ammonia', 'NH3', 'amoniac', 'khí ammonia', 'khí NH3'],
+      accept: ['ammonia', 'NH3', 'amoniac', 'khí ammonia', 'khí NH3', 'Khí NH3'],
+      caseSensitive: true,
       hints: ['Khi thừa nitrogen, vi sinh vật giải phóng nitrogen dưới dạng một khí có mùi khai.'],
       solution:
         'Đó là khí ammonia $\\mathrm{NH_3}$. Cần trộn thêm vật liệu nâu giàu carbon như rơm, lá khô để tăng tỉ lệ C/N.',

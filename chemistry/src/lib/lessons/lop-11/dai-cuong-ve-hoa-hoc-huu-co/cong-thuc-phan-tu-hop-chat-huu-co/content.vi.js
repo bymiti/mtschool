@@ -192,6 +192,7 @@ export default {
       prompt:
         'Đốt cháy hoàn toàn $4{,}6$ g chất X (chứa C, H, O) thu được $8{,}8$ g $\\mathrm{CO_2}$ và $5{,}4$ g $\\mathrm{H_2O}$. Biết phân tử khối của X là $46$. Viết công thức phân tử của X, ví dụ C2H4O2.',
       accept: ['C2H6O'],
+      caseSensitive: true,
       hints: [
         'Tìm khối lượng C từ $\\mathrm{CO_2}$, khối lượng H từ $\\mathrm{H_2O}$, phần còn lại là O.',
         '$m_\\mathrm{C} = 2{,}4$ g, $m_\\mathrm{H} = 0{,}6$ g. Oxygen chiếm bao nhiêu gam?',

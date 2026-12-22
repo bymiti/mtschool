@@ -188,6 +188,7 @@ export default {
       type: 'text',
       prompt: 'Viết công thức phân tử của alkane có 5 nguyên tử carbon (ví dụ gõ C3H8).',
       accept: ['C5H12'],
+      caseSensitive: true,
       hints: ['Số nguyên tử H của alkane là $2n + 2$.'],
       solution:
         '$n = 5$: số H $= 2 \\times 5 + 2 = 12$, công thức $\\mathrm{C_5H_{12}}$ (pentane).',

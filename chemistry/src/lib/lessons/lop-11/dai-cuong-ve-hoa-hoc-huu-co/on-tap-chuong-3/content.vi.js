@@ -191,6 +191,7 @@ export default {
       prompt:
         'Hợp chất X có $40\\%$ C, $6{,}67\\%$ H, còn lại là O. Phổ MS có peak m/z lớn nhất là $180$. Viết công thức phân tử của X, ví dụ C2H4O2.',
       accept: ['C6H12O6'],
+      caseSensitive: true,
       hints: [
         'Tính %O rồi lập tỉ lệ số nguyên tử.',
         'Công thức đơn giản nhất là $\\mathrm{CH_2O}$, có khối lượng $30$.',
@@ -203,6 +204,7 @@ export default {
       prompt:
         'Hợp chất Y có $20\\%$ C, $6{,}67\\%$ H, $26{,}67\\%$ O, $46{,}66\\%$ N và phân tử khối là $60$. Viết công thức phân tử của Y, theo thứ tự C, H, N, O.',
       accept: ['CH4N2O', 'CH4ON2'],
+      caseSensitive: true,
       hints: ['Chia từng phần trăm cho nguyên tử khối, rồi chia cho số nhỏ nhất là $1{,}667$.'],
       solution:
         '$x : y : z : t = 1{,}667 : 6{,}67 : 1{,}667 : 3{,}333 = 1 : 4 : 1 : 2$ (theo thứ tự C, H, O, N). Khối lượng của $\\mathrm{CH_4N_2O}$ là $60$, nên $n = 1$. Đây là urea.',

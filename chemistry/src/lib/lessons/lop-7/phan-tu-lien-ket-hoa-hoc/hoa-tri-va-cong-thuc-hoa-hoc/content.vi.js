@@ -240,6 +240,7 @@ export default {
       prompt:
         'Lập công thức hoá học của hợp chất tạo bởi calcium (hoá trị II) và nhóm $\\mathrm{PO_4}$ (hoá trị III). Viết chỉ số bằng chữ số thường, ví dụ Al2(SO4)3.',
       accept: ['Ca3(PO4)2', 'Ca₃(PO₄)₂'],
+      caseSensitive: true,
       hints: [
         '$x : y = \\text{III} : \\text{II}$.',
         'Nhóm $\\mathrm{PO_4}$ có chỉ số lớn hơn $1$ thì đặt trong ngoặc đơn.',
@@ -252,6 +253,7 @@ export default {
       prompt:
         'Lập công thức hoá học của hợp chất tạo bởi barium (hoá trị II) và nhóm $\\mathrm{NO_3}$ (hoá trị I). Viết chỉ số bằng chữ số thường.',
       accept: ['Ba(NO3)2', 'Ba(NO₃)₂'],
+      caseSensitive: true,
       hints: ['$x : y = \\text{I} : \\text{II} = 1 : 2$.'],
       solution:
         '$\\text{II} \\cdot x = \\text{I} \\cdot y$ nên $x = 1$, $y = 2$: $\\mathrm{Ba(NO_3)_2}$.',
@@ -287,6 +289,7 @@ export default {
       prompt:
         'Một hợp chất gồm S và O, trong đó S chiếm $50\\%$ khối lượng; khối lượng phân tử là $64$ amu. Viết công thức hoá học của hợp chất (chỉ số viết bằng chữ số thường).',
       accept: ['SO2', 'SO₂'],
+      caseSensitive: true,
       hints: [
         'Khối lượng S trong một phân tử là $64 \\cdot 50\\%$.',
         'Chia khối lượng mỗi nguyên tố cho khối lượng nguyên tử (S = 32, O = 16).',

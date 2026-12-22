@@ -236,6 +236,7 @@ export default {
       prompt:
         'Trong ba kim loại $\\mathrm{Zn}$, $\\mathrm{Mg}$, $\\mathrm{Al}$, kim loại nào hoạt động hoá học mạnh nhất? Viết kí hiệu hoá học.',
       accept: ['Mg', 'magnesium', 'magie'],
+      caseSensitive: true,
       hints: ['Kim loại đứng càng về bên trái dãy thì hoạt động càng mạnh.'],
       solution: 'Thứ tự trong dãy: Mg, Al, Zn. $\\mathrm{Mg}$ đứng trước nên hoạt động mạnh nhất.',
     },

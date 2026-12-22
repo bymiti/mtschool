@@ -306,6 +306,7 @@ export default {
       prompt:
         'Khí độc không màu, không mùi sinh ra khi than cháy thiếu oxygen có công thức hoá học là gì?',
       accept: ['CO', 'carbon monoxide', 'carbon monoxit', 'cacbon monoxit'],
+      caseSensitive: true,
       hints: ['Khí này có một nguyên tử oxygen trong phân tử.'],
       solution:
         'Đó là carbon monoxide, $\\mathrm{CO}$, sinh ra do phản ứng $\\mathrm{2C} + \\mathrm{O_2} \\rightarrow \\mathrm{2CO}$.',

@@ -241,6 +241,7 @@ export default {
       prompt:
         'Ngoài khí oxygen $\\mathrm{O_2}$, nguyên tố oxygen còn tạo nên một đơn chất khí khác có phân tử gồm $3$ nguyên tử. Viết tên hoặc công thức của đơn chất đó.',
       accept: ['ozone', 'ozon', 'O3', 'khí ozone', 'khí ozon'],
+      caseSensitive: true,
       hints: ['Lớp khí này ở trên cao bảo vệ Trái Đất khỏi tia cực tím.'],
       solution: 'Đó là ozone, công thức $\\mathrm{O_3}$.',
     },

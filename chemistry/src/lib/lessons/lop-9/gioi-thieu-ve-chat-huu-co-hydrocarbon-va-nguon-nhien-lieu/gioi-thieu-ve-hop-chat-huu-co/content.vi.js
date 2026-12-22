@@ -271,6 +271,7 @@ export default {
       prompt:
         'Ethylic alcohol $\\mathrm{CH_3{-}CH_2{-}OH}$ và dimethyl ether $\\mathrm{CH_3{-}O{-}CH_3}$ có cùng công thức phân tử. Viết công thức phân tử đó (ví dụ gõ C3H8).',
       accept: ['C2H6O', 'C2OH6'],
+      caseSensitive: true,
       hints: ['Đếm số nguyên tử C, H, O trong một công thức.'],
       solution:
         'Mỗi chất có 2 nguyên tử C, 6 nguyên tử H và 1 nguyên tử O: công thức phân tử $\\mathrm{C_2H_6O}$.',

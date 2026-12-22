@@ -208,6 +208,7 @@ export default {
       prompt:
         'Viết công thức hydroxide cao nhất của chlorine (viết chỉ số như chữ số thường, ví dụ H2SO4).',
       accept: ['HClO4'],
+      caseSensitive: true,
       hints: ['Oxide cao nhất là $\\mathrm{Cl_2O_7}$; cho nó tác dụng với nước.'],
       solution:
         '$\\mathrm{Cl_2O_7 + H_2O \\rightarrow 2HClO_4}$. Hydroxide cao nhất là $\\mathrm{HClO_4}$ (perchloric acid), acid rất mạnh.',
