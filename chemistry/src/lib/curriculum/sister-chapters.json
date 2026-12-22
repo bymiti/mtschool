@@ -1,1 +1,143 @@
-{}
+{
+  "6": [
+    {
+      "site": "mtphysics",
+      "chapters": [
+        {
+          "title": "Lực trong đời sống",
+          "lessons": "Bài 40-45",
+          "path": "/lop-6/luc-trong-doi-song/"
+        },
+        { "title": "Năng lượng", "lessons": "Bài 46-51", "path": "/lop-6/nang-luong/" },
+        {
+          "title": "Trái Đất và bầu trời",
+          "lessons": "Bài 52-55",
+          "path": "/lop-6/trai-dat-va-bau-troi/"
+        }
+      ]
+    },
+    {
+      "site": "mtbiology",
+      "chapters": [
+        { "title": "Tế bào", "lessons": "Bài 18-21", "path": "/lop-6/te-bao/" },
+        {
+          "title": "Từ tế bào đến cơ thể",
+          "lessons": "Bài 22-24",
+          "path": "/lop-6/tu-te-bao-den-co-the/"
+        },
+        {
+          "title": "Đa dạng thế giới sống",
+          "lessons": "Bài 25-39",
+          "path": "/lop-6/da-dang-the-gioi-song/"
+        }
+      ]
+    }
+  ],
+  "7": [
+    {
+      "site": "mtphysics",
+      "chapters": [
+        { "title": "Tốc độ", "lessons": "Bài 8-11", "path": "/lop-7/toc-do/" },
+        { "title": "Âm thanh", "lessons": "Bài 12-14", "path": "/lop-7/am-thanh/" },
+        { "title": "Ánh sáng", "lessons": "Bài 15-17", "path": "/lop-7/anh-sang/" },
+        { "title": "Từ", "lessons": "Bài 18-20", "path": "/lop-7/tu/" }
+      ]
+    },
+    {
+      "site": "mtbiology",
+      "chapters": [
+        {
+          "title": "Trao đổi chất và chuyển hoá năng lượng ở sinh vật",
+          "lessons": "Bài 21-32",
+          "path": "/lop-7/trao-doi-chat-va-chuyen-hoa-nang-luong-o-sinh-vat/"
+        },
+        {
+          "title": "Cảm ứng ở sinh vật",
+          "lessons": "Bài 33-35",
+          "path": "/lop-7/cam-ung-o-sinh-vat/"
+        },
+        {
+          "title": "Sinh trưởng và phát triển ở sinh vật",
+          "lessons": "Bài 36-38",
+          "path": "/lop-7/sinh-truong-va-phat-trien-o-sinh-vat/"
+        },
+        {
+          "title": "Sinh sản ở sinh vật",
+          "lessons": "Bài 39-42",
+          "path": "/lop-7/sinh-san-o-sinh-vat/"
+        }
+      ]
+    }
+  ],
+  "8": [
+    {
+      "site": "mtphysics",
+      "chapters": [
+        {
+          "title": "Khối lượng riêng và áp suất",
+          "lessons": "Bài 13-17",
+          "path": "/lop-8/khoi-luong-rieng-va-ap-suat/"
+        },
+        {
+          "title": "Tác dụng làm quay của lực",
+          "lessons": "Bài 18-19",
+          "path": "/lop-8/tac-dung-lam-quay-cua-luc/"
+        },
+        { "title": "Điện", "lessons": "Bài 20-25", "path": "/lop-8/dien/" },
+        { "title": "Nhiệt", "lessons": "Bài 26-29", "path": "/lop-8/nhiet/" }
+      ]
+    },
+    {
+      "site": "mtbiology",
+      "chapters": [
+        {
+          "title": "Sinh học cơ thể người",
+          "lessons": "Bài 30-40",
+          "path": "/lop-8/sinh-hoc-co-the-nguoi/"
+        },
+        {
+          "title": "Sinh vật và môi trường",
+          "lessons": "Bài 41-47",
+          "path": "/lop-8/sinh-vat-va-moi-truong/"
+        }
+      ]
+    }
+  ],
+  "9": [
+    {
+      "site": "mtphysics",
+      "chapters": [
+        { "title": "Năng lượng cơ học", "lessons": "Bài 2-4", "path": "/lop-9/nang-luong-co-hoc/" },
+        { "title": "Ánh sáng", "lessons": "Bài 5-10", "path": "/lop-9/anh-sang/" },
+        { "title": "Điện", "lessons": "Bài 11-13", "path": "/lop-9/dien/" },
+        { "title": "Điện từ", "lessons": "Bài 14-15", "path": "/lop-9/dien-tu/" },
+        {
+          "title": "Năng lượng với cuộc sống",
+          "lessons": "Bài 16-17",
+          "path": "/lop-9/nang-luong-voi-cuoc-song/"
+        }
+      ]
+    },
+    {
+      "site": "mtbiology",
+      "chapters": [
+        {
+          "title": "Di truyền học Mendel. Cơ sở phân tử của hiện tượng di truyền",
+          "lessons": "Bài 36-41",
+          "path": "/lop-9/di-truyen-hoc-mendel-co-so-phan-tu-cua-hien-tuong-di-truyen/"
+        },
+        {
+          "title": "Di truyền nhiễm sắc thể",
+          "lessons": "Bài 42-46",
+          "path": "/lop-9/di-truyen-nhiem-sac-the/"
+        },
+        {
+          "title": "Di truyền học với con người và đời sống",
+          "lessons": "Bài 47-48",
+          "path": "/lop-9/di-truyen-hoc-voi-con-nguoi-va-doi-song/"
+        },
+        { "title": "Tiến hoá", "lessons": "Bài 49-51", "path": "/lop-9/tien-hoa/" }
+      ]
+    }
+  ]
+}
