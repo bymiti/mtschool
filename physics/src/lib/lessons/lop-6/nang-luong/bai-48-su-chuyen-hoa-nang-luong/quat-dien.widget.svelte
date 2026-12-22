@@ -51,7 +51,7 @@
     <svg viewBox="0 0 100 100" class="mx-auto h-28 w-28" aria-hidden="true">
       <g
         style="animation-duration: {level === 0 ? 0 : 1.2 / level}s; transform-origin: 50px 50px;"
-        class:spin={level > 0}
+        class={{ spin: level > 0 }}
       >
         {#each [0, 120, 240] as a (a)}
           <ellipse

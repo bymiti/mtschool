@@ -132,9 +132,7 @@
       </p>
       <div class="h-3 overflow-hidden rounded-full bg-slate-100">
         <div
-          class="h-full rounded-full"
-          class:bg-rose-600={!c.holds}
-          class:bg-teal-600={c.holds}
+          class={['h-full rounded-full', c.holds ? 'bg-teal-600' : 'bg-rose-600']}
           style:width={barWidth(c.needed)}
         ></div>
       </div>

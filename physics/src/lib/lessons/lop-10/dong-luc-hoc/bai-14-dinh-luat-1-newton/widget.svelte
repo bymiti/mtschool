@@ -238,7 +238,7 @@
       </thead>
       <tbody>
         {#each SURFACES as s (s.id)}
-          <tr class="border-b border-slate-100" class:font-semibold={s.id === surfaceId}>
+          <tr class={['border-b border-slate-100', s.id === surfaceId && 'font-semibold']}>
             <td class="px-2 py-1">{s.label}</td>
             <td class="px-2 py-1 tabular-nums">{`${formatNumber(s.drag)} m/s²`}</td>
             <td class="px-2 py-1 tabular-nums">
