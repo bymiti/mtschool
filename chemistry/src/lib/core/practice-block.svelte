@@ -8,13 +8,14 @@
   /**
    * The practice list with a per-viewer "đã làm" tick. Progress is read after
    * mount and saved through try/catch helpers, so the block works the same when
-   * storage is unavailable.
+   * storage is unavailable. `kid` adds the read-aloud buttons of grades 1-5.
    * @type {{
    *   exercises: import('./content-schema.js').Exercise[];
    *   storageKey: string;
+   *   kid?: boolean;
    * }}
    */
-  let { exercises, storageKey } = $props();
+  let { exercises, storageKey, kid = false } = $props();
 
   /** @type {number[]} */
   let solved = $state([]);
@@ -39,6 +40,7 @@
     <ExerciseCard
       {exercise}
       n={i + 1}
+      {kid}
       solved={solved.includes(i)}
       oncheck={(result) => update(afterCheck(solved, i, result))}
       onretry={() => update(afterRetry(solved, i))}

@@ -29,7 +29,11 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      # The same gate as CI, so a failing commit on main never goes live.
+      # The only gate on a push to main, with the same steps as ci.yml, so a failing
+      # commit never goes live.
+      - name: Version files agree
+        run: test "$(cat VERSION)" = "$(node -p "require('./package.json').version")"
+
       - name: Lint
         run: npm run lint
 
@@ -42,12 +46,15 @@ jobs:
       - name: Test
         run: npm test
 
+      - name: No lesson stubs
+        run: npm run stubs -- --strict
+
       - name: Build
         run: npm run build
         env:
           SITE_BASE: /${{ github.event.repository.name }}
 
-      - name: Lesson chunk sizes
+      - name: Chunk sizes
         run: npm run size-report
 
       - name: Upload Pages artifact

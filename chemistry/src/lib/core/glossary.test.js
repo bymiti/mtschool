@@ -16,6 +16,7 @@ import {
   termsByGrade,
   termsForLesson,
 } from './glossary.js';
+import { searchFold } from './fold.js';
 import { filterSections, searchKey, showsEnglish } from './glossary-search.js';
 
 /** @typedef {import('./glossary.js').GlossaryEntry} GlossaryEntry */
@@ -63,6 +64,12 @@ describe('fold', () => {
     expect(fold('Số hữu tỉ')).toBe('so huu ti');
     expect(fold('  Đường   THẲNG ')).toBe('duong thang');
     expect(fold('Phân số')).toBe(fold('phan so'));
+  });
+
+  it('takes i and y after one consonant for the same in a search', () => {
+    expect(searchFold('Định lý, tỷ lệ, kỹ thuật')).toBe('dinh li, ti le, ki thuat');
+    expect(searchFold('Định lí')).toBe(searchFold('định lý'));
+    expect(searchFold('quy tắc tay vây ý')).toBe('quy tac tay vay y');
   });
 });
 
@@ -225,7 +232,7 @@ describe('termsByGrade and termsForLesson', () => {
     for (const e of sections.flatMap((s) => s.entries)) expect(e).not.toHaveProperty('key');
     const keys = new Map(sections.flatMap((s) => s.entries.map((e) => [e.anchor, searchKey(e)])));
     const hits = (/** @type {string} */ q) =>
-      filterSections(sections, keys, fold(q)).flatMap((s) => s.entries.map((e) => e.term));
+      filterSections(sections, keys, searchFold(q)).flatMap((s) => s.entries.map((e) => e.term));
     expect(hits('Đường Thẳng')).toEqual(['đường thẳng']);
     expect(hits('duong thang')).toEqual(['đường thẳng']);
     expect(hits('test term 1')).toContain('đường thẳng');

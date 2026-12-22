@@ -1,17 +1,21 @@
 <!-- Synced from bymiti/mtmath by scripts/sync-core.sh. Do not edit it here; change it in mtmath and sync again. -->
 <script>
+  import { onMount } from 'svelte';
   import { resolve } from '$app/paths';
   import { t } from '#lib/i18n/index.js';
-  import { gradeSlug, lessonStatus } from '#lib/curriculum/index.js';
+  import { gradeSlug, lessonPath, lessonStatus } from '#lib/curriculum/index.js';
   import StatusBadge from './status-badge.svelte';
-  import { chapterStatus } from './chapter-status.js';
+  import { chapterStatus, showsAuthoringStatus } from './chapter-status.js';
+  import { progress, startedCount } from './progress.js';
   import { hub as copy } from './copy.vi.js';
   import { hubCard } from './ui.js';
 
   /**
-   * A chapter link with its live lesson count. The badge says `Đã có` only when
-   * every lesson is live and `k/n bài` when some are. Chapters with no lesson
-   * yet are dimmed but stay clickable.
+   * A chapter link with its live lesson count. The badge says `k/n bài`
+   * when only some lessons are live and disappears once all are. Chapters with
+   * no lesson yet are dimmed but stay clickable. After mount, the count line of
+   * a chapter the viewer has worked on says how many of its lessons have a
+   * solved exercise instead.
    * @type {{
    *   grade: import('#lib/curriculum/index.js').Grade;
    *   chapter: import('#lib/curriculum/index.js').Chapter;
@@ -28,6 +32,25 @@
   const total = $derived(chapter.lessons.length);
   const status = $derived(chapterStatus(live, total));
   const path = $derived(`/${gradeSlug(grade.grade)}/${chapter.slug}/`);
+
+  // Storage is read only once mounted, so the first render equals the prerendered page.
+  let mounted = $state(false);
+  onMount(() => {
+    mounted = true;
+  });
+  const started = $derived(
+    mounted
+      ? startedCount(
+          chapter.lessons.map((l) =>
+            resolve(
+              /** @type {import('$app/types').Path} */ (
+                lessonPath(grade.grade, chapter.slug, l.slug)
+              ),
+            ),
+          ),
+        )
+      : 0,
+  );
 </script>
 
 <a
@@ -39,8 +62,12 @@
       {#if showGrade}{site.grades[gradeSlug(grade.grade)]} ·
       {/if}{chapter.label}
     </span>
-    <StatusBadge {status} {live} {total} />
+    {#if showsAuthoringStatus(live, total)}
+      <StatusBadge {status} {live} {total} />
+    {/if}
   </div>
   <h3 class="font-bold leading-snug text-slate-900">{chapter.title}</h3>
-  <p class="mt-auto text-sm text-slate-500">{copy.lessonCount(live, total)}</p>
+  <p class="mt-auto text-sm text-slate-500">
+    {started > 0 ? progress.lessons(started, total) : copy.lessonCount(live, total)}
+  </p>
 </a>

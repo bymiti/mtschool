@@ -7,8 +7,8 @@
  * second try; only a second miss shows the full solution).
  */
 
-import { GROUP, readNatural } from './number-format.js';
-import { normalizeUnit } from './answer-check.js';
+import { GROUP, readGrouped, readNatural } from './number-format.js';
+import { sameUnit } from './answer-check.js';
 
 /**
  * @typedef {object} Question
@@ -213,19 +213,24 @@ export function splitUnit(text) {
  * Reads a typed answer to one question. A unit after the number is checked
  * against the question's own `unit` (so '45%' answers a percentage question
  * but not a count), then the number is read by the question's `read`, else
- * by the board's. Returns 'unit' when the unit does not belong there, null
+ * by the board's. When that reading misses, a whole number with its thousands
+ * grouped ('6.889' for 6889) is accepted if it is the answer, whatever the
+ * reader makes of the dot. Returns 'unit' when the unit does not belong there, null
  * when the number cannot be read.
- * @param {Pick<Question, 'unit' | 'read'>} question
+ * @param {Pick<Question, 'unit' | 'read'> & { answer?: number }} question
  * @param {string} text
  * @param {(text: string) => number | null} read
  * @returns {number | null | 'unit'}
  */
 export function readAnswer(question, text, read) {
   const { number, unit } = splitUnit(text);
-  if (unit && (!question.unit || normalizeUnit(unit) !== normalizeUnit(question.unit))) {
+  if (unit && (!question.unit || !sameUnit(unit, question.unit))) {
     return 'unit';
   }
-  return (question.read ?? read)(number);
+  const value = (question.read ?? read)(number);
+  if (value === question.answer) return value;
+  const grouped = readGrouped(number);
+  return grouped !== null && grouped === question.answer ? grouped : value;
 }
 
 /**

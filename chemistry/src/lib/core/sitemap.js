@@ -10,6 +10,7 @@ export function sitemapPaths() {
   return [
     '/',
     '/thuat-ngu/',
+    '/tim-bai/',
     ...grades().flatMap((g) => [
       `/${gradeSlug(g.grade)}/`,
       ...g.chapters.flatMap((c) => [

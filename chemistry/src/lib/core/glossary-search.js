@@ -1,5 +1,5 @@
 // Synced from bymiti/mtmath by scripts/sync-core.sh. Do not edit it here; change it in mtmath and sync again.
-import { fold } from './fold.js';
+import { fold, searchFold } from './fold.js';
 
 /**
  * Search on the "Thuật ngữ" page. The page gets entries without a search key
@@ -10,11 +10,11 @@ import { fold } from './fold.js';
 /** @typedef {{ term: string, en: string, aka: string[] }} Searchable */
 
 /**
- * Folded term, English name and other names of an entry, for search.
+ * Term, English name and other names of an entry, folded for search.
  * @param {Searchable} e
  */
 export function searchKey(e) {
-  return fold([e.term, e.en, ...e.aka].join(' | '));
+  return searchFold([e.term, e.en, ...e.aka].join(' | '));
 }
 
 /**
@@ -32,7 +32,7 @@ export function showsEnglish(e) {
  * @template {{ entries: E[] }} S
  * @param {S[]} sections
  * @param {Map<string, string>} keys search key by entry anchor, from `searchKey`
- * @param {string} needle already folded
+ * @param {string} needle the query after `searchFold`
  * @returns {S[]}
  */
 export function filterSections(sections, keys, needle) {
