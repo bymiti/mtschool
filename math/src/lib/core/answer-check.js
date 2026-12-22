@@ -91,7 +91,17 @@ const UNIT_WORDS = {
   mettrengiay: 'm/s',
   ohm: 'ω',
   om: 'ω',
+  ty: 'ti',
+  tydong: 'tidong',
 };
+
+/**
+ * Short forms of the money units, as people say them: `1,03 tỉ` for
+ * `1,03 tỉ đồng`. Keyed by the normalised unit an exercise asks for, so `triệu`
+ * stands for `triệu đồng` but not for `triệu người`.
+ * @type {Record<string, string>}
+ */
+const MONEY_SHORT = { tidong: 'ti', trieudong: 'trieu', nghindong: 'nghin' };
 
 /** The micro sign; the Greek letter mu is folded into it. */
 const MICRO = '\u00b5';
@@ -113,7 +123,8 @@ const PREFIX_POWERS = /** @type {Record<string, number>} */ ({
  * (`mW` and `MW`). Units such as `mol`, `min`, `mm` or `mL` are left out: there
  * a capital M is only a keyboard capitalising the first letter.
  */
-const MILLI_MEGA_RE = /(?<!\p{L})[mM](?=(?:W|A|V|J|N|Hz|Wb|eV|Pa|Ω)(?!\p{L}))/gu;
+const MILLI_MEGA_RE =
+  /(?<!\p{L})[mM](?=(?:W|A|V|J|N|T|C|F|H|Wh|VA|Hz|Wb|eV|Pa|Bq|Sv|Ω)(?!\p{L}))/gu;
 
 /**
  * Whether two units differ only by milli against mega (`mA` and `MA`, `MW/m²`
@@ -129,7 +140,8 @@ function milliMegaMixUp(given, expected) {
 /**
  * Whether two units are the same: equal once normalised, or the expected unit
  * starts with the micro sign and the learner typed an ASCII `u` for it (`uC`
- * for `µC`), as a keyboard without µ makes them do. Case is ignored except
+ * for `µC`), as a keyboard without µ makes them do, or the learner left
+ * `đồng` out of a large amount of money (`tỉ` for `tỉ đồng`). Case is ignored except
  * between milli and mega (`mW` is not `MW`).
  * @param {string} given
  * @param {string} expected
@@ -138,7 +150,8 @@ export function sameUnit(given, expected) {
   if (milliMegaMixUp(given, expected)) return false;
   const g = normalizeUnit(given);
   const e = normalizeUnit(expected);
-  return g === e || (e.startsWith(MICRO) && g.startsWith('u') && MICRO + g.slice(1) === e);
+  if (g === e || g === MONEY_SHORT[e]) return true;
+  return e.startsWith(MICRO) && g.startsWith('u') && MICRO + g.slice(1) === e;
 }
 
 /**
@@ -297,16 +310,18 @@ export function parseNumber(input) {
 /**
  * The second reading of a number `parseNumber` takes for grouped thousands
  * because of its single dot before three digits: `2.125` as 2.125. Null for
- * any other text. An exact answer is never written with a trailing zero, so
- * there `2.100` stays a thousands group; a rounded one may be (`2.480`).
+ * any other text. A group ending in 0 stays thousands, since `2.500` for
+ * `2,5` is most often a unit not converted (2 500 g for 2,5 kg). Only an answer
+ * asked to three decimals may end in 0 (`2.480`), and never in `.000`.
  * @param {string} input
- * @param {boolean} rounded whether the answer allows a tolerance
+ * @param {number} [tolerance] the tolerance of the answer
  * @returns {number | null}
  */
-function dotAsDecimal(input, rounded) {
+function dotAsDecimal(input, tolerance = 0) {
   const parts = splitNumber(input);
   if (!parts || !SINGLE_DOT_GROUP_RE.test(parts.digits)) return null;
-  if (!rounded && parts.digits.endsWith('0')) return null;
+  const threeDecimals = tolerance > 0 && tolerance <= 0.0005;
+  if (parts.digits.endsWith(threeDecimals ? '.000' : '0')) return null;
   return parts.negative ? -Number(parts.digits) : Number(parts.digits);
 }
 
@@ -431,17 +446,17 @@ export function checkAnswer(exercise, response) {
       const tol = (exercise.tolerance ?? 0) + slack;
       /** @param {number} v */
       const near = (v) => Math.abs(v - exercise.answer) <= tol;
-      let close = near(parsed.value);
-      if (!close && typeof response === 'string') {
-        const decimal = dotAsDecimal(response, exercise.tolerance !== undefined);
-        close = decimal !== null && near(decimal);
-      }
+      const decimal =
+        typeof response === 'string' ? dotAsDecimal(response, exercise.tolerance) : null;
+      const readings = decimal === null ? [parsed.value] : [parsed.value, decimal];
+      const close = readings.some(near);
       if (parsed.unit !== '') {
         if (!exercise.unit) return result('invalid');
         if (!sameUnit(parsed.unit, exercise.unit)) {
           // A value right only after converting the prefix is still not the
           // answer asked for, but the learner learns that only the unit is off.
-          const converted = rightAfterPrefix(parsed.value, parsed.unit, exercise.unit, near);
+          const { unit } = exercise;
+          const converted = readings.some((v) => rightAfterPrefix(v, parsed.unit, unit, near));
           return result(close || converted ? 'unit' : 'wrong');
         }
       }
@@ -459,7 +474,7 @@ export function checkAnswer(exercise, response) {
         }
         /** @param {number | null} v */
         const equal = (v) => v !== null && Math.abs(v * q - p) <= 1e-9 * Math.max(1, Math.abs(p));
-        if (!equal(decimal.value) && !equal(dotAsDecimal(response, false))) return result('wrong');
+        if (!equal(decimal.value) && !equal(dotAsDecimal(response))) return result('wrong');
         return result(exercise.simplest ? 'not-fraction' : 'correct');
       }
       if (f[0] * q !== p * f[1]) return result('wrong');
