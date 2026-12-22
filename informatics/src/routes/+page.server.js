@@ -1,6 +1,12 @@
-import { lessonCard, lessons } from '$lib/lessons/registry.js';
+import { lessons } from '$lib/lessons/registry.js';
 
-/** @type {import('./$types').PageServerLoad} */
+/**
+ * Only the fields the home list shows: the page links every lesson, so one more field, such as
+ * the intro a topic hub shows, is paid for once per lesson in the page's HTML.
+ * @type {import('./$types').PageServerLoad}
+ */
 export function load() {
-  return { lessons: lessons.map(lessonCard) };
+  return {
+    lessons: lessons.map(({ topic, slug, title, level }) => ({ topic, slug, title, level })),
+  };
 }

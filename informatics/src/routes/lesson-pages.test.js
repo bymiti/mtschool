@@ -502,6 +502,26 @@ describe('site chrome', () => {
 });
 
 describe('home page', () => {
+  it('ships only the fields its lesson list shows', () => {
+    const data = homeLoad(/** @type {any} */ ({}));
+    expect(data).toEqual({
+      lessons: lessons.map((l) => ({
+        topic: l.topic,
+        slug: l.slug,
+        title: l.title,
+        level: l.level,
+      })),
+    });
+  });
+
+  it('shows the level of every lesson it links', () => {
+    render(HomePage, { data: homeLoad(/** @type {any} */ ({})) });
+    const rows = [...document.querySelectorAll('section[id^="level-"] li li')];
+    expect(rows.map((li) => li.textContent?.trim())).toEqual(
+      lessons.map((l) => `→ ${l.title}· ${l.level}`),
+    );
+  });
+
   it('groups every topic under its level, in curriculum order', () => {
     render(HomePage, { data: homeLoad(/** @type {any} */ ({})) });
     const sections = [...document.querySelectorAll('section[id^="level-"]')];
