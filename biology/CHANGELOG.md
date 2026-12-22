@@ -4,15 +4,32 @@ All notable changes to **mtbiology** are documented here. Format: [Keep a Change
 
 ## [Unreleased]
 
+## [0.1.0.0] - 2026-12-22
+
 ### Added
 
-- Trang "Thuật ngữ" (`/thuat-ngu/`): thuật ngữ Sinh học của từng lớp xếp theo bảng chữ cái, kèm tên tiếng Anh, định nghĩa ngắn và liên kết tới bài học; tìm kiếm không cần gõ dấu. Liên kết ở thanh đầu trang, trang chủ, trang lớp, và khối "Thuật ngữ trong bài" ở cuối mỗi bài có thuật ngữ. Dữ liệu từng lớp nằm ở `src/lib/glossary/lop-<N>.js` (lớp 6-12), hiện còn rỗng: trang hiện "Thuật ngữ đang được cập nhật." cho tới khi có dữ liệu.
+- Trang "Tìm bài" (`/tim-bai/`): tìm theo tên bài, tên chương, số bài và lớp, không cần gõ dấu.
+- Trang lớp 6-9 dẫn tới các chương Khoa học tự nhiên nằm ở mtphysics và mtchemistry; chân trang dẫn tới bốn môn còn lại.
+- Trang chương hiện tiến độ từng bài, trang chủ có thẻ "Học tiếp" dẫn về bài mở gần nhất, và mỗi bài có liên kết nhảy tới từng phần.
+- Mọi trang có canonical và thẻ `og:*` để xem trước liên kết. Trang lỗi nói rõ khi mất mạng và có nút tải lại.
+
+- Trang "Thuật ngữ" (`/thuat-ngu/`): thuật ngữ Sinh học của từng lớp xếp theo bảng chữ cái, kèm tên tiếng Anh, định nghĩa ngắn và liên kết tới bài học; tìm kiếm không cần gõ dấu. Liên kết ở thanh đầu trang, trang chủ, trang lớp, và khối "Thuật ngữ trong bài" ở cuối mỗi bài có thuật ngữ. Dữ liệu từng lớp nằm ở `src/lib/glossary/lop-<N>.js` (lớp 6-12).
 
 ### Changed
 
+- Trang đầu tải nhẹ hơn: dữ liệu chương trình gửi cho trình duyệt không còn ghi chú soạn bài.
+- Push lên `main` chỉ còn một cổng kiểm tra, trong `deploy.yml`; `ci.yml` chỉ chạy cho pull request.
+- Trang 404 nói đúng cách quay lại và thêm nút "Đến Lớp N" khi địa chỉ hỏng nằm trong một lớp.
 - Đổi tên site từ SinhSôi thành mtbiology và chuyển repo sang tổ chức `bymiti`: repo `bymiti/mtbiology`, địa chỉ mới `https://bymiti.github.io/mtbiology/`. Site gốc ToánTốt đổi thành mtmath, các site anh em thành mtphysics, mtchemistry và mtinformatics. Tiến độ "đã làm" lưu trong trình duyệt ở địa chỉ cũ không được chuyển sang.
 - Đổi tên site từ BioBuddy thành SinhSôi: repo `tiennm99dev/sinhsoi`, địa chỉ mới `https://tiennm99dev.github.io/sinhsoi/`. Các site anh em cũng đổi sang tên tiếng Việt: MathMate thành ToánTốt, AlgorithmAlly thành TinTưởng, PhysicsFriend thành LíLẽ, ChemCoach thành HoáHợp. Tiến độ "đã làm" lưu trong trình duyệt dưới cả hai tên cũ (BioMax và BioBuddy) được chuyển sang tên mới ở lần mở bài đầu tiên.
 - Đổi tên site từ BioMax thành BioBuddy: repo `tiennm99dev/biobuddy`, địa chỉ mới `https://tiennm99dev.github.io/biobuddy/`. Site anh em MathMax đổi thành MathMate. Tiến độ "đã làm" lưu trong trình duyệt dưới tên cũ được chuyển sang tên mới ở lần mở bài đầu tiên.
+
+### Fixed
+
+- Chấm bài: `mW` và `MW` không còn bị coi là một đơn vị; `2.125` được nhận khi đáp án là 2,125, còn `2.500` vẫn là 2500; hai đầu mút của sai số cho phép đều được nhận.
+- Lời giải và gợi ý trích nội dung phương án thay vì gọi theo vị trí, vì phương án hiện theo thứ tự xáo trộn. Bài làm tròn chỉ nhận sai số tối đa nửa đơn vị của hàng được hỏi, và nói rõ khi không được làm tròn giữa chừng.
+- Hai bài hô hấp tế bào lớp 10 và lớp 11 nhắc tới số ATP của nhau; bệnh Burkitt ghi cả tên trong SGK lẫn tên y khoa.
+- Dùng bàn phím: sau câu trả lời đúng hoặc khi mở lời giải, tiêu điểm chuyển tới nhận xét hoặc lời giải thay vì mất.
 
 ## [0.0.1.0] - 2026-10-25
 

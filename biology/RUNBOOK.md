@@ -7,6 +7,7 @@ Production deploys from `main` via GitHub Actions (`.github/workflows/deploy.yml
 - Live URL: `https://bymiti.github.io/mtbiology/`
 - Build: `npm run build` (SvelteKit static), with `SITE_BASE=/mtbiology` in CI
 - Deploy mechanism: `actions/upload-pages-artifact` + `actions/deploy-pages`; versions are pinned in `.github/workflows/deploy.yml`
+- Gate: `deploy.yml` alone checks that the version files agree, then runs lint, format:check, check, test, `stubs -- --strict`, build and size-report. Any failure stops the deploy, so the live site keeps the previous version. `ci.yml` runs the same steps on pull requests only.
 - Pages source: GitHub Actions (`build_type=workflow`)
 - Concurrency: `pages-deploy` group, cancel-in-progress disabled
 
@@ -27,9 +28,15 @@ Shared code (core, routes, scripts, configs, workflows) comes from `bymiti/mtmat
 
 1. Change and commit it in mtmath.
 2. From a clean mtmath checkout: `scripts/sync-core.sh <path to mtbiology>`.
-3. Here: `npm install`, then lint, format:check, check, test and build; commit with the new `CORE_VERSION`.
+3. Here: `npm install`, then lint, format:check, check, test, `stubs -- --strict`, build and size-report; commit with the new `CORE_VERSION`.
 
 Never edit a file carrying the "Synced from bymiti/mtmath" header in this repo.
+
+When a chapter of grades 6-9 is added, renamed or moved on any of the three science sites, run `node scripts/build-sister-chapters.js <mtphysics> <mtchemistry> <mtbiology>` from mtmath and commit the changed `src/lib/curriculum/sister-chapters.json` in each site.
+
+## Dependency holds
+
+`package.json` ranges come from mtmath, which holds `typescript` at 6 and `prettier-plugin-svelte` at 4.1; its RUNBOOK gives the reasons. Update within the ranges with `npm update`.
 
 ## Things to NOT do
 
