@@ -29,3 +29,4 @@ A push to `main` is gated by `.github/workflows/deploy.yml` alone: version files
 ## Dependencies
 
 - `package.json#overrides` pins `cookie` to 0.7.2 because `@sveltejs/kit` still declares `cookie@^0.6.0`, which resolves to a version with an out-of-bounds character bug in cookie name and path parsing (GHSA-pxg6-pf52-xh8x). Drop the override once Kit requires `cookie@^0.7`.
+- `svelte` is held at `~5.57.1` and `prettier-plugin-svelte` at `~4.1.1`. Newer Svelte minors deprecate the `{@const}` tag, and `npm run check` fails on warnings; the 4.2 plugin reformats well over a hundred pages. To lift the hold, replace every `{@const}` tag, run `npm run format`, and widen both ranges back to `^` in the same change.
