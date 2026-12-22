@@ -301,7 +301,7 @@ export default {
       prompt:
         'Một chiếc thang dài $4$ m dựa vào tường, tạo với mặt đất một góc $65^\\circ$. Đỉnh thang cách mặt đất bao nhiêu mét (làm tròn đến hàng phần trăm)?',
       answer: 3.63,
-      tolerance: 0.01,
+      tolerance: 0.005,
       unit: 'm',
       hints: [
         'Thang là cạnh huyền; chiều cao là cạnh đối diện với góc $65^\\circ$.',
@@ -324,7 +324,7 @@ export default {
       prompt:
         'Tính độ dài cung $60^\\circ$ của đường tròn bán kính $6$ cm (làm tròn đến hàng phần trăm).',
       answer: 6.28,
-      tolerance: 0.01,
+      tolerance: 0.005,
       unit: 'cm',
       hints: ['$l = \\dfrac{\\pi R n}{180}$.', 'Viết kết quả dạng $k\\pi$ trước rồi mới làm tròn.'],
       solution: '$l = \\dfrac{\\pi \\cdot 6 \\cdot 60}{180} = 2\\pi \\approx 6{,}28$ (cm).',
@@ -332,9 +332,9 @@ export default {
     {
       type: 'number',
       prompt:
-        'Một hình nón có bán kính đáy $3$ cm và chiều cao $4$ cm. Tính thể tích của hình nón (làm tròn đến hàng phần trăm).',
+        'Một hình nón có bán kính đáy $3$ cm và chiều cao $4$ cm. Tính thể tích của hình nón (dùng phím $\\pi$ của máy tính cầm tay, làm tròn đến hàng phần trăm).',
       answer: 37.7,
-      tolerance: 0.01,
+      tolerance: 0.005,
       unit: 'cm³',
       hints: ['$V = \\dfrac{1}{3}\\pi r^2 h$.'],
       solution:

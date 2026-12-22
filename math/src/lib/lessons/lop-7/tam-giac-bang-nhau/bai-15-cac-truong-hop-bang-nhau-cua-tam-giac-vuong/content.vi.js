@@ -229,7 +229,7 @@ export default {
         'Mỗi trường hợp cần đúng hai cặp dữ kiện ngoài góc vuông, và ít nhất một cặp là cạnh.',
       ],
       solution:
-        'Đúng: khẳng định 2 (cạnh huyền - cạnh góc vuông) và 3 (g.c.g). Sai: chỉ có góc thì tam giác có thể to nhỏ khác nhau; chỉ có cạnh huyền thì góc nhọn có thể khác nhau.',
+        'Đúng: có cạnh huyền và một cạnh góc vuông bằng nhau (cạnh huyền - cạnh góc vuông); có một cạnh góc vuông và góc nhọn kề cạnh ấy bằng nhau (g.c.g). Sai: chỉ có góc thì tam giác có thể to nhỏ khác nhau; chỉ có cạnh huyền thì góc nhọn có thể khác nhau.',
     },
   ],
   takeaways: [

@@ -230,9 +230,9 @@ export default {
     {
       type: 'number',
       prompt:
-        'Gửi $100$ triệu đồng, lãi suất năm $9\\%$, tính lãi kép hằng ngày (một năm $365$ ngày). Sau $3$ năm nhận được bao nhiêu triệu đồng? Làm tròn đến hàng phần trăm.',
+        'Gửi $100$ triệu đồng, lãi suất năm $9\\%$, tính lãi kép hằng ngày (một năm $365$ ngày). Sau $3$ năm nhận được bao nhiêu triệu đồng? Làm tròn đến hàng phần trăm, không làm tròn các kết quả trung gian.',
       answer: 130.99,
-      tolerance: 0.006,
+      tolerance: 0.005,
       unit: 'triệu đồng',
       hints: [
         '$n = 365$, $nt = 1\\,095$ kì.',
@@ -276,9 +276,9 @@ export default {
     {
       type: 'number',
       prompt:
-        'Một người gửi tiết kiệm $600$ triệu đồng kì hạn $12$ tháng với lãi suất năm $8\\%$, tỉ lệ lạm phát năm đó là $3{,}5\\%$. Thu nhập thực sau $1$ năm là bao nhiêu triệu đồng? Làm tròn đến hàng phần nghìn.',
+        'Một người gửi tiết kiệm $600$ triệu đồng kì hạn $12$ tháng với lãi suất năm $8\\%$, tỉ lệ lạm phát năm đó là $3{,}5\\%$. Thu nhập thực sau $1$ năm là bao nhiêu triệu đồng? Làm tròn đến hàng phần nghìn, không làm tròn các kết quả trung gian.',
       answer: 26.087,
-      tolerance: 0.002,
+      tolerance: 0.0005,
       unit: 'triệu đồng',
       hints: [
         'Tính $r_{\\text{thực}} = \\dfrac{r - g}{1 + g}$.',
@@ -305,9 +305,9 @@ export default {
     {
       type: 'number',
       prompt:
-        'Chỉ số CPI tháng 1 năm 2020 là $118{,}09$. Nếu tỉ lệ lạm phát trung bình là $3{,}21\\%$ mỗi năm, thì CPI tháng 1 năm 2030 là bao nhiêu? Làm tròn đến hàng phần trăm.',
+        'Chỉ số CPI tháng 1 năm 2020 là $118{,}09$. Nếu tỉ lệ lạm phát trung bình là $3{,}21\\%$ mỗi năm, thì CPI tháng 1 năm 2030 là bao nhiêu? Làm tròn đến hàng phần trăm, không làm tròn các kết quả trung gian.',
       answer: 161.97,
-      tolerance: 0.006,
+      tolerance: 0.005,
       hints: ['CPI tăng theo công thức $\\text{CPI} = \\text{CPI}_0(1 + g)^n$.', 'Ở đây $n = 10$.'],
       solution: '$\\text{CPI} = 118{,}09 \\cdot 1{,}0321^{10} \\approx 161{,}97$.',
     },

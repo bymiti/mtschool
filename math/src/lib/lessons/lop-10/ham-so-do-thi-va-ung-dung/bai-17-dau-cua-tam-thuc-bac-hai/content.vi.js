@@ -212,7 +212,7 @@ export default {
       prompt:
         'Quả bóng có độ cao $h(t) = -5t^2 + 20t + 1$ (m) sau $t$ giây. Quả bóng ở độ cao từ $11$ m trở lên trong bao nhiêu giây? (Làm tròn kết quả đến hàng phần trăm.)',
       answer: 2.83,
-      tolerance: 0.01,
+      tolerance: 0.005,
       unit: 's',
       hints: [
         'Giải $-5t^2 + 20t + 1 \\ge 11$.',

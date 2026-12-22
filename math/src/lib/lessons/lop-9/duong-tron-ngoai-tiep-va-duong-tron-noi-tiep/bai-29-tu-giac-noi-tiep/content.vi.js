@@ -164,7 +164,7 @@ export default {
         'Chỉ xét tổng của hai góc đối nhau: $\\widehat{A}$ với $\\widehat{C}$, $\\widehat{B}$ với $\\widehat{D}$.',
       ],
       solution:
-        'Phương án 1: $100^\\circ + 80^\\circ = 180^\\circ$, nội tiếp. Phương án 3: hình chữ nhật, nội tiếp. Phương án 2: $95^\\circ + 95^\\circ = 190^\\circ$, không nội tiếp. Phương án 4: $\\widehat{A}$ và $\\widehat{B}$ là hai góc kề, chưa đủ để kết luận.',
+        '$\\widehat{A} + \\widehat{C} = 100^\\circ + 80^\\circ = 180^\\circ$: nội tiếp. Bốn góc $90^\\circ$: hình chữ nhật, nội tiếp. $\\widehat{B} + \\widehat{D} = 95^\\circ + 95^\\circ = 190^\\circ$: không nội tiếp. Khi chỉ biết $\\widehat{A} = 70^\\circ$, $\\widehat{B} = 110^\\circ$ thì đó là hai góc kề, chưa đủ để kết luận.',
     },
     {
       type: 'number',

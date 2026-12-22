@@ -146,7 +146,8 @@ export default {
     },
     {
       type: 'number',
-      prompt: 'Tính diện tích mặt cầu có bán kính $4$ cm (làm tròn đến hàng phần mười).',
+      prompt:
+        'Tính diện tích mặt cầu có bán kính $4$ cm (dùng phím $\\pi$ của máy tính cầm tay, làm tròn đến hàng phần mười).',
       answer: 201.1,
       tolerance: 0.05,
       unit: 'cm²',
@@ -155,7 +156,8 @@ export default {
     },
     {
       type: 'number',
-      prompt: 'Tính thể tích hình cầu có bán kính $6$ cm (làm tròn đến hàng phần mười).',
+      prompt:
+        'Tính thể tích hình cầu có bán kính $6$ cm (dùng phím $\\pi$ của máy tính cầm tay, làm tròn đến hàng phần mười).',
       answer: 904.8,
       tolerance: 0.05,
       unit: 'cm³',
@@ -211,7 +213,7 @@ export default {
     {
       type: 'number',
       prompt:
-        'Một viên bi sắt hình cầu có đường kính $10$ cm. Tính thể tích của viên bi (làm tròn đến hàng phần mười).',
+        'Một viên bi sắt hình cầu có đường kính $10$ cm. Tính thể tích của viên bi (dùng phím $\\pi$ của máy tính cầm tay, làm tròn đến hàng phần mười).',
       answer: 523.6,
       tolerance: 0.05,
       unit: 'cm³',

@@ -143,7 +143,7 @@ export default {
     {
       type: 'number',
       prompt:
-        'Tính độ dài cung $150^\\circ$ của đường tròn bán kính $12$ cm (làm tròn đến hàng phần trăm).',
+        'Tính độ dài cung $150^\\circ$ của đường tròn bán kính $12$ cm (dùng phím $\\pi$ của máy tính cầm tay, làm tròn đến hàng phần trăm).',
       answer: 31.42,
       tolerance: 0.005,
       unit: 'cm',
@@ -153,7 +153,7 @@ export default {
     {
       type: 'number',
       prompt:
-        'Tính diện tích hình quạt tròn bán kính $8$ cm, cung $45^\\circ$ (làm tròn đến hàng phần trăm).',
+        'Tính diện tích hình quạt tròn bán kính $8$ cm, cung $45^\\circ$ (dùng phím $\\pi$ của máy tính cầm tay, làm tròn đến hàng phần trăm).',
       answer: 25.13,
       tolerance: 0.005,
       unit: 'cm²',
@@ -163,7 +163,7 @@ export default {
     {
       type: 'number',
       prompt:
-        'Tính diện tích hình vành khuyên giới hạn bởi hai đường tròn đồng tâm bán kính $10$ cm và $6$ cm (làm tròn đến hàng phần trăm).',
+        'Tính diện tích hình vành khuyên giới hạn bởi hai đường tròn đồng tâm bán kính $10$ cm và $6$ cm (dùng phím $\\pi$ của máy tính cầm tay, làm tròn đến hàng phần trăm).',
       answer: 201.06,
       tolerance: 0.005,
       unit: 'cm²',
@@ -173,7 +173,7 @@ export default {
     {
       type: 'number',
       prompt:
-        'Một bánh xe có bán kính $35$ cm lăn thẳng $10$ vòng trên mặt đường. Xe đi được bao nhiêu mét (làm tròn đến hàng phần trăm)?',
+        'Một bánh xe có bán kính $35$ cm lăn thẳng $10$ vòng trên mặt đường. Xe đi được bao nhiêu mét (dùng phím $\\pi$ của máy tính cầm tay, làm tròn đến hàng phần trăm)?',
       answer: 21.99,
       tolerance: 0.005,
       unit: 'm',
@@ -199,7 +199,7 @@ export default {
         'Bán kính có phải là một dây không?',
       ],
       solution:
-        '$\\dfrac{90}{360} = \\dfrac{1}{4}$ và $\\dfrac{180}{360} = \\dfrac{1}{2}$ nên hai khẳng định đầu đúng; khẳng định cuối đúng theo định nghĩa số đo cung lớn. Bán kính không phải là dây (chỉ có một đầu trên đường tròn); dây lớn nhất là đường kính.',
+        '$\\dfrac{90}{360} = \\dfrac{1}{4}$ và $\\dfrac{180}{360} = \\dfrac{1}{2}$ nên khẳng định về cung $90^\\circ$ và khẳng định về hình quạt $180^\\circ$ đúng; cung lớn $AB$ có số đo $360^\\circ - \\alpha$ đúng theo định nghĩa số đo cung lớn. Bán kính không phải là dây (chỉ có một đầu trên đường tròn); dây lớn nhất là đường kính.',
     },
   ],
   takeaways: [

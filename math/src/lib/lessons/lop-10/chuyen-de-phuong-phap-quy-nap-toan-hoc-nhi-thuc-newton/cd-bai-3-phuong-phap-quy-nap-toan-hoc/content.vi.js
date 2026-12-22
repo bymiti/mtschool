@@ -253,7 +253,7 @@ export default {
       prompt:
         'Gửi tiết kiệm $100$ triệu đồng với lãi suất $6\\%$ một năm theo thể thức lãi kép (kì hạn một năm). Theo công thức $T_n = A(1 + r)^n$, sau $3$ năm số tiền cả vốn lẫn lãi là bao nhiêu triệu đồng? (Làm tròn đến hàng phần trăm.)',
       answer: 119.1,
-      tolerance: 0.01,
+      tolerance: 0.005,
       hints: ['$A = 100$, $r = 0{,}06$, $n = 3$.', 'Tính $100 \\cdot 1{,}06^3$.'],
       solution:
         '$T_3 = 100 \\cdot 1{,}06^3 = 100 \\cdot 1{,}191016 \\approx 119{,}10$ (triệu đồng).',

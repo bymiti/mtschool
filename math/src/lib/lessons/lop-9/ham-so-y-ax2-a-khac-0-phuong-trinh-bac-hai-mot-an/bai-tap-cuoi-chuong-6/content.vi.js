@@ -214,7 +214,7 @@ export default {
       prompt:
         'Các kĩ sư thường ước tính quãng đường an toàn tối thiểu để dừng xe trên đường cao tốc bằng công thức $d = 0{,}05v^2 + 1{,}1v$, trong đó $d$ (feet) là quãng đường dừng xe và $v$ (dặm/giờ) là vận tốc. Một ô tô dừng lại sau $300$ feet kể từ lúc phanh. Tính vận tốc của ô tô lúc phanh (làm tròn đến hàng phần mười).',
       answer: 67.2,
-      tolerance: 0.06,
+      tolerance: 0.05,
       hints: [
         'Giải phương trình $0{,}05v^2 + 1{,}1v - 300 = 0$ với $v > 0$.',
         '$\\Delta = 1{,}1^2 + 4 \\cdot 0{,}05 \\cdot 300 = 61{,}21$.',

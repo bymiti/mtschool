@@ -197,7 +197,7 @@ export default {
       answers: [0, 2, 3],
       hints: ['Nhớ lại xác suất của biến cố chắc chắn và của biến cố không thể.'],
       solution:
-        'Đúng: khẳng định thứ nhất, thứ ba, thứ tư. Biến cố ngẫu nhiên có xác suất lớn hơn $0$ và nhỏ hơn $1$; xác suất $1$ là của biến cố chắc chắn. Hai kết quả chỉ có xác suất $\\dfrac{1}{2}$ khi chúng đồng khả năng (vòng quay có ô đỏ chiếm ba phần tư thì không).',
+        'Đúng: xác suất là một số từ $0$ đến $1$; biến cố không thể có xác suất bằng $0$; hai biến cố đồng khả năng có xác suất bằng nhau. Biến cố ngẫu nhiên có xác suất lớn hơn $0$ và nhỏ hơn $1$; xác suất $1$ là của biến cố chắc chắn. Hai kết quả chỉ có xác suất $\\dfrac{1}{2}$ khi chúng đồng khả năng (vòng quay có ô đỏ chiếm ba phần tư thì không).',
     },
     {
       type: 'choice',

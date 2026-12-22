@@ -219,7 +219,7 @@ export default {
         'Tích của hai số nghịch đảo bằng $1$.',
       ],
       solution:
-        '$\\frac{-5}{7}$ âm nên nhỏ hơn $0$. $\\frac{7}{8} = \\frac{63}{72} < \\frac{64}{72} = \\frac{8}{9}$, nên khẳng định thứ hai sai. Phân số âm $< 0 <$ phân số dương. $\\frac{4}{3} = 1\\frac{1}{3}$ vì $4 = 3 \\cdot 1 + 1$. Nghịch đảo của $\\frac{-2}{5}$ là $\\frac{-5}{2}$; $\\frac{2}{5}$ là số đối.',
+        '$\\frac{-5}{7}$ âm nên nhỏ hơn $0$. $\\frac{7}{8} = \\frac{63}{72} < \\frac{64}{72} = \\frac{8}{9}$, nên $\\frac{7}{8} > \\frac{8}{9}$ sai. Phân số âm $< 0 <$ phân số dương. $\\frac{4}{3} = 1\\frac{1}{3}$ vì $4 = 3 \\cdot 1 + 1$. Nghịch đảo của $\\frac{-2}{5}$ là $\\frac{-5}{2}$; $\\frac{2}{5}$ là số đối.',
     },
   ],
   takeaways: [

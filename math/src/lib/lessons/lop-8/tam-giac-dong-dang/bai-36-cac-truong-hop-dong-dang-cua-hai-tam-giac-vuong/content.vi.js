@@ -169,7 +169,7 @@ export default {
       answers: [0, 1, 2],
       hints: ['Ba dấu hiệu: một góc nhọn, hai cạnh góc vuông, cạnh huyền và một cạnh góc vuông.'],
       solution:
-        'Ba điều kiện đầu đúng là ba dấu hiệu đồng dạng của tam giác vuông. Chỉ biết tỉ số hai cạnh huyền thì chưa đủ: hình dạng tam giác còn thay đổi được.',
+        'Một cặp góc nhọn bằng nhau; hai cặp cạnh góc vuông tỉ lệ; cạnh huyền và một cạnh góc vuông tỉ lệ: đó đúng là ba dấu hiệu đồng dạng của tam giác vuông. Chỉ biết tỉ số hai cạnh huyền thì chưa đủ: hình dạng tam giác còn thay đổi được.',
     },
     {
       type: 'number',

@@ -133,7 +133,7 @@ export default {
     {
       type: 'number',
       prompt:
-        'Hình nón có bán kính đáy $9$ cm và chiều cao $12$ cm. Tính diện tích toàn phần (làm tròn đến hàng phần mười).',
+        'Hình nón có bán kính đáy $9$ cm và chiều cao $12$ cm. Tính diện tích toàn phần (dùng phím $\\pi$ của máy tính cầm tay, làm tròn đến hàng phần mười).',
       answer: 678.6,
       tolerance: 0.05,
       unit: 'cm²',
@@ -143,7 +143,8 @@ export default {
     },
     {
       type: 'number',
-      prompt: 'Tính diện tích mặt cầu có đường kính $12$ cm (làm tròn đến hàng phần mười).',
+      prompt:
+        'Tính diện tích mặt cầu có đường kính $12$ cm (dùng phím $\\pi$ của máy tính cầm tay, làm tròn đến hàng phần mười).',
       answer: 452.4,
       tolerance: 0.05,
       unit: 'cm²',
@@ -171,7 +172,7 @@ export default {
     {
       type: 'number',
       prompt:
-        'Một tháp nước gồm thân hình trụ bán kính đáy $3$ m, cao $4$ m và mái hình nón cùng bán kính, cao $2$ m. Tính thể tích của tháp (làm tròn đến hàng phần mười).',
+        'Một tháp nước gồm thân hình trụ bán kính đáy $3$ m, cao $4$ m và mái hình nón cùng bán kính, cao $2$ m. Tính thể tích của tháp (dùng phím $\\pi$ của máy tính cầm tay, làm tròn đến hàng phần mười).',
       answer: 131.9,
       tolerance: 0.05,
       unit: 'm³',
@@ -182,7 +183,7 @@ export default {
     {
       type: 'number',
       prompt:
-        'Một viên thuốc con nhộng gồm một hình trụ bán kính đáy $3$ mm, dài $10$ mm và hai nửa hình cầu bán kính $3$ mm ở hai đầu. Tính diện tích bề mặt viên thuốc (làm tròn đến hàng phần mười).',
+        'Một viên thuốc con nhộng gồm một hình trụ bán kính đáy $3$ mm, dài $10$ mm và hai nửa hình cầu bán kính $3$ mm ở hai đầu. Tính diện tích bề mặt viên thuốc (dùng phím $\\pi$ của máy tính cầm tay, làm tròn đến hàng phần mười).',
       answer: 301.6,
       tolerance: 0.05,
       unit: 'mm²',

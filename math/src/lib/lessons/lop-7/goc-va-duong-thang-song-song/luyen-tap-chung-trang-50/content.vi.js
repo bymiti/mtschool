@@ -221,7 +221,7 @@ export default {
       answer: 0,
       hints: ['Hai đường thẳng phân biệt cùng vuông góc với một đường thẳng thứ ba thì thế nào?'],
       solution:
-        'Khi $a \\perp c$ và $b \\perp c$, hai góc đồng vị tạo bởi $c$ đều bằng $90^\\circ$ nên $b \\parallel a$. Đó là cách vẽ thứ nhất.',
+        'Khi $a \\perp c$ và $b \\perp c$, hai góc đồng vị tạo bởi $c$ đều bằng $90^\\circ$ nên $b \\parallel a$. Đó là cách kẻ $c$ qua $M$ vuông góc với $a$, rồi kẻ $b$ qua $M$ vuông góc với $c$.',
     },
   ],
   takeaways: [

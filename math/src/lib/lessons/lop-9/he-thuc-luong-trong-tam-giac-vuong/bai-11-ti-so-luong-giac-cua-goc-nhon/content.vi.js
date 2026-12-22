@@ -289,7 +289,7 @@ export default {
         'Viết từng tỉ số bằng cạnh đối, cạnh kề, cạnh huyền rồi nhân hoặc chia.',
       ],
       solution:
-        'Cạnh đối và cạnh kề đều nhỏ hơn cạnh huyền nên $0 < \\sin\\alpha < 1$ và $0 < \\cos\\alpha < 1$ (khẳng định thứ hai sai). $\\tan\\alpha \\cdot \\cot\\alpha = \\dfrac{\\text{đối}}{\\text{kề}} \\cdot \\dfrac{\\text{kề}}{\\text{đối}} = 1$ và $\\dfrac{\\sin\\alpha}{\\cos\\alpha} = \\dfrac{\\text{đối}}{\\text{huyền}} : \\dfrac{\\text{kề}}{\\text{huyền}} = \\tan\\alpha$. Còn $\\sin\\alpha = \\cos\\alpha$ chỉ đúng khi $\\alpha = 45^\\circ$.',
+        'Cạnh đối và cạnh kề đều nhỏ hơn cạnh huyền nên $0 < \\sin\\alpha < 1$ và $0 < \\cos\\alpha < 1$ (khẳng định $\\cos\\alpha > 1$ sai). $\\tan\\alpha \\cdot \\cot\\alpha = \\dfrac{\\text{đối}}{\\text{kề}} \\cdot \\dfrac{\\text{kề}}{\\text{đối}} = 1$ và $\\dfrac{\\sin\\alpha}{\\cos\\alpha} = \\dfrac{\\text{đối}}{\\text{huyền}} : \\dfrac{\\text{kề}}{\\text{huyền}} = \\tan\\alpha$. Còn $\\sin\\alpha = \\cos\\alpha$ chỉ đúng khi $\\alpha = 45^\\circ$.',
     },
   ],
   takeaways: [

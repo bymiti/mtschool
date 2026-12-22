@@ -179,9 +179,11 @@ export default {
         'Biến cố chắc chắn có xác suất bằng $1$.',
       ],
       answers: [0, 2, 3],
-      hints: ['Khẳng định thứ hai chỉ đúng khi có thêm một điều kiện. Điều kiện gì?'],
+      hints: [
+        'Khẳng định "xác suất của mỗi kết quả luôn bằng $\\dfrac{1}{3}$" chỉ đúng khi có thêm một điều kiện. Điều kiện gì?',
+      ],
       solution:
-        'Khẳng định thứ hai sai: chỉ khi ba kết quả đồng khả năng thì mỗi kết quả mới có xác suất $\\dfrac{1}{3}$ (vòng quay có ô to ô nhỏ là phản ví dụ). Ba khẳng định còn lại đúng.',
+        'Khẳng định "có $3$ kết quả thì xác suất của mỗi kết quả luôn bằng $\\dfrac{1}{3}$" sai: chỉ khi ba kết quả đồng khả năng thì mỗi kết quả mới có xác suất $\\dfrac{1}{3}$ (vòng quay có ô to ô nhỏ là phản ví dụ). Ba khẳng định còn lại đúng.',
     },
   ],
   takeaways: [

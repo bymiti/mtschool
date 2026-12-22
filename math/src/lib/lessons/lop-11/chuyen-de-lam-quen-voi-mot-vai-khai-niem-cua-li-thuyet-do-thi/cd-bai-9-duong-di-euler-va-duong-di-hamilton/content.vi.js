@@ -267,7 +267,7 @@ export default {
         'Định lí Dirac chỉ là điều kiện đủ.',
       ],
       solution:
-        'Hai khẳng định đầu là định nghĩa. Không có đồ thị nào có đúng một đỉnh bậc lẻ (số đỉnh bậc lẻ luôn chẵn). Chu trình $ABCDEFA$ không thoả điều kiện Dirac nhưng vẫn là chu trình Hamilton.',
+        'Đường đi Euler đi qua mỗi cạnh đúng một lần, chu trình Hamilton đi qua mỗi đỉnh đúng một lần (đỉnh đầu trùng đỉnh cuối): đúng theo định nghĩa. Không có đồ thị nào có đúng một đỉnh bậc lẻ (số đỉnh bậc lẻ luôn chẵn). Chu trình $ABCDEFA$ không thoả điều kiện Dirac nhưng vẫn là chu trình Hamilton.',
     },
   ],
   takeaways: [

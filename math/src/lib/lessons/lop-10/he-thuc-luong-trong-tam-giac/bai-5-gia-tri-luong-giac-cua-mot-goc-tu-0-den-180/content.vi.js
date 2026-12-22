@@ -305,7 +305,7 @@ export default {
       type: 'number',
       prompt: 'Dùng máy tính cầm tay, tính $\\sin 100^\\circ$ (làm tròn đến hàng phần mười nghìn).',
       answer: 0.9848,
-      tolerance: 0.0001,
+      tolerance: 0.00005,
       hints: ['Kiểm tra máy đang ở đơn vị độ (D).', '$\\sin 100^\\circ = \\sin 80^\\circ$.'],
       solution: '$\\sin 100^\\circ = \\sin 80^\\circ \\approx 0{,}9848$.',
     },

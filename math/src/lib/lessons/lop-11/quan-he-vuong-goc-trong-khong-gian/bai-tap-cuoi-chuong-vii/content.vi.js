@@ -199,7 +199,7 @@ export default {
       prompt:
         "Cho hình lập phương $ABCD.A'B'C'D'$ cạnh $3$ cm. Tính khoảng cách từ $A$ đến mặt phẳng $(A'BD)$ (làm tròn đến hàng phần trăm).",
       answer: 1.73,
-      tolerance: 0.006,
+      tolerance: 0.005,
       unit: 'cm',
       hints: [
         "Gọi $O$ là tâm $ABCD$: $BD \\perp (AA'O)$. Kẻ $AH \\perp A'O$ thì $AH \\perp (A'BD)$.",
@@ -233,7 +233,7 @@ export default {
       prompt:
         "Cho hình lăng trụ đứng $ABC.A'B'C'$ có đáy là tam giác đều cạnh $2$ cm và $AA' = 3$ cm. Tính thể tích khối lăng trụ (làm tròn đến hàng phần trăm).",
       answer: 5.2,
-      tolerance: 0.006,
+      tolerance: 0.005,
       unit: 'cm³',
       hints: ['Diện tích tam giác đều cạnh $2$ là $\\sqrt{3}$; chiều cao là cạnh bên.'],
       solution:
@@ -253,7 +253,7 @@ export default {
       prompt:
         'Cho hình chóp $S.ABCD$ có đáy là hình vuông cạnh $3$ cm, $SA \\perp (ABCD)$, góc giữa mặt phẳng $(SBC)$ và mặt phẳng đáy bằng $60^\\circ$. Tính thể tích khối chóp (làm tròn đến hàng phần trăm).',
       answer: 15.59,
-      tolerance: 0.006,
+      tolerance: 0.005,
       unit: 'cm³',
       hints: [
         '$BC \\perp (SAB)$ nên góc giữa $(SBC)$ và đáy là $\\widehat{SBA}$.',

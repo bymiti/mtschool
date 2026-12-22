@@ -174,7 +174,7 @@ export default {
       answer: 1,
       hints: ['Tính các tỉ số $\\frac{y}{x}$ trong mỗi bảng.'],
       solution:
-        'Ở bảng thứ hai, $\\frac{3}{1} = \\frac{6}{2} = \\frac{15}{5} = 3$. Các bảng khác: $4$; $3$; $2{,}4$ khác nhau; $3$; $0{,}75$; $\\frac{1}{3}$ khác nhau; $2$; $2$; $2{,}25$ có một tỉ số khác.',
+        'Ở bảng có $y$: $3$; $6$; $15$ thì $\\frac{3}{1} = \\frac{6}{2} = \\frac{15}{5} = 3$. Các bảng khác: $4$; $3$; $2{,}4$ khác nhau; $3$; $0{,}75$; $\\frac{1}{3}$ khác nhau; $2$; $2$; $2{,}25$ có một tỉ số khác.',
     },
     {
       type: 'number',

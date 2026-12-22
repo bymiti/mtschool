@@ -191,7 +191,7 @@ export default {
       prompt:
         'Một khối lập phương cạnh $9$ cm được chiếu theo phép chiếu trục đo vuông góc đều, không dùng quy ước. Mỗi cạnh của hình chiếu dài bao nhiêu xentimét? (Làm tròn đến hàng phần trăm.)',
       answer: 7.35,
-      tolerance: 0.01,
+      tolerance: 0.005,
       unit: 'cm',
       hints: ['Hệ số biến dạng là $\\dfrac{\\sqrt 6}{3}$.'],
       solution: '$9 \\cdot \\dfrac{\\sqrt 6}{3} = 3\\sqrt 6 \\approx 7{,}35$ cm.',
@@ -201,7 +201,7 @@ export default {
       prompt:
         "Tứ diện vuông $OABC$ có $OA = OB = OC = 3$ cm được chiếu vuông góc lên mặt phẳng $(P)$ song song với $(ABC)$ (phép chiếu trục đo vuông góc đều). Tính $A'B'$ (làm tròn đến hàng phần trăm).",
       answer: 4.24,
-      tolerance: 0.01,
+      tolerance: 0.005,
       unit: 'cm',
       hints: [
         '$AB$ song song với $(P)$, nên hình chiếu của nó có độ dài bằng $AB$.',
@@ -242,7 +242,7 @@ export default {
         'Chữ số kích thước có phụ thuộc tỉ lệ không? Hệ số của trục đo vuông góc đều là $\\dfrac{\\sqrt 6}{3}$.',
       ],
       solution:
-        'Ba khẳng định đầu đúng. Chữ số kích thước luôn ghi trị số thật; hình chiếu trục đo vuông góc đều có $p = q = r = \\dfrac{\\sqrt 6}{3} \\approx 0{,}82$ (quy ước lấy bằng $1$).',
+        'Đường tâm vẽ bằng nét gạch dài – chấm – mảnh, cạnh khuất vẽ bằng nét đứt mảnh, hình chiếu đứng và hình chiếu cạnh có cùng chiều cao: đều đúng. Chữ số kích thước luôn ghi trị số thật; hình chiếu trục đo vuông góc đều có $p = q = r = \\dfrac{\\sqrt 6}{3} \\approx 0{,}82$ (quy ước lấy bằng $1$).',
     },
     {
       type: 'text',

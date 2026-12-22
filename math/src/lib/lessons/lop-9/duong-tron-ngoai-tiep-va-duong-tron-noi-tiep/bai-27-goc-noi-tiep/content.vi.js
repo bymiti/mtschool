@@ -169,7 +169,7 @@ export default {
         'Hai cạnh của góc nội tiếp phải chứa hai dây cung.',
       ],
       solution:
-        'Khẳng định 1 và 3 đúng. Góc nội tiếp bằng nửa góc ở tâm; một góc có đỉnh trên đường tròn nhưng cạnh không cắt đường tròn thì không phải góc nội tiếp.',
+        'Góc nội tiếp chắn nửa đường tròn là góc vuông, hai góc nội tiếp cùng chắn một cung thì bằng nhau: hai khẳng định này đúng. Góc nội tiếp bằng nửa góc ở tâm; một góc có đỉnh trên đường tròn nhưng cạnh không cắt đường tròn thì không phải góc nội tiếp.',
     },
   ],
   takeaways: [

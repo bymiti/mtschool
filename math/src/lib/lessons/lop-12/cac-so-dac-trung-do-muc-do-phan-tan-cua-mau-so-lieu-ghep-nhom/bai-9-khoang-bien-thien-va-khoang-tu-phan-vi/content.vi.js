@@ -132,7 +132,7 @@ export default {
       prompt:
         'Với bảng thời gian hoàn thành bài kiểm tra ở câu trên, tính tứ phân vị thứ nhất $Q_1$ (làm tròn đến hàng phần trăm).',
       answer: 28.13,
-      tolerance: 0.006,
+      tolerance: 0.005,
       hints: [
         'Tính $\\dfrac{n}{4}$ và tần số tích luỹ $5$; $13$; $27$; $36$; $40$.',
         'Nhóm chứa $Q_1$ là $[25; 30)$ với $C = 5$ và $m_2 = 8$.',
@@ -145,7 +145,7 @@ export default {
       prompt:
         'Vẫn với bảng thời gian hoàn thành bài kiểm tra, tính khoảng tứ phân vị $\\Delta_Q$ (làm tròn đến hàng phần trăm).',
       answer: 8.54,
-      tolerance: 0.006,
+      tolerance: 0.005,
       hints: [
         '$\\dfrac{3n}{4} = 30$; nhóm chứa $Q_3$ là nhóm đầu tiên có tần số tích luỹ $\\ge 30$.',
         'Nhóm chứa $Q_3$ là $[35; 40)$ với $C = 27$, $m_4 = 9$. Tính $Q_3$ rồi trừ $Q_1 = 28{,}125$.',
@@ -221,7 +221,7 @@ export default {
         'Giữa $Q_1$ và $Q_3$ chỉ có một nửa số liệu, còn $R$ bao trọn mẫu.',
       ],
       solution:
-        'Hai khẳng định đầu đúng. $\\Delta_Q$ càng lớn thì mẫu càng phân tán, không phải tập trung. Vì $a_1 \\le Q_1 \\le Q_3 \\le a_{k+1}$ nên $\\Delta_Q \\le R$, không phải ngược lại.',
+        'Khoảng biến thiên của mẫu gốc không vượt quá khoảng biến thiên của mẫu ghép nhóm, và khoảng tứ phân vị của mẫu ghép nhóm xấp xỉ khoảng tứ phân vị của mẫu gốc: hai khẳng định này đúng. $\\Delta_Q$ càng lớn thì mẫu càng phân tán, không phải tập trung. Vì $a_1 \\le Q_1 \\le Q_3 \\le a_{k+1}$ nên $\\Delta_Q \\le R$, không phải ngược lại.',
     },
   ],
   takeaways: [

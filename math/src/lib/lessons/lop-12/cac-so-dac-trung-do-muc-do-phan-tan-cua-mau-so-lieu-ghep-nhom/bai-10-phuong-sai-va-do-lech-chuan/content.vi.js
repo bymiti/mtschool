@@ -148,7 +148,7 @@ export default {
       type: 'number',
       prompt: 'Vẫn với bảng của lớp 12A, tính độ lệch chuẩn $s$ (làm tròn đến hàng phần trăm).',
       answer: 2.47,
-      tolerance: 0.006,
+      tolerance: 0.005,
       unit: 'giờ',
       hints: ['Độ lệch chuẩn là căn bậc hai số học của phương sai $s^2 = 6{,}11$.'],
       solution: '$s = \\sqrt{6{,}11} \\approx 2{,}47$ (giờ).',
@@ -220,7 +220,7 @@ export default {
         'Phương sai có đơn vị là bình phương đơn vị của số liệu; lấy căn bậc hai thì về lại đơn vị đó.',
       ],
       solution:
-        'Hai khẳng định đầu đúng. Độ lệch chuẩn càng lớn thì mẫu càng phân tán, không phải tập trung. Mỗi nhóm được thay bằng giá trị đại diện $x_i = \\dfrac{a_i + a_{i+1}}{2}$, không phải đầu mút trái.',
+        'Phương sai của mẫu ghép nhóm xấp xỉ phương sai của mẫu gốc, và độ lệch chuẩn có cùng đơn vị đo với số liệu: hai khẳng định này đúng. Độ lệch chuẩn càng lớn thì mẫu càng phân tán, không phải tập trung. Mỗi nhóm được thay bằng giá trị đại diện $x_i = \\dfrac{a_i + a_{i+1}}{2}$, không phải đầu mút trái.',
     },
   ],
   takeaways: [

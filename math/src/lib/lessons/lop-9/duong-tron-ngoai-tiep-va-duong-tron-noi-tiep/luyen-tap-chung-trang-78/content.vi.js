@@ -198,7 +198,7 @@ export default {
         '$\\widehat{BAC}$ chắn nửa đường tròn khi $BC$ là đường kính.',
       ],
       solution:
-        'Khẳng định 1, 3, 4 đúng. Khẳng định 2 sai: tâm đường tròn ngoại tiếp tam giác tù nằm bên ngoài tam giác, của tam giác vuông nằm trên cạnh huyền.',
+        'Khẳng định "với bất kì tam giác nào, tâm đường tròn ngoại tiếp cũng nằm bên trong tam giác" sai: tâm đường tròn ngoại tiếp tam giác tù nằm bên ngoài tam giác, của tam giác vuông nằm trên cạnh huyền. Ba khẳng định còn lại đúng.',
     },
   ],
   takeaways: [

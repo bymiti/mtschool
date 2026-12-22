@@ -158,7 +158,7 @@ export default {
       type: 'number',
       prompt: 'Với bảng cân nặng ở trên, tính trung vị $M_e$ (kg, làm tròn đến hàng phần trăm).',
       answer: 53.44,
-      tolerance: 0.006,
+      tolerance: 0.005,
       unit: 'kg',
       hints: [
         'Nhóm chứa trung vị là $[50; 55)$ với $C = 4 + 10 = 14$ và $m_p = 16$.',
@@ -184,7 +184,7 @@ export default {
       prompt:
         'Với bảng cân nặng ở trên, tính tứ phân vị thứ ba $Q_3$ (kg, làm tròn đến hàng phần trăm).',
       answer: 58.13,
-      tolerance: 0.006,
+      tolerance: 0.005,
       unit: 'kg',
       hints: [
         '$\\dfrac{3n}{4} = 37{,}5$; tần số tích luỹ đến hết nhóm $[50; 55)$ mới là $30$.',

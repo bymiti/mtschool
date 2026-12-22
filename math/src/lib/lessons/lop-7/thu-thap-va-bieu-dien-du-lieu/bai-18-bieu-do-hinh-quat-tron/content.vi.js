@@ -212,7 +212,7 @@ export default {
       answers: [0, 1, 2],
       hints: ['Các hình quạt ghép lại vừa đủ một hình tròn.'],
       solution:
-        'Ba khẳng định đầu đúng. Các hình quạt ghép lại đúng bằng hình tròn, nên tổng các tỉ lệ luôn bằng $100\\%$, không thể lớn hơn.',
+        'Cả hình tròn biểu diễn $100\\%$, một nửa hình tròn biểu diễn $50\\%$, hình quạt càng lớn thì tỉ lệ càng lớn: ba khẳng định này đúng. Các hình quạt ghép lại đúng bằng hình tròn, nên tổng các tỉ lệ luôn bằng $100\\%$, không thể lớn hơn.',
     },
   ],
   takeaways: [

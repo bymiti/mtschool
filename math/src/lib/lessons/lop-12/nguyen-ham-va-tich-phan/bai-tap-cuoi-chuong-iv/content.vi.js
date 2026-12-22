@@ -201,7 +201,7 @@ export default {
     {
       type: 'number',
       prompt:
-        'Tính thể tích khối tròn xoay sinh ra khi quay hình phẳng giới hạn bởi đồ thị $y = e^x$, trục hoành và hai đường thẳng $x = 0$, $x = 1$ quanh trục $Ox$ (làm tròn đến hàng phần trăm).',
+        'Tính thể tích khối tròn xoay sinh ra khi quay hình phẳng giới hạn bởi đồ thị $y = e^x$, trục hoành và hai đường thẳng $x = 0$, $x = 1$ quanh trục $Ox$ (dùng phím $\\pi$ của máy tính cầm tay, làm tròn đến hàng phần trăm).',
       answer: 10.04,
       tolerance: 0.005,
       hints: [

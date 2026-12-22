@@ -143,7 +143,7 @@ export default {
     {
       type: 'number',
       prompt:
-        'Tính diện tích hình quạt tròn bán kính $6$ cm, cung $120^\\circ$ (làm tròn đến hàng phần trăm).',
+        'Tính diện tích hình quạt tròn bán kính $6$ cm, cung $120^\\circ$ (dùng phím $\\pi$ của máy tính cầm tay, làm tròn đến hàng phần trăm).',
       answer: 37.7,
       tolerance: 0.005,
       unit: 'cm²',
@@ -153,7 +153,7 @@ export default {
     {
       type: 'number',
       prompt:
-        'Tính diện tích hình vành khuyên giới hạn bởi hai đường tròn đồng tâm bán kính $5$ cm và $3$ cm (làm tròn đến hàng phần trăm).',
+        'Tính diện tích hình vành khuyên giới hạn bởi hai đường tròn đồng tâm bán kính $5$ cm và $3$ cm (dùng phím $\\pi$ của máy tính cầm tay, làm tròn đến hàng phần trăm).',
       answer: 50.27,
       tolerance: 0.005,
       unit: 'cm²',
@@ -190,7 +190,7 @@ export default {
     {
       type: 'number',
       prompt:
-        'Bánh xe đạp có đường kính $70$ cm. Khi bánh xe lăn thẳng $100$ vòng, xe đi được bao nhiêu mét (làm tròn đến hàng phần trăm)?',
+        'Bánh xe đạp có đường kính $70$ cm. Khi bánh xe lăn thẳng $100$ vòng, xe đi được bao nhiêu mét (dùng phím $\\pi$ của máy tính cầm tay, làm tròn đến hàng phần trăm)?',
       answer: 219.91,
       tolerance: 0.005,
       unit: 'm',
@@ -222,7 +222,7 @@ export default {
       answers: [0, 1, 3],
       hints: ['Hai góc $\\widehat{AMB}$ và $\\widehat{AOB}$ có quan hệ gì trong tứ giác $OAMB$?'],
       solution:
-        "Khẳng định thứ ba sai: $\\widehat{AMB} + \\widehat{AOB} = 180^\\circ$. Khẳng định thứ tư đúng vì $OO' = 7 > 6 = R + r$. Hai khẳng định đầu đúng theo tính đối xứng của đường tròn và vì $\\dfrac{90}{360} = \\dfrac{1}{4}$.",
+        "Khẳng định $\\widehat{AMB} = \\widehat{AOB}$ sai: $\\widehat{AMB} + \\widehat{AOB} = 180^\\circ$. Hai đường tròn $(O; 4\\text{ cm})$ và $(O'; 2\\text{ cm})$ ở ngoài nhau vì $OO' = 7 > 6 = R + r$. Mọi đường kính đều là trục đối xứng theo tính đối xứng của đường tròn; hình quạt $90^\\circ$ bằng $\\dfrac{1}{4}$ hình tròn vì $\\dfrac{90}{360} = \\dfrac{1}{4}$.",
     },
   ],
   takeaways: [

@@ -225,7 +225,7 @@ export default {
       prompt:
         'Cho $|\\vec a| = 2$, $|\\vec b| = 3$ và $\\vec a \\cdot \\vec b = 1$. Tính $|\\vec a + \\vec b|$ (làm tròn đến hàng phần trăm).',
       answer: 3.87,
-      tolerance: 0.01,
+      tolerance: 0.005,
       hints: [
         'Tính bình phương vô hướng $(\\vec a + \\vec b)^2$ trước.',
         '$(\\vec a + \\vec b)^2 = \\vec a^2 + 2\\vec a \\cdot \\vec b + \\vec b^2$.',

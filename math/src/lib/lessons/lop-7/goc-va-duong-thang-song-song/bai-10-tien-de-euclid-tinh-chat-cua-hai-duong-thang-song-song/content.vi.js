@@ -194,7 +194,7 @@ export default {
       answers: [0, 1, 3],
       hints: ['Tính chất về góc so le trong bằng nhau cần điều kiện gì về $a$ và $b$?'],
       solution:
-        'Khẳng định thứ ba sai: chỉ khi $a \\parallel b$ thì hai góc so le trong mới chắc chắn bằng nhau. Các khẳng định còn lại đúng: hai đường thẳng cùng song song với đường thẳng thứ ba thì song song; qua $M$ chỉ một đường thẳng không cắt $a$, mọi đường khác đều cắt; và tính chất của hai đường thẳng song song.',
+        'Khẳng định "hai góc so le trong luôn bằng nhau" sai: chỉ khi $a \\parallel b$ thì hai góc so le trong mới chắc chắn bằng nhau. Các khẳng định còn lại đúng: hai đường thẳng cùng song song với đường thẳng thứ ba thì song song; qua $M$ chỉ một đường thẳng không cắt $a$, mọi đường khác đều cắt; và tính chất của hai đường thẳng song song.',
     },
   ],
   takeaways: [

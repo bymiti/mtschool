@@ -189,7 +189,7 @@ export default {
       prompt:
         'Phương trình $\\sqrt{6x^2 + 13x + 13} = 2x + 4$ có hai nghiệm. Tìm nghiệm lớn hơn (làm tròn đến hàng phần trăm).',
       answer: 2.19,
-      tolerance: 0.01,
+      tolerance: 0.005,
       hints: [
         'Bình phương hai vế rồi thu gọn: $2x^2 - 3x - 3 = 0$.',
         'Tính $x = \\dfrac{3 \\pm \\sqrt{33}}{4}$ và kiểm tra $2x + 4 \\ge 0$.',

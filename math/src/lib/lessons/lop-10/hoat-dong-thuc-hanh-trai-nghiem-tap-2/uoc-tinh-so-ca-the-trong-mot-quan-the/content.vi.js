@@ -203,7 +203,7 @@ export default {
       prompt:
         'Túi có $N = 800$ hạt. Một nhóm ước lượng được $\\hat{N} = 850$. Tính sai số tương đối $\\delta_N = \\dfrac{\\Delta_N}{\\hat{N}}$ theo phần trăm (làm tròn đến hàng phần trăm).',
       answer: 5.88,
-      tolerance: 0.01,
+      tolerance: 0.005,
       unit: '%',
       hints: ['Trước hết tính $\\Delta_N = |\\hat{N} - N|$.'],
       solution:

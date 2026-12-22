@@ -155,7 +155,7 @@ export default {
       answer: 1,
       hints: ['Tính $\\widehat{A} + \\widehat{C}$ ở mỗi phương án.'],
       solution:
-        'Chỉ phương án 2 có $\\widehat{A} + \\widehat{C} = 85^\\circ + 95^\\circ = 180^\\circ$ (khi đó $\\widehat{D} = 110^\\circ$ và $\\widehat{B} + \\widehat{D} = 180^\\circ$). Các phương án khác có tổng $120^\\circ$, $170^\\circ$, $200^\\circ$.',
+        'Chỉ tứ giác có $\\widehat{A} = 85^\\circ$, $\\widehat{B} = 70^\\circ$, $\\widehat{C} = 95^\\circ$ thoả mãn $\\widehat{A} + \\widehat{C} = 85^\\circ + 95^\\circ = 180^\\circ$ (khi đó $\\widehat{D} = 110^\\circ$ và $\\widehat{B} + \\widehat{D} = 180^\\circ$). Các phương án khác có tổng $120^\\circ$, $170^\\circ$, $200^\\circ$.',
     },
     {
       type: 'number',

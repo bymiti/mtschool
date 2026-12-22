@@ -145,7 +145,7 @@ export default {
       answers: [0, 2],
       hints: ["Hệ có nghiệm duy nhất khi $ab' - a'b \\ne 0$."],
       solution:
-        'Hệ thứ nhất: $1 \\cdot (-1) - 1 \\cdot 1 = -2 \\ne 0$, nghiệm $(2; -1)$. Hệ thứ hai: phương trình sau gấp đôi phương trình trước, vô số nghiệm. Hệ thứ ba: $1 \\cdot 1 - 2 \\cdot 2 = -3 \\ne 0$, nghiệm $(1; 1)$. Hệ thứ tư: cộng từng vế được $0 = 3$, vô nghiệm.',
+        'Hệ $x + y = 1$, $x - y = 3$: $1 \\cdot (-1) - 1 \\cdot 1 = -2 \\ne 0$, nghiệm $(2; -1)$. Hệ $2x - y = 1$, $4x - 2y = 2$: phương trình sau gấp đôi phương trình trước, vô số nghiệm. Hệ $x + 2y = 3$, $2x + y = 3$: $1 \\cdot 1 - 2 \\cdot 2 = -3 \\ne 0$, nghiệm $(1; 1)$. Hệ $x - y = 2$, $-x + y = 1$: cộng từng vế được $0 = 3$, vô nghiệm.',
     },
     {
       type: 'order',

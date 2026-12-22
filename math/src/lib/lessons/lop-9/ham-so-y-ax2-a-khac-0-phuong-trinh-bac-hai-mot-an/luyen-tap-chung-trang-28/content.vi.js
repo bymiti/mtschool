@@ -132,7 +132,7 @@ export default {
       answer: 2,
       hints: [
         'Tổng hai nghiệm là $-\\dfrac{b}{a}$, nhưng chỉ khi phương trình có nghiệm.',
-        'Kiểm tra $\\Delta$ của phương trình đầu tiên.',
+        'Kiểm tra $\\Delta$ của phương trình $x^2 - 3x + 5 = 0$.',
       ],
       solution:
         '$x^2 - 3x + 5 = 0$ có $\\Delta = 9 - 20 < 0$, vô nghiệm. $x^2 + 3x - 1 = 0$ có tổng $-3$; $3x^2 - x - 1 = 0$ có tổng $\\dfrac{1}{3}$. $2x^2 - 6x - 1 = 0$ có $ac < 0$ nên có hai nghiệm, tổng $\\dfrac{6}{2} = 3$.',

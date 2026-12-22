@@ -213,7 +213,7 @@ export default {
       answers: [0, 2, 3],
       hints: ['Dấu hiệu nhận biết tiếp tuyến đòi hỏi đường thẳng đi qua điểm nào của bán kính?'],
       solution:
-        "Khẳng định thứ hai sai: đường thẳng phải vuông góc với $OA$ tại chính điểm $A$ trên đường tròn; tại trung điểm của $OA$ thì $d = \\dfrac{R}{2} < R$, đường thẳng cắt đường tròn. Khẳng định thứ ba đúng vì $OO' = 5 - 2 = R - r$. Hai khẳng định còn lại đúng theo tính chất tiếp tuyến và so sánh $d$ với $R$.",
+        "Đường thẳng vuông góc với $OA$ tại trung điểm của $OA$ không là tiếp tuyến: tiếp tuyến phải vuông góc với $OA$ tại chính điểm $A$ trên đường tròn; tại trung điểm của $OA$ thì $d = \\dfrac{R}{2} < R$, đường thẳng cắt đường tròn. Hai đường tròn $(O; 5\\text{ cm})$ và $(O'; 2\\text{ cm})$ tiếp xúc trong vì $OO' = 3 = 5 - 2 = R - r$. Hai khẳng định còn lại đúng theo tính chất tiếp tuyến và so sánh $d$ với $R$.",
     },
   ],
   takeaways: [

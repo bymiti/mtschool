@@ -190,7 +190,7 @@ export default {
         'Với c.g.c, góc bằng nhau phải xen giữa hai cạnh tỉ lệ.',
       ],
       solution:
-        'Ba điều kiện đầu lần lượt là c.c.c, c.g.c, g.g. Điều kiện thứ tư có góc $A$ không xen giữa hai cạnh $AB$, $BC$ (góc xen giữa là góc $B$), nên chưa đủ. Một cặp góc bằng nhau cũng chưa đủ.',
+        "Ba cặp cạnh tỉ lệ là trường hợp c.c.c; $\\dfrac{A'B'}{AB} = \\dfrac{A'C'}{AC}$ và $\\widehat{A'} = \\widehat{A}$ là c.g.c; hai cặp góc bằng nhau là g.g: ba điều kiện này đủ. Điều kiện $\\dfrac{A'B'}{AB} = \\dfrac{B'C'}{BC}$ và $\\widehat{A'} = \\widehat{A}$ có góc $A$ không xen giữa hai cạnh $AB$, $BC$ (góc xen giữa là góc $B$), nên chưa đủ. Một cặp góc bằng nhau cũng chưa đủ.",
     },
     {
       type: 'number',

@@ -230,7 +230,7 @@ export default {
         'Góc ngoài bằng tổng hai góc trong không kề với nó, mà mỗi góc đều dương.',
       ],
       solution:
-        'Hai góc vuông (hoặc hai góc tù) đã có tổng không nhỏ hơn $180^\\circ$, không còn chỗ cho góc thứ ba, nên các khẳng định 1 và 4 sai, và tam giác có ít nhất hai góc nhọn. Góc ngoài $= \\widehat{A} + \\widehat{B}$ lớn hơn từng góc $\\widehat{A}$, $\\widehat{B}$. Trong tam giác vuông, $\\widehat{B} + \\widehat{C} = 90^\\circ$.',
+        'Hai góc vuông (hoặc hai góc tù) đã có tổng không nhỏ hơn $180^\\circ$, không còn chỗ cho góc thứ ba, nên "có thể có hai góc vuông" và "tam giác tù có hai góc tù" đều sai, và tam giác có ít nhất hai góc nhọn. Góc ngoài $= \\widehat{A} + \\widehat{B}$ lớn hơn từng góc $\\widehat{A}$, $\\widehat{B}$. Trong tam giác vuông, $\\widehat{B} + \\widehat{C} = 90^\\circ$.',
     },
   ],
   takeaways: [

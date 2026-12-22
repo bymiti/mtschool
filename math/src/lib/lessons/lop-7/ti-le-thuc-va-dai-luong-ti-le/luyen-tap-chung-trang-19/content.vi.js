@@ -122,7 +122,7 @@ export default {
       answer: 0,
       hints: ['Tính các tích $xy$ trong từng bảng.', 'Tỉ lệ nghịch khi mọi tích $xy$ bằng nhau.'],
       solution:
-        'Bảng thứ nhất: $1 \\cdot 12 = 2 \\cdot 6 = 4 \\cdot 3 = 12$, nên $y$ tỉ lệ nghịch với $x$ (hệ số $12$). Bảng thứ hai có thương $\\frac{y}{x} = 3$ không đổi (tỉ lệ thuận). Bảng thứ ba có tích $12$, $20$, $24$; bảng thứ tư có tích $12$, $12$, $16$, đều không bằng nhau.',
+        'Bảng với $y$: $12;\\ 6;\\ 3$ có $1 \\cdot 12 = 2 \\cdot 6 = 4 \\cdot 3 = 12$, nên $y$ tỉ lệ nghịch với $x$ (hệ số $12$). Bảng với $y$: $3;\\ 6;\\ 12$ có thương $\\frac{y}{x} = 3$ không đổi (tỉ lệ thuận). Bảng với $y$: $12;\\ 10;\\ 6$ có tích $12$, $20$, $24$; bảng với $y$: $12;\\ 6;\\ 4$ có tích $12$, $12$, $16$, đều không bằng nhau.',
     },
     {
       type: 'number',

@@ -180,9 +180,9 @@ export default {
     {
       type: 'number',
       prompt:
-        'Chị Dung vay $100$ triệu đồng trong $6$ tháng, lãi suất năm $9\\%$, tính lãi kép hằng tháng. Chị phải trả tổng cộng bao nhiêu triệu đồng? Làm tròn đến hàng phần nghìn.',
+        'Chị Dung vay $100$ triệu đồng trong $6$ tháng, lãi suất năm $9\\%$, tính lãi kép hằng tháng. Chị phải trả tổng cộng bao nhiêu triệu đồng? Làm tròn đến hàng phần nghìn, không làm tròn các kết quả trung gian.',
       answer: 104.585,
-      tolerance: 0.002,
+      tolerance: 0.0005,
       unit: 'triệu đồng',
       hints: ['$n = 12$, $t = 0{,}5$ nên có $nt = 6$ kì.', '$A = 100 \\cdot 1{,}0075^6$.'],
       solution:
@@ -223,9 +223,9 @@ export default {
     {
       type: 'number',
       prompt:
-        'Chị Dung mua ô tô $600$ triệu đồng theo hình thức vay trả góp hằng tháng trong $72$ tháng, lãi suất năm $6{,}9\\%$. Khoản thanh toán hằng tháng là bao nhiêu triệu đồng? Làm tròn đến hàng phần nghìn.',
+        'Chị Dung mua ô tô $600$ triệu đồng theo hình thức vay trả góp hằng tháng trong $72$ tháng, lãi suất năm $6{,}9\\%$. Khoản thanh toán hằng tháng là bao nhiêu triệu đồng? Làm tròn đến hàng phần nghìn, không làm tròn các kết quả trung gian.',
       answer: 10.201,
-      tolerance: 0.0015,
+      tolerance: 0.0005,
       unit: 'triệu đồng',
       hints: [
         '$i = \\dfrac{0{,}069}{12} = 0{,}00575$, $n = 72$.',
@@ -237,9 +237,9 @@ export default {
     {
       type: 'number',
       prompt:
-        'Với khoản vay ở câu trên ($600$ triệu đồng, $72$ tháng, lãi suất năm $6{,}9\\%$), tổng tiền lãi chị Dung phải trả là bao nhiêu triệu đồng? Làm tròn đến hàng đơn vị.',
+        'Với khoản vay ở câu trên ($600$ triệu đồng, $72$ tháng, lãi suất năm $6{,}9\\%$), tổng tiền lãi chị Dung phải trả là bao nhiêu triệu đồng? Làm tròn đến hàng đơn vị, không làm tròn các kết quả trung gian.',
       answer: 134,
-      tolerance: 0.6,
+      tolerance: 0.5,
       unit: 'triệu đồng',
       hints: ['Tổng tiền trả là $72P$.', 'Tiền lãi bằng tổng tiền trả trừ số tiền vay.'],
       solution:
@@ -248,9 +248,9 @@ export default {
     {
       type: 'number',
       prompt:
-        'Vợ chồng anh Tùng vay $2{,}4$ tỉ đồng mua nhà, trả góp hằng tháng trong $30$ năm với lãi suất năm $6\\%$. Khoản thanh toán hằng tháng là bao nhiêu triệu đồng? Làm tròn đến hàng phần nghìn.',
+        'Vợ chồng anh Tùng vay $2{,}4$ tỉ đồng mua nhà, trả góp hằng tháng trong $30$ năm với lãi suất năm $6\\%$. Khoản thanh toán hằng tháng là bao nhiêu triệu đồng? Làm tròn đến hàng phần nghìn, không làm tròn các kết quả trung gian.',
       answer: 14.389,
-      tolerance: 0.0015,
+      tolerance: 0.0005,
       unit: 'triệu đồng',
       hints: ['$V = 2\\,400$ triệu đồng, $i = 0{,}005$, $n = 360$.'],
       solution:
@@ -259,9 +259,9 @@ export default {
     {
       type: 'number',
       prompt:
-        'Ngày $1/6$ chị Hương rút $5$ triệu đồng tiền mặt bằng thẻ tín dụng; lãi suất $20\\%$ một năm (tính theo $365$ ngày), phí rút tiền mặt $3\\%$. Chị trả khoản này ngày $20/7$, tức bị tính lãi $50$ ngày. Tổng chi phí (tiền lãi và phí) là bao nhiêu đồng? Làm tròn đến hàng đơn vị.',
+        'Ngày $1/6$ chị Hương rút $5$ triệu đồng tiền mặt bằng thẻ tín dụng; lãi suất $20\\%$ một năm (tính theo $365$ ngày), phí rút tiền mặt $3\\%$. Chị trả khoản này ngày $20/7$, tức bị tính lãi $50$ ngày. Tổng chi phí (tiền lãi và phí) là bao nhiêu đồng? Làm tròn đến hàng đơn vị, không làm tròn các kết quả trung gian.',
       answer: 286986,
-      tolerance: 1,
+      tolerance: 0.5,
       unit: 'đồng',
       hints: [
         'Tiền lãi: $5\\,000\\,000 \\cdot \\dfrac{0{,}2}{365} \\cdot 50$.',
@@ -273,9 +273,9 @@ export default {
     {
       type: 'number',
       prompt:
-        'Một cửa hàng tính phí $1{,}25\\%$ mỗi tháng trên số dư chưa thanh toán, tiền lãi gộp hằng tháng. Một khách mua hàng $5$ triệu đồng và không thanh toán trong $6$ tháng. Hoá đơn lúc đó là bao nhiêu triệu đồng? Làm tròn đến hàng phần nghìn.',
+        'Một cửa hàng tính phí $1{,}25\\%$ mỗi tháng trên số dư chưa thanh toán, tiền lãi gộp hằng tháng. Một khách mua hàng $5$ triệu đồng và không thanh toán trong $6$ tháng. Hoá đơn lúc đó là bao nhiêu triệu đồng? Làm tròn đến hàng phần nghìn, không làm tròn các kết quả trung gian.',
       answer: 5.387,
-      tolerance: 0.0015,
+      tolerance: 0.0005,
       unit: 'triệu đồng',
       hints: ['Lãi suất mỗi kì (tháng) là $0{,}0125$, có $6$ kì.'],
       solution: '$A = 5 \\cdot 1{,}0125^6 \\approx 5{,}387$ (triệu đồng).',

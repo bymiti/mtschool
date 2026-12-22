@@ -227,7 +227,7 @@ export default {
       answers: [0, 1, 2],
       hints: ['Tìm số $k$ để vectơ này bằng $k$ lần vectơ kia.'],
       solution:
-        '$-2\\vec a = (-2)\\vec a$; $3\\vec a = 6 \\cdot \\dfrac{1}{2}\\vec a$; $2\\vec a - 2\\vec b = -2(\\vec b - \\vec a)$: ba cặp đầu cùng phương. Nếu $\\vec a + \\vec b = k(\\vec a - \\vec b)$ thì $(1 - k)\\vec a = -(1 + k)\\vec b$; vì $\\vec a$, $\\vec b$ không cùng phương nên $1 - k = 0$ và $1 + k = 0$, vô lí. Vậy $\\vec a + \\vec b$ và $\\vec a - \\vec b$ không cùng phương.',
+        '$-2\\vec a = (-2)\\vec a$; $3\\vec a = 6 \\cdot \\dfrac{1}{2}\\vec a$; $2\\vec a - 2\\vec b = -2(\\vec b - \\vec a)$: ba cặp này đều cùng phương. Nếu $\\vec a + \\vec b = k(\\vec a - \\vec b)$ thì $(1 - k)\\vec a = -(1 + k)\\vec b$; vì $\\vec a$, $\\vec b$ không cùng phương nên $1 - k = 0$ và $1 + k = 0$, vô lí. Vậy $\\vec a + \\vec b$ và $\\vec a - \\vec b$ không cùng phương.',
     },
     {
       type: 'fraction',

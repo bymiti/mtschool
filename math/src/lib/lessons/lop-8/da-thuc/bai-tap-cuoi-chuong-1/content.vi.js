@@ -175,7 +175,7 @@ export default {
         'Hệ số không cần chia hết cho nhau.',
       ],
       solution:
-        '$5x^3y : 2x^3y = \\frac{5}{2}$, nên khẳng định thứ hai đúng. $x^2y^3$ không chia hết cho $xy^4$ vì $3 < 4$; $4x^2$ không chứa $y$; hạng tử $x^2$ không chứa $y$.',
+        '$5x^3y : 2x^3y = \\frac{5}{2}$, nên $5x^3y$ chia hết cho $2x^3y$. $x^2y^3$ không chia hết cho $xy^4$ vì $3 < 4$; $4x^2$ không chứa $y$; hạng tử $x^2$ không chứa $y$.',
     },
     {
       type: 'number',

@@ -232,7 +232,7 @@ export default {
         'Tâm nội tiếp cách đều ba cạnh hay ba đỉnh?',
       ],
       solution:
-        'Khẳng định 1, 2, 4 đúng. Khẳng định 3 sai: tâm đường tròn nội tiếp cách đều ba cạnh; điểm cách đều ba đỉnh là tâm đường tròn ngoại tiếp.',
+        'Khẳng định "tâm đường tròn nội tiếp tam giác cách đều ba đỉnh" sai: tâm đường tròn nội tiếp cách đều ba cạnh; điểm cách đều ba đỉnh là tâm đường tròn ngoại tiếp. Ba khẳng định còn lại đúng.',
     },
   ],
   takeaways: [

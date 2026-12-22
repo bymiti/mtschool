@@ -236,7 +236,7 @@ export default {
       prompt:
         'Quỹ đạo của sao Diêm Vương là elip nhận Mặt Trời làm tiêu điểm, bán trục lớn khoảng $5\\,906$ triệu km, tâm sai $0{,}244$. Khoảng cách gần nhất từ sao Diêm Vương đến Mặt Trời khoảng bao nhiêu triệu km (làm tròn đến hàng đơn vị)?',
       answer: 4465,
-      tolerance: 1,
+      tolerance: 0.5,
       hints: ['Khoảng cách gần nhất là $a - c = a(1 - e)$.'],
       solution: '$a(1 - e) = 5\\,906 \\cdot 0{,}756 \\approx 4\\,465$ (triệu km).',
     },
@@ -254,7 +254,7 @@ export default {
       prompt:
         'Một cổng hình nửa elip rộng $8$ m, cao $3$ m (trục lớn nằm trên mặt đường). Một xe tải rộng $2{,}4$ m đi chính giữa cổng. Chiều cao tối đa của xe để đi qua được là bao nhiêu mét (làm tròn đến hàng phần trăm)?',
       answer: 2.86,
-      tolerance: 0.01,
+      tolerance: 0.005,
       unit: 'm',
       hints: [
         'Elip $\\dfrac{x^2}{16} + \\dfrac{y^2}{9} = 1$, gốc ở tâm cổng.',

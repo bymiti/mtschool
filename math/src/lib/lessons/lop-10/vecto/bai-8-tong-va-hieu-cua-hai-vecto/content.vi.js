@@ -228,7 +228,7 @@ export default {
       prompt:
         'Cho hình vuông $ABCD$ cạnh $1$. Tính $|\\overrightarrow{AB} + \\overrightarrow{AD}|$ (làm tròn đến hàng phần trăm).',
       answer: 1.41,
-      tolerance: 0.01,
+      tolerance: 0.005,
       hints: [
         'Dùng quy tắc hình bình hành để đưa tổng về một vectơ.',
         'Tổng bằng $\\overrightarrow{AC}$; tính đường chéo của hình vuông.',

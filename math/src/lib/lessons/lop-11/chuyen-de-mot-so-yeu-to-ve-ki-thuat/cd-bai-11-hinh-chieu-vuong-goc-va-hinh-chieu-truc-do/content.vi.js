@@ -266,7 +266,7 @@ export default {
         'Hình chiếu đứng thể hiện chiều dài và chiều cao; hình chiếu bằng thể hiện chiều dài và chiều rộng.',
       ],
       solution:
-        'Hình chiếu đứng có chiều dài và chiều cao, hình chiếu bằng có chiều dài và chiều rộng, hình chiếu cạnh có chiều rộng và chiều cao; từ đó ba khẳng định đầu đúng. Cạnh khuất vẽ nét đứt; hình chiếu đứng không thể hiện chiều rộng.',
+        'Hình chiếu đứng có chiều dài và chiều cao, hình chiếu bằng có chiều dài và chiều rộng, hình chiếu cạnh có chiều rộng và chiều cao; từ đó các khẳng định "đứng và bằng có cùng chiều dài", "đứng và cạnh có cùng chiều cao", "bằng và cạnh có cùng chiều rộng" đúng. Cạnh khuất vẽ nét đứt; hình chiếu đứng không thể hiện chiều rộng.',
     },
     {
       type: 'choice',
@@ -335,7 +335,7 @@ export default {
       prompt:
         'Một khối lập phương cạnh $6$ cm được chiếu theo phép chiếu trục đo vuông góc đều (hệ số $\\dfrac{\\sqrt 6}{3}$, không dùng quy ước). Hình chiếu của mỗi cạnh dài bao nhiêu xentimét? (Làm tròn đến hàng phần trăm.)',
       answer: 4.9,
-      tolerance: 0.01,
+      tolerance: 0.005,
       unit: 'cm',
       hints: ['Nhân độ dài thật với hệ số biến dạng $\\dfrac{\\sqrt 6}{3} \\approx 0{,}816$.'],
       solution: '$6 \\cdot \\dfrac{\\sqrt 6}{3} = 2\\sqrt 6 \\approx 4{,}90$ cm.',

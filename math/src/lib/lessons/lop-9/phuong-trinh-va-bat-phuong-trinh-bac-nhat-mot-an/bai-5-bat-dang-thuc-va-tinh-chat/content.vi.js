@@ -170,7 +170,7 @@ export default {
         '$3 - m$ có được từ $-m$ bằng cách cộng $3$.',
       ],
       solution:
-        'Cộng $2$: $m + 2 > n + 2$ (đúng). Nhân $5 > 0$: $5m > 5n$ (đúng). Nhân $-4 < 0$: $-4m < -4n$, nên khẳng định $-4m > -4n$ sai. Cộng $-n$: $m - n > 0$ (đúng). Nhân $-1$ rồi cộng $3$: $3 - m < 3 - n$, nên khẳng định cuối sai.',
+        'Cộng $2$: $m + 2 > n + 2$ (đúng). Nhân $5 > 0$: $5m > 5n$ (đúng). Nhân $-4 < 0$: $-4m < -4n$, nên khẳng định $-4m > -4n$ sai. Cộng $-n$: $m - n > 0$ (đúng). Nhân $-1$ rồi cộng $3$: $3 - m < 3 - n$, nên khẳng định $3 - m > 3 - n$ sai.',
     },
     {
       type: 'choice',

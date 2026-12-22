@@ -179,7 +179,7 @@ export default {
         'Kiểm tra xem số $9$ có thoả mãn điều kiện trong từng cách viết không.',
       ],
       solution:
-        'Các phần tử của $E$ là các số lẻ nhỏ hơn $10$. Cách viết thứ ba bỏ sót $9$ (vì $9 < 9$ sai); hai cách còn lại chứa cả số chẵn.',
+        'Các phần tử của $E$ là các số lẻ nhỏ hơn $10$. Cách viết "$x$ là số lẻ, $x < 9$" bỏ sót $9$ (vì $9 < 9$ sai); hai cách còn lại chứa cả số chẵn.',
     },
     {
       type: 'text',

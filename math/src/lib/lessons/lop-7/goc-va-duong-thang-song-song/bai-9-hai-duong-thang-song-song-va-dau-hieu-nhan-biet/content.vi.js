@@ -222,7 +222,7 @@ export default {
       answers: [0, 1, 2],
       hints: [
         'Dấu hiệu cần một cặp góc so le trong hoặc đồng vị bằng nhau, một góc ở $A$, một góc ở $B$.',
-        'Hai đẳng thức cuối luôn đúng với mọi vị trí của $a$, $b$: vì sao?',
+        '$\\widehat{A}_1 = \\widehat{A}_3$ và $\\widehat{B}_1 + \\widehat{B}_2 = 180^\\circ$ luôn đúng với mọi vị trí của $a$, $b$: vì sao?',
       ],
       solution:
         '$\\widehat{A}_1 = \\widehat{B}_1$ và $\\widehat{A}_2 = \\widehat{B}_2$ là cặp góc đồng vị bằng nhau, $\\widehat{A}_4 = \\widehat{B}_2$ là cặp góc so le trong bằng nhau: mỗi điều đủ để $a \\parallel b$. Còn $\\widehat{A}_1 = \\widehat{A}_3$ (đối đỉnh) và $\\widehat{B}_1 + \\widehat{B}_2 = 180^\\circ$ (kề bù) luôn đúng, không cho biết gì về $a$ và $b$.',

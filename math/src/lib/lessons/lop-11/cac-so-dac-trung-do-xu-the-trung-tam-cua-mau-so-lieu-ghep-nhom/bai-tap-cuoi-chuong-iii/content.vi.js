@@ -137,7 +137,7 @@ export default {
       prompt:
         'Với bảng quãng đường xe máy điện ở trên, tính trung vị $M_e$ (km, làm tròn đến hàng phần trăm).',
       answer: 74.29,
-      tolerance: 0.006,
+      tolerance: 0.005,
       unit: 'km',
       hints: [
         'Tần số tích luỹ: $6$; $21$; $42$; $54$; $60$. Tìm nhóm đầu tiên có tần số tích luỹ $\\ge 30$.',
@@ -216,7 +216,7 @@ export default {
       prompt:
         'Với bảng điểm của $25$ học sinh ở câu trên, tính trung vị $M_e$ (làm tròn đến hàng phần trăm).',
       answer: 8.21,
-      tolerance: 0.006,
+      tolerance: 0.005,
       hints: [
         '$\\dfrac{n}{2} = 12{,}5$; tần số tích luỹ là $3$; $11$; $25$.',
         'Nhóm chứa trung vị là $[8; 10]$ với $C = 11$, $m_p = 14$.',

@@ -238,7 +238,7 @@ export default {
       prompt:
         'Cho hình vuông $ABCD$ cạnh $3$ cm. Tính $|\\overrightarrow{AC}|$ (theo cm, làm tròn đến hàng phần trăm).',
       answer: 4.24,
-      tolerance: 0.01,
+      tolerance: 0.005,
       unit: 'cm',
       hints: [
         '$|\\overrightarrow{AC}|$ là độ dài đường chéo $AC$.',
@@ -252,7 +252,7 @@ export default {
       prompt:
         'Cho tam giác đều $ABC$ cạnh $4$, $M$ là trung điểm của $BC$. Tính $|\\overrightarrow{AM}|$ (làm tròn đến hàng phần trăm).',
       answer: 3.46,
-      tolerance: 0.01,
+      tolerance: 0.005,
       hints: [
         'Trong tam giác đều, trung tuyến $AM$ cũng là đường cao.',
         'Tam giác $ABM$ vuông tại $M$ có $AB = 4$, $BM = 2$.',

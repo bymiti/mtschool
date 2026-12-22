@@ -175,7 +175,7 @@ export default {
         'Đưa về dạng $x^2 + y^2 + z^2 - 2ax - 2by - 2cz + d = 0$ rồi kiểm tra $a^2 + b^2 + c^2 - d > 0$.',
       ],
       solution:
-        'Phương trình đầu: $a = 1$, $b = 0$, $c = -2$, $d = 1$, $1 + 0 + 4 - 1 = 4 > 0$: mặt cầu. Phương trình thứ hai: $1 + 1 + 1 - 5 = -2 < 0$: không phải. Phương trình có $-z^2$ và phương trình có $2xy$ không có dạng cần thiết. Chia phương trình $2x^2 + 2y^2 + 2z^2 - 4x - 2 = 0$ cho $2$: $x^2 + y^2 + z^2 - 2x - 1 = 0$, $1 + 1 = 2 > 0$: mặt cầu.',
+        '$x^2 + y^2 + z^2 - 2x + 4z + 1 = 0$ có $a = 1$, $b = 0$, $c = -2$, $d = 1$, $1 + 0 + 4 - 1 = 4 > 0$: mặt cầu. $x^2 + y^2 + z^2 + 2x + 2y + 2z + 5 = 0$ có $1 + 1 + 1 - 5 = -2 < 0$: không phải. Phương trình có $-z^2$ và phương trình có $2xy$ không có dạng cần thiết. Chia phương trình $2x^2 + 2y^2 + 2z^2 - 4x - 2 = 0$ cho $2$: $x^2 + y^2 + z^2 - 2x - 1 = 0$, $1 + 1 = 2 > 0$: mặt cầu.',
     },
     {
       type: 'number',

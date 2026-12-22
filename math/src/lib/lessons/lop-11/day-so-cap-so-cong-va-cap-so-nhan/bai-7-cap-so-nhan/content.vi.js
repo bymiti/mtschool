@@ -189,7 +189,7 @@ export default {
       prompt:
         'Gửi $100$ triệu đồng, kì hạn $1$ năm, lãi suất $7\\%$ một năm theo hình thức lãi kép. Sau $3$ năm có bao nhiêu triệu đồng? (Làm tròn đến hàng phần trăm.)',
       answer: 122.5,
-      tolerance: 0.006,
+      tolerance: 0.005,
       unit: 'triệu đồng',
       hints: ['Mỗi năm số tiền được nhân với $1{,}07$.', 'Tính $100 \\cdot 1{,}07^3$.'],
       solution: '$100 \\cdot 1{,}07^3 = 100 \\cdot 1{,}225043 \\approx 122{,}50$ triệu đồng.',

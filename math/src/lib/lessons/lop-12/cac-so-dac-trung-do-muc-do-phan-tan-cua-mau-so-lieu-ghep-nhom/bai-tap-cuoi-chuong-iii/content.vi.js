@@ -127,7 +127,7 @@ export default {
       prompt:
         'Vẫn với bảng điểm đánh giá năng lực, tính khoảng tứ phân vị $\\Delta_Q$ (làm tròn đến hàng phần trăm).',
       answer: 15.94,
-      tolerance: 0.011,
+      tolerance: 0.005,
       hints: [
         '$\\dfrac{n}{4} = 7{,}5$: nhóm chứa $Q_1$ là $[60; 70)$ với $C = 7$, $m = 9$.',
         '$\\dfrac{3n}{4} = 22{,}5$: nhóm chứa $Q_3$ là $[70; 80)$ với $C = 16$, $m = 10$.',
@@ -140,7 +140,7 @@ export default {
       prompt:
         'Vẫn với bảng điểm đánh giá năng lực, tính số trung bình $\\overline{x}$ (làm tròn đến hàng phần trăm).',
       answer: 68.33,
-      tolerance: 0.006,
+      tolerance: 0.005,
       hints: [
         'Giá trị đại diện: $45$; $55$; $65$; $75$; $85$; $95$.',
         'Tính $\\dfrac{2 \\cdot 45 + 5 \\cdot 55 + 9 \\cdot 65 + 10 \\cdot 75 + 3 \\cdot 85 + 1 \\cdot 95}{30}$.',
@@ -153,7 +153,7 @@ export default {
       prompt:
         'Vẫn với bảng điểm đánh giá năng lực, tính độ lệch chuẩn $s$ (làm tròn đến hàng phần trăm).',
       answer: 11.64,
-      tolerance: 0.011,
+      tolerance: 0.005,
       hints: [
         'Dùng $s^2 = \\dfrac{1}{n}\\left(m_1x_1^2 + \\cdots + m_6x_6^2\\right) - \\overline{x}^2$ với $\\overline{x} = \\dfrac{205}{3}$.',
         '$m_1x_1^2 + \\cdots + m_6x_6^2 = 144\\,150$.',

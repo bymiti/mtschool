@@ -200,7 +200,7 @@ export default {
       prompt:
         'Với bảng số giọt nước xà phòng ở trên, tính trung vị $M_e$ (làm tròn đến hàng phần trăm).',
       answer: 20.55,
-      tolerance: 0.006,
+      tolerance: 0.005,
       unit: 'giọt',
       hints: [
         'Nhóm chứa trung vị là $[20; 23)$, $C = 4 + 9 = 13$, $m_p = 11$, $h = 3$.',
@@ -214,7 +214,7 @@ export default {
       prompt:
         'Với bảng số giọt nước xà phòng ở trên, tính tứ phân vị thứ nhất $Q_1$ (làm tròn đến hàng phần trăm).',
       answer: 18.17,
-      tolerance: 0.006,
+      tolerance: 0.005,
       unit: 'giọt',
       hints: [
         '$\\dfrac{n}{4} = 7{,}5$; nhóm đầu tiên có tần số tích luỹ $\\ge 7{,}5$ là $[17; 20)$.',
@@ -228,7 +228,7 @@ export default {
       prompt:
         'Với bảng số giọt nước xà phòng ở trên, tính mốt $M_o$ (làm tròn đến hàng phần trăm).',
       answer: 20.86,
-      tolerance: 0.006,
+      tolerance: 0.005,
       unit: 'giọt',
       hints: [
         'Nhóm chứa mốt là $[20; 23)$ với $m_j = 11$; nhóm liền trước có tần số $9$, liền sau có tần số $6$.',

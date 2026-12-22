@@ -231,7 +231,7 @@ export default {
       answer: 1,
       hints: ['Thử từng khẳng định với các số cụ thể, chẳng hạn $(-2) + (-3)$ hay $5 - (-1)$.'],
       solution:
-        '$a + (-a) = 0$ nên khẳng định thứ hai đúng. Ngược lại: $(-2) + (-3) = -5$ là số âm; $5 - (-1) = 6 > 5$; trong $\\mathbb{Z}$ phép trừ luôn thực hiện được, ví dụ $2 - 7 = -5$.',
+        '$a + (-a) = 0$ nên "tổng của hai số nguyên đối nhau bằng $0$" đúng. Ngược lại: $(-2) + (-3) = -5$ là số âm; $5 - (-1) = 6 > 5$; trong $\\mathbb{Z}$ phép trừ luôn thực hiện được, ví dụ $2 - 7 = -5$.',
     },
   ],
   takeaways: [

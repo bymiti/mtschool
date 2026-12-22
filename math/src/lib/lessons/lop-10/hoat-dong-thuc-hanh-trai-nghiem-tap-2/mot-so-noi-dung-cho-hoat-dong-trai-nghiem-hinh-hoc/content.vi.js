@@ -256,7 +256,7 @@ export default {
       prompt:
         'Vẫn cách dựng đó với $R = 3$ cm, nhưng $B$ nằm trong đường tròn và $AB = 2$ cm. Vết của $M$ là elip $\\dfrac{x^2}{a^2} + \\dfrac{y^2}{b^2} = 1$. Tính $b$ (cm, làm tròn đến hàng phần trăm).',
       answer: 1.12,
-      tolerance: 0.01,
+      tolerance: 0.005,
       unit: 'cm',
       hints: ['$MA + MB = 3$ nên $2a = 3$; tiêu cự $2c = AB = 2$.', 'Với elip, $b^2 = a^2 - c^2$.'],
       solution:
@@ -278,7 +278,7 @@ export default {
       prompt:
         'Đứng tại $C$, đo được $CA = 30$ m, $CB = 40$ m và $\\widehat{ACB} = 120^\\circ$. Khoảng cách $AB$ bằng bao nhiêu mét (làm tròn đến hàng phần trăm)?',
       answer: 60.83,
-      tolerance: 0.01,
+      tolerance: 0.005,
       unit: 'm',
       hints: ['Dùng định lí côsin; nhớ $\\cos 120^\\circ = -\\dfrac{1}{2}$.'],
       solution:
@@ -311,7 +311,7 @@ export default {
       prompt:
         'Hai viên sỏi rơi tại $O_1$, $O_2$ cách nhau $5$ cm; các vòng sóng có bán kính bắt đầu từ $R_1 = 3$ cm và $R_2 = 4$ cm. Các giao điểm nằm trên hypebol $\\dfrac{x^2}{a^2} - \\dfrac{y^2}{b^2} = 1$ (trong hệ trục thích hợp). Tính $b$ (cm, làm tròn đến hàng phần trăm).',
       answer: 2.45,
-      tolerance: 0.01,
+      tolerance: 0.005,
       unit: 'cm',
       hints: [
         '$PO_2 - PO_1 = R_2 - R_1 = 1$ nên $2a = 1$; tiêu cự $2c = O_1O_2 = 5$.',

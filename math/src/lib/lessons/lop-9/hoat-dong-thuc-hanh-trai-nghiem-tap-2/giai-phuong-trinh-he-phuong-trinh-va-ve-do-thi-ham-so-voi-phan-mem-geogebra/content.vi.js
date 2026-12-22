@@ -245,9 +245,9 @@ export default {
         '$\\{\\{x = 5,\\ y = 2\\}\\}$',
       ],
       answer: 1,
-      hints: ['Nhân phương trình thứ nhất với $2$ rồi so sánh với phương trình thứ hai.'],
+      hints: ['Nhân phương trình $x - 2y = 1$ với $2$ rồi so sánh với $2x - 4y = 5$.'],
       solution:
-        'Nhân phương trình đầu với $2$: $2x - 4y = 2$, mâu thuẫn với $2x - 4y = 5$. Hệ vô nghiệm, GeoGebra trả về $\\{\\}$.',
+        'Nhân phương trình $x - 2y = 1$ với $2$: $2x - 4y = 2$, mâu thuẫn với $2x - 4y = 5$. Hệ vô nghiệm, GeoGebra trả về $\\{\\}$.',
     },
     {
       type: 'number',

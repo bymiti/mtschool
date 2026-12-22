@@ -157,7 +157,7 @@ export default {
     {
       type: 'number',
       prompt:
-        'Tính diện tích xung quanh của hình trụ có bán kính đáy $3$ cm và chiều cao $10$ cm (làm tròn đến hàng phần mười).',
+        'Tính diện tích xung quanh của hình trụ có bán kính đáy $3$ cm và chiều cao $10$ cm (dùng phím $\\pi$ của máy tính cầm tay, làm tròn đến hàng phần mười).',
       answer: 188.5,
       tolerance: 0.05,
       unit: 'cm²',
@@ -167,7 +167,7 @@ export default {
     {
       type: 'number',
       prompt:
-        'Tính thể tích của hình trụ có bán kính đáy $4$ cm và chiều cao $5$ cm (làm tròn đến hàng phần mười).',
+        'Tính thể tích của hình trụ có bán kính đáy $4$ cm và chiều cao $5$ cm (dùng phím $\\pi$ của máy tính cầm tay, làm tròn đến hàng phần mười).',
       answer: 251.3,
       tolerance: 0.05,
       unit: 'cm³',
@@ -225,7 +225,7 @@ export default {
     {
       type: 'number',
       prompt:
-        'Một lon nước ngọt hình trụ có đường kính đáy $6$ cm và chiều cao $12$ cm. Lon chứa được tối đa bao nhiêu xăng-ti-mét khối nước (bỏ qua độ dày vỏ, làm tròn đến hàng phần mười)?',
+        'Một lon nước ngọt hình trụ có đường kính đáy $6$ cm và chiều cao $12$ cm. Lon chứa được tối đa bao nhiêu xăng-ti-mét khối nước (bỏ qua độ dày vỏ, dùng phím $\\pi$ của máy tính cầm tay, làm tròn đến hàng phần mười)?',
       answer: 339.3,
       tolerance: 0.05,
       unit: 'cm³',

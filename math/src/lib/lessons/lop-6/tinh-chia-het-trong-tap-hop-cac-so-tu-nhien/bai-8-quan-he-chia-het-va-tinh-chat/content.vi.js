@@ -223,7 +223,7 @@ export default {
       answer: 0,
       hints: ['$0 = 0 \\cdot b$ với mọi $b$.', 'Số $1$ có bao nhiêu ước?'],
       solution:
-        '$0 = 0 \\cdot b$ nên $0 \\vdots b$ với mọi $b \\ne 0$: khẳng định đầu đúng. Số $1$ chỉ là bội của $1$; số $1$ chỉ có một ước là $1$; không có phép chia cho $0$ nên $0$ không là ước của số nào.',
+        '$0 = 0 \\cdot b$ nên $0 \\vdots b$ với mọi $b \\ne 0$: số $0$ là bội của mọi số tự nhiên khác $0$. Số $1$ chỉ là bội của $1$; số $1$ chỉ có một ước là $1$; không có phép chia cho $0$ nên $0$ không là ước của số nào.',
     },
   ],
   takeaways: [

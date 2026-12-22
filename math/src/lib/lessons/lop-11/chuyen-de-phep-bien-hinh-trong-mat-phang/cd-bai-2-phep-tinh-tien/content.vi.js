@@ -237,7 +237,7 @@ export default {
         'Xét đường thẳng nhận $\\vec u$ làm vectơ chỉ phương.',
       ],
       solution:
-        'Hai khẳng định về đoạn thẳng và đường tròn đúng theo tính chất. Không điểm nào đứng yên vì $\\overrightarrow{MM} = \\vec 0 \\ne \\vec u$. Đường thẳng nhận $\\vec u$ làm vectơ chỉ phương biến thành chính nó, nên khẳng định cuối sai.',
+        'Hai khẳng định về đoạn thẳng và đường tròn đúng theo tính chất. Không điểm nào đứng yên vì $\\overrightarrow{MM} = \\vec 0 \\ne \\vec u$. Đường thẳng nhận $\\vec u$ làm vectơ chỉ phương biến thành chính nó, nên "biến một đường thẳng bất kì thành đường thẳng song song với nó và khác nó" sai.',
     },
   ],
   takeaways: [

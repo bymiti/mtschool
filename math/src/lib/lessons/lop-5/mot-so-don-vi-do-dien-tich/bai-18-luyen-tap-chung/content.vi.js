@@ -88,7 +88,10 @@ export default {
       prompt: '1 230 cm² = ? dm² 30 cm²',
       answer: 12,
       unit: 'dm²',
-      hints: ['1 230 cm² = 1 200 cm² + 30 cm².', '1 200 cm² = 12 dm².'],
+      hints: [
+        '1 230 cm² = 1 200 cm² + 30 cm².',
+        '1 dm² = 100 cm². Vậy 1 200 cm² bằng bao nhiêu đề-xi-mét vuông?',
+      ],
       solution: '1 230 cm² = 1 200 cm² + 30 cm² = 12 dm² 30 cm².',
     },
     {

@@ -204,7 +204,7 @@ export default {
       prompt:
         'Một khối gỗ hình chóp tam giác đều có cạnh đáy $10$ cm, chiều cao tam giác đáy khoảng $8{,}66$ cm và chiều cao của khối là $12$ cm. Tính thể tích khối gỗ (làm tròn đến hàng phần mười).',
       answer: 173.2,
-      tolerance: 0.1,
+      tolerance: 0.05,
       unit: 'cm³',
       hints: [
         'Diện tích đáy $S = \\dfrac{1}{2} \\cdot 10 \\cdot 8{,}66$.',

@@ -211,7 +211,7 @@ export default {
         'Đoạn sát đỉnh $A$ ứng với đoạn sát đỉnh $A$, đoạn sát đáy ứng với đoạn sát đáy.',
       ],
       solution:
-        "Ba tỉ lệ thức đầu là ba tỉ lệ thức của định lí Thalès. Tỉ lệ thức thứ tư ghép $AB'$ (sát đỉnh) với $C'C$ (sát đáy), tỉ lệ thức thứ năm bị đảo ngược ở vế phải, nên nói chung đều sai.",
+        "$\\dfrac{AB'}{AB} = \\dfrac{AC'}{AC}$, $\\dfrac{AB'}{B'B} = \\dfrac{AC'}{C'C}$ và $\\dfrac{B'B}{AB} = \\dfrac{C'C}{AC}$ là ba tỉ lệ thức của định lí Thalès. Tỉ lệ thức $\\dfrac{AB'}{AB} = \\dfrac{C'C}{AC}$ ghép $AB'$ (sát đỉnh) với $C'C$ (sát đáy), tỉ lệ thức $\\dfrac{AB'}{B'B} = \\dfrac{C'C}{AC'}$ bị đảo ngược ở vế phải, nên nói chung đều sai.",
     },
     {
       type: 'number',

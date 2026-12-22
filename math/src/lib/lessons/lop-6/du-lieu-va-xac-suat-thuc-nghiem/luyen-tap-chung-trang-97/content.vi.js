@@ -93,7 +93,7 @@ export default {
       answers: [1, 2],
       hints: ['Trong năm chữ A, B, C, D, E, các nguyên âm là A và E.'],
       solution:
-        'C là phụ âm, nên sự kiện thứ nhất và thứ tư không xảy ra. C đứng trước D, và thẻ rút được không phải B, nên sự kiện thứ hai và thứ ba xảy ra.',
+        'C là phụ âm, nên "Rút được thẻ ghi nguyên âm" và "Rút được thẻ A hoặc thẻ E" không xảy ra. C đứng trước D trong bảng chữ cái nên "Rút được thẻ ghi chữ cái đứng trước chữ D" xảy ra; thẻ C không phải thẻ B nên "Không rút được thẻ B" xảy ra.',
     },
     {
       type: 'number',

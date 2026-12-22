@@ -158,7 +158,7 @@ export default {
       answer: 2,
       hints: ['Tính các tích $xy$ trong mỗi bảng.'],
       solution:
-        'Ở bảng thứ ba, $1 \\cdot 12 = 2 \\cdot 6 = 4 \\cdot 3 = 12$. Bảng thứ nhất có $\\frac{y}{x} = 3$ không đổi (tỉ lệ thuận); bảng thứ hai có các tích $24$; $24$; $20$; bảng thứ tư có $15$; $15$; $10$.',
+        'Ở bảng có $y$: $12$; $6$; $3$ thì $1 \\cdot 12 = 2 \\cdot 6 = 4 \\cdot 3 = 12$. Bảng với $y$: $3$; $6$; $12$ có $\\frac{y}{x} = 3$ không đổi (tỉ lệ thuận); bảng với $y$: $12$; $8$; $5$ có các tích $24$; $24$; $20$; bảng với $y$: $15$; $5$; $2$ có các tích $15$; $15$; $10$.',
     },
     {
       type: 'choice',

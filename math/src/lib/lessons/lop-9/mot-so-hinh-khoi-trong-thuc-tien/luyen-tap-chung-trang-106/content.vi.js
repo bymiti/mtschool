@@ -88,7 +88,7 @@ export default {
     {
       type: 'number',
       prompt:
-        'Tính diện tích toàn phần của hình trụ có bán kính đáy $5$ cm và chiều cao $8$ cm (làm tròn đến hàng phần mười).',
+        'Tính diện tích toàn phần của hình trụ có bán kính đáy $5$ cm và chiều cao $8$ cm (dùng phím $\\pi$ của máy tính cầm tay, làm tròn đến hàng phần mười).',
       answer: 408.4,
       tolerance: 0.05,
       unit: 'cm²',
@@ -99,7 +99,7 @@ export default {
     {
       type: 'number',
       prompt:
-        'Hình nón có bán kính đáy $8$ cm và chiều cao $6$ cm. Tính diện tích xung quanh (làm tròn đến hàng phần mười).',
+        'Hình nón có bán kính đáy $8$ cm và chiều cao $6$ cm. Tính diện tích xung quanh (dùng phím $\\pi$ của máy tính cầm tay, làm tròn đến hàng phần mười).',
       answer: 251.3,
       tolerance: 0.05,
       unit: 'cm²',
@@ -118,7 +118,8 @@ export default {
     },
     {
       type: 'number',
-      prompt: 'Tính thể tích hình cầu có bán kính $3$ cm (làm tròn đến hàng phần mười).',
+      prompt:
+        'Tính thể tích hình cầu có bán kính $3$ cm (dùng phím $\\pi$ của máy tính cầm tay, làm tròn đến hàng phần mười).',
       answer: 113.1,
       tolerance: 0.05,
       unit: 'cm³',
@@ -159,7 +160,7 @@ export default {
     {
       type: 'number',
       prompt:
-        'Một bể nước hình trụ có đường kính đáy $2$ m và chiều cao $1{,}5$ m. Bể chứa được bao nhiêu lít nước (làm tròn đến hàng đơn vị)?',
+        'Một bể nước hình trụ có đường kính đáy $2$ m và chiều cao $1{,}5$ m. Bể chứa được bao nhiêu lít nước (dùng phím $\\pi$ của máy tính cầm tay, làm tròn đến hàng đơn vị)?',
       answer: 4712,
       tolerance: 0.5,
       unit: 'lít',
@@ -170,7 +171,7 @@ export default {
     {
       type: 'number',
       prompt:
-        'Một chiếc mũ sinh nhật bằng giấy có dạng mặt xung quanh của hình nón, bán kính đáy $5$ cm và đường sinh $15$ cm. Tính diện tích giấy làm mũ (bỏ qua mép dán, làm tròn đến hàng phần mười).',
+        'Một chiếc mũ sinh nhật bằng giấy có dạng mặt xung quanh của hình nón, bán kính đáy $5$ cm và đường sinh $15$ cm. Tính diện tích giấy làm mũ (bỏ qua mép dán, dùng phím $\\pi$ của máy tính cầm tay, làm tròn đến hàng phần mười).',
       answer: 235.6,
       tolerance: 0.05,
       unit: 'cm²',

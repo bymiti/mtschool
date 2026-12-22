@@ -259,7 +259,7 @@ export default {
         'Không có ngoặc, máy chia lần lượt từ trái sang phải.',
       ],
       solution:
-        'Dòng 2 thiếu ngoặc quanh phân thức chia nên máy chia cho $x^2 + 2x + 4$ rồi chia tiếp cho $x + 2$, được $\\dfrac{1}{(x + 2)^2}$. Ba dòng còn lại đều cho $\\dfrac{(x - 2)(x^2 + 2x + 4)}{(x - 2)(x + 2)} \\cdot \\dfrac{x + 2}{x^2 + 2x + 4} = 1$.',
+        'Dòng (x^3 - 8)/(x^2 - 4) / (x^2 + 2x + 4)/(x + 2) thiếu ngoặc quanh phân thức chia nên máy chia cho $x^2 + 2x + 4$ rồi chia tiếp cho $x + 2$, được $\\dfrac{1}{(x + 2)^2}$. Ba dòng còn lại đều cho $\\dfrac{(x - 2)(x^2 + 2x + 4)}{(x - 2)(x + 2)} \\cdot \\dfrac{x + 2}{x^2 + 2x + 4} = 1$.',
     },
     {
       type: 'choice',

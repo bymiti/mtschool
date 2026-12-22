@@ -172,7 +172,7 @@ export default {
         "$ADD'A'$ là hình bình hành nên $\\overrightarrow{AD'} = \\overrightarrow{AD} + \\overrightarrow{AA'}$.",
       ],
       solution:
-        "Quy tắc hình hộp cho tổng thứ nhất. Quy tắc ba điểm: $\\overrightarrow{AB} + \\overrightarrow{BC} + \\overrightarrow{CC'} = \\overrightarrow{AC'}$. $\\overrightarrow{AD'} + \\overrightarrow{AB} = \\overrightarrow{AD} + \\overrightarrow{AA'} + \\overrightarrow{AB} = \\overrightarrow{AC'}$. Còn $\\overrightarrow{AB} + \\overrightarrow{AD} + \\overrightarrow{AC} = 2\\overrightarrow{AC}$, không bằng $\\overrightarrow{AC'}$.",
+        "Quy tắc hình hộp: $\\overrightarrow{AB} + \\overrightarrow{AD} + \\overrightarrow{AA'} = \\overrightarrow{AC'}$. Quy tắc ba điểm: $\\overrightarrow{AB} + \\overrightarrow{BC} + \\overrightarrow{CC'} = \\overrightarrow{AC'}$. $\\overrightarrow{AD'} + \\overrightarrow{AB} = \\overrightarrow{AD} + \\overrightarrow{AA'} + \\overrightarrow{AB} = \\overrightarrow{AC'}$. Còn $\\overrightarrow{AB} + \\overrightarrow{AD} + \\overrightarrow{AC} = 2\\overrightarrow{AC}$, không bằng $\\overrightarrow{AC'}$.",
     },
     {
       type: 'choice',

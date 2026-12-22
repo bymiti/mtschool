@@ -119,7 +119,7 @@ export default {
         'Hai vectơ $\\overrightarrow{GA}$ và $\\overrightarrow{GM}$ cùng hướng hay ngược hướng?',
       ],
       solution:
-        'Ba đẳng thức đầu là hệ thức trung điểm và trọng tâm. Đúng ra $\\overrightarrow{AG} = \\dfrac{2}{3}\\overrightarrow{AM}$, và vì $G$ nằm giữa $A$ và $M$ nên $\\overrightarrow{GA} = -2\\overrightarrow{GM}$, không phải $2\\overrightarrow{GM}$.',
+        '$\\overrightarrow{MB} + \\overrightarrow{MC} = \\vec 0$ và $\\overrightarrow{AB} + \\overrightarrow{AC} = 2\\overrightarrow{AM}$ là hệ thức trung điểm, $\\overrightarrow{GA} + \\overrightarrow{GB} + \\overrightarrow{GC} = \\vec 0$ là hệ thức trọng tâm: cả ba đều đúng. Đúng ra $\\overrightarrow{AG} = \\dfrac{2}{3}\\overrightarrow{AM}$, và vì $G$ nằm giữa $A$ và $M$ nên $\\overrightarrow{GA} = -2\\overrightarrow{GM}$, không phải $2\\overrightarrow{GM}$.',
     },
     {
       type: 'choice',
@@ -141,7 +141,7 @@ export default {
       prompt:
         'Cho $A(1; 2)$ và $B(3; -4)$. Tính độ dài đoạn thẳng $AB$ (làm tròn đến hàng phần trăm).',
       answer: 6.32,
-      tolerance: 0.01,
+      tolerance: 0.005,
       hints: ['Tính toạ độ của $\\overrightarrow{AB}$ rồi lấy độ dài của nó.'],
       solution:
         '$\\overrightarrow{AB} = (2; -6)$, $AB = \\sqrt{4 + 36} = \\sqrt{40} = 2\\sqrt{10} \\approx 6{,}32$.',
@@ -230,7 +230,7 @@ export default {
       prompt:
         'Cho hình vuông $ABCD$ cạnh $3$. Tính $\\left|\\overrightarrow{AB} + \\overrightarrow{AD}\\right|$ (làm tròn đến hàng phần trăm).',
       answer: 4.24,
-      tolerance: 0.01,
+      tolerance: 0.005,
       hints: ['Dùng quy tắc hình bình hành để viết tổng thành một vectơ.'],
       solution:
         '$\\overrightarrow{AB} + \\overrightarrow{AD} = \\overrightarrow{AC}$, nên độ dài cần tìm là đường chéo $AC = 3\\sqrt{2} \\approx 4{,}24$.',

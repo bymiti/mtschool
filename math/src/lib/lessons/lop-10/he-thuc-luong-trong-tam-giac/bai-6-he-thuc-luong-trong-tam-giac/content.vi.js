@@ -139,8 +139,8 @@ export default {
         'Giải tam giác $ABC$ biết $b = 12$, $\\widehat{A} = 100^\\circ$, $\\widehat{C} = 60^\\circ$ (làm tròn cạnh đến hàng phần mười).',
       steps: [
         '$\\widehat{B} = 180^\\circ - 100^\\circ - 60^\\circ = 20^\\circ$.',
-        'Theo định lí sin: $\\dfrac{a}{\\sin A} = \\dfrac{b}{\\sin B} = \\dfrac{12}{\\sin 20^\\circ} \\approx 35{,}085$.',
-        '$a \\approx 35{,}085 \\cdot \\sin 100^\\circ \\approx 34{,}6$ và $c \\approx 35{,}085 \\cdot \\sin 60^\\circ \\approx 30{,}4$.',
+        'Theo định lí sin: $\\dfrac{a}{\\sin A} = \\dfrac{b}{\\sin B} = \\dfrac{12}{\\sin 20^\\circ} \\approx 35{,}086$.',
+        '$a \\approx 35{,}086 \\cdot \\sin 100^\\circ \\approx 34{,}6$ và $c \\approx 35{,}086 \\cdot \\sin 60^\\circ \\approx 30{,}4$.',
       ],
       answer: '$\\widehat{B} = 20^\\circ$, $a \\approx 34{,}6$, $c \\approx 30{,}4$.',
     },
@@ -206,7 +206,7 @@ export default {
       prompt:
         'Tam giác $ABC$ có $a = 10$, $\\widehat{B} = 45^\\circ$, $\\widehat{C} = 75^\\circ$. Tính cạnh $b$ (làm tròn đến hàng phần trăm).',
       answer: 8.16,
-      tolerance: 0.01,
+      tolerance: 0.005,
       hints: [
         'Tìm góc $A$ trước.',
         '$\\widehat{A} = 60^\\circ$; dùng định lí sin $\\dfrac{b}{\\sin B} = \\dfrac{a}{\\sin A}$.',
@@ -219,7 +219,7 @@ export default {
       prompt:
         'Tam giác $ABC$ có $AB = 15$, $BC = 35$ và $\\widehat{B} = 60^\\circ$. Tính $AC$ (làm tròn đến hàng phần trăm).',
       answer: 30.41,
-      tolerance: 0.01,
+      tolerance: 0.005,
       hints: ['$AC$ đối diện góc $B$; hai cạnh kề góc $B$ là $AB$ và $BC$.'],
       solution:
         '$AC^2 = 15^2 + 35^2 - 2 \\cdot 15 \\cdot 35 \\cdot \\cos 60^\\circ = 225 + 1\\,225 - 525 = 925$, nên $AC = \\sqrt{925} \\approx 30{,}41$.',
@@ -236,7 +236,7 @@ export default {
       type: 'number',
       prompt: 'Tính diện tích tam giác có ba cạnh $5$, $6$, $7$ (làm tròn đến hàng phần trăm).',
       answer: 14.7,
-      tolerance: 0.01,
+      tolerance: 0.005,
       hints: ['Tính nửa chu vi $p$ rồi dùng công thức Heron.', '$p = 9$.'],
       solution:
         '$p = 9$, $S = \\sqrt{9 \\cdot 4 \\cdot 3 \\cdot 2} = \\sqrt{216} = 6\\sqrt{6} \\approx 14{,}70$.',
@@ -254,7 +254,7 @@ export default {
       prompt:
         'Hai tàu rời cảng cùng lúc theo hai hướng tạo với nhau góc $60^\\circ$. Tàu thứ nhất chạy $30$ km/h, tàu thứ hai $40$ km/h. Sau $2$ giờ, hai tàu cách nhau bao nhiêu ki-lô-mét (làm tròn đến hàng phần trăm)?',
       answer: 72.11,
-      tolerance: 0.01,
+      tolerance: 0.005,
       unit: 'km',
       hints: [
         'Sau $2$ giờ, hai tàu cách cảng $60$ km và $80$ km.',

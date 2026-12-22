@@ -223,10 +223,10 @@ export default {
       answers: [0, 1],
       hints: [
         'Đối nhau: tổng bằng $0$. Nghịch đảo: tích bằng $1$.',
-        'Thử với số cụ thể để kiểm tra hai phát biểu cuối, ví dụ $x = y = 1$.',
+        'Thử với số cụ thể: $x = y = 1$ để kiểm tra $\\dfrac{1}{x} + \\dfrac{1}{y} = \\dfrac{2}{x + y}$; đổi chỗ hai phân thức trong một phép chia để xem thương có đổi không.',
       ],
       solution:
-        'Hai phát biểu đầu đúng. Phép chia không giao hoán: $\\dfrac{1}{x} : \\dfrac{2}{x} = \\dfrac{1}{2}$ nhưng $\\dfrac{2}{x} : \\dfrac{1}{x} = 2$. Với $x = y = 1$: $\\dfrac{1}{1} + \\dfrac{1}{1} = 2$ còn $\\dfrac{2}{1 + 1} = 1$.',
+        'Đổi chỗ tử và mẫu được phân thức nghịch đảo; đổi dấu tử, $-(x - 3) = 3 - x$, được phân thức đối: hai phát biểu này đúng. Phép chia không giao hoán: $\\dfrac{1}{x} : \\dfrac{2}{x} = \\dfrac{1}{2}$ nhưng $\\dfrac{2}{x} : \\dfrac{1}{x} = 2$. Với $x = y = 1$: $\\dfrac{1}{1} + \\dfrac{1}{1} = 2$ còn $\\dfrac{2}{1 + 1} = 1$.',
     },
     {
       type: 'number',

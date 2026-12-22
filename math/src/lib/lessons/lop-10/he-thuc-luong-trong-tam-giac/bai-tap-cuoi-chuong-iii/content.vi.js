@@ -161,7 +161,7 @@ export default {
       prompt:
         'Tam giác $ABC$ có $b = 8$ và $\\widehat{B} = 45^\\circ$. Tính bán kính $R$ của đường tròn ngoại tiếp (làm tròn đến hàng phần trăm).',
       answer: 5.66,
-      tolerance: 0.01,
+      tolerance: 0.005,
       hints: ['$2R = \\dfrac{b}{\\sin B}$.'],
       solution:
         '$2R = \\dfrac{8}{\\sin 45^\\circ} = \\dfrac{8}{\\frac{\\sqrt{2}}{2}} = 8\\sqrt{2}$, nên $R = 4\\sqrt{2} \\approx 5{,}66$.',
@@ -170,7 +170,7 @@ export default {
       type: 'number',
       prompt: 'Tính diện tích tam giác có ba cạnh $7$, $8$, $9$ (làm tròn đến hàng phần trăm).',
       answer: 26.83,
-      tolerance: 0.01,
+      tolerance: 0.005,
       hints: ['$p = 12$; dùng công thức Heron.'],
       solution:
         '$S = \\sqrt{12 \\cdot 5 \\cdot 4 \\cdot 3} = \\sqrt{720} = 12\\sqrt{5} \\approx 26{,}83$.',
@@ -180,7 +180,7 @@ export default {
       prompt:
         'Tính bán kính $r$ của đường tròn nội tiếp tam giác có ba cạnh $7$, $8$, $9$ (làm tròn đến hàng phần trăm).',
       answer: 2.24,
-      tolerance: 0.01,
+      tolerance: 0.005,
       hints: ['$S = pr$, với $S$ vừa tính ở câu trước và $p = 12$.'],
       solution: '$r = \\dfrac{S}{p} = \\dfrac{12\\sqrt{5}}{12} = \\sqrt{5} \\approx 2{,}24$.',
     },

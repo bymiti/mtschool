@@ -216,7 +216,7 @@ export default {
         'Không được gạch hạng tử $x$ ở tử và mẫu.',
       ],
       solution:
-        'Đúng: phát biểu thứ nhất, và thứ hai vì $x^2 + 1 \\ge 1 > 0$. Sai: $\\dfrac{x + 3}{x + 5} \\ne \\dfrac{3}{5}$ (thử $x = 1$: $\\dfrac{4}{6} \\ne \\dfrac{3}{5}$); tử bằng $0$ thì phân thức vẫn xác định và bằng $0$.',
+        'Đúng: mỗi đa thức là một phân thức với mẫu bằng $1$; $\\dfrac{x + 1}{x^2 + 1}$ xác định với mọi $x$ vì $x^2 + 1 \\ge 1 > 0$. Sai: $\\dfrac{x + 3}{x + 5} \\ne \\dfrac{3}{5}$ (thử $x = 1$: $\\dfrac{4}{6} \\ne \\dfrac{3}{5}$); tử bằng $0$ thì phân thức vẫn xác định và bằng $0$.',
     },
   ],
   takeaways: [

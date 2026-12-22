@@ -157,7 +157,7 @@ export default {
       prompt:
         'Tính độ lệch chuẩn của mẫu số liệu: $5;\\ 7;\\ 9;\\ 11;\\ 13$ (làm tròn đến hàng phần trăm).',
       answer: 2.83,
-      tolerance: 0.006,
+      tolerance: 0.005,
       hints: ['$\\overline{x} = 9$.', 'Tính phương sai $s^2$ rồi lấy căn bậc hai.'],
       solution:
         '$\\overline{x} = 9$; $s^2 = \\dfrac{16 + 4 + 0 + 4 + 16}{5} = 8$; $s = \\sqrt{8} \\approx 2{,}83$.',

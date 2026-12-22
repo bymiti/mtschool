@@ -345,7 +345,7 @@ export default {
       answers: [0, 2],
       hints: ['Nhớ lại ví dụ cô Lan: bán cổ phiếu vào ngày $27/7/2020$ thì sao?'],
       solution:
-        'Tiết kiệm an toàn hơn (đúng). Cổ phiếu có thể lỗ, như khi cô Lan bán ngày $27/7/2020$ lỗ $81$ triệu đồng, nên "luôn có lãi nhiều hơn" sai. Lãi kép lớn hơn lãi đơn từ kì thứ hai (đúng). Thuế luỹ tiến từng phần chỉ đánh mỗi thuế suất lên phần thu nhập trong bậc của nó, nên nhận xét cuối sai.',
+        'Tiết kiệm an toàn hơn (đúng). Cổ phiếu có thể lỗ, như khi cô Lan bán ngày $27/7/2020$ lỗ $81$ triệu đồng, nên "luôn có lãi nhiều hơn" sai. Lãi kép lớn hơn lãi đơn từ kì thứ hai (đúng). Thuế luỹ tiến từng phần chỉ đánh mỗi thuế suất lên phần thu nhập trong bậc của nó, nên "đánh cùng một thuế suất lên toàn bộ thu nhập" sai.',
     },
   ],
   takeaways: [

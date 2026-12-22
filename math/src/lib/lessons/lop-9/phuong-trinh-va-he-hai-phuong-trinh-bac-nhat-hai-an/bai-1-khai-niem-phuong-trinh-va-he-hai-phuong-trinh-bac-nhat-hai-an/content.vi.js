@@ -235,7 +235,7 @@ export default {
       answer: 1,
       hints: [
         'Nghiệm của hệ phải thoả mãn cả hai phương trình.',
-        'Loại các cặp số làm sai phương trình thứ hai.',
+        'Loại các cặp số làm sai phương trình $2x - y = 1$.',
       ],
       solution:
         '$(3; 2)$: $6 - 2 = 4 \\ne 1$; $(1; 4)$: $2 - 4 = -2 \\ne 1$; $(1; 1)$: $1 + 1 = 2 \\ne 5$. Chỉ $(2; 3)$ thoả mãn cả hai: $2 + 3 = 5$ và $4 - 3 = 1$.',

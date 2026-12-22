@@ -252,7 +252,7 @@ export default {
       answer: 1,
       hints: ['Định lí phải là khẳng định đúng. Thử tìm một hình vẽ làm sai từng khẳng định.'],
       solution:
-        'Chỉ khẳng định thứ hai đúng (tính chất của hai đường thẳng song song). Hai góc $30^\\circ$ ở hai chỗ khác nhau bằng nhau mà không đối đỉnh; hai góc $100^\\circ$ và $80^\\circ$ không chung cạnh có tổng $180^\\circ$ mà không kề bù; khi $a$ cắt $b$ thì các góc đồng vị không bằng nhau.',
+        '"Nếu một đường thẳng cắt hai đường thẳng song song thì hai góc so le trong bằng nhau" là khẳng định đúng duy nhất (tính chất của hai đường thẳng song song). Hai góc $30^\\circ$ ở hai chỗ khác nhau bằng nhau mà không đối đỉnh; hai góc $100^\\circ$ và $80^\\circ$ không chung cạnh có tổng $180^\\circ$ mà không kề bù; khi $a$ cắt $b$ thì các góc đồng vị không bằng nhau.',
     },
     {
       type: 'choice',

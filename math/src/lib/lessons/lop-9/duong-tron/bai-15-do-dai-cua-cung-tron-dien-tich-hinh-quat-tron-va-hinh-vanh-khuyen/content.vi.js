@@ -147,7 +147,7 @@ export default {
     {
       type: 'number',
       prompt:
-        'Tính diện tích hình quạt tròn bán kính $6$ cm, cung $120^\\circ$ (làm tròn đến hàng phần trăm).',
+        'Tính diện tích hình quạt tròn bán kính $6$ cm, cung $120^\\circ$ (dùng phím $\\pi$ của máy tính cầm tay, làm tròn đến hàng phần trăm).',
       answer: 37.7,
       tolerance: 0.005,
       unit: 'cm²',
@@ -160,7 +160,7 @@ export default {
     {
       type: 'number',
       prompt:
-        'Tính diện tích hình vành khuyên giới hạn bởi hai đường tròn đồng tâm bán kính $7$ cm và $4$ cm (làm tròn đến hàng phần trăm).',
+        'Tính diện tích hình vành khuyên giới hạn bởi hai đường tròn đồng tâm bán kính $7$ cm và $4$ cm (dùng phím $\\pi$ của máy tính cầm tay, làm tròn đến hàng phần trăm).',
       answer: 103.67,
       tolerance: 0.005,
       unit: 'cm²',

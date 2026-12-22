@@ -117,7 +117,7 @@ export default {
       answer: 0,
       hints: ['Cộng từng vế hai phương trình để khử $y$.'],
       solution:
-        'Cộng từng vế: $3x = 6$, $x = 2$; $y = x - 1 = 1$. Lưu ý $(3; -1)$ và $(1; 3)$ chỉ thoả mãn phương trình thứ nhất.',
+        'Cộng từng vế: $3x = 6$, $x = 2$; $y = x - 1 = 1$. Lưu ý $(3; -1)$ và $(1; 3)$ chỉ thoả mãn phương trình $2x + y = 5$.',
     },
     {
       type: 'choice',
@@ -136,7 +136,7 @@ export default {
       answer: 0,
       hints: [
         "Hệ vô nghiệm thì trước hết $ab' - a'b = 0$.",
-        'Nhân phương trình thứ hai với $2$ rồi so sánh hệ số của $x$.',
+        'Nhân phương trình $3x + y = 4$ với $2$ rồi so sánh hệ số của $x$.',
       ],
       solution:
         'Cần $m \\cdot 1 - 3 \\cdot 2 = 0$, tức $m = 6$. Khi đó hệ là $6x + 2y = 1$ và $6x + 2y = 8$, mâu thuẫn, nên hệ vô nghiệm.',

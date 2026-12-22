@@ -200,9 +200,9 @@ export default {
     {
       type: 'number',
       prompt:
-        'Một trái phiếu chiết khấu sẽ được mua lại với giá $100$ triệu đồng sau $5$ năm. Hôm nay cần bỏ ra bao nhiêu triệu đồng để mua nó nếu muốn được lãi kép $1\\%$ mỗi tháng? Làm tròn đến hàng phần nghìn.',
+        'Một trái phiếu chiết khấu sẽ được mua lại với giá $100$ triệu đồng sau $5$ năm. Hôm nay cần bỏ ra bao nhiêu triệu đồng để mua nó nếu muốn được lãi kép $1\\%$ mỗi tháng? Làm tròn đến hàng phần nghìn, không làm tròn các kết quả trung gian.',
       answer: 55.045,
-      tolerance: 0.0015,
+      tolerance: 0.0005,
       unit: 'triệu đồng',
       hints: ['$5$ năm là $60$ tháng.', '$P = 100 \\cdot 1{,}01^{-60}$.'],
       solution: '$P = 100 \\cdot 1{,}01^{-60} \\approx 55{,}045$ (triệu đồng).',
@@ -210,9 +210,9 @@ export default {
     {
       type: 'number',
       prompt:
-        'Anh Hưng đầu tư $50$ triệu đồng vào cuối mỗi năm vào một quỹ trong $15$ năm. Nếu giá trị của quỹ tăng $5\\%$ mỗi năm, tài khoản có bao nhiêu triệu đồng ngay sau lần góp thứ $15$? Làm tròn đến hàng phần nghìn.',
+        'Anh Hưng đầu tư $50$ triệu đồng vào cuối mỗi năm vào một quỹ trong $15$ năm. Nếu giá trị của quỹ tăng $5\\%$ mỗi năm, tài khoản có bao nhiêu triệu đồng ngay sau lần góp thứ $15$? Làm tròn đến hàng phần nghìn, không làm tròn các kết quả trung gian.',
       answer: 1078.928,
-      tolerance: 0.0015,
+      tolerance: 0.0005,
       unit: 'triệu đồng',
       hints: ['Giá trị tích luỹ của niên kim: $A = P\\cdot\\dfrac{(1 + i)^n - 1}{i}$.'],
       solution:
@@ -234,9 +234,9 @@ export default {
     {
       type: 'number',
       prompt:
-        'Tính giá trị hiện tại của một niên kim trả $5$ triệu đồng vào cuối mỗi tháng trong $48$ tháng, với lãi suất năm $6\\%$ (lãi kép hằng tháng). Làm tròn đến hàng phần nghìn.',
+        'Tính giá trị hiện tại của một niên kim trả $5$ triệu đồng vào cuối mỗi tháng trong $48$ tháng, với lãi suất năm $6\\%$ (lãi kép hằng tháng). Làm tròn đến hàng phần nghìn, không làm tròn các kết quả trung gian.',
       answer: 212.902,
-      tolerance: 0.0015,
+      tolerance: 0.0005,
       unit: 'triệu đồng',
       hints: ['$i = 0{,}005$, $n = 48$.', '$V = P\\cdot\\dfrac{1 - (1 + i)^{-n}}{i}$.'],
       solution:
@@ -245,9 +245,9 @@ export default {
     {
       type: 'number',
       prompt:
-        'Anh Dương để dành $1{,}5$ triệu đồng cuối mỗi tuần trong $12$ tuần, đầu tư với lãi kép $0{,}4\\%$ mỗi tuần. Sau $12$ tuần anh có bao nhiêu triệu đồng? Làm tròn đến hàng phần nghìn.',
+        'Anh Dương để dành $1{,}5$ triệu đồng cuối mỗi tuần trong $12$ tuần, đầu tư với lãi kép $0{,}4\\%$ mỗi tuần. Sau $12$ tuần anh có bao nhiêu triệu đồng? Làm tròn đến hàng phần nghìn, không làm tròn các kết quả trung gian.',
       answer: 18.401,
-      tolerance: 0.0015,
+      tolerance: 0.0005,
       unit: 'triệu đồng',
       hints: ['Niên kim với $P = 1{,}5$, $i = 0{,}004$, $n = 12$.'],
       solution:
@@ -258,7 +258,7 @@ export default {
       prompt:
         'Tiếp câu trên: anh Dương rút số tiền bằng nhau vào cuối mỗi tuần trong $36$ tuần (lãi vẫn là $0{,}4\\%$ mỗi tuần) cho đến khi hết tiền. Mỗi tuần anh rút được nhiều nhất bao nhiêu nghìn đồng? Làm tròn đến hàng đơn vị.',
       answer: 550,
-      tolerance: 0.6,
+      tolerance: 0.5,
       unit: 'nghìn đồng',
       hints: [
         'Số tiền $18{,}401$ triệu đồng là giá trị hiện tại $V$ của $36$ khoản rút.',
@@ -270,9 +270,9 @@ export default {
     {
       type: 'number',
       prompt:
-        'Anh Nam và chị Hương cần $2$ tỉ đồng để mua nhà sau $4$ năm. Ngân hàng trả lãi kép $2\\%$ mỗi quý. Bây giờ họ cần gửi bao nhiêu tỉ đồng? Làm tròn đến hàng phần nghìn.',
+        'Anh Nam và chị Hương cần $2$ tỉ đồng để mua nhà sau $4$ năm. Ngân hàng trả lãi kép $2\\%$ mỗi quý. Bây giờ họ cần gửi bao nhiêu tỉ đồng? Làm tròn đến hàng phần nghìn, không làm tròn các kết quả trung gian.',
       answer: 1.457,
-      tolerance: 0.0015,
+      tolerance: 0.0005,
       unit: 'tỉ đồng',
       hints: ['$4$ năm là $16$ quý, lãi suất mỗi kì là $0{,}02$.', '$P = A(1 + i)^{-16}$.'],
       solution: '$P = 2 \\cdot 1{,}02^{-16} \\approx 1{,}457$ (tỉ đồng).',

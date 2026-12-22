@@ -159,7 +159,7 @@ export default {
         'Ngẫu nhiên nghĩa là có cả hai loại kết quả.',
       ],
       solution:
-        'Cả năm số đều chia hết cho $5$: chắc chắn. Số chẵn: $10;\\ 20;\\ 30$ (còn $15;\\ 25$ thì không): ngẫu nhiên. Không số nào lớn hơn $30$: không thể. Chia hết cho $3$: $15;\\ 30$ (còn lại thì không): ngẫu nhiên. Tròn chục: $10;\\ 20;\\ 30$ (còn $15;\\ 25$ thì không): ngẫu nhiên. Các biến cố ngẫu nhiên là biến cố thứ hai, thứ tư và thứ năm.',
+        'Cả năm số đều chia hết cho $5$: chắc chắn. Số chẵn: $10;\\ 20;\\ 30$ (còn $15;\\ 25$ thì không): ngẫu nhiên. Không số nào lớn hơn $30$: không thể. Chia hết cho $3$: $15;\\ 30$ (còn lại thì không): ngẫu nhiên. Tròn chục: $10;\\ 20;\\ 30$ (còn $15;\\ 25$ thì không): ngẫu nhiên. Các biến cố ngẫu nhiên là rút được thẻ ghi số chẵn, số chia hết cho $3$, số tròn chục.',
     },
     {
       type: 'match',

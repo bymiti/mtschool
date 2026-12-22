@@ -144,7 +144,7 @@ export default {
       answer: 0,
       hints: ["Song song: $a = a'$ và $b \\ne b'$."],
       solution:
-        '$y = 2x + 1$ và $y = 2x - 3$ có cùng hệ số góc $2$ và $1 \\ne -3$. Cặp thứ hai và thứ tư cắt nhau; cặp thứ ba trùng nhau.',
+        '$y = 2x + 1$ và $y = 2x - 3$ có cùng hệ số góc $2$ và $1 \\ne -3$. $y = 2x + 1$ cắt cả $y = -2x + 1$ và $y = x + 1$ vì khác hệ số góc; $y = 3x$ và $y = 3x$ trùng nhau.',
     },
     {
       type: 'number',

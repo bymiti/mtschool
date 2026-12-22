@@ -153,9 +153,9 @@ export default {
     {
       type: 'number',
       prompt:
-        'Học phí năm 2021 là $18$ triệu đồng/năm và tăng đều $8\\%$ mỗi năm. Học phí sau $8$ năm là bao nhiêu triệu đồng? Làm tròn đến hàng phần nghìn.',
+        'Học phí năm 2021 là $18$ triệu đồng/năm và tăng đều $8\\%$ mỗi năm. Học phí sau $8$ năm là bao nhiêu triệu đồng? Làm tròn đến hàng phần nghìn, không làm tròn các kết quả trung gian.',
       answer: 33.317,
-      tolerance: 0.0015,
+      tolerance: 0.0005,
       unit: 'triệu đồng',
       hints: ['Học phí tăng như lãi kép hằng năm.'],
       solution: '$18 \\cdot 1{,}08^8 \\approx 33{,}317$ (triệu đồng).',
@@ -163,9 +163,9 @@ export default {
     {
       type: 'number',
       prompt:
-        'Cần gửi bao nhiêu triệu đồng hôm nay (lãi kép hằng năm $6\\%$) để sau $8$ năm có $33{,}317$ triệu đồng? Làm tròn đến hàng phần nghìn.',
+        'Cần gửi bao nhiêu triệu đồng hôm nay (lãi kép hằng năm $6\\%$) để sau $8$ năm có $33{,}317$ triệu đồng? Làm tròn đến hàng phần nghìn, không làm tròn các kết quả trung gian.',
       answer: 20.903,
-      tolerance: 0.0015,
+      tolerance: 0.0005,
       unit: 'triệu đồng',
       hints: ['Giá trị hiện tại: $P = A(1 + r)^{-t}$.'],
       solution: '$P = 33{,}317 \\cdot 1{,}06^{-8} \\approx 20{,}903$ (triệu đồng).',
@@ -173,9 +173,9 @@ export default {
     {
       type: 'number',
       prompt:
-        'Cần gửi bao nhiêu triệu đồng vào cuối mỗi quý (lãi suất năm $10\\%$, lãi kép hằng quý) để có $200$ triệu đồng sau $2$ năm? Làm tròn đến hàng phần trăm.',
+        'Cần gửi bao nhiêu triệu đồng vào cuối mỗi quý (lãi suất năm $10\\%$, lãi kép hằng quý) để có $200$ triệu đồng sau $2$ năm? Làm tròn đến hàng phần trăm, không làm tròn các kết quả trung gian.',
       answer: 22.89,
-      tolerance: 0.006,
+      tolerance: 0.005,
       unit: 'triệu đồng',
       hints: ['$i = 0{,}025$, $n = 8$.', 'Giải $200 = P\\cdot\\dfrac{1{,}025^8 - 1}{0{,}025}$.'],
       solution: '$P = \\dfrac{200 \\cdot 0{,}025}{1{,}025^8 - 1} \\approx 22{,}89$ (triệu đồng).',
@@ -183,9 +183,9 @@ export default {
     {
       type: 'number',
       prompt:
-        'Vay $2$ tỉ đồng trong $20$ năm, lãi suất năm $9\\%$, trả góp hằng tháng. Khoản trả hằng tháng là bao nhiêu triệu đồng? Làm tròn đến hàng phần nghìn.',
+        'Vay $2$ tỉ đồng trong $20$ năm, lãi suất năm $9\\%$, trả góp hằng tháng. Khoản trả hằng tháng là bao nhiêu triệu đồng? Làm tròn đến hàng phần nghìn, không làm tròn các kết quả trung gian.',
       answer: 17.995,
-      tolerance: 0.0015,
+      tolerance: 0.0005,
       unit: 'triệu đồng',
       hints: ['$V = 2\\,000$, $i = 0{,}0075$, $n = 240$.'],
       solution:
@@ -194,9 +194,9 @@ export default {
     {
       type: 'number',
       prompt:
-        'Nếu thay vì vay, cặp vợ chồng ở câu trên gửi $17{,}995$ triệu đồng vào cuối mỗi tháng trong $20$ năm vào tài khoản lãi suất năm $9\\%$, lãi kép hằng tháng, thì cuối kì tài khoản có bao nhiêu triệu đồng? Làm tròn đến hàng đơn vị.',
+        'Nếu thay vì vay, cặp vợ chồng ở câu trên gửi $17{,}995$ triệu đồng vào cuối mỗi tháng trong $20$ năm vào tài khoản lãi suất năm $9\\%$, lãi kép hằng tháng, thì cuối kì tài khoản có bao nhiêu triệu đồng? Làm tròn đến hàng đơn vị, không làm tròn các kết quả trung gian.',
       answer: 12019,
-      tolerance: 0.8,
+      tolerance: 0.5,
       unit: 'triệu đồng',
       hints: ['Giá trị tích luỹ của niên kim với $i = 0{,}0075$, $n = 240$.'],
       solution:
@@ -205,9 +205,9 @@ export default {
     {
       type: 'number',
       prompt:
-        'Lãi suất tiết kiệm là $7\\%$ một năm, tỉ lệ lạm phát là $3\\%$ một năm. Lãi suất thực là bao nhiêu phần trăm? Làm tròn đến hàng phần trăm.',
+        'Lãi suất tiết kiệm là $7\\%$ một năm, tỉ lệ lạm phát là $3\\%$ một năm. Lãi suất thực là bao nhiêu phần trăm? Làm tròn đến hàng phần trăm, không làm tròn các kết quả trung gian.',
       answer: 3.88,
-      tolerance: 0.006,
+      tolerance: 0.005,
       unit: '%',
       hints: ['$r_{\\text{thực}} = \\dfrac{r - g}{1 + g}$.'],
       solution:

@@ -260,7 +260,7 @@ export default {
         'So sánh từng cặp số liệu trong các bảng: nam với nữ, thành thị với nông thôn, năm 2009 với năm 2020.',
       ],
       solution:
-        'Dân số năm sau luôn lớn hơn năm trước (đúng). Nông thôn $63{,}2\\% > 36{,}8\\%$ (đúng). Nam $49{,}8\\% <$ nữ $50{,}2\\%$, nên nhận xét thứ ba sai. Thành thị $36{,}8\\%$ (2020) $> 29{,}6\\%$ (2009) (đúng).',
+        'Dân số năm sau luôn lớn hơn năm trước (đúng). Nông thôn $63{,}2\\% > 36{,}8\\%$ (đúng). Nam $49{,}8\\% <$ nữ $50{,}2\\%$, nên "số nam nhiều hơn số nữ" sai. Thành thị $36{,}8\\%$ (2020) $> 29{,}6\\%$ (2009) (đúng).',
     },
     {
       type: 'number',

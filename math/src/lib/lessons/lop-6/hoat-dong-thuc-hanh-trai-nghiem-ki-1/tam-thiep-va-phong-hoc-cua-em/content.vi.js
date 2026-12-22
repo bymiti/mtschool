@@ -177,7 +177,7 @@ export default {
       prompt:
         'Phòng học ở bài trên có nền dài $9$ m, rộng $7$ m. Tính chỉ số ánh sáng $A$ (làm tròn đến hàng phần trăm).',
       answer: 21.71,
-      tolerance: 0.006,
+      tolerance: 0.005,
       hints: ['$S_1 = 9 \\cdot 7$.', '$A = \\dfrac{S_2}{S_1} \\cdot 100$ với $S_2 = 13{,}68$.'],
       solution:
         '$S_1 = 9 \\cdot 7 = 63\\ (\\text{m}^2)$. $A = \\dfrac{13{,}68}{63} \\cdot 100 \\approx 21{,}71$. Vì $21{,}71 \\ge 20$ nên phòng đạt chuẩn ánh sáng.',

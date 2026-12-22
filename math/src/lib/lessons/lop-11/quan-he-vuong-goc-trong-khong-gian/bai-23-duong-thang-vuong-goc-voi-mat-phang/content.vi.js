@@ -166,7 +166,7 @@ export default {
         "Trên hình lập phương: $AB$ và $AD$ cùng vuông góc với $AA'$. Còn $AB \\parallel (A'B'C'D')$ và $AA' \\perp (A'B'C'D')$ thì $AB$ và $AA'$ thế nào?",
       ],
       solution:
-        "Ba khẳng định đầu là các tính chất liên hệ giữa song song và vuông góc. Hai đường thẳng cùng vuông góc với một đường thẳng có thể cắt nhau ($AB$, $AD$ cùng vuông góc với $AA'$). Nếu $a \\parallel (P)$ và $b \\perp (P)$ thì $b \\perp a$, không song song.",
+        "Hai đường thẳng cùng vuông góc với một mặt phẳng thì song song, hai mặt phẳng cùng vuông góc với một đường thẳng thì song song, và $a \\parallel b$, $(P) \\perp a$ thì $(P) \\perp b$: đó là các tính chất liên hệ giữa song song và vuông góc. Hai đường thẳng cùng vuông góc với một đường thẳng có thể cắt nhau ($AB$, $AD$ cùng vuông góc với $AA'$). Nếu $a \\parallel (P)$ và $b \\perp (P)$ thì $b \\perp a$, không song song.",
     },
     {
       type: 'number',

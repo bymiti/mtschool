@@ -227,7 +227,7 @@ export default {
         'Đa giác đều cần cả các cạnh bằng nhau lẫn các góc bằng nhau.',
       ],
       solution:
-        'Khẳng định thứ hai sai: hình bình hành nào cũng có hai góc kề bù nhau nhưng không phải lúc nào cũng nội tiếp; dấu hiệu đúng là tổng hai góc đối bằng $180^\\circ$. Khẳng định thứ tư sai: hình thoi đó có các góc $60^\\circ$ và $120^\\circ$, không bằng nhau. Khẳng định thứ nhất đúng (giao ba đường trung trực, giao ba đường phân giác); khẳng định thứ ba đúng vì tam giác $OAB$ có góc ở tâm $60^\\circ$ là tam giác đều.',
+        'Tứ giác có hai góc kề một cạnh bù nhau chưa chắc nội tiếp: hình bình hành nào cũng có hai góc kề bù nhau nhưng không phải lúc nào cũng nội tiếp; dấu hiệu đúng là tổng hai góc đối bằng $180^\\circ$. Hình thoi có một góc $60^\\circ$ không là đa giác đều: nó có các góc $60^\\circ$ và $120^\\circ$, không bằng nhau. Đúng: mỗi tam giác có đúng một đường tròn ngoại tiếp và đúng một đường tròn nội tiếp (tâm là giao ba đường trung trực, giao ba đường phân giác); cạnh lục giác đều bằng $R$ vì tam giác $OAB$ có góc ở tâm $60^\\circ$ là tam giác đều.',
     },
     {
       type: 'number',

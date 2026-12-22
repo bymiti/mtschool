@@ -250,7 +250,7 @@ export default {
       prompt:
         'Quỹ đạo sao chổi Halley là elip nhận tâm Mặt Trời làm một tiêu điểm, tâm sai $0{,}967$. Khoảng cách gần nhất từ sao chổi đến Mặt Trời khoảng $88$ triệu km. Tính khoảng cách xa nhất, theo triệu km (làm tròn đến hàng đơn vị).',
       answer: 5245,
-      tolerance: 1,
+      tolerance: 0.5,
       hints: [
         'Gần nhất là $a - c = a(1 - e)$, xa nhất là $a + c = a(1 + e)$.',
         'Tính $a = \\dfrac{88}{1 - 0{,}967}$.',

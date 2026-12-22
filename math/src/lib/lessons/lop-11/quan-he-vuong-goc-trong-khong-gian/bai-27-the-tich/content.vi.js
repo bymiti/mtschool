@@ -175,7 +175,7 @@ export default {
       prompt:
         'Cho hình chóp $S.ABC$ có $SA \\perp (ABC)$, $SA = 6$ cm, tam giác $ABC$ đều cạnh $4$ cm. Tính thể tích khối chóp (làm tròn đến hàng phần trăm).',
       answer: 13.86,
-      tolerance: 0.006,
+      tolerance: 0.005,
       unit: 'cm³',
       hints: [
         '$SA \\perp (ABC)$ nên chiều cao là $SA$.',
@@ -188,7 +188,7 @@ export default {
       prompt:
         'Cho hình chóp tam giác đều $S.ABC$ có cạnh đáy $6$ cm, cạnh bên tạo với mặt phẳng đáy góc $60^\\circ$. Tính thể tích khối chóp (làm tròn đến hàng phần trăm).',
       answer: 31.18,
-      tolerance: 0.006,
+      tolerance: 0.005,
       unit: 'cm³',
       hints: [
         'Gọi $O$ là tâm tam giác $ABC$; $SO \\perp (ABC)$ và góc giữa $SA$ với đáy là $\\widehat{SAO}$.',
@@ -202,7 +202,7 @@ export default {
       prompt:
         'Cho hình chóp $S.ABCD$ có đáy là hình vuông cạnh $2$ cm, $SA \\perp (ABCD)$ và góc giữa đường thẳng $SC$ với mặt phẳng $(ABCD)$ bằng $45^\\circ$. Tính thể tích khối chóp (làm tròn đến hàng phần trăm).',
       answer: 3.77,
-      tolerance: 0.006,
+      tolerance: 0.005,
       unit: 'cm³',
       hints: [
         'Hình chiếu của $SC$ trên $(ABCD)$ là $AC$, nên góc $45^\\circ$ là $\\widehat{SCA}$.',

@@ -126,7 +126,7 @@ export default {
       answer: 3,
       hints: ['Hai vế phải lấy những đoạn ở vị trí tương ứng trên hai cạnh.'],
       solution:
-        'Ba tỉ lệ thức đầu là của định lí Thalès. Tỉ lệ thức cuối ghép $AD$ (sát đỉnh $A$) với $EC$ (sát đáy) nên nói chung sai.',
+        '$\\dfrac{AD}{AB} = \\dfrac{AE}{AC}$, $\\dfrac{AD}{DB} = \\dfrac{AE}{EC}$ và $\\dfrac{DB}{AB} = \\dfrac{EC}{AC}$ là các tỉ lệ thức của định lí Thalès. Tỉ lệ thức $\\dfrac{AD}{AB} = \\dfrac{EC}{AC}$ ghép $AD$ (sát đỉnh $A$) với $EC$ (sát đáy) nên nói chung sai.',
     },
     {
       type: 'number',

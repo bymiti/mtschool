@@ -194,7 +194,7 @@ export default {
       prompt:
         'Gửi $50$ triệu đồng, kì hạn $1$ năm, lãi suất $8\\%$/năm theo thể thức lãi kép. Sau $3$ năm có bao nhiêu triệu đồng? Làm tròn đến hàng phần nghìn.',
       answer: 62.986,
-      tolerance: 0.0006,
+      tolerance: 0.0005,
       unit: 'triệu đồng',
       hints: ['$A_n = P(1 + r)^n$ với $r = 0{,}08$.', 'Tính $50 \\cdot 1{,}08^3$.'],
       solution:
@@ -205,7 +205,7 @@ export default {
       prompt:
         'Đầu mỗi tháng gửi $1$ triệu đồng, lãi suất $0{,}5\\%$ mỗi tháng, lãi nhập vào gốc. Cuối tháng thứ $6$ có bao nhiêu triệu đồng? Làm tròn đến hàng phần nghìn.',
       answer: 6.106,
-      tolerance: 0.0006,
+      tolerance: 0.0005,
       unit: 'triệu đồng',
       hints: [
         'Đây là tổng $6$ số hạng của cấp số nhân $u_1 = 1{,}005$, $q = 1{,}005$.',
@@ -233,7 +233,7 @@ export default {
       prompt:
         'Vay $60$ triệu đồng, lãi suất $1\\%$ mỗi tháng, trả góp đều hằng tháng trong $12$ tháng, lần đầu vào cuối tháng thứ nhất. Mỗi tháng phải trả bao nhiêu triệu đồng? Làm tròn đến hàng phần nghìn.',
       answer: 5.331,
-      tolerance: 0.0006,
+      tolerance: 0.0005,
       unit: 'triệu đồng',
       hints: [
         '$x = \\dfrac{A\\,r\\,(1 + r)^N}{(1 + r)^N - 1}$ với $A = 60$, $r = 0{,}01$, $N = 12$.',

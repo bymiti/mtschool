@@ -152,7 +152,7 @@ export default {
       answer: 1,
       hints: ['Tìm xem có giá trị nào của $x$ ứng với hai giá trị khác nhau của $y$ không.'],
       solution:
-        'Ở bảng thứ hai, mỗi $x$ ứng với đúng một $y$ (luôn bằng $5$: đây là hàm hằng). Bảng thứ nhất có $x = 2$ ứng với $6$ và $7$; bảng thứ ba có $x = 1$ ứng với $1$ và $-1$.',
+        'Ở bảng với $y$: $5; 5; 5; 5$, mỗi $x$ ứng với đúng một $y$ (luôn bằng $5$: đây là hàm hằng). Bảng với $y$: $5; 6; 7; 8$ có $x = 2$ ứng với $6$ và $7$; bảng với $y$: $0; 1; -1; 2$ có $x = 1$ ứng với $1$ và $-1$.',
     },
     {
       type: 'number',

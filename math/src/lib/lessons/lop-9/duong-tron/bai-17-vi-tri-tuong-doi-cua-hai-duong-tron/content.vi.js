@@ -233,7 +233,7 @@ export default {
       answers: [1, 2, 3],
       hints: ['Hai đường tròn phân biệt có nhiều nhất bao nhiêu điểm chung?'],
       solution:
-        'Hai đường tròn phân biệt có nhiều nhất hai điểm chung, nên khẳng định đầu sai. Ba khẳng định còn lại đúng: hai khẳng định giữa là tính chất đường nối tâm, còn hai đường tròn đồng tâm có $d = 0 < R - r$ nên đựng nhau.',
+        'Hai đường tròn phân biệt có nhiều nhất hai điểm chung, nên "có thể có ba điểm chung" sai. Ba khẳng định còn lại đúng: tiếp điểm nằm trên đường nối tâm, $OO\'$ là đường trung trực của $AB$ là tính chất đường nối tâm, còn hai đường tròn đồng tâm có $d = 0 < R - r$ nên đựng nhau.',
     },
   ],
   takeaways: [

@@ -166,7 +166,7 @@ export default {
       prompt:
         'Năm $2020$ dân số thế giới khoảng $7\\,795$ triệu người. Giả sử tỉ lệ tăng dân số là $1{,}05\\%$ mỗi năm và không đổi, dân số tăng theo mô hình $A(t) = A_0e^{rt}$. Ước tính dân số thế giới năm $2050$ (đơn vị triệu người, làm tròn đến hàng đơn vị).',
       answer: 10681,
-      tolerance: 1,
+      tolerance: 0.5,
       unit: 'triệu người',
       hints: [
         '$A_0 = 7\\,795$, $r = 0{,}0105$ và $t = 2050 - 2020$.',
@@ -207,7 +207,7 @@ export default {
       prompt:
         'Số vi khuẩn tăng theo mô hình $A(t) = A_0e^{rt}$ ($t$ tính bằng giờ) và cứ sau $3$ giờ thì tăng gấp đôi. Tìm $r$ (làm tròn đến hàng phần nghìn).',
       answer: 0.231,
-      tolerance: 0.0006,
+      tolerance: 0.0005,
       hints: ['Tăng gấp đôi sau $3$ giờ: $e^{3r} = 2$.'],
       solution:
         '$e^{3r} = 2 \\Leftrightarrow r = \\dfrac{\\ln 2}{3} \\approx \\dfrac{0{,}69315}{3} \\approx 0{,}231$.',

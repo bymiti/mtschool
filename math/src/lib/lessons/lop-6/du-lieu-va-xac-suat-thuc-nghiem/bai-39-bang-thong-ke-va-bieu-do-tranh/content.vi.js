@@ -182,7 +182,7 @@ export default {
       answers: [0, 2, 3],
       hints: ['Nhớ lại biểu đồ số cây: mỗi biểu tượng có thể ứng với $5$ hay $10$ cây.'],
       solution:
-        'Một biểu tượng có thể thay cho nhiều đối tượng, nên phát biểu thứ hai sai. Ba phát biểu còn lại đúng.',
+        'Một biểu tượng có thể thay cho nhiều đối tượng, nên "mỗi biểu tượng luôn ứng với đúng một đối tượng" sai. Ba phát biểu còn lại đúng.',
     },
     {
       type: 'number',

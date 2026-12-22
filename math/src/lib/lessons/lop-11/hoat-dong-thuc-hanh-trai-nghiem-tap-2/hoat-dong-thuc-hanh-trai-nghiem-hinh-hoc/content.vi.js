@@ -232,7 +232,7 @@ export default {
       prompt:
         'Gấp được một tứ diện đều cạnh $6$ cm. Tính thể tích khối tứ diện đó (làm tròn đến hàng phần trăm).',
       answer: 25.46,
-      tolerance: 0.006,
+      tolerance: 0.005,
       unit: 'cm³',
       hints: [
         'Đáy là tam giác đều cạnh $6$ có diện tích $\\dfrac{6^2\\sqrt{3}}{4}$; hình chiếu của đỉnh là tâm đáy, cách mỗi đỉnh đáy $\\dfrac{6\\sqrt{3}}{3}$.',

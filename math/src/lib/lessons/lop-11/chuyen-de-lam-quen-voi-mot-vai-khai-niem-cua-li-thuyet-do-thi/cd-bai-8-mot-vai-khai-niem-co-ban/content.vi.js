@@ -272,7 +272,7 @@ export default {
       answers: [0, 1, 2],
       hints: ['Khuyên được tính hai lần vào bậc.', 'Thử ghép $K_5$ với một đỉnh cô lập.'],
       solution:
-        'Ba khẳng định đầu đúng: hai khẳng định đầu là định lí bắt tay và hệ quả của nó; trong đơn đồ thị mỗi đỉnh kề với nhiều nhất $n - 1$ đỉnh còn lại. Khuyên làm bậc tăng $2$. Đồ thị gồm $K_5$ và một đỉnh cô lập có $6$ đỉnh, $10$ cạnh nhưng không liên thông.',
+        'Tổng bậc các đỉnh là số chẵn (định lí bắt tay), nên số đỉnh bậc lẻ cũng là số chẵn (hệ quả). Trong đơn đồ thị mỗi đỉnh kề với nhiều nhất $n - 1$ đỉnh còn lại, nên bậc không vượt quá $n - 1$. Ba khẳng định này đúng. Khuyên làm bậc tăng $2$. Đồ thị gồm $K_5$ và một đỉnh cô lập có $6$ đỉnh, $10$ cạnh nhưng không liên thông.',
     },
     {
       type: 'choice',

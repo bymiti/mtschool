@@ -233,7 +233,7 @@ export default {
       prompt:
         'Hai trạm thu đặt tại $A(-5; 0)$ và $B(5; 0)$ (đơn vị: km). Từ hiệu thời gian nhận tín hiệu, người ta biết một con tàu ở vị trí $M$ với $MA - MB = 6$ km, và tàu đang ở trên đường thẳng $x = 6$, phía trên trục $Ox$. Tính tung độ của $M$ (làm tròn đến hàng phần trăm).',
       answer: 6.93,
-      tolerance: 0.01,
+      tolerance: 0.005,
       unit: 'km',
       hints: [
         '$M$ thuộc nhánh phải của hypebol có $2a = 6$, $c = 5$.',
