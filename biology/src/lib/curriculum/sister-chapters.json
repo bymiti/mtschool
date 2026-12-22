@@ -1,0 +1,186 @@
+{
+  "6": [
+    {
+      "site": "mtphysics",
+      "chapters": [
+        {
+          "title": "Mở đầu về Khoa học tự nhiên",
+          "lessons": "Bài 1-8",
+          "path": "/lop-6/mo-dau-ve-khoa-hoc-tu-nhien/"
+        },
+        {
+          "title": "Lực trong đời sống",
+          "lessons": "Bài 40-45",
+          "path": "/lop-6/luc-trong-doi-song/"
+        },
+        {
+          "title": "Năng lượng",
+          "lessons": "Bài 46-51",
+          "path": "/lop-6/nang-luong/"
+        },
+        {
+          "title": "Trái Đất và bầu trời",
+          "lessons": "Bài 52-55",
+          "path": "/lop-6/trai-dat-va-bau-troi/"
+        }
+      ]
+    },
+    {
+      "site": "mtchemistry",
+      "chapters": [
+        {
+          "title": "Chất quanh ta",
+          "lessons": "Bài 9-11",
+          "path": "/lop-6/chat-quanh-ta/"
+        },
+        {
+          "title": "Một số vật liệu, nguyên liệu, nhiên liệu, lương thực – thực phẩm thông dụng",
+          "lessons": "Bài 12-15",
+          "path": "/lop-6/mot-so-vat-lieu-nguyen-lieu-nhien-lieu-luong-thuc-thuc-pham-thong-dung/"
+        },
+        {
+          "title": "Hỗn hợp. Tách chất ra khỏi hỗn hợp",
+          "lessons": "Bài 16-17",
+          "path": "/lop-6/hon-hop-tach-chat-ra-khoi-hon-hop/"
+        }
+      ]
+    }
+  ],
+  "7": [
+    {
+      "site": "mtphysics",
+      "chapters": [
+        { "title": "Mở đầu", "lessons": "Bài 1", "path": "/lop-7/mo-dau/" },
+        { "title": "Tốc độ", "lessons": "Bài 8-11", "path": "/lop-7/toc-do/" },
+        {
+          "title": "Âm thanh",
+          "lessons": "Bài 12-14",
+          "path": "/lop-7/am-thanh/"
+        },
+        {
+          "title": "Ánh sáng",
+          "lessons": "Bài 15-17",
+          "path": "/lop-7/anh-sang/"
+        },
+        { "title": "Từ", "lessons": "Bài 18-20", "path": "/lop-7/tu/" }
+      ]
+    },
+    {
+      "site": "mtchemistry",
+      "chapters": [
+        {
+          "title": "Nguyên tử. Sơ lược về bảng tuần hoàn các nguyên tố hoá học",
+          "lessons": "Bài 2-4",
+          "path": "/lop-7/nguyen-tu-so-luoc-ve-bang-tuan-hoan-cac-nguyen-to-hoa-hoc/"
+        },
+        {
+          "title": "Phân tử. Liên kết hoá học",
+          "lessons": "Bài 5-7",
+          "path": "/lop-7/phan-tu-lien-ket-hoa-hoc/"
+        }
+      ]
+    }
+  ],
+  "8": [
+    {
+      "site": "mtphysics",
+      "chapters": [
+        {
+          "title": "Bài mở đầu",
+          "lessons": "Bài 1",
+          "path": "/lop-8/bai-mo-dau/"
+        },
+        {
+          "title": "Khối lượng riêng và áp suất",
+          "lessons": "Bài 13-17",
+          "path": "/lop-8/khoi-luong-rieng-va-ap-suat/"
+        },
+        {
+          "title": "Tác dụng làm quay của lực",
+          "lessons": "Bài 18-19",
+          "path": "/lop-8/tac-dung-lam-quay-cua-luc/"
+        },
+        { "title": "Điện", "lessons": "Bài 20-25", "path": "/lop-8/dien/" },
+        { "title": "Nhiệt", "lessons": "Bài 26-29", "path": "/lop-8/nhiet/" }
+      ]
+    },
+    {
+      "site": "mtchemistry",
+      "chapters": [
+        {
+          "title": "Phản ứng hoá học",
+          "lessons": "Bài 2-7",
+          "path": "/lop-8/phan-ung-hoa-hoc/"
+        },
+        {
+          "title": "Một số hợp chất thông dụng",
+          "lessons": "Bài 8-12",
+          "path": "/lop-8/mot-so-hop-chat-thong-dung/"
+        }
+      ]
+    }
+  ],
+  "9": [
+    {
+      "site": "mtphysics",
+      "chapters": [
+        {
+          "title": "Bài mở đầu",
+          "lessons": "Bài 1",
+          "path": "/lop-9/bai-mo-dau/"
+        },
+        {
+          "title": "Năng lượng cơ học",
+          "lessons": "Bài 2-4",
+          "path": "/lop-9/nang-luong-co-hoc/"
+        },
+        {
+          "title": "Ánh sáng",
+          "lessons": "Bài 5-10",
+          "path": "/lop-9/anh-sang/"
+        },
+        { "title": "Điện", "lessons": "Bài 11-13", "path": "/lop-9/dien/" },
+        {
+          "title": "Điện từ",
+          "lessons": "Bài 14-15",
+          "path": "/lop-9/dien-tu/"
+        },
+        {
+          "title": "Năng lượng với cuộc sống",
+          "lessons": "Bài 16-17",
+          "path": "/lop-9/nang-luong-voi-cuoc-song/"
+        }
+      ]
+    },
+    {
+      "site": "mtchemistry",
+      "chapters": [
+        {
+          "title": "Kim loại. Sự khác nhau cơ bản giữa phi kim và kim loại",
+          "lessons": "Bài 18-21",
+          "path": "/lop-9/kim-loai-su-khac-nhau-co-ban-giua-phi-kim-va-kim-loai/"
+        },
+        {
+          "title": "Giới thiệu về chất hữu cơ. Hydrocarbon và nguồn nhiên liệu",
+          "lessons": "Bài 22-25",
+          "path": "/lop-9/gioi-thieu-ve-chat-huu-co-hydrocarbon-va-nguon-nhien-lieu/"
+        },
+        {
+          "title": "Ethylic alcohol và acetic acid",
+          "lessons": "Bài 26-27",
+          "path": "/lop-9/ethylic-alcohol-va-acetic-acid/"
+        },
+        {
+          "title": "Lipid. Carbohydrate. Protein. Polymer",
+          "lessons": "Bài 28-32",
+          "path": "/lop-9/lipid-carbohydrate-protein-polymer/"
+        },
+        {
+          "title": "Khai thác tài nguyên từ vỏ Trái Đất",
+          "lessons": "Bài 33-35",
+          "path": "/lop-9/khai-thac-tai-nguyen-tu-vo-trai-dat/"
+        }
+      ]
+    }
+  ]
+}
