@@ -6,8 +6,9 @@
   import { button } from './ui.js';
 
   /**
-   * "Nghe" button that reads text with the browser's Vietnamese voice. It
-   * renders nothing until mounted, and stays hidden when the browser has no
+   * "Nghe" button that reads text with the browser's Vietnamese voice. Until
+   * mounted it is invisible but keeps its place, so a page opened at `#practice`
+   * does not move under the reader; it is removed when the browser has no
    * `speechSynthesis`. On a device with voices but no Vietnamese one it does
    * not speak: a tap shows a line telling the parent what is missing.
    * `compact` is a smaller button for use beside a heading or inside a note.
@@ -17,13 +18,15 @@
    */
   let { getText, what, compact = false } = $props();
 
-  let supported = $state(false);
+  let supported = $state(true);
+  let ready = $state(false);
   let speaking = $state(false);
   let voiceMissing = $state(false);
 
   onMount(() => {
     supported = 'speechSynthesis' in window && typeof SpeechSynthesisUtterance === 'function';
     if (!supported) return;
+    ready = true;
     const synth = window.speechSynthesis;
     // The first call makes the browser load its voices, so a tap finds them.
     const load = () => {
@@ -66,7 +69,8 @@
   <div data-no-speech class="contents">
     <button
       type="button"
-      class="{button.quiet} min-h-12 text-base {compact ? 'px-3!' : ''}"
+      class="{button.quiet} min-h-12 text-base {compact ? 'px-3!' : ''} {ready ? '' : 'invisible'}"
+      disabled={!ready}
       aria-pressed={speaking}
       aria-label={copy.label(what)}
       onclick={toggle}
