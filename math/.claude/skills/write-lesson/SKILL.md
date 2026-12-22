@@ -141,7 +141,7 @@ Exercises all have `prompt`, `hints` (one or more, revealed one at a time) and
 
 | `type` | Fields | Checked as |
 | --- | --- | --- |
-| `number` | `answer`, `tolerance?`, `unit?` | `3,5` and `3.5` both parse; one dot before three digits is thousands first, a decimal if that is the answer (`2.125`); both ends of the tolerance are accepted; unit compared when set, ignoring case except milli against mega (`mW` is not `MW`) |
+| `number` | `answer`, `tolerance?`, `unit?` | `3,5` and `3.5` both parse; one dot before three digits is thousands first, a decimal if that is the answer (`2.125`), but a group ending in 0 (`2.500`) stays thousands unless `tolerance` is 0.0005 or less; both ends of the tolerance are accepted; unit compared when set, ignoring case except milli against mega on W, Wh, A, V, VA, J, eV, N, Pa, Hz, T, Wb, C, F, H, Ω, Bq and Sv (`mW` is not `MW`); `tỉ`, `triệu` and `nghìn` pass for `tỉ đồng`, `triệu đồng` and `nghìn đồng` |
 | `fraction` | `answer: [p, q]`, `simplest?` | equal value; `simplest` demands lowest terms |
 | `choice` | `options` (2+), `answer` index | single choice; the page shows the options in a seeded order, so list them in any order and name an option in hints and solutions by its content, never by its place ("Lựa chọn cuối") |
 | `multi` | `options`, `answers` indices | exact set, shown in a seeded order like `choice` |
@@ -158,7 +158,7 @@ Three rules that `src/lib/core/content-guards.js` checks in every lesson:
 
 - **Name options by content, never by place.** The options of `choice` and
   `multi` are shuffled, so a hint or solution quotes the statement; "khẳng định
-  thứ hai", "ba phát biểu đầu" or "phương án 2" points at the wrong one.
+  thứ hai", "ba phát biểu đầu", "phương án 2" or "đáp án B" points at the wrong one.
 - **State the value of π.** A prompt whose answer uses an approximate π says
   which one: "dùng phím $\\pi$ của máy tính cầm tay" or
   "lấy $\\pi \\approx 3{,}14$".

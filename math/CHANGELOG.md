@@ -19,9 +19,11 @@ All notable changes to **mtmath** are documented here. Format: [Keep a Changelog
 
 ### Fixed
 
-- Chấm bài: `mW` và `MW` không còn bị coi là một đơn vị; `2.125` được nhận khi đáp án là 2,125; hai đầu mút của sai số cho phép đều được nhận; bộ ôn tập nhận số có dấu chấm ngăn hàng nghìn.
+- Chấm bài: `mW` và `MW` không còn bị coi là một đơn vị; `2.125` được nhận khi đáp án là 2,125, còn `2.500` vẫn là 2500; `1,03 tỉ` được nhận khi đơn vị là tỉ đồng; hai đầu mút của sai số cho phép đều được nhận; bộ ôn tập nhận số có dấu chấm ngăn hàng nghìn.
 - Lời giải và gợi ý trích nội dung phương án thay vì gọi theo vị trí, vì phương án hiện theo thứ tự xáo trộn. Bài dùng π nói rõ lấy giá trị nào, và bài làm tròn chỉ nhận sai số tối đa nửa đơn vị của hàng được hỏi.
 - `npm run check` lại kiểm tra thật: mã nguồn đã vượt giới hạn 20 MB của TypeScript nên bước này báo 0 lỗi mà không kiểm tra gì. Các lỗi kiểu bị che đã được sửa.
+- Dùng bàn phím: sau câu trả lời đúng hoặc khi mở lời giải, tiêu điểm chuyển tới nhận xét hoặc lời giải thay vì mất.
+- Trang "Thuật ngữ" tìm được cả cách viết `định lý`, `tỷ lệ`.
 - Nút "Nghe" báo khi thiết bị không có giọng đọc tiếng Việt thay vì đọc bằng giọng khác.
 - Liên kết repo (chân trang) và workflow deploy còn trỏ về chủ sở hữu cũ `tiennm99`; nay trỏ về org `tiennm99dev`, đồng thời bỏ biến `SITE_URL` không được dùng ở đâu.
 - Tailwind không sinh ra CSS: dự án cài Tailwind 4 nhưng `src/app.css` vẫn dùng chỉ thị `@tailwind` của v3, nên trang xuất bản gần như không có style. Nay nạp bằng `@import 'tailwindcss/index.css'` + `@config`.

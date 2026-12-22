@@ -122,11 +122,11 @@ Bài tập (`practice`) đều có `prompt`, `hints` (ít nhất một, mở d�
 
 `picture` là tên một hình trong `src/lib/core/kid/pictures/index.js`.
 
-- Một dấu chấm đứng trước đúng ba chữ số được đọc là dấu ngăn hàng nghìn trước, rồi mới là dấu thập phân nếu cách đọc đó khớp đáp án: `2.125` đúng với cả đáp án 2125 lẫn 2,125. Khi bài không có `tolerance`, số tận cùng bằng 0 như `2.100` chỉ được đọc là 2100.
+- Một dấu chấm đứng trước đúng ba chữ số được đọc là dấu ngăn hàng nghìn trước, rồi mới là dấu thập phân nếu cách đọc đó khớp đáp án: `2.125` đúng với cả đáp án 2125 lẫn 2,125. Số tận cùng bằng 0 như `2.500` chỉ được đọc là 2500, để học sinh quên đổi đơn vị (2500 g thay vì 2,5 kg) không được tính là đúng; riêng bài hỏi đến ba chữ số thập phân (`tolerance` từ `0.0005` trở xuống) nhận cả `2.480` là 2,48, trừ số tận cùng bằng `.000`.
 - `tolerance` nhận cả hai đầu mút.
-- Đơn vị không phân biệt hoa thường, trừ mili với mêga: `mW` khác `MW`. Đúng số nhưng sai đơn vị thì học sinh được báo riêng là sai đơn vị.
+- Đơn vị không phân biệt hoa thường, trừ mili với mêga ở các đơn vị W, Wh, A, V, VA, J, eV, N, Pa, Hz, T, Wb, C, F, H, Ω, Bq, Sv: `mW` khác `MW`. `tỉ`, `triệu`, `nghìn` được nhận thay cho `tỉ đồng`, `triệu đồng`, `nghìn đồng`. Đúng số nhưng sai đơn vị thì học sinh được báo riêng là sai đơn vị.
 - `caseSensitive: true` dùng cho công thức như `CO`: mục nào của `accept` có chữ hoa thì phải gõ đúng hoa thường, mục viết toàn chữ thường (`carbon monoxide`) vẫn không phân biệt. Đúng chữ nhưng sai hoa thường thì có nhận xét riêng.
-- Phương án của `choice` và `multi` hiện theo thứ tự xáo trộn, nên gợi ý và lời giải trích nội dung của phương án, không gọi theo vị trí hay số thứ tự ("khẳng định thứ hai", "ba phát biểu đầu", "phương án 2").
+- Phương án của `choice` và `multi` hiện theo thứ tự xáo trộn, nên gợi ý và lời giải trích nội dung của phương án, không gọi theo vị trí hay số thứ tự ("khẳng định thứ hai", "ba phát biểu đầu", "phương án 2", "đáp án B").
 - Đề yêu cầu làm tròn đến một hàng thì `tolerance` tối đa bằng nửa đơn vị của hàng đó (hàng phần trăm: `0.005`).
 - Bài dùng giá trị gần đúng của π phải ghi rõ trong đề: "dùng phím $\\pi$ của máy tính cầm tay" hoặc "lấy $\\pi \\approx 3{,}14$".
 
