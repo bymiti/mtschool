@@ -1,4 +1,5 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
+import { render } from 'svelte/server';
 import strandSlugs from './strands.json';
 import {
   chapter,
@@ -14,6 +15,9 @@ import {
 import { findRedirect, legacyRedirects } from './legacy-redirects.js';
 import { grade as matchGrade } from '../../params/grade.js';
 import { strand as matchStrand } from '../../params/strand.js';
+import StubPage from '#lib/core/stub-page.svelte';
+
+vi.mock('$app/paths', () => ({ resolve: (/** @type {string} */ path) => path }));
 
 const KINDS = ['theory', 'practice', 'review', 'activity', 'chuyen-de'];
 const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -191,6 +195,34 @@ describe('accessors', () => {
     expect(lessonStatus(6, 'missing', 'missing')).toBe('stub');
     if (!firstChapter || !firstLesson) throw new Error('lop-6 has no lessons');
     expect(['live', 'stub']).toContain(lessonStatus('lop-6', firstChapter.slug, firstLesson.slug));
+  });
+});
+
+describe('stub page', () => {
+  const g = grades()[0];
+  const c = g.chapters[0];
+  /** An unwritten lesson as browser code sees it: without its authoring notes. */
+  const unwritten = /** @type {import('./index.js').Lesson} */ ({
+    no: 99,
+    title: 'Bài 99. Bài chưa soạn',
+    slug: 'bai-99-bai-chua-soan',
+    kind: 'theory',
+  });
+  const props = { grade: g, chapter: c, lesson: unwritten, prev: null, next: null };
+
+  it('shows the key ideas and the planned widget from the server data', () => {
+    const plan = { ideas: ['Ý chính thứ nhất', 'Ý chính thứ hai'], preview: 'Kéo thử một vật.' };
+    const { head, body } = render(StubPage, { props: { ...props, plan } });
+    for (const idea of plan.ideas) expect(body).toContain(`<li>${idea}</li>`);
+    expect(body).toContain(plan.preview);
+    expect(head).toContain('content="Bài 99. Bài chưa soạn. Ý chính thứ nhất, Ý chính thứ hai."');
+    expect(head).toContain('noindex');
+  });
+
+  it('still renders without a plan', () => {
+    const { head, body } = render(StubPage, { props });
+    expect(body).toContain('Bài 99. Bài chưa soạn');
+    expect(head).toContain('content="Bài 99. Bài chưa soạn."');
   });
 });
 

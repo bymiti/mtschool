@@ -8,8 +8,10 @@
   // The site's own decoration art and subject colours for the band theme.
   import '#lib/site/decor.css';
   import 'katex/dist/katex.min.css';
+  import HeadMeta from '#lib/core/head-meta.svelte';
 
   let { children } = $props();
 </script>
 
+<HeadMeta />
 {@render children()}

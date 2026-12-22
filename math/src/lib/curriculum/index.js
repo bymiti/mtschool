@@ -7,6 +7,9 @@
 /** @typedef {'theory' | 'practice' | 'review' | 'activity' | 'chuyen-de'} LessonKind */
 
 /**
+ * `keyIdeas` and `interactiveIdea` are authoring notes. The browser build leaves
+ * them out (`slimCurriculum` in vite.config.js), so read them only in server
+ * code; a stub page gets them as a `LessonPlan` from its server load.
  * @typedef {object} Lesson
  * @property {number} no
  * @property {string} title
@@ -14,6 +17,13 @@
  * @property {LessonKind} kind
  * @property {string[]} keyIdeas
  * @property {string} interactiveIdea
+ */
+
+/**
+ * What a stub page announces about a lesson that is not written yet.
+ * @typedef {object} LessonPlan
+ * @property {string[]} ideas
+ * @property {string} preview
  */
 
 /**

@@ -9,13 +9,66 @@ import { defineConfig } from 'vite';
 const { name } = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8'));
 const base = process.env.SITE_BASE ?? `/${name}`;
 
+/**
+ * Drops the authoring notes from the curriculum in browser code. Only a stub page
+ * shows them, and it gets them from the server load, so shipping every lesson's
+ * notes would more than double the chunk each page loads first.
+ * @returns {import('vite').Plugin}
+ */
+function slimCurriculum() {
+  return {
+    name: 'slim-curriculum',
+    enforce: 'pre',
+    applyToEnvironment: (environment) => environment.name === 'client',
+    transform: {
+      filter: { id: /\/src\/lib\/curriculum\/lop-\d+\.json$/ },
+      handler: (code) => ({
+        code: JSON.stringify(JSON.parse(code), (key, value) =>
+          key === 'keyIdeas' || key === 'interactiveIdea' ? undefined : value,
+        ),
+        map: null,
+      }),
+    },
+  };
+}
+
+/**
+ * Repeats a page's own `<title>` and meta description as og:title and
+ * og:description, so a link preview can never differ from the page and no page
+ * lists them twice. A page without a description falls back to its title. The
+ * tags that depend only on the address are in `core/head-meta.svelte`.
+ * @returns {import('svelte/compiler').PreprocessorGroup}
+ */
+function openGraphText() {
+  return {
+    name: 'open-graph-text',
+    markup({ content, filename }) {
+      const head = /<svelte:head>([\s\S]*?)<\/svelte:head>/.exec(content);
+      const title = head && /<title>([\s\S]*?)<\/title>/.exec(head[1]);
+      if (!head || !title) return;
+      const description = /<meta\s+name="description"\s+content=([\s\S]*?)\s*\/>/.exec(head[1]);
+      if (!description && head[1].includes('name="description"')) {
+        throw new Error(`${filename}: write the meta tag as <meta name="description" content=… />`);
+      }
+      const titleValue = `"${title[1].trim()}"`;
+      // On the closing tag's line, so line numbers in errors stay right.
+      const tags =
+        `<meta property="og:title" content=${titleValue} />` +
+        `<meta property="og:description" content=${description?.[1] ?? titleValue} />`;
+      const end = head.index + head[0].length - '</svelte:head>'.length;
+      return { code: content.slice(0, end) + tags + content.slice(end) };
+    },
+  };
+}
+
 export default defineConfig({
   plugins: [
+    slimCurriculum(),
     sveltekit({
-      preprocess: vitePreprocess(),
+      preprocess: [vitePreprocess(), openGraphText()],
       adapter: adapter(),
       // origin is the live host that url.origin reports while prerendering, so the
-      // sitemap names absolute URLs; SITE_ORIGIN overrides it like SITE_BASE does base.
+      // sitemap and canonical links name absolute URLs; SITE_ORIGIN overrides it like SITE_BASE does base.
       paths: { base, origin: process.env.SITE_ORIGIN ?? 'https://bymiti.github.io' },
       prerender: {
         // A site with no old URLs has an empty legacy redirect table, so its
