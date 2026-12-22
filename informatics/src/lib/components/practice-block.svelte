@@ -2,6 +2,7 @@
   import { onMount } from 'svelte';
   import { t } from '$lib/i18n/index.js';
   import PracticeQuestion from './practice-question.svelte';
+  import { loadSolved, saveSolved } from './progress.js';
 
   /**
    * A quiz of answer-checked questions (number, choice, multi, text, order). Solved questions
@@ -17,10 +18,6 @@
 
   const c = t().practice;
   const headingId = $props.id();
-  const storageKey = $derived(`mtinformatics:practice:${id}`);
-  // The site was called AlgorithmAlly and, before that, AlgoAtlas. Progress saved under either
-  // name moves to the new key once, newest name first, so a fresher save wins.
-  const legacyKeys = $derived([`algorithmally:practice:${id}`, `algoatlas:practice:${id}`]);
 
   /** @type {number[]} */
   let solved = $state([]);
@@ -29,44 +26,13 @@
 
   // Read after hydration so the prerendered HTML never depends on one viewer's storage.
   onMount(() => {
-    for (const key of legacyKeys) migrate(key, storageKey);
-    solved = load(storageKey, exercises.length);
+    solved = loadSolved(id, exercises.length);
   });
-
-  /** Copies progress from `from` to `to` when `to` is empty, then drops `from`.
-   * @param {string} from @param {string} to */
-  function migrate(from, to) {
-    try {
-      const old = localStorage.getItem(from);
-      if (old === null) return;
-      if (localStorage.getItem(to) === null) localStorage.setItem(to, old);
-      localStorage.removeItem(from);
-    } catch {
-      // Blocked storage: nothing to move.
-    }
-  }
-
-  /** @param {string} key @param {number} n @returns {number[]} */
-  function load(key, n) {
-    try {
-      const raw = JSON.parse(localStorage.getItem(key) ?? '[]');
-      return Array.isArray(raw)
-        ? [...new Set(raw)].filter((i) => Number.isInteger(i) && i >= 0 && i < n)
-        : [];
-    } catch {
-      return [];
-    }
-  }
 
   /** @param {number[]} next */
   function save(next) {
     solved = next;
-    try {
-      if (next.length === 0) localStorage.removeItem(storageKey);
-      else localStorage.setItem(storageKey, JSON.stringify(next));
-    } catch {
-      // Private windows and blocked storage: the tick lasts until reload.
-    }
+    saveSolved(id, next);
   }
 
   /** @param {number} i */

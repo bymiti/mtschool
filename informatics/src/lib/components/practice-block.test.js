@@ -192,38 +192,6 @@ describe('PracticeBlock', () => {
     expect(localStorage.getItem('mtinformatics:practice:remember')).toBeNull();
   });
 
-  it.each(['algorithmally', 'algoatlas'])(
-    'moves progress saved under the old %s key to the new key once',
-    (old) => {
-      localStorage.setItem(`${old}:practice:legacy`, '[0, 2]');
-      render('legacy');
-      expect(text()).toContain('Đã giải 2/5');
-      expect(localStorage.getItem('mtinformatics:practice:legacy')).toBe('[0, 2]');
-      expect(localStorage.getItem(`${old}:practice:legacy`)).toBeNull();
-    },
-  );
-
-  it('keeps new-key progress over leftover old keys', () => {
-    localStorage.setItem('mtinformatics:practice:both', '[1]');
-    localStorage.setItem('algorithmally:practice:both', '[0, 2]');
-    localStorage.setItem('algoatlas:practice:both', '[3]');
-    render('both');
-    expect(text()).toContain('Đã giải 1/5');
-    expect(localStorage.getItem('mtinformatics:practice:both')).toBe('[1]');
-    expect(localStorage.getItem('algorithmally:practice:both')).toBeNull();
-    expect(localStorage.getItem('algoatlas:practice:both')).toBeNull();
-  });
-
-  it('prefers the newer old key over the oldest one', () => {
-    localStorage.setItem('algorithmally:practice:older', '[1]');
-    localStorage.setItem('algoatlas:practice:older', '[0, 2]');
-    render('older');
-    expect(text()).toContain('Đã giải 1/5');
-    expect(localStorage.getItem('mtinformatics:practice:older')).toBe('[1]');
-    expect(localStorage.getItem('algorithmally:practice:older')).toBeNull();
-    expect(localStorage.getItem('algoatlas:practice:older')).toBeNull();
-  });
-
   it('ignores unreadable stored progress', () => {
     localStorage.setItem('mtinformatics:practice:bad', '{"x":1}');
     render('bad');
