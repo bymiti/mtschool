@@ -189,7 +189,7 @@ export default {
     {
       type: 'number',
       prompt:
-        'Electron được tăng tốc từ trạng thái nghỉ bởi hiệu điện thế $50$ V. Tính bước sóng de Broglie của electron (theo nm, làm tròn đến ba chữ số thập phân).',
+        'Electron được tăng tốc từ trạng thái nghỉ bởi hiệu điện thế $50$ V. Tính bước sóng de Broglie của electron (theo nm, không làm tròn các kết quả trung gian, kết quả làm tròn đến ba chữ số thập phân). Lấy $h = 6{,}625 \\cdot 10^{-34}$ J·s, $m = 9{,}1 \\cdot 10^{-31}$ kg, $e = 1{,}6 \\cdot 10^{-19}$ C.',
       answer: 0.174,
       tolerance: 0.0005,
       unit: 'nm',

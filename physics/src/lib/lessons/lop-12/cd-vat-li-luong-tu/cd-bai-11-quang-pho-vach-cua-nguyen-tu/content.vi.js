@@ -294,7 +294,7 @@ export default {
     {
       type: 'number',
       prompt:
-        'Một vạch tối trong quang phổ Mặt Trời có bước sóng $590$ nm. Năng lượng photon bị hấp thụ bằng bao nhiêu eV (làm tròn đến hai chữ số thập phân)?',
+        'Một vạch tối trong quang phổ Mặt Trời có bước sóng $590$ nm. Năng lượng photon bị hấp thụ bằng bao nhiêu eV (làm tròn đến hai chữ số thập phân)? Lấy $h = 6{,}625 \\cdot 10^{-34}$ J·s, $c = 3 \\cdot 10^8$ m/s, $1$ eV $= 1{,}6 \\cdot 10^{-19}$ J.',
       answer: 2.11,
       tolerance: 0.005,
       unit: 'eV',

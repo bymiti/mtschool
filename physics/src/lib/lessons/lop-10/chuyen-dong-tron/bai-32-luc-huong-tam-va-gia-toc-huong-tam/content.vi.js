@@ -200,15 +200,15 @@ export default {
     {
       type: 'number',
       prompt:
-        'Mặt Trăng quay quanh Trái Đất với bán kính quỹ đạo $3{,}84 \\cdot 10^{8}$ m, chu kì $27{,}2$ ngày. Gia tốc hướng tâm của Mặt Trăng bằng bao nhiêu lần $10^{-3}$ m/s² (làm tròn đến hai chữ số thập phân)?',
-      answer: 2.74,
-      tolerance: 0.005,
+        'Mặt Trăng quay quanh Trái Đất với bán kính quỹ đạo $3{,}84 \\cdot 10^{8}$ m, chu kì $27{,}2$ ngày. Gia tốc hướng tâm của Mặt Trăng bằng bao nhiêu lần $10^{-3}$ m/s² (làm tròn đến một chữ số thập phân)?',
+      answer: 2.7,
+      tolerance: 0.05,
       hints: [
         'Đổi chu kì ra giây: một ngày có $86\\,400$ s.',
         'Dùng $a_{ht} = \\left(\\dfrac{2\\pi}{T}\\right)^2 r$.',
       ],
       solution:
-        '$T = 27{,}2 \\cdot 86\\,400 = 2\\,350\\,080$ s; $\\omega = \\dfrac{2\\pi}{T} \\approx 2{,}67 \\cdot 10^{-6}$ rad/s; $a_{ht} = \\omega^2 r \\approx 2{,}74 \\cdot 10^{-3}$ m/s².',
+        '$T = 27{,}2 \\cdot 86\\,400 = 2\\,350\\,080$ s; $\\omega = \\dfrac{2\\pi}{T} \\approx 2{,}67 \\cdot 10^{-6}$ rad/s; $a_{ht} = \\omega^2 r \\approx 2{,}7 \\cdot 10^{-3}$ m/s².',
     },
     {
       type: 'number',

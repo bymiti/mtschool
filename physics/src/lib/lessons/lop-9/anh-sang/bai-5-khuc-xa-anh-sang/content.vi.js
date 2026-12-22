@@ -202,7 +202,7 @@ export default {
     {
       type: 'number',
       prompt:
-        'Một tia sáng đi từ không khí vào thuỷ tinh có chiết suất $1{,}5$ với góc tới $60^\\circ$. Tính góc khúc xạ (theo độ, làm tròn đến một chữ số thập phân).',
+        'Một tia sáng đi từ không khí vào thuỷ tinh có chiết suất $1{,}5$ với góc tới $60^\\circ$. Tính góc khúc xạ (theo độ, không làm tròn các kết quả trung gian, kết quả làm tròn đến một chữ số thập phân).',
       answer: 35.3,
       tolerance: 0.05,
       unit: '°',
@@ -211,7 +211,7 @@ export default {
         '$\\sin r = \\dfrac{\\sin 60^\\circ}{1{,}5}$, rồi dùng máy tính để tìm $r$.',
       ],
       solution:
-        '$\\sin r = \\dfrac{\\sin 60^\\circ}{1{,}5} \\approx \\dfrac{0{,}866}{1{,}5} \\approx 0{,}577$, nên $r \\approx 35{,}3^\\circ$.',
+        '$\\sin r = \\dfrac{\\sin 60^\\circ}{1{,}5} \\approx \\dfrac{0{,}8660}{1{,}5} \\approx 0{,}5773$, nên $r \\approx 35{,}3^\\circ$.',
     },
     {
       type: 'number',

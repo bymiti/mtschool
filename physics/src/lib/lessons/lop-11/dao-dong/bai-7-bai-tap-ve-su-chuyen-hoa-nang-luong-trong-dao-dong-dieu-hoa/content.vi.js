@@ -219,7 +219,7 @@ export default {
     {
       type: 'number',
       prompt:
-        'Một con lắc đơn có vật nặng $100$ g, dây dài $1$ m, được kéo lệch $60^\\circ$ rồi thả nhẹ. Bỏ qua lực cản, lấy $g = 10$ m/s². Tính tốc độ của vật khi dây treo lệch $30^\\circ$ (làm tròn đến hai chữ số thập phân).',
+        'Một con lắc đơn có vật nặng $100$ g, dây dài $1$ m, được kéo lệch $60^\\circ$ rồi thả nhẹ. Bỏ qua lực cản, lấy $g = 10$ m/s². Tính tốc độ của vật khi dây treo lệch $30^\\circ$ (không làm tròn các kết quả trung gian, kết quả làm tròn đến hai chữ số thập phân).',
       answer: 2.71,
       tolerance: 0.005,
       unit: 'm/s',

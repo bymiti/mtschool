@@ -130,7 +130,7 @@ export default {
             ],
             [
               'Giải thích vòng nút',
-              'Hành tinh đi trên vòng tròn nhỏ (nội luân), tâm của nó đi trên vòng tròn lớn (ngoại luân)',
+              'Hành tinh đi trên một vòng tròn nhỏ, tâm của vòng tròn nhỏ đi trên một vòng tròn lớn quanh Trái Đất',
               'Do Trái Đất vượt qua hành tinh',
             ],
           ],
@@ -339,7 +339,7 @@ export default {
         'Hiểu biết ngày nay',
       ],
       right: [
-        'Trái Đất đứng yên ở trung tâm, hành tinh đi trên nội luân và ngoại luân',
+        'Trái Đất đứng yên ở trung tâm, hành tinh đi trên vòng tròn nhỏ có tâm chạy trên vòng tròn lớn',
         'Mặt Trời ở trung tâm, $6$ hành tinh đi trên quỹ đạo tròn',
         'Hệ Mặt Trời có $8$ hành tinh, quỹ đạo là các elip gần tròn',
       ],
@@ -350,7 +350,7 @@ export default {
       ],
       hints: ['"Địa" là đất, "nhật" là Mặt Trời.'],
       solution:
-        'Ptolemy đặt Trái Đất đứng yên ở trung tâm và dùng nội luân, ngoại luân để giải thích vòng nút. Copernicus đặt Mặt Trời ở trung tâm, với $6$ hành tinh trên quỹ đạo tròn. Ngày nay ta biết có $8$ hành tinh, quỹ đạo là các elip gần tròn.',
+        'Ptolemy đặt Trái Đất đứng yên ở trung tâm và dùng các vòng tròn nhỏ có tâm chạy trên vòng tròn lớn để giải thích vòng nút. Copernicus đặt Mặt Trời ở trung tâm, với $6$ hành tinh trên quỹ đạo tròn. Ngày nay ta biết có $8$ hành tinh, quỹ đạo là các elip gần tròn.',
     },
     {
       type: 'choice',

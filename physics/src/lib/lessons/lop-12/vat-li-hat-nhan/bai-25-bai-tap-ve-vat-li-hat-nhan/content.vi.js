@@ -204,20 +204,20 @@ export default {
     {
       type: 'number',
       prompt:
-        'Một mẫu chứa $2 \\cdot 10^{20}$ hạt nhân ${}^{131}_{53}\\mathrm{I}$ (chu kì bán rã $8$ ngày). Độ phóng xạ của mẫu bằng bao nhiêu $10^{14}$ Bq (làm tròn đến hai chữ số sau dấu phẩy)?',
-      answer: 2.01,
-      tolerance: 0.005,
+        'Một mẫu chứa $2 \\cdot 10^{20}$ hạt nhân ${}^{131}_{53}\\mathrm{I}$ (chu kì bán rã $8$ ngày). Độ phóng xạ của mẫu bằng bao nhiêu $10^{14}$ Bq (làm tròn đến một chữ số sau dấu phẩy)?',
+      answer: 2,
+      tolerance: 0.05,
       hints: [
         'Đổi $T$ ra giây: $T = 8 \\cdot 86\\,400$ s.',
         '$H = \\lambda N$ với $\\lambda = \\dfrac{\\ln 2}{T}$.',
       ],
       solution:
-        '$\\lambda = \\dfrac{0{,}693}{691\\,200} \\approx 1{,}003 \\cdot 10^{-6}$ s⁻¹; $H = 1{,}003 \\cdot 10^{-6} \\cdot 2 \\cdot 10^{20} \\approx 2{,}01 \\cdot 10^{14}$ Bq.',
+        '$\\lambda = \\dfrac{0{,}693}{691\\,200} \\approx 1{,}003 \\cdot 10^{-6}$ s⁻¹; $H = 1{,}003 \\cdot 10^{-6} \\cdot 2 \\cdot 10^{20} \\approx 2{,}0 \\cdot 10^{14}$ Bq.',
     },
     {
       type: 'number',
       prompt:
-        'Mỗi phản ứng ${}^{2}_{1}\\mathrm{H} + {}^{3}_{1}\\mathrm{H} \\to {}^{4}_{2}\\mathrm{He} + {}^{1}_{0}n$ toả $17{,}6$ MeV. Năng lượng toả ra khi tổng hợp được $1$ g helium bằng bao nhiêu $10^{11}$ J (làm tròn đến hai chữ số sau dấu phẩy)? Cho $N_A = 6{,}02 \\cdot 10^{23}$ mol⁻¹, $1$ MeV $= 1{,}6 \\cdot 10^{-13}$ J.',
+        'Mỗi phản ứng ${}^{2}_{1}\\mathrm{H} + {}^{3}_{1}\\mathrm{H} \\to {}^{4}_{2}\\mathrm{He} + {}^{1}_{0}n$ toả $17{,}6$ MeV. Năng lượng toả ra khi tổng hợp được $1$ g helium bằng bao nhiêu $10^{11}$ J (không làm tròn các kết quả trung gian, kết quả làm tròn đến hai chữ số sau dấu phẩy)? Cho $N_A = 6{,}02 \\cdot 10^{23}$ mol⁻¹, $1$ MeV $= 1{,}6 \\cdot 10^{-13}$ J.',
       answer: 4.24,
       tolerance: 0.005,
       hints: [

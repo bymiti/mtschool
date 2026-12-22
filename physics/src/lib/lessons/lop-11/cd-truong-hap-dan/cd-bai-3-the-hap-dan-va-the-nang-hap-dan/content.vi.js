@@ -216,7 +216,7 @@ export default {
     {
       type: 'number',
       prompt:
-        'Tính công tối thiểu để đưa một vệ tinh $1\\,000$ kg từ mặt đất lên độ cao $400$ km (chỉ tính phần tăng thế năng hấp dẫn). Lấy $GM = 4{,}008 \\cdot 10^{14}\\ \\text{N} \\cdot \\text{m}^2/\\text{kg}$, $R = 6\\,400$ km. Ghi theo đơn vị $10^9$ J, làm tròn đến hai chữ số thập phân.',
+        'Tính công tối thiểu để đưa một vệ tinh $1\\,000$ kg từ mặt đất lên độ cao $400$ km (chỉ tính phần tăng thế năng hấp dẫn). Lấy $GM = 4{,}008 \\cdot 10^{14}\\ \\text{N} \\cdot \\text{m}^2/\\text{kg}$, $R = 6\\,400$ km. Ghi theo đơn vị $10^9$ J, không làm tròn các kết quả trung gian, kết quả làm tròn đến hai chữ số thập phân.',
       answer: 3.68,
       tolerance: 0.005,
       hints: [

@@ -185,7 +185,7 @@ export default {
     {
       type: 'number',
       prompt:
-        'Một bình dung tích $10$ lít chứa khí oxygen ($M = 32$ g/mol) ở $27$ °C, áp suất $1{,}5 \\cdot 10^{5}$ Pa. Tính khối lượng khí oxygen trong bình (theo g, làm tròn đến hàng phần mười). Cho $R = 8{,}31$ J/(mol.K).',
+        'Một bình dung tích $10$ lít chứa khí oxygen ($M = 32$ g/mol) ở $27$ °C, áp suất $1{,}5 \\cdot 10^{5}$ Pa. Tính khối lượng khí oxygen trong bình (theo g, không làm tròn các kết quả trung gian, kết quả làm tròn đến hàng phần mười). Cho $R = 8{,}31$ J/(mol.K).',
       answer: 19.3,
       unit: 'g',
       tolerance: 0.05,

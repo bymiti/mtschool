@@ -187,7 +187,7 @@ export default {
     {
       type: 'number',
       prompt:
-        'Một electron bắt đầu chuyển động từ trạng thái nghỉ, được tăng tốc qua hiệu điện thế $200$ V. Tính tốc độ cuối của electron, viết dưới dạng $x \\cdot 10^6$ m/s; nhập $x$ (làm tròn đến hàng phần trăm). Cho $e = 1{,}6 \\cdot 10^{-19}$ C, $m = 9{,}1 \\cdot 10^{-31}$ kg.',
+        'Một electron bắt đầu chuyển động từ trạng thái nghỉ, được tăng tốc qua hiệu điện thế $200$ V. Tính tốc độ cuối của electron, viết dưới dạng $x \\cdot 10^6$ m/s; nhập $x$ (không làm tròn các kết quả trung gian, kết quả làm tròn đến hàng phần trăm). Cho $e = 1{,}6 \\cdot 10^{-19}$ C, $m = 9{,}1 \\cdot 10^{-31}$ kg.',
       answer: 8.39,
       tolerance: 0.005,
       hints: [
@@ -195,7 +195,7 @@ export default {
         '$\\dfrac{mv^2}{2} = eU$ nên $v = \\sqrt{\\dfrac{2eU}{m}}$.',
       ],
       solution:
-        '$v = \\sqrt{\\dfrac{2 \\cdot 1{,}6 \\cdot 10^{-19} \\cdot 200}{9{,}1 \\cdot 10^{-31}}} = \\sqrt{7{,}03 \\cdot 10^{13}} \\approx 8{,}39 \\cdot 10^6$ m/s.',
+        '$v = \\sqrt{\\dfrac{2 \\cdot 1{,}6 \\cdot 10^{-19} \\cdot 200}{9{,}1 \\cdot 10^{-31}}} = \\sqrt{7{,}033 \\cdot 10^{13}} \\approx 8{,}39 \\cdot 10^6$ m/s.',
     },
     {
       type: 'choice',
