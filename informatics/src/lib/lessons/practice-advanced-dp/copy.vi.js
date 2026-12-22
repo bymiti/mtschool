@@ -1,5 +1,7 @@
 /** @typedef {import('$lib/algo-engine/practice-advanced-dp.js').RaceProblem} RaceProblem */
 
+import { formatNumber } from '$lib/components/number-format.js';
+
 /** Whole numbers in programming notation, so a typed copy of the visual is a valid answer. @param {number} n */
 const big = (n) => String(n);
 
@@ -68,12 +70,12 @@ export const vi = {
   time: 'Thời gian',
   notTimed: 'Hãy nhấn “Chạy”',
   /** @param {number} ms */
-  ms: (ms) => `${ms < 10 ? ms.toFixed(2) : ms.toFixed(1)} ms`,
+  ms: (ms) => `${formatNumber(ms, ms < 10 ? 2 : 1)} ms`,
   big,
   /** @param {number} naive @param {number} fast */
   ratio: (naive, fast) =>
     naive >= fast
-      ? `Cách đã tối ưu làm ít việc hơn ${(naive / Math.max(1, fast)).toFixed(1)} lần.`
+      ? `Cách đã tối ưu làm ít việc hơn ${formatNumber(naive / Math.max(1, fast), 1)} lần.`
       : `Ở kích thước này, cách ngây thơ làm ít việc hơn: kĩ thuật tối ưu chỉ có lợi khi n lớn hơn.`,
   same: 'Hai cách cho cùng đáp án.',
   /** @param {number} a @param {number} b */

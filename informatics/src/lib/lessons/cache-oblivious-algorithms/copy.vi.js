@@ -1,6 +1,8 @@
 /** @typedef {import('$lib/algo-engine/cache-oblivious-algorithms.js').TransposeFrame} TransposeFrame */
 /** @typedef {import('$lib/algo-engine/cache-oblivious-algorithms.js').TransposeSetup} TransposeSetup */
 
+import { formatNumber } from '$lib/components/number-format.js';
+
 /** 'A', 'A và B', 'A, B và C'. @param {string[]} items */
 const list = (items) =>
   items.length <= 1 ? (items[0] ?? '') : `${items.slice(0, -1).join(', ')} và ${items.at(-1)}`;
@@ -82,7 +84,7 @@ export const vi = {
         const verdict =
           total === ideal
             ? 'đúng mức lí tưởng: mỗi khối được nạp đúng một lần.'
-            : `gấp ${(total / ideal).toFixed(2).replace('.', ',')} lần mức lí tưởng ${ideal}: một số khối bị đẩy ra rồi lại phải nạp lại.`;
+            : `gấp ${formatNumber(total / ideal, 2)} lần mức lí tưởng ${ideal}: một số khối bị đẩy ra rồi lại phải nạp lại.`;
         return `Xong: đã chép ${s.n * s.n} phần tử với ${total} lần chuyển khối, ${verdict}`;
       }
     }

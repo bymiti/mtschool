@@ -217,7 +217,7 @@ export const vi = {
     {
       type: 'text',
       prompt: 'Chi phí của chia thử với n, viết bằng kí hiệu O lớn, là gì?',
-      accept: ['O(√n)', 'O(sqrt(n))', 'O(sqrt n)', 'O(n^0.5)', '√n', 'sqrt(n)'],
+      accept: ['O(√n)', 'O(sqrt(n))', 'O(sqrt n)', 'O(n^0.5)', 'O(n^0,5)', '√n', 'sqrt(n)'],
       hints: ['Nếu n = p·q với p ≤ q, thì p lớn được đến đâu?'],
       solution: 'Hợp số n có một ước không quá √n, nên vòng lặp chạy nhiều nhất khoảng √n / 2 lần.',
     },

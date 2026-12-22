@@ -2,12 +2,14 @@
 /** @typedef {import('$lib/algo-engine/geometry-orientation.js').Point} Point */
 /** @typedef {import('$lib/algo-engine/geometry-orientation.js').Turn} Turn */
 
+import { decimalComma, formatNumber } from '$lib/components/number-format.js';
+
 /** @param {number} v */
-const num = (v) => String(v).replace('-', '−');
+const num = (v) => formatNumber(v).replace('-', '−');
 /** @param {Point} p */
 const pt = (p) => `(${num(p.x)}, ${num(p.y)})`;
 /** @param {number} v */
-const float = (v) => (v === 0 ? '0' : v.toExponential(2).replace(/-/g, '−'));
+const float = (v) => (v === 0 ? '0' : decimalComma(v.toExponential(2)).replace(/-/g, '−'));
 
 /** @param {number} v @returns {Turn} */
 const exactTurn = (v) => (v > 0 ? 'left' : v < 0 ? 'right' : 'collinear');
@@ -62,7 +64,7 @@ export const vi = {
   },
   turns: TURN,
   precisionTitle: 'Cùng các điểm ấy, tính theo phần mười',
-  precisionHint: 'Đọc mỗi toạ độ là x / 10, như một chương trình đang giữ các giá trị 0.1 và 0.3.',
+  precisionHint: 'Đọc mỗi toạ độ là x / 10, như một chương trình đang giữ các giá trị 0,1 và 0,3.',
   precisionRows: {
     exact: 'Tích có hướng chính xác',
     float: 'Tích có hướng bằng số thực, xét dấu trực tiếp',

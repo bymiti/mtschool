@@ -2,12 +2,15 @@
 /** @typedef {import('$lib/algo-engine/practice-complexity.js').Bucket} Bucket */
 /** @typedef {import('$lib/algo-engine/practice-complexity.js').SnippetId} SnippetId */
 
+import { decimalComma } from '$lib/components/number-format.js';
+
 /**
  * A number in programming notation, as a reader would type it: whole numbers with no grouping,
  * others to two decimals with a decimal point.
  * @param {number} x
  */
-const fmt = (x) => x.toLocaleString('en-US', { maximumFractionDigits: 2, useGrouping: false });
+const fmt = (x) =>
+  decimalComma(x.toLocaleString('en-US', { maximumFractionDigits: 2, useGrouping: false }));
 
 /** @type {Record<Bucket, string>} */
 const BUCKET_NAMES = {
@@ -184,11 +187,11 @@ export const vi = {
       type: 'choice',
       prompt:
         'Đo Chia làm hai nửa. Từ n = 512 đến n = 1024, số lần đếm tăng lên khoảng bao nhiêu lần?',
-      options: ['Đúng 1', 'Khoảng 2.22', 'Đúng 4', 'Khoảng 47'],
+      options: ['Đúng 1', 'Khoảng 2,22', 'Đúng 4', 'Khoảng 47'],
       answer: 1,
       hints: ['Đọc cột × trước ở hàng cuối.', 'n log₂ n đi từ 512 × 9 đến 1024 × 10.'],
       solution:
-        '4608 → 10240 là × 2.22: hơn gấp đôi một chút, dấu hiệu của O(n log n). Thừa số dư 10/9 chính là log₂ 1024 ÷ log₂ 512.',
+        '4608 → 10240 là × 2,22: hơn gấp đôi một chút, dấu hiệu của O(n log n). Thừa số dư 10/9 chính là log₂ 1024 ÷ log₂ 512.',
     },
     {
       type: 'multi',

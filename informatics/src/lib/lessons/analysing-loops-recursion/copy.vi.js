@@ -1,6 +1,8 @@
 /** @typedef {import('$lib/algo-engine/analysing-loops-recursion.js').RecursionFrame} RecursionFrame */
 /** @typedef {import('$lib/algo-engine/analysing-loops-recursion.js').Recurrence} Recurrence */
 
+import { formatNumber } from '$lib/components/number-format.js';
+
 const SUB = /** @type {Record<string, string>} */ ({ 2: '₂', 3: '₃', 4: '₄' });
 
 /** The work term n^d as text. @param {number} d */
@@ -19,7 +21,7 @@ function thetaText(r) {
   const e = Math.log(r.a) / Math.log(r.b);
   const whole = Math.round(e);
   if (Math.abs(e - whole) < 1e-9) return `Θ(${whole === 1 ? 'n' : 'n²'})`;
-  return `Θ(n^(log${SUB[r.b]} ${r.a})) ≈ Θ(n^${e.toFixed(2)})`;
+  return `Θ(n^(log${SUB[r.b]} ${r.a})) ≈ Θ(n^${formatNumber(e, 2)})`;
 }
 
 export const vi = {
@@ -169,15 +171,15 @@ export const vi = {
       options: [
         'Gốc, nên T(n) = Θ(n)',
         'Mọi tầng như nhau, nên T(n) = Θ(n log n)',
-        'Các lá, nên T(n) = Θ(n^(log₂ 3)) ≈ Θ(n^1.58)',
+        'Các lá, nên T(n) = Θ(n^(log₂ 3)) ≈ Θ(n^1,58)',
       ],
       answer: 2,
       hints: [
         'So sánh a = 3 với b^d = 2¹ = 2.',
-        'Tầng i tốn 3ⁱ × n/2ⁱ = n × 1.5ⁱ: giá trị đó tăng hay giảm theo i?',
+        'Tầng i tốn 3ⁱ × n/2ⁱ = n × 1,5ⁱ: giá trị đó tăng hay giảm theo i?',
       ],
       solution:
-        'Chi phí các tầng tăng gấp 1,5 lần sau mỗi tầng, nên 3ᵏ = n^(log₂ 3) lá chiếm phần lớn: Θ(n^1.58). Đây chính là phép nhân Karatsuba.',
+        'Chi phí các tầng tăng gấp 1,5 lần sau mỗi tầng, nên 3ᵏ = n^(log₂ 3) lá chiếm phần lớn: Θ(n^1,58). Đây chính là phép nhân Karatsuba.',
     },
     {
       type: 'text',

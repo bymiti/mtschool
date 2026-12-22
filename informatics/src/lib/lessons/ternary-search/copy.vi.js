@@ -1,8 +1,10 @@
 /** @typedef {import('$lib/algo-engine/ternary-search.js').TernaryFrame} TernaryFrame */
 /** @typedef {import('$lib/algo-engine/ternary-search.js').Shape} Shape */
 
+import { formatNumber, joinNumbers } from '$lib/components/number-format.js';
+
 /** Three decimals, the precision the plot can show. @param {number} x */
-const fmt = (x) => x.toFixed(3);
+const fmt = (x) => formatNumber(x, 3);
 
 export const vi = {
   slug: 'ternary-search',
@@ -20,7 +22,7 @@ export const vi = {
     'Nếu f(m1) < f(m2) thì đỉnh không nằm trong [lo, m1), nên lo = m1. Ngược lại đỉnh không nằm trong (m2, hi], nên hi = m2. Mỗi vòng bỏ đi một phần ba.',
     'Ta tìm trên số thực, nên dừng khi hi − lo ≤ ε. Độ rộng còn lại 2/3 sau mỗi vòng: khoảng log₁.₅((b − a) / ε) vòng, mỗi vòng tính f 2 lần.',
     'Với hàm có hai đỉnh, quy tắc vẫn dừng, nhưng có thể bỏ mất đỉnh cao hơn ngay vòng đầu. Tính đơn đỉnh là điều kiện bắt buộc.',
-    'Thử cùng một đường cong với ε = 0.5 và ε = 0.001: 7 vòng so với 22 vòng. Mỗi chữ số chính xác thêm tốn khoảng 5,7 vòng nữa.',
+    'Thử cùng một đường cong với ε = 0,5 và ε = 0,001: 7 vòng so với 22 vòng. Mỗi chữ số chính xác thêm tốn khoảng 5,7 vòng nữa.',
   ],
   complexityHead: ['Đại lượng', 'Chi phí', 'Vì sao'],
   complexity: [
@@ -47,12 +49,12 @@ export const vi = {
     'two-peaks': 'Hai đỉnh',
   }),
   /** @param {number} p */
-  peakLabel: (p) => `Đỉnh tại x = ${p.toFixed(1)}`,
+  peakLabel: (p) => `Đỉnh tại x = ${formatNumber(p, 1)}`,
   epsLabel: 'Dừng ở độ rộng ε',
   zoomLabel: 'Phóng to [lo, hi]',
   /** @param {string} name @param {number} lo @param {number} hi */
   plotLabel: (name, lo, hi) =>
-    `Đồ thị đường cong ${name.toLowerCase()} trên [0, 6]. Đỉnh vẫn có thể nằm trong [${fmt(lo)}, ${fmt(hi)}]; phần còn lại đã bị bỏ.`,
+    `Đồ thị đường cong ${name.toLowerCase()} trên [0, 6]. Đỉnh vẫn có thể nằm trong [${joinNumbers([fmt(lo), fmt(hi)])}]; phần còn lại đã bị bỏ.`,
   legend: {
     curve: 'f(x)',
     kept: 'Khoảng [lo, hi] còn giữ',
@@ -69,27 +71,27 @@ export const vi = {
   intervalsTitle: 'Khoảng sau mỗi vòng',
   intervalsEmpty: 'Chưa có vòng nào',
   /** @param {number} lo @param {number} hi */
-  interval: (lo, hi) => `[${fmt(lo)}, ${fmt(hi)}]`,
+  interval: (lo, hi) => `[${joinNumbers([fmt(lo), fmt(hi)])}]`,
   practiceTitle: 'Tự kiểm tra',
   /** @type {import('$lib/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'number',
       prompt:
-        'Đặt ε = 0.01 trên một đường cong bất kì. Lần tìm tính f bao nhiêu lần trước khi dừng?',
+        'Đặt ε = 0,01 trên một đường cong bất kì. Lần tìm tính f bao nhiêu lần trước khi dừng?',
       answer: 32,
       unit: 'lần',
       hints: [
         'Chạy tới bước cuối rồi đọc thẻ Số lần tính f.',
-        'Độ rộng 6 phải nhân với 2/3 mỗi vòng cho tới khi không quá 0.01; việc đó mất 16 vòng.',
+        'Độ rộng 6 phải nhân với 2/3 mỗi vòng cho tới khi không quá 0,01; việc đó mất 16 vòng.',
       ],
       solution:
-        '6 × (2/3)¹⁶ ≈ 0.009 ≤ 0.01, còn 15 vòng thì độ rộng vẫn khoảng 0.014. 16 vòng × 2 lần tính = 32.',
+        '6 × (2/3)¹⁶ ≈ 0,009 ≤ 0,01, còn 15 vòng thì độ rộng vẫn khoảng 0,014. 16 vòng × 2 lần tính = 32.',
     },
     {
       type: 'choice',
       prompt:
-        'Parabol có đỉnh tại 3.7: hai điểm thử đầu tiên là m1 = 2 và m2 = 4, với f(2) ≈ 3.555 và f(4) ≈ 4.955. Lần tìm sẽ làm gì?',
+        'Parabol có đỉnh tại 3,7: hai điểm thử đầu tiên là m1 = 2 và m2 = 4, với f(2) ≈ 3,555 và f(4) ≈ 4,955. Lần tìm sẽ làm gì?',
       options: [
         'lo = 2: đỉnh không thể nằm bên trái m1.',
         'hi = 4: đỉnh không thể nằm bên phải m2.',
@@ -107,7 +109,7 @@ export const vi = {
     {
       type: 'choice',
       prompt:
-        'Chọn “Hai đỉnh” và chạy tới bước cuối. Vì sao kết quả là x ≈ 4 trong khi đường cong cao nhất ở gần 0.8?',
+        'Chọn “Hai đỉnh” và chạy tới bước cuối. Vì sao kết quả là x ≈ 4 trong khi đường cong cao nhất ở gần 0,8?',
       options: [
         'ε quá lớn.',
         'Đường cong không đơn đỉnh, nên vòng đầu đã bỏ đi phần ba chứa đỉnh cao hơn.',
@@ -116,11 +118,11 @@ export const vi = {
       ],
       answer: 1,
       hints: [
-        'Xem vòng đầu tiên: f(2) ≈ 0.646 và f(4) ≈ 3.2.',
+        'Xem vòng đầu tiên: f(2) ≈ 0,646 và f(4) ≈ 3,2.',
         'Sau phép so sánh đó, phần ba nào bị tô xám?',
       ],
       solution:
-        'f(2) < f(4), nên lần tìm bỏ [0, 2) và bỏ luôn đỉnh cao ở 0.8. Quy tắc chỉ an toàn khi có một đỉnh duy nhất; ở đây nó dừng ở đỉnh cục bộ gần 4.',
+        'f(2) < f(4), nên lần tìm bỏ [0, 2) và bỏ luôn đỉnh cao ở 0,8. Quy tắc chỉ an toàn khi có một đỉnh duy nhất; ở đây nó dừng ở đỉnh cục bộ gần 4.',
     },
     {
       type: 'number',
@@ -140,7 +142,7 @@ export const vi = {
   describe(f, eps, fn, shape) {
     switch (f.kind) {
       case 'start':
-        return `Ta tìm điểm cao nhất của f trên [${fmt(f.lo)}, ${fmt(f.hi)}]. Mỗi vòng giữ lại hai phần ba khoảng, cho tới khi độ rộng không quá ε = ${eps}.`;
+        return `Ta tìm điểm cao nhất của f trên [${joinNumbers([fmt(f.lo), fmt(f.hi)])}]. Mỗi vòng giữ lại hai phần ba khoảng, cho tới khi độ rộng không quá ε = ${formatNumber(eps)}.`;
       case 'probe':
         return `Thử tại hai điểm chia ba: f(m1) = f(${fmt(f.m1)}) = ${fmt(f.f1)} và f(m2) = f(${fmt(f.m2)}) = ${fmt(f.f2)}, nên f(m1) ${f.f1 < f.f2 ? '<' : '≥'} f(m2).`;
       case 'cut-left':
@@ -150,7 +152,7 @@ export const vi = {
       case 'done': {
         const head = `Độ rộng ${fmt(f.hi - f.lo)} ≤ ε. Đỉnh ở khoảng x = ${fmt(f.answer)}, f(x) = ${fmt(fn(f.answer))}, sau ${f.iterations} vòng và ${f.evaluations} lần tính f.`;
         return shape === 'two-peaks'
-          ? `${head} Nhưng đường cong này có hai đỉnh: đỉnh cao hơn, gần x = 0.8 với f ≈ 5.018, đã bị bỏ ngay vòng đầu.`
+          ? `${head} Nhưng đường cong này có hai đỉnh: đỉnh cao hơn, gần x = 0,8 với f ≈ 5,018, đã bị bỏ ngay vòng đầu.`
           : head;
       }
     }

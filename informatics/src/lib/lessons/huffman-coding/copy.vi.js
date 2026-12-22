@@ -1,6 +1,8 @@
 /** @typedef {import('$lib/algo-engine/huffman-coding.js').HuffFrame} HuffFrame */
 /** @typedef {import('$lib/algo-engine/huffman-coding.js').HuffNode} HuffNode */
 
+import { formatNumber } from '$lib/components/number-format.js';
+
 /**
  * The symbols under a node, left to right: a leaf is its symbol, a merged node joins its leaves.
  * @param {HuffNode[]} nodes @param {number} id @returns {string}
@@ -14,7 +16,7 @@ function leaves(nodes, id) {
 const tree = (f, id) => `${leaves(f.nodes, id)} (${f.nodes[id].weight})`;
 
 /** @param {number} x */
-const twoPlaces = (x) => x.toFixed(2);
+const twoPlaces = (x) => formatNumber(x, 2);
 
 export const vi = {
   slug: 'huffman-coding',

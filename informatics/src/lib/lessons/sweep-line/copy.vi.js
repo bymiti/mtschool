@@ -3,13 +3,15 @@
 /** @typedef {import('$lib/algo-engine/sweep-line.js').SweepHit} SweepHit */
 /** @typedef {import('$lib/algo-engine/sweep-line.js').Point} Point */
 
+import { formatNumber, joinNumbers } from '$lib/components/number-format.js';
+
 /** @param {number} v */
 const coord = (v) => {
   const rounded = Math.round(v * 100) / 100;
-  return `${Math.abs(rounded - v) > 1e-9 ? '≈ ' : ''}${String(rounded).replace('-', '−')}`;
+  return `${Math.abs(rounded - v) > 1e-9 ? '≈ ' : ''}${formatNumber(rounded).replace('-', '−')}`;
 };
 /** @param {Point} p */
-const pt = (p) => `(${coord(p.x)}, ${coord(p.y)})`;
+const pt = (p) => `(${joinNumbers([coord(p.x), coord(p.y)])})`;
 export const vi = {
   slug: 'sweep-line',
   topic: 'geometry',

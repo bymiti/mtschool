@@ -1,7 +1,9 @@
 /** @typedef {import('$lib/algo-engine/randomised-algorithms.js').QuickFrame} QuickFrame */
 
+import { formatNumber } from '$lib/components/number-format.js';
+
 /** One decimal place. @param {number} x */
-const oneDp = (x) => (Math.round(x * 10) / 10).toFixed(1);
+const oneDp = (x) => formatNumber(Math.round(x * 10) / 10, 1);
 
 export const vi = {
   slug: 'randomised-algorithms',
@@ -159,8 +161,8 @@ export const vi = {
         'Với n = 16 khoá phân biệt, số phép so sánh kì vọng 2(n + 1)Hₙ − 4n bằng bao nhiêu, làm tròn đến một chữ số thập phân?',
       answer: 50.9,
       tolerance: 0.05,
-      hints: ['H₁₆ ≈ 3.3807. Thẻ “Kì vọng” cũng hiện giá trị này.'],
-      solution: '2 · 17 · 3.3807 − 64 ≈ 114.94 − 64 = 50.9.',
+      hints: ['H₁₆ ≈ 3,3807. Thẻ “Kì vọng” cũng hiện giá trị này.'],
+      solution: '2 · 17 · 3,3807 − 64 ≈ 114,94 − 64 = 50,9.',
     },
     {
       type: 'multi',

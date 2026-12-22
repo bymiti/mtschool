@@ -1,8 +1,10 @@
 /** @typedef {import('$lib/algo-engine/static-dynamic-arrays.js').ArrayFrame} ArrayFrame */
 /** @typedef {import('$lib/algo-engine/static-dynamic-arrays.js').Growth} Growth */
 
+import { formatNumber } from '$lib/components/number-format.js';
+
 /** Two decimal places unless whole, as on the steps-per-push card. @param {number} x */
-const num = (x) => (Number.isInteger(x) ? String(x) : x.toFixed(2));
+const num = (x) => (Number.isInteger(x) ? String(x) : formatNumber(x, 2));
 
 export const vi = {
   slug: 'static-dynamic-arrays',

@@ -1,6 +1,8 @@
 /** @typedef {import('$lib/algo-engine/red-black-trees.js').RbFrame} RbFrame */
 /** @typedef {import('$lib/algo-engine/red-black-trees.js').RbOp} RbOp */
 
+import { formatNumber } from '$lib/components/number-format.js';
+
 /** Vietnamese names of the two rotation directions. */
 const SIDE = /** @type {const} */ ({ left: 'trái', right: 'phải' });
 /** Vietnamese colour names, as the engine's `color` field gives them. */
@@ -54,7 +56,7 @@ export const vi = {
   bound: (n) =>
     n === 0
       ? 'Cây rỗng có chiều cao 0.'
-      : `Với ${n} khoá, chiều cao nhiều nhất là 2 log₂(n + 1) = ${(2 * Math.log2(n + 1)).toFixed(1).replace('.', ',')}.`,
+      : `Với ${n} khoá, chiều cao nhiều nhất là 2 log₂(n + 1) = ${formatNumber(2 * Math.log2(n + 1), 1)}.`,
   rulesTitle: 'Các quy tắc màu',
   rules: {
     colour: 'Mọi nút đều đỏ hoặc đen',

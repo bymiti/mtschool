@@ -141,7 +141,7 @@ export const vi = {
   complexity: [
     [
       'Đệ quy thuần, thời gian',
-      'O(φⁿ) ≈ O(1.618ⁿ)',
+      'O(φⁿ) ≈ O(1,618ⁿ)',
       '2·fib(n + 1) − 1 lời gọi: mỗi bài toán con bị giải lại mỗi lần cần đến.',
     ],
     [

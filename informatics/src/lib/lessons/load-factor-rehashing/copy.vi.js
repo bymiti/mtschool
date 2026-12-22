@@ -2,8 +2,10 @@
 /** @typedef {import('$lib/algo-engine/load-factor-rehashing.js').Growth} Growth */
 /** @typedef {import('$lib/algo-engine/load-factor-rehashing.js').Threshold} Threshold */
 
+import { formatNumber } from '$lib/components/number-format.js';
+
 /** @param {number} x */
-const fixed2 = (x) => x.toFixed(2);
+const fixed2 = (x) => formatNumber(x, 2);
 
 /** @type {Record<Growth, string>} */
 const GROWTH_TEXT = { double: 'gấp đôi m', add: 'thêm 4 bucket' };
@@ -47,13 +49,13 @@ export const vi = {
 
   countLabel: 'Số lần chèn',
   thresholdLabel: 'Ngưỡng đổi kích thước',
-  thresholds: { 0.5: '0.5', 0.75: '0.75', 1: '1', never: 'Không bao giờ' },
+  thresholds: { 0.5: '0,5', 0.75: '0,75', 1: '1', never: 'Không bao giờ' },
   growthLabel: 'Cách mở rộng',
   growths: { double: 'Gấp đôi', add: 'Thêm 4' },
   gaugeLabel: 'Hệ số tải',
   /** @param {number} n @param {number} m @param {Threshold} t */
   gaugeText: (n, m, t) =>
-    `α = ${n}/${m} = ${fixed2(n / m)}${t === null ? ', không bao giờ đổi kích thước' : `, ngưỡng ${t}`}`,
+    `α = ${n}/${m} = ${fixed2(n / m)}${t === null ? ', không bao giờ đổi kích thước' : `, ngưỡng ${formatNumber(t)}`}`,
   gaugeOver: 'vượt ngưỡng',
   thresholdMark: 'ngưỡng',
   bucketsLabel: 'Các bucket',
@@ -95,15 +97,15 @@ export const vi = {
       case 'start':
         return t === null
           ? 'Một bảng rỗng có 4 bucket và không bao giờ đổi kích thước.'
-          : `Một bảng rỗng có 4 bucket. Bảng lớn lên bằng cách ${GROWTH_TEXT[g]} khi α vượt ${t}.`;
+          : `Một bảng rỗng có 4 bucket. Bảng lớn lên bằng cách ${GROWTH_TEXT[g]} khi α vượt ${formatNumber(t)}.`;
       case 'insert':
         return `Chèn ${f.key} vào chuỗi ${f.key} mod ${f.m} = ${f.bucket}. Giờ n = ${f.n}. Tốn một bước.`;
       case 'check':
         if (t === null)
           return `α = ${f.n}/${f.m} = ${fixed2(f.load)}. Bảng này không bao giờ đổi kích thước, nên các chuỗi cứ dài thêm.`;
         return f.over
-          ? `α = ${f.n}/${f.m} = ${fixed2(f.load)} > ${t}: đến lúc mở rộng.`
-          : `α = ${f.n}/${f.m} = ${fixed2(f.load)} ≤ ${t}: chưa cần đổi kích thước.`;
+          ? `α = ${f.n}/${f.m} = ${fixed2(f.load)} > ${formatNumber(t)}: đến lúc mở rộng.`
+          : `α = ${f.n}/${f.m} = ${fixed2(f.load)} ≤ ${formatNumber(t)}: chưa cần đổi kích thước.`;
       case 'grow':
         return `Cấp phát ${f.nextM} bucket bằng cách ${GROWTH_TEXT[g]}. Cả ${f.n} khoá phải dời, vì k mod ${f.nextM} khác k mod ${f.m}.`;
       case 'move':
@@ -128,20 +130,20 @@ export const vi = {
       answer: 0.75,
       tolerance: 0.001,
       hints: ['α = n / m.'],
-      solution: 'α = n/m = 12/16 = 0.75: trung bình mỗi bucket có ba phần tư khoá.',
+      solution: 'α = n/m = 12/16 = 0,75: trung bình mỗi bucket có ba phần tư khoá.',
     },
     {
       type: 'number',
       prompt:
-        'Bắt đầu với 4 bucket, gấp đôi khi α > 0.75, và chèn 24 khoá. Tổng cộng các lần đổi kích thước dời bao nhiêu khoá?',
+        'Bắt đầu với 4 bucket, gấp đôi khi α > 0,75, và chèn 24 khoá. Tổng cộng các lần đổi kích thước dời bao nhiêu khoá?',
       answer: 24,
       unit: 'khoá',
       hints: [
-        'Bảng lớn lên khi n = 4 (4/4 > 0.75), n = 7 (7/8) và n = 13 (13/16).',
+        'Bảng lớn lên khi n = 4 (4/4 > 0,75), n = 7 (7/8) và n = 13 (13/16).',
         'Mỗi lần đổi kích thước dời mọi khoá đang có lúc đó.',
       ],
       solution:
-        'Bảng đổi kích thước khi n = 4, 7 và 13, dời 4 + 7 + 13 = 24 khoá. Cộng 24 lần chèn là 48 bước, đúng 2 bước mỗi lần chèn. Chọn 24 lần chèn, ngưỡng 0.75 và “Gấp đôi” để kiểm tra.',
+        'Bảng đổi kích thước khi n = 4, 7 và 13, dời 4 + 7 + 13 = 24 khoá. Cộng 24 lần chèn là 48 bước, đúng 2 bước mỗi lần chèn. Chọn 24 lần chèn, ngưỡng 0,75 và “Gấp đôi” để kiểm tra.',
     },
     {
       type: 'number',

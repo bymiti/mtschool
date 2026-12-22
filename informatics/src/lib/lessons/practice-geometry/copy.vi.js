@@ -1,11 +1,13 @@
 /** @typedef {import('$lib/algo-engine/practice-geometry.js').GeoFrame} GeoFrame */
 
+import { formatNumber } from '$lib/components/number-format.js';
+
 /** @param {number} v */
 const num = (v) => String(v).replace('-', '−');
 /** @param {number} v */
 const dec = (v) => {
   const rounded = Math.round(v * 100) / 100;
-  return `${Math.abs(rounded - v) > 1e-9 ? '≈ ' : ''}${rounded}`;
+  return `${Math.abs(rounded - v) > 1e-9 ? '≈ ' : ''}${formatNumber(rounded)}`;
 };
 export const vi = {
   slug: 'practice-geometry',
@@ -241,7 +243,7 @@ export const vi = {
       unit: 'đơn vị diện tích',
       hints: ['Bước cuối cho thấy hai lần diện tích.', 'twice = 93, sau đó mới chia cho 2.'],
       solution:
-        'Bao lồi là A, E, H, B, F, C. Các số hạng dây giày của nó là −7, 6, 38, 53, 6 và −3, cộng lại được twice = 93, nên diện tích là 46.5.',
+        'Bao lồi là A, E, H, B, F, C. Các số hạng dây giày của nó là −7, 6, 38, 53, 6 và −3, cộng lại được twice = 93, nên diện tích là 46,5.',
     },
     {
       type: 'number',
@@ -250,7 +252,7 @@ export const vi = {
       answer: 125,
       hints: ['Cặp xa nhất là hai đỉnh của bao lồi.', 'Thử A (1, 1) và B (11, 6).'],
       solution:
-        'A và B cách nhau 10 theo x và 5 theo y: d² = 100 + 25 = 125, và không cặp đỉnh nào khác lớn hơn. Khoảng cách là √125 ≈ 11.18.',
+        'A và B cách nhau 10 theo x và 5 theo y: d² = 100 + 25 = 125, và không cặp đỉnh nào khác lớn hơn. Khoảng cách là √125 ≈ 11,18.',
     },
     {
       type: 'number',

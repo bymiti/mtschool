@@ -133,7 +133,7 @@ describe('postfix evaluation', () => {
 
   it('formats fractions to two decimals', () => {
     expect(formatNumber(14)).toBe('14');
-    expect(formatNumber(10 / 3)).toBe('3.33');
+    expect(formatNumber(10 / 3)).toBe('3,33');
   });
 });
 

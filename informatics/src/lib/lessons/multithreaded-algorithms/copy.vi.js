@@ -3,8 +3,10 @@
 /** @typedef {import('$lib/algo-engine/multithreaded-algorithms.js').Dag} Dag */
 /** @typedef {import('$lib/algo-engine/multithreaded-algorithms.js').StrandState} StrandState */
 
+import { formatRounded } from '$lib/components/number-format.js';
+
 /** At most two decimals, with no trailing zeros. @param {number} v */
-const num = (v) => String(Math.round(v * 100) / 100);
+const num = (v) => formatRounded(v);
 
 /** @param {Strand} s */
 const strandName = (s) => {
@@ -129,7 +131,7 @@ export const vi = {
     'Work T₁ là thời gian chạy trên một bộ xử lí, còn span T∞ là thời gian chạy trên vô số bộ xử lí. Mọi lịch trên P bộ xử lí đều cần T_P ≥ T₁/P (định luật work) và T_P ≥ T∞ (định luật span).',
     'Bộ lập lịch tham lam, không bao giờ để một bộ xử lí rảnh khi còn mạch sẵn sàng, xong trong vòng T₁/P + T∞ bước, nên chậm hơn lịch tốt nhất không quá 2 lần. Hệ số tăng tốc tăng gần như tuyến tính khi P còn nhỏ hơn nhiều so với độ song song T₁/T∞.',
     'Merge sort (sắp xếp trộn) với các lời gọi đệ quy được spawn có work Θ(n log n) nhưng span Θ(n), vì riêng phép trộn tuần tự ở gốc đã mất n bước; độ song song của nó chỉ là Θ(log n). Trộn song song giảm span xuống Θ(log³ n).',
-    'Thử xem: chạy merge sort song song trên 16 phần tử và tăng P từ 1 lên 8. Hệ số tăng tốc chững lại gần độ song song 2.71, còn P-FIB(7) vẫn tiếp tục tăng.',
+    'Thử xem: chạy merge sort song song trên 16 phần tử và tăng P từ 1 lên 8. Hệ số tăng tốc chững lại gần độ song song 2,71, còn P-FIB(7) vẫn tiếp tục tăng.',
   ],
   complexityHead: ['Đại lượng', 'Chi phí', 'Vì sao'],
   complexity: [
@@ -181,12 +183,12 @@ export const vi = {
         'Đặt các thanh trượt rồi bấm Đến bước cuối, hoặc đọc hàng P = 4 của bảng hệ số tăng tốc.',
       ],
       solution:
-        'T_P = 45. Định luật work cho ít nhất 95/4 = 23.75 và định luật span cho ít nhất 35; cận Brent đảm bảo nhiều nhất 95/4 + 35 = 58.75.',
+        'T_P = 45. Định luật work cho ít nhất 95/4 = 23,75 và định luật span cho ít nhất 35; cận Brent đảm bảo nhiều nhất 95/4 + 35 = 58,75.',
     },
     {
       type: 'choice',
       prompt:
-        'Merge sort song song trên 16 phần tử chỉ đạt hệ số tăng tốc 2.5 trên 8 bộ xử lí. Điều gì giới hạn nó?',
+        'Merge sort song song trên 16 phần tử chỉ đạt hệ số tăng tốc 2,5 trên 8 bộ xử lí. Điều gì giới hạn nó?',
       options: [
         'Hai lời gọi đệ quy không thể chạy cùng lúc',
         'Span: các phép trộn tuần tự dọc đường găng mất 16 + 8 + 4 + 2 bước',
@@ -196,7 +198,7 @@ export const vi = {
       answer: 1,
       hints: ['Bật đường găng và xem nó đi qua những mạch nào.'],
       solution:
-        'Không lịch nào nhanh hơn span T∞ = 35, và 30 bước trong số đó là các phép trộn trên đường găng. Độ song song T₁/T∞ = 95/35 ≈ 2.71 chặn trên hệ số tăng tốc, dù chạy bao nhiêu bộ xử lí.',
+        'Không lịch nào nhanh hơn span T∞ = 35, và 30 bước trong số đó là các phép trộn trên đường găng. Độ song song T₁/T∞ = 95/35 ≈ 2,71 chặn trên hệ số tăng tốc, dù chạy bao nhiêu bộ xử lí.',
     },
   ],
   nextTeaser:

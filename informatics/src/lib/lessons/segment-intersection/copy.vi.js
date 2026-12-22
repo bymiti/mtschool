@@ -1,8 +1,10 @@
 /** @typedef {import('$lib/algo-engine/segment-intersection.js').SegmentFrame} SegmentFrame */
 /** @typedef {import('$lib/algo-engine/segment-intersection.js').Point} Point */
 
+import { formatNumber, joinNumbers } from '$lib/components/number-format.js';
+
 /** @param {number} v */
-const num = (v) => String(v).replace('-', '−');
+const num = (v) => formatNumber(v).replace('-', '−');
 
 /** A coordinate with at most two decimals; `≈` says when it was rounded. */
 /** @param {number} v */
@@ -12,7 +14,7 @@ export const coord = (v) => {
 };
 
 /** @param {Point} p */
-const pt = (p) => `(${coord(p.x)}, ${coord(p.y)})`;
+const pt = (p) => `(${joinNumbers([coord(p.x), coord(p.y)])})`;
 
 const NAMES = ['o1', 'o2', 'o3', 'o4'];
 const TESTED = ['a', 'b', 'c', 'd'];
@@ -88,7 +90,7 @@ export const vi = {
     'c và d có nằm ở hai phía của ab không? o3 = orient(a, b, c) = 18 và o4 = orient(a, b, d) = −18. Lại trái dấu, nên hai đoạn cắt nhau.',
     'r = b − a = (6, 3) và s = d − c = (6, −3), nên r × s = −18 − 18 = −36.',
     '(c − a) × s = (0, 3) × (6, −3) = 0 − 18 = −18, nên t = −18 / −36 = 1/2.',
-    'Giao điểm là a + t · r = (0, 0) + ½ · (6, 3) = (3, 1.5).',
+    'Giao điểm là a + t · r = (0, 0) + ½ · (6, 3) = (3; 1,5).',
   ],
   /** @param {SegmentFrame} f */
   describe: (f) => {
@@ -166,7 +168,7 @@ export const vi = {
       answer: 1.5,
       hints: ['Dùng t = ((c − a) × s) / (r × s).', 'Tính ra t = 1/2. Rồi đọc y từ a + t · r.'],
       solution:
-        'r = (6, 3), s = (6, −3), r × s = −36 và (c − a) × s = −18, nên t = 1/2. Giao điểm là (3, 1.5).',
+        'r = (6, 3), s = (6, −3), r × s = −36 và (c − a) × s = −18, nên t = 1/2. Giao điểm là (3; 1,5).',
     },
     {
       type: 'multi',

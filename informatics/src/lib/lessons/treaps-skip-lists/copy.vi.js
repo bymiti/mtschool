@@ -1,4 +1,5 @@
 import { MAX_TOWER } from '$lib/algo-engine/treaps-skip-lists.js';
+import { formatNumber } from '$lib/components/number-format.js';
 
 /** @typedef {import('$lib/algo-engine/treaps-skip-lists.js').SkipFrame} SkipFrame */
 /** @typedef {import('$lib/algo-engine/treaps-skip-lists.js').SkipOp} SkipOp */
@@ -11,7 +12,7 @@ const SIDE = /** @type {const} */ ({ left: 'trái', right: 'phải' });
 const opChip = (op) =>
   `${op.type === 'insert' ? vi.insert : op.type === 'search' ? vi.search : vi.remove} ${op.key}`;
 /** @param {number} x */
-const decimal = (x) => x.toFixed(1).replace('.', ',');
+const decimal = (x) => formatNumber(x, 1);
 
 export const vi = {
   slug: 'treaps-skip-lists',

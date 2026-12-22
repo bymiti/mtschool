@@ -1,8 +1,11 @@
 /** @typedef {import('$lib/algo-engine/best-worst-average-case.js').LinearFrame} LinearFrame */
 /** @typedef {import('$lib/algo-engine/best-worst-average-case.js').CaseKind} CaseKind */
 
+import { decimalComma } from '$lib/components/number-format.js';
+
 /** @param {number} x */
-const num = (x) => x.toLocaleString('en-US', { maximumFractionDigits: 2, useGrouping: false });
+const num = (x) =>
+  decimalComma(x.toLocaleString('en-US', { maximumFractionDigits: 2, useGrouping: false }));
 
 export const vi = {
   slug: 'best-worst-average-case',
@@ -108,7 +111,7 @@ export const vi = {
         'Vị trí i tốn i + 1 phép so sánh; mỗi vị trí có xác suất 1/n.',
         'Trung bình của 1, 2, …, n là (n + 1)/2.',
       ],
-      solution: '(1 + 2 + … + 1000)/1000 = (1000 × 1001 / 2)/1000 = 1001/2 = 500.5 phép so sánh.',
+      solution: '(1 + 2 + … + 1000)/1000 = (1000 × 1001 / 2)/1000 = 1001/2 = 500,5 phép so sánh.',
     },
     {
       type: 'multi',
@@ -135,7 +138,7 @@ export const vi = {
         'Không có trong mảng thì tốn n = 9. Có trong mảng thì trung bình tốn (n + 1)/2 = 5.',
         'Nhân mỗi trường hợp với xác suất của nó, 1/2.',
       ],
-      solution: 'E = ½ × 9 + ½ × 5 = 4.5 + 2.5 = 7 phép so sánh.',
+      solution: 'E = ½ × 9 + ½ × 5 = 4,5 + 2,5 = 7 phép so sánh.',
     },
     {
       type: 'choice',

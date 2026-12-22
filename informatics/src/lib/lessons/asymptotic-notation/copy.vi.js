@@ -2,6 +2,8 @@
 /** @typedef {import('$lib/algo-engine/asymptotic-notation.js').GrowthKey} GrowthKey */
 /** @typedef {import('$lib/algo-engine/asymptotic-notation.js').Poly} Poly */
 
+import { decimalComma, formatNumber } from '$lib/components/number-format.js';
+
 const SUP = /** @type {Record<string, string>} */ ({
   0: '⁰',
   1: '¹',
@@ -16,13 +18,14 @@ const SUP = /** @type {Record<string, string>} */ ({
 });
 
 /**
- * A number in programming notation, as a reader would type it: whole numbers in full with no
- * grouping, others to 4 significant digits with a decimal point.
+ * Whole numbers in full with no grouping, others to 4 significant digits with a decimal comma.
  * @param {number} x
  */
 function fmt(x) {
   if (Number.isInteger(x)) return x.toLocaleString('en-US', { useGrouping: false });
-  return x.toLocaleString('en-US', { maximumSignificantDigits: 4, useGrouping: false });
+  return decimalComma(
+    x.toLocaleString('en-US', { maximumSignificantDigits: 4, useGrouping: false }),
+  );
 }
 
 /** @param {Poly} p */
@@ -76,7 +79,7 @@ export const vi = {
   fmt,
   polyText,
   /** @param {number} share */
-  percent: (share) => `${(share * 100).toFixed(1)}%`,
+  percent: (share) => `${formatNumber(share * 100, 1)}%`,
   valuesTitle: 'Giá trị tại n này',
   verdictTitle: 'Kết luận',
   verdictPending: 'Chạy đến bước cuối để xem kết luận.',
@@ -151,7 +154,7 @@ export const vi = {
         'Trong phần tương tác, tìm n đầu tiên mà tỉ số f(n)/g(n) giảm xuống 4 hoặc thấp hơn.',
       ],
       solution:
-        'n² − 20n − 50 ≥ 0 đúng khi n ≥ 10 + √150 ≈ 22,2. Tại n = 22: 484 < 490, nên chưa thoả; tại n = 23: 529 ≥ 510, nên n₀ = 23 (tỉ số ≈ 3.96).',
+        'n² − 20n − 50 ≥ 0 đúng khi n ≥ 10 + √150 ≈ 22,2. Tại n = 22: 484 < 490, nên chưa thoả; tại n = 23: 529 ≥ 510, nên n₀ = 23 (tỉ số ≈ 3,96).',
     },
     {
       type: 'order',

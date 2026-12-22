@@ -1,9 +1,10 @@
 /** @typedef {import('$lib/algo-engine/closest-pair.js').ClosestFrame} ClosestFrame */
 
 import { letter } from '$lib/components/graph-editor.js';
+import { formatNumber } from '$lib/components/number-format.js';
 
 /** A squared distance as a plain distance. @param {number} d2 */
-const fmt = (d2) => (d2 === Infinity ? '∞' : Math.sqrt(d2).toFixed(2));
+const fmt = (d2) => (d2 === Infinity ? '∞' : formatNumber(Math.sqrt(d2), 2));
 
 /** @param {[number, number] | null} pair */
 const pairText = (pair) => (pair ? `${letter(pair[0])}–${letter(pair[1])}` : 'chưa có');
@@ -165,11 +166,11 @@ export const vi = {
       answer: 5,
       unit: 'điểm',
       hints: [
-        'Sau khi giải xong hai nửa, d = √313 ≈ 17.69.',
-        'Đếm các điểm có 53 − 17.69 < x < 53 + 17.69, tức là 35.31 < x < 70.69.',
+        'Sau khi giải xong hai nửa, d = √313 ≈ 17,69.',
+        'Đếm các điểm có 53 − 17,69 < x < 53 + 17,69, tức là 35,31 < x < 70,69.',
       ],
       solution:
-        'Các điểm có x = 41, 48, 53, 62 và 70 nằm trong dải. Điểm có x = 35 nằm ngoài, chỉ thiếu 0.31, vì 18² = 324 không nhỏ hơn 313.',
+        'Các điểm có x = 41, 48, 53, 62 và 70 nằm trong dải. Điểm có x = 35 nằm ngoài, chỉ thiếu 0,31, vì 18² = 324 không nhỏ hơn 313.',
     },
     {
       type: 'number',

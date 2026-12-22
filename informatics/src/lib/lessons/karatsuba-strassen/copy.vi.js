@@ -87,7 +87,7 @@ export const vi = {
   level: 'Nâng cao',
   title: 'Thuật toán Karatsuba và Strassen',
   intro:
-    'Tách đôi hai số có n chữ số cho ta bốn tích cỡ một nửa, mà bốn tích cỡ một nửa thì tốn ngang cách nhân đặt tính: Θ(n²). Karatsuba nhận ra chỉ cần ba tích là đủ, nhờ vậy chi phí giảm xuống Θ(n^1.585). Strassen tìm ra mẹo tương tự cho ma trận: bảy tích khối thay vì tám. Cả hai đều là chia để trị (divide and conquer).',
+    'Tách đôi hai số có n chữ số cho ta bốn tích cỡ một nửa, mà bốn tích cỡ một nửa thì tốn ngang cách nhân đặt tính: Θ(n²). Karatsuba nhận ra chỉ cần ba tích là đủ, nhờ vậy chi phí giảm xuống Θ(n^1,585). Strassen tìm ra mẹo tương tự cho ma trận: bảy tích khối thay vì tám. Cả hai đều là chia để trị (divide and conquer).',
   summary:
     'Dựng cây đệ quy của một phép nhân với bốn tích mỗi lần chia, rồi với ba tích của Karatsuba, đếm số phép nhân một chữ số, và chạy từng bước bảy tích ma trận của Strassen.',
   instruction:
@@ -176,7 +176,7 @@ export const vi = {
   },
   compareTitle: 'Số phép nhân một chữ số với các thừa số này',
   growthTitle: 'Hai thừa số n chữ số, n là luỹ thừa của 2, không có nhớ',
-  growthHead: ['n chữ số', 'Bốn tích: n²', 'Ba tích: n^1.585'],
+  growthHead: ['n chữ số', 'Bốn tích: n²', 'Ba tích: n^1,585'],
   mTitle: 'Các tích M₁ đến M₇',
   /** @param {number} i */
   mName: (i) => `M${SUB[i + 1]}`,
@@ -242,22 +242,22 @@ export const vi = {
         return `${ENTRY_NAMES[f.current]} = ${names} = ${values} = ${num(value)}. Không có phép nhân nào, chỉ có phép cộng.`;
       }
       case 'done':
-        return `C = ${matrixText(f.C)}, với 7 phép nhân và 18 phép cộng và trừ. Với ma trận n×n được cắt thành bốn khối n/2, bớt được một tích khối cho T(n) = 7T(n/2) + Θ(n²) = Θ(n^(log₂ 7)) ≈ Θ(n^2.81), so với Θ(n³).`;
+        return `C = ${matrixText(f.C)}, với 7 phép nhân và 18 phép cộng và trừ. Với ma trận n×n được cắt thành bốn khối n/2, bớt được một tích khối cho T(n) = 7T(n/2) + Θ(n²) = Θ(n^(log₂ 7)) ≈ Θ(n^2,81), so với Θ(n³).`;
     }
   },
   takeaways: [
     'Tách x = x₁·10^m + x₀ và y = y₁·10^m + y₀. Khi đó x·y = x₁y₁·10^(2m) + (x₁y₀ + x₀y₁)·10^m + x₀y₀: bốn tích cỡ một nửa, nên T(n) = 4T(n/2) + O(n) = Θ(n²), không hơn gì cách nhân đặt tính.',
-    'Karatsuba: (x₁ + x₀)(y₁ + y₀) − x₁y₁ − x₀y₀ = x₁y₀ + x₀y₁, nên ba tích là đủ. T(n) = 3T(n/2) + O(n) = Θ(n^(log₂ 3)) ≈ Θ(n^1.585). Một phép nhân được đổi lấy vài phép cộng O(n).',
-    'Strassen làm điều tương tự với ma trận: theo định nghĩa, các khối 2×2 cần 8 tích khối, còn công thức của Strassen chỉ cần 7. T(n) = 7T(n/2) + Θ(n²) = Θ(n^(log₂ 7)) ≈ Θ(n^2.81) thay vì Θ(n³).',
+    'Karatsuba: (x₁ + x₀)(y₁ + y₀) − x₁y₁ − x₀y₀ = x₁y₀ + x₀y₁, nên ba tích là đủ. T(n) = 3T(n/2) + O(n) = Θ(n^(log₂ 3)) ≈ Θ(n^1,585). Một phép nhân được đổi lấy vài phép cộng O(n).',
+    'Strassen làm điều tương tự với ma trận: theo định nghĩa, các khối 2×2 cần 8 tích khối, còn công thức của Strassen chỉ cần 7. T(n) = 7T(n/2) + Θ(n²) = Θ(n^(log₂ 7)) ≈ Θ(n^2,81) thay vì Θ(n³).',
     'Khoản tiết kiệm chỉ đáng kể với đầu vào lớn: các tổng có thể nhớ sang thêm một chữ số và các phép cộng thêm cũng tốn thời gian, nên thư viện thực tế quay về cách nhân đặt tính khi kích thước nhỏ hơn một ngưỡng.',
     'Thử 1213 × 3141 với bốn tích rồi ba tích: 16 so với 9 phép nhân một chữ số. Sau đó chọn 1234 × 5678, nơi phép nhớ đẩy Karatsuba lên 17, và 999999 × 999999, nơi Karatsuba thắng 43 so với 52.',
   ],
   complexityHead: ['Cách làm', 'Thời gian', 'Vì sao'],
   complexity: [
     ['Số, bốn tích', 'Θ(n²)', 'T(n) = 4T(n/2) + O(n), và log₂ 4 = 2.'],
-    ['Karatsuba, ba tích', 'Θ(n^1.585)', 'T(n) = 3T(n/2) + O(n), và log₂ 3 ≈ 1.585.'],
+    ['Karatsuba, ba tích', 'Θ(n^1,585)', 'T(n) = 3T(n/2) + O(n), và log₂ 3 ≈ 1,585.'],
     ['Ma trận, tám tích khối', 'Θ(n³)', 'T(n) = 8T(n/2) + Θ(n²), và log₂ 8 = 3.'],
-    ['Strassen, bảy tích khối', 'Θ(n^2.81)', 'T(n) = 7T(n/2) + Θ(n²), và log₂ 7 ≈ 2.807.'],
+    ['Strassen, bảy tích khối', 'Θ(n^2,81)', 'T(n) = 7T(n/2) + Θ(n²), và log₂ 7 ≈ 2,807.'],
     ['Bộ nhớ thêm', 'O(n) / O(n²)', 'Các tổng và tích trung gian ở mỗi tầng đệ quy.'],
   ],
   /** @type {import('$lib/components/answer-check.js').Exercise[]} */
@@ -304,19 +304,24 @@ export const vi = {
         'Θ(n^(log₂ 3))',
         'Θ(n^(log2 3))',
         'Θ(n^1.585)',
+        'Θ(n^1,585)',
         'Θ(n^1.58)',
+        'Θ(n^1,58)',
         'Θ(n^1.59)',
+        'Θ(n^1,59)',
         'n^1.585',
+        'n^1,585',
         'n^(log2 3)',
         'O(n^1.585)',
+        'O(n^1,585)',
         'O(n^(log2 3))',
       ],
       hints: [
-        'c = log₂ 3 ≈ 1.585 lớn hơn 1, số mũ của f(n) = n.',
+        'c = log₂ 3 ≈ 1,585 lớn hơn 1, số mũ của f(n) = n.',
         'Trường hợp 1 của định lí thợ: các lá chiếm ưu thế.',
       ],
       solution:
-        'a = 3, b = 2, c = log₂ 3 ≈ 1.585 > 1, nên trường hợp 1 cho Θ(n^(log₂ 3)) ≈ Θ(n^1.585).',
+        'a = 3, b = 2, c = log₂ 3 ≈ 1,585 > 1, nên trường hợp 1 cho Θ(n^(log₂ 3)) ≈ Θ(n^1,585).',
     },
     {
       type: 'number',

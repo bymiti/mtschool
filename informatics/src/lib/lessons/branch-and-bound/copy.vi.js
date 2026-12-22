@@ -2,8 +2,10 @@
 /** @typedef {import('$lib/algo-engine/branch-and-bound.js').BnbNode} BnbNode */
 /** @typedef {import('$lib/algo-engine/branch-and-bound.js').BnbItem} BnbItem */
 
+import { formatRounded } from '$lib/components/number-format.js';
+
 /** At most two decimals, with no trailing zeros. @param {number} v */
-const num = (v) => String(Math.round(v * 100) / 100);
+const num = (v) => formatRounded(v);
 
 export const vi = {
   slug: 'branch-and-bound',
@@ -51,7 +53,7 @@ export const vi = {
   /** @param {BnbItem} item @param {boolean} took */
   edge: (item, took) => `${took ? '+' : '−'}${item.name}`,
   /** @param {number} bound */
-  boundNote: (bound) => `≤${Math.round(bound * 10) / 10}`,
+  boundNote: (bound) => `≤${formatRounded(bound, 1)}`,
   overNote: 'quá tải',
   /** @param {BnbNode} n */
   nodeLabel: (n) => {

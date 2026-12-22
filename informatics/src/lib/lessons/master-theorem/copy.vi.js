@@ -2,6 +2,8 @@
 /** @typedef {import('$lib/algo-engine/master-theorem.js').Recurrence} Recurrence */
 /** @typedef {import('$lib/algo-engine/master-theorem.js').MasterCase} MasterCase */
 
+import { decimalComma, formatNumber } from '$lib/components/number-format.js';
+
 const SUB = /** @type {Record<number, string>} */ ({ 2: '₂', 3: '₃', 4: '₄' });
 
 /** n raised to a whole or half exponent. @param {number} e */
@@ -11,7 +13,7 @@ function powText(e) {
   if (e === 1) return 'n';
   if (e === 2) return 'n²';
   if (e === 3) return 'n³';
-  return `n^${e}`;
+  return `n^${formatNumber(e)}`;
 }
 
 /** (log n)^p for p ≥ 1. @param {number} p */
@@ -33,16 +35,18 @@ function fText(r) {
 const recText = (r) => `${r.a === 1 ? '' : r.a}T(n/${r.b}) + ${fText(r)}`;
 
 /**
- * A number as a short readable string in programming notation: a decimal point, no grouping,
- * and an exponent for very large values, so it reads the same as a typed answer.
+ * A number as a short readable string: a decimal comma, no grouping, and an exponent for very
+ * large values.
  * @param {number} x
  */
 function fmt(x) {
-  if (Math.abs(x) >= 1e6) return x.toExponential(2).replace('e+', 'e');
-  return x.toLocaleString('en-US', {
-    maximumFractionDigits: Math.abs(x) < 10 ? 2 : 1,
-    useGrouping: false,
-  });
+  if (Math.abs(x) >= 1e6) return decimalComma(x.toExponential(2)).replace('e+', 'e');
+  return decimalComma(
+    x.toLocaleString('en-US', {
+      maximumFractionDigits: Math.abs(x) < 10 ? 2 : 1,
+      useGrouping: false,
+    }),
+  );
 }
 
 /** The exponent c = log_b a, exact when it is a whole or half number. @param {Recurrence} r */
@@ -52,11 +56,11 @@ function cExact(r) {
   return Math.abs(c - half) < 1e-9 ? half : null;
 }
 
-/** c as text: "1", "0.5", or "log₂ 3 ≈ 1.58". @param {Recurrence} r */
+/** c as text: "1", "0,5", or "log₂ 3 ≈ 1,58". @param {Recurrence} r */
 function cText(r) {
   const exact = cExact(r);
-  if (exact !== null) return String(exact);
-  return `log${SUB[r.b]} ${r.a} ≈ ${(Math.log(r.a) / Math.log(r.b)).toFixed(2)}`;
+  if (exact !== null) return formatNumber(exact);
+  return `log${SUB[r.b]} ${r.a} ≈ ${formatNumber(Math.log(r.a) / Math.log(r.b), 2)}`;
 }
 
 /** n^c as text. @param {Recurrence} r */
@@ -70,7 +74,7 @@ function leavesText(r) {
 function thetaText(r, v) {
   if (v === 1) {
     const exact = cExact(r);
-    const approx = (Math.log(r.a) / Math.log(r.b)).toFixed(2);
+    const approx = formatNumber(Math.log(r.a) / Math.log(r.b), 2);
     return exact !== null ? `Θ(${powText(exact)})` : `Θ(${leavesText(r)}) ≈ Θ(n^${approx})`;
   }
   if (v === 2) return `Θ(${termText(r.d, r.p + 1)})`;
@@ -97,7 +101,7 @@ export const vi = {
     k: 'Độ sâu k',
   },
   /** @param {number} d */
-  dOption: (d) => `${d} → ${powText(d)}`,
+  dOption: (d) => `${formatNumber(d)} → ${powText(d)}`,
   /** @param {number} p */
   pOption: (p) => (p === 0 ? '0 → không có' : p < 0 ? '−1 → ÷ log n' : `${p} → ${logText(p)}`),
   presetLabel: 'Thuật toán',
@@ -169,13 +173,16 @@ export const vi = {
         return `Tầng ${row.depth}: ${row.calls} lá cỡ 1, mỗi lá tốn 1. Có aᵏ = ${r.a}^${r.k} = ${row.calls} lá, và aᵏ = n^(log_b a). T(${f.n}) = ${fmt(f.total)}.`;
       case 'exponent': {
         const exact = cExact(r);
-        const value = exact !== null ? `= ${exact}` : `≈ ${/** @type {number} */ (f.c).toFixed(2)}`;
+        const value =
+          exact !== null
+            ? `= ${formatNumber(exact)}`
+            : `≈ ${formatNumber(/** @type {number} */ (f.c), 2)}`;
         return `Số mũ tới hạn là c = log${SUB[r.b]} ${r.a} ${value}: riêng aᵏ lá đã tốn n^c = ${leavesText(r)}.`;
       }
       case 'compare': {
         const sign = f.cmp === -1 ? '<' : f.cmp === 0 ? '=' : '>';
         const ratio = `Mỗi tầng tốn khoảng a / b^d = ${fmt(f.ratio)} lần tầng ngay trên nó.`;
-        return `f(n) = ${fText(r)} tăng như n^${r.d}${r.p === 0 ? '' : ' nhân với một luỹ thừa của log n'}. So sánh d = ${r.d} với c = ${cText(r)}: d ${sign} c. ${ratio}`;
+        return `f(n) = ${fText(r)} tăng như n^${formatNumber(r.d)}${r.p === 0 ? '' : ' nhân với một luỹ thừa của log n'}. So sánh d = ${formatNumber(r.d)} với c = ${cText(r)}: d ${sign} c. ${ratio}`;
       }
       case 'verdict': {
         const theta = thetaText(r, /** @type {MasterCase} */ (f.verdict));
@@ -204,7 +211,7 @@ export const vi = {
     'Tầng i của cây đệ quy có aⁱ lời gọi cỡ n/bⁱ, nên mỗi tầng tốn khoảng a / b^d lần tầng ngay trên nó. Cây có log_b n tầng và aᵏ = n^(log_b a) lá.',
     'Đặt c = log_b a. Trường hợp 1: f(n) tăng chậm hơn n^c một luỹ thừa của n, nên các lá thắng, Θ(n^c). Trường hợp 2: f(n) = Θ(n^c (log n)^p) với p ≥ 0, nên tầng nào cũng đáng kể, Θ(n^c (log n)^(p+1)). Trường hợp 3: f(n) tăng nhanh hơn một luỹ thừa của n và a·f(n/b) ≤ r·f(n) với một r < 1 nào đó, nên gốc thắng, Θ(f(n)).',
     'Giữa các trường hợp có khe hở: 2T(n/2) + n / log n có d = c nhưng f(n) chỉ nhỏ hơn một thừa số log, nên không trường hợp nào áp dụng (cộng theo cây được Θ(n log log n)).',
-    'Thử Karatsuba, rồi đặt a = 4: kết luận đổi từ Θ(n^1.58) thành Θ(n²), vì chỉ thêm một bài toán con đã làm đổi số mũ của lá.',
+    'Thử Karatsuba, rồi đặt a = 4: kết luận đổi từ Θ(n^1,58) thành Θ(n²), vì chỉ thêm một bài toán con đã làm đổi số mũ của lá.',
   ],
   complexityHead: ['Trường hợp', 'T(n)', 'Vì sao'],
   complexity: [
@@ -263,7 +270,7 @@ export const vi = {
       tolerance: 0.0001,
       hints: ['a·f(n/b) = 3·(n/4)².', '3·n²/16 = (3/16)·n².'],
       solution:
-        'a·f(n/b) = 3(n/4)² = (3/16)n², nên r = 3/16 = 0.1875 < 1. Điều kiện chính quy được thoả và T(n) = Θ(n²).',
+        'a·f(n/b) = 3(n/4)² = (3/16)n², nên r = 3/16 = 0,1875 < 1. Điều kiện chính quy được thoả và T(n) = Θ(n²).',
     },
     {
       type: 'choice',
@@ -289,7 +296,7 @@ export const vi = {
       unit: 'lá',
       hints: ['n = 8 = 2³, nên cây có 3 tầng chia.', 'Mỗi lần chia, số lời gọi nhân lên 7 lần.'],
       solution:
-        'Số lá là aᵏ = 7³ = 343 lời gọi, bằng n^(log₂ 7) = 8^2.807… = 343. Vì log₂ 7 ≈ 2.81 > 2, các lá chiếm ưu thế: Θ(n^2.81).',
+        'Số lá là aᵏ = 7³ = 343 lời gọi, bằng n^(log₂ 7) = 8^2,807… = 343. Vì log₂ 7 ≈ 2,81 > 2, các lá chiếm ưu thế: Θ(n^2,81).',
     },
   ],
   nextTeaser:

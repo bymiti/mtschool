@@ -1,6 +1,8 @@
 /** @typedef {import('$lib/algo-engine/fast-fourier-transform.js').FftFrame} FftFrame */
 /** @typedef {import('$lib/algo-engine/fast-fourier-transform.js').Complex} Complex */
 
+import { formatNumber } from '$lib/components/number-format.js';
+
 const SUP = ['⁰', '¹', '²', '³', '⁴', '⁵', '⁶', '⁷', '⁸', '⁹'];
 const SUB = ['₀', '₁', '₂', '₃', '₄', '₅', '₆', '₇', '₈', '₉'];
 
@@ -16,17 +18,17 @@ const r2 = (x) => {
 };
 
 /** @param {number} v */
-const signed = (v) => (v < 0 ? `−${-v}` : String(v));
+const signed = (v) => (v < 0 ? `−${formatNumber(-v)}` : formatNumber(v));
 
 /**
- * A complex number rounded to two decimals: 3, −1.41i, 0.71 − 0.71i.
+ * A complex number rounded to two decimals: 3, −1,41i, 0,71 − 0,71i.
  * @param {Complex} z
  */
 const complex = (z) => {
   const re = r2(z.re);
   const im = r2(z.im);
   if (im === 0) return signed(re);
-  const imText = Math.abs(im) === 1 ? 'i' : `${Math.abs(im)}i`;
+  const imText = Math.abs(im) === 1 ? 'i' : `${formatNumber(Math.abs(im))}i`;
   if (re === 0) return im < 0 ? `−${imText}` : imText;
   return `${signed(re)} ${im < 0 ? '−' : '+'} ${imText}`;
 };

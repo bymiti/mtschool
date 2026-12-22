@@ -1,7 +1,9 @@
 /** @typedef {import('$lib/algo-engine/approximation-algorithms.js').CoverFrame} CoverFrame */
 
+import { formatRounded } from '$lib/components/number-format.js';
+
 /** At most two decimals, with no trailing zeros. @param {number} v */
-const num = (v) => String(Math.round(v * 100) / 100);
+const num = (v) => formatRounded(v);
 
 /** @param {string[]} names @param {number[]} set */
 const setText = (names, set) => (set.length ? `{${set.map((i) => names[i]).join(', ')}}` : '{ }');

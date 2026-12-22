@@ -1,6 +1,8 @@
 /** @typedef {import('$lib/algo-engine/hash-functions.js').HashFnFrame} HashFnFrame */
 /** @typedef {import('$lib/algo-engine/hash-functions.js').FixedHash} FixedHash */
 
+import { formatNumber } from '$lib/components/number-format.js';
+
 /** @type {Record<FixedHash, string>} */
 const FIXED_NAMES = { mod: 'k mod 16', multiply: 'phương pháp nhân' };
 
@@ -67,7 +69,7 @@ export const vi = {
   pairsLine: (pairs) => `Số cặp va chạm: ${pairs}`,
   /** @param {number} n @param {number} e */
   expectedLine: (n, e) =>
-    `Một hàm hash thật sự ngẫu nhiên có kì vọng C(${n}, 2)/16 = ${Number.isInteger(e) ? e : e.toFixed(1)} cặp va chạm.`,
+    `Một hàm hash thật sự ngẫu nhiên có kì vọng C(${n}, 2)/16 = ${Number.isInteger(e) ? e : formatNumber(e, 1)} cặp va chạm.`,
   stats: {
     leftMax: 'Bucket đầy nhất, cố định',
     rightMax: 'Bucket đầy nhất, phổ quát',
@@ -87,7 +89,7 @@ export const vi = {
         return `Hai biểu đồ rỗng, mỗi biểu đồ 16 bucket. Trái: ${FIXED_NAMES[fn]}. Phải: universal hashing với a = ${a}, b = ${b}.`;
       case 'hash': {
         const left =
-          fn === 'mod' ? `${k} mod 16 = ${f.lb}` : `⌊16 · frac(${k} · 0.618…)⌋ = ${f.lb}`;
+          fn === 'mod' ? `${k} mod 16 = ${f.lb}` : `⌊16 · frac(${k} · 0,618…)⌋ = ${f.lb}`;
         return `Khoá ${k}: ${left}; ((${a}·${k} + ${b}) mod 1009) mod 16 = ${f.rb}.`;
       }
       case 'count':

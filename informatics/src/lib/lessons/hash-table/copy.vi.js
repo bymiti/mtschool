@@ -1,6 +1,8 @@
 /** @typedef {import('$lib/algo-engine/hash-table.js').HashFrame} HashFrame */
 /** @typedef {import('$lib/algo-engine/hash-table.js').HashFn} HashFn */
 
+import { formatNumber } from '$lib/components/number-format.js';
+
 /** @param {number} c */
 const plural = (c) => `${c} phép so sánh`;
 
@@ -17,7 +19,7 @@ export const vi = {
     'Chọn một hàm hash và một bộ khoá, rồi đi từng bước qua các lần chèn. Khi bảng đầy hơn 75%, kích thước bảng tăng gấp đôi và mọi khoá được rehash. Sau đó thử tìm một khoá có trong bảng hoặc không có.',
   takeaways: [
     'Móc nối (chaining) giữ mọi khoá có cùng giá trị hash trong một danh sách ở mỗi bucket. Phép tra cứu chỉ đi dọc danh sách đó.',
-    'Hệ số tải n/m quyết định độ dài trung bình của một chuỗi. Mở rộng bảng khi hệ số tải vượt 0.75 giữ cho phép tra cứu trung bình là O(1), và tính trên toàn bộ các lần mở rộng, mỗi khoá trung bình chỉ bị dời O(1) lần.',
+    'Hệ số tải n/m quyết định độ dài trung bình của một chuỗi. Mở rộng bảng khi hệ số tải vượt 0,75 giữ cho phép tra cứu trung bình là O(1), và tính trên toàn bộ các lần mở rộng, mỗi khoá trung bình chỉ bị dời O(1) lần.',
     'Kích thước bảng tồi có thể làm hỏng một hàm hash trông có vẻ tốt: với m là luỹ thừa của 2, k mod m chỉ giữ lại mấy bit cuối, nên các bội của 8 đều dồn vào vài bucket giống nhau. Chọn m nguyên tố, hoặc dùng phương pháp nhân, sẽ rải chúng ra.',
     'Tìm một khoá không có trong bảng phải đi hết cả chuỗi; tìm thấy thì dừng ngay ở vị trí của khoá.',
     'Thử chọn “Bội của 8” với “k mod m, m = 2ᵖ”, rồi chuyển sang “k mod m, m nguyên tố”: cùng các khoá đó nhưng không còn dồn vào vài bucket nữa.',
@@ -43,7 +45,7 @@ export const vi = {
   },
   /** @param {HashFn} fn @param {number} size */
   formula(fn, size) {
-    return fn === 'multiply' ? `h(k) = ⌊${size} · frac(k · 0.618…)⌋` : `h(k) = k mod ${size}`;
+    return fn === 'multiply' ? `h(k) = ⌊${size} · frac(k · 0,618…)⌋` : `h(k) = k mod ${size}`;
   },
   presetLabel: 'Bộ khoá',
   presets: {
@@ -111,17 +113,17 @@ export const vi = {
       case 'update':
         return `${key} đã có trong chuỗi ${b}, nên ta cập nhật ngay tại chỗ.`;
       case 'grow':
-        return `Hệ số tải ${load.toFixed(2)} đã vượt 0.75. Mở rộng bảng và rehash cả ${n} khoá.`;
+        return `Hệ số tải ${formatNumber(load, 2)} đã vượt 0,75. Mở rộng bảng và rehash cả ${n} khoá.`;
       case 'rehash':
         return `Rehash ${f.moved} vào bucket ${b} trong ${m} bucket. Còn ${f.pending.length} khoá đang chờ.`;
       case 'grown':
-        return `Bảng giờ có ${m} bucket và hệ số tải ${load.toFixed(2)}.`;
+        return `Bảng giờ có ${m} bucket và hệ số tải ${formatNumber(load, 2)}.`;
       case 'search-hit':
         return `Tìm thấy ${key} ở vị trí ${pos} của chuỗi ${b} sau ${plural(pos + 1)}.`;
       case 'search-miss':
         return `${key} không có trong chuỗi ${b}: tốn ${plural(chain.length)}.`;
       case 'done':
-        return `Đã chèn ${n} khoá vào ${m} bucket. Hệ số tải ${load.toFixed(2)}.`;
+        return `Đã chèn ${n} khoá vào ${m} bucket. Hệ số tải ${formatNumber(load, 2)}.`;
     }
   },
 };

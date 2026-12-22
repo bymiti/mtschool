@@ -1,10 +1,12 @@
 /** @typedef {import('$lib/algo-engine/dp-optimisations.js').HullFrame} HullFrame */
 /** @typedef {import('$lib/algo-engine/dp-optimisations.js').Line} Line */
 
+import { formatNumber } from '$lib/components/number-format.js';
+
 /** @param {number} id */
 const name = (id) => `L${id + 1}`;
 /** A number with at most two decimals. @param {number} x */
-const num = (x) => (Number.isInteger(x) ? String(x) : x.toFixed(2)).replace('-', '−');
+const num = (x) => (Number.isInteger(x) ? String(x) : formatNumber(x, 2)).replace('-', '−');
 /** @param {Line} l */
 const formula = (l) => {
   const slope = l.m === 0 ? '' : l.m === 1 ? 'x' : l.m === -1 ? '−x' : `${num(l.m)}x`;

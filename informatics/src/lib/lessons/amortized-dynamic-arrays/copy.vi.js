@@ -1,8 +1,10 @@
 /** @typedef {import('$lib/algo-engine/amortized-dynamic-arrays.js').AppendFrame} AppendFrame */
 /** @typedef {'accounting' | 'aggregate'} AppendMethod */
 
+import { formatNumber } from '$lib/components/number-format.js';
+
 /** Whole numbers as they are, others to two decimals. @param {number} x */
-const num = (x) => (Number.isInteger(x) ? String(x) : x.toFixed(2));
+const num = (x) => (Number.isInteger(x) ? String(x) : formatNumber(x, 2));
 
 /** A signed coin count. @param {number} b */
 const coins = (b) => (b < 0 ? `−${-b}` : String(b));

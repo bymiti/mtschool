@@ -66,7 +66,7 @@ export const vi = {
     ],
     [
       'Karatsuba; Strassen',
-      'O(n^1.585); O(n^2.807)',
+      'O(n^1,585); O(n^2,807)',
       'Ba phép nhân đệ quy thay cho bốn, và bảy thay cho tám, làm thay đổi kết quả của định lí thợ.',
     ],
     [
@@ -349,7 +349,7 @@ export const vi = {
         'Phần nào lớn hơn: lượng việc ở các lá hay lượng việc ở gốc?',
       ],
       solution:
-        'n^(log₂ 4) = n², tăng nhanh hơn f(n) = n, nên các lá chiếm ưu thế và T(n) = O(n²). Karatsuba thắng nhờ giảm a từ 4 xuống 3, cho O(n^(log₂ 3)) ≈ O(n^1.585).',
+        'n^(log₂ 4) = n², tăng nhanh hơn f(n) = n, nên các lá chiếm ưu thế và T(n) = O(n²). Karatsuba thắng nhờ giảm a từ 4 xuống 3, cho O(n^(log₂ 3)) ≈ O(n^1,585).',
     },
     {
       type: 'number',

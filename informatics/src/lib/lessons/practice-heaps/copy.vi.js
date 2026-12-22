@@ -2,6 +2,8 @@
 /** @typedef {import('$lib/algo-engine/practice-heaps.js').ClosestFrame} ClosestFrame */
 /** @typedef {import('$lib/algo-engine/practice-heaps.js').Point} Point */
 
+import { formatNumber } from '$lib/components/number-format.js';
+
 /** @param {number} i */
 const pointName = (i) => 'ABCDEFGHIJKL'[i] ?? String(i + 1);
 /** @param {Point} p */
@@ -117,7 +119,7 @@ export const vi = {
       case 'median':
         return f.low.length > f.high.length
           ? `Số lượng lẻ: trung vị là đỉnh của low, ${f.median}.`
-          : `Số lượng chẵn: trung vị là (${lo} + ${hi}) / 2 = ${f.median}.`;
+          : `Số lượng chẵn: trung vị là (${lo} + ${hi}) / 2 = ${formatNumber(/** @type {number} */ (f.median))}.`;
       case 'done':
         return f.medians.length === 0
           ? 'Dòng dữ liệu rỗng.'

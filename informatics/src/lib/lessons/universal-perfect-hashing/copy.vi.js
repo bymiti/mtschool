@@ -1,7 +1,9 @@
 /** @typedef {import('$lib/algo-engine/universal-perfect-hashing.js').PerfectFrame} PerfectFrame */
 
+import { formatRounded } from '$lib/components/number-format.js';
+
 /** Two decimal places, without trailing zeros. @param {number} x */
-const twoDp = (x) => String(Math.round(x * 100) / 100);
+const twoDp = (x) => formatRounded(x);
 
 /** The working of one hash value. @param {number} k @param {number} a @param {number} b @param {number} m @param {number} p */
 const working = (k, a, b, m, p) =>
@@ -186,7 +188,7 @@ export const vi = {
       answer: 4.5,
       unit: 'cặp',
       hints: ['Có 10 · 9 / 2 = 45 cặp, và mỗi cặp va chạm với xác suất không quá 1/m.'],
-      solution: '45 cặp · 1/10 = 4.5. Trung bình chính xác trên cả 10 100 hàm vào khoảng 4,1.',
+      solution: '45 cặp · 1/10 = 4,5. Trung bình chính xác trên cả 10 100 hàm vào khoảng 4,1.',
     },
     {
       type: 'number',

@@ -1,6 +1,8 @@
 /** @typedef {import('$lib/algo-engine/comparison-sort-lower-bound.js').TreeFrame} TreeFrame */
 /** @typedef {import('$lib/algo-engine/comparison-sort-lower-bound.js').DecisionNode} DecisionNode */
 
+import { formatNumber } from '$lib/components/number-format.js';
+
 const NAMES = ['A', 'B', 'C'];
 
 /** @param {number[]} order */
@@ -67,7 +69,7 @@ export const vi = {
   /** @param {bigint} v */
   bigNumber: (v) => v.toString(),
   /** @param {number} v */
-  decimal: (v) => v.toFixed(2),
+  decimal: (v) => formatNumber(v, 2),
   legend: {
     current: 'Vị trí đang đi tới',
     path: 'Các câu hỏi đã trả lời',
@@ -160,7 +162,7 @@ export const vi = {
       unit: 'phép so sánh',
       hints: ['Cộng sáu độ sâu rồi chia cho 6.'],
       solution:
-        '(2 + 3 + 3 + 3 + 3 + 2) / 6 = 16 / 6 ≈ 2.67. Số trung bình này cũng không thể nhỏ hơn log₂ 6 ≈ 2.58.',
+        '(2 + 3 + 3 + 3 + 3 + 2) / 6 = 16 / 6 ≈ 2,67. Số trung bình này cũng không thể nhỏ hơn log₂ 6 ≈ 2,58.',
     },
     {
       type: 'choice',

@@ -181,7 +181,7 @@ export const vi = {
     ['Kiểm tra một tập phủ', 'O(n + m)', 'Xét mỗi cạnh một lần.'],
     [
       'Bước đi ngẫu nhiên Schöning cho 3-SAT',
-      'O(1.334ⁿ)',
+      'O(1,334ⁿ)',
       'Một thuật toán ngẫu nhiên nhanh, nhưng vẫn là hàm mũ: chưa bài toán NP-đầy đủ nào có thuật toán đa thức đã biết.',
     ],
     ['Thử mọi phép gán', 'O(2ⁿ · m)', 'Điều trang này làm để biết φ có thoả được hay không.'],

@@ -2,8 +2,10 @@
 /** @typedef {import('$lib/algo-engine/online-algorithms.js').PagingFrame} PagingFrame */
 /** @typedef {import('$lib/algo-engine/online-algorithms.js').Policy} Policy */
 
+import { formatRounded } from '$lib/components/number-format.js';
+
 /** At most two decimals, with no trailing zeros. @param {number} v */
-const num = (v) => (Number.isFinite(v) ? String(Math.round(v * 100) / 100) : '∞');
+const num = (v) => (Number.isFinite(v) ? formatRounded(v) : '∞');
 
 /** @type {Record<Policy, string>} */
 const POLICY_NAMES = { lru: 'LRU', fifo: 'FIFO', opt: 'OPT' };
@@ -201,7 +203,7 @@ export const vi = {
       tolerance: 0.001,
       hints: ['Tìm dấu ▲ trên biểu đồ tỉ số, hoặc đặt độ dài mùa là 10 ngày.'],
       solution:
-        'Nếu mùa kết thúc vào ngày 10, em trả 9 + 10 = 19 trong khi tối ưu mua (hoặc thuê) với giá 10: 19/10 = 1.9 = 2 − 1/b.',
+        'Nếu mùa kết thúc vào ngày 10, em trả 9 + 10 = 19 trong khi tối ưu mua (hoặc thuê) với giá 10: 19/10 = 1,9 = 2 − 1/b.',
     },
     {
       type: 'number',

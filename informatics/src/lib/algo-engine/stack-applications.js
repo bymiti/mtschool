@@ -10,6 +10,8 @@
  *   each return pops one and hands its value to the caller below it.
  */
 
+import { formatRounded } from '$lib/components/number-format.js';
+
 export const MAX_CHARS = 24;
 export const MAX_TOKENS = 15;
 export const MAX_N = 8;
@@ -57,9 +59,7 @@ const OPENERS = '([{';
 const CLOSERS = ')]}';
 
 /** Display form of a number: whole numbers as is, others to two decimals. @param {number} x */
-export function formatNumber(x) {
-  return Number.isInteger(x) ? String(x) : String(Math.round(x * 100) / 100);
-}
+export const formatNumber = (x) => formatRounded(x);
 
 /** @param {AppMode} mode @param {string[]} tokens */
 function recorder(mode, tokens) {

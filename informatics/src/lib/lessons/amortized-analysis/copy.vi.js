@@ -1,11 +1,13 @@
 /** @typedef {import('$lib/algo-engine/amortized-analysis.js').CounterFrame} CounterFrame */
 /** @typedef {'aggregate' | 'accounting' | 'potential'} AmortizedMethod */
 
+import { formatNumber } from '$lib/components/number-format.js';
+
 /** Bits from the highest down, as written on paper. @param {number[]} bits */
 const binary = (bits) => bits.slice().reverse().join('');
 
 /** Whole numbers as they are, others to two decimals. @param {number} x */
-const num = (x) => (Number.isInteger(x) ? String(x) : x.toFixed(2));
+const num = (x) => (Number.isInteger(x) ? String(x) : formatNumber(x, 2));
 
 export const vi = {
   slug: 'amortized-analysis',

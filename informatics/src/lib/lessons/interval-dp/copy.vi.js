@@ -191,7 +191,7 @@ export const vi = {
       'thời gian O(n²), bộ nhớ O(n)',
       'Giá trị chỉ phụ thuộc vào độ dài, nên một hàng r[0..n] là đủ.',
     ],
-    ['Vét cạn', 'Θ(4ⁿ / n^1.5)', 'Số Catalan các cách đặt ngoặc; một thanh có 2^(n − 1) cách cắt.'],
+    ['Vét cạn', 'Θ(4ⁿ / n^1,5)', 'Số Catalan các cách đặt ngoặc; một thanh có 2^(n − 1) cách cắt.'],
   ],
   practiceTitle: 'Tự kiểm tra',
   /** @type {import('$lib/components/answer-check.js').Exercise[]} */

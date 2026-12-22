@@ -1,9 +1,10 @@
 /** @typedef {import('$lib/algo-engine/practice-computation-models.js').MatchFrame} MatchFrame */
 /** @typedef {import('$lib/algo-engine/practice-computation-models.js').Model} Model */
 
+import { formatRounded } from '$lib/components/number-format.js';
+
 /** Whole numbers in plain digits, ratios with two decimals, ∞ for no bound. @param {number} v */
-const num = (v) =>
-  !Number.isFinite(v) ? '∞' : Number.isInteger(v) ? String(v) : String(Math.round(v * 100) / 100);
+const num = (v) => (!Number.isFinite(v) ? '∞' : Number.isInteger(v) ? String(v) : formatRounded(v));
 
 /** @type {Record<Model, string>} */
 const MODEL_NAMES = {
@@ -262,7 +263,7 @@ export const vi = {
       tolerance: 0.01,
       hints: ['Đọc cả hai chi phí rồi chia.'],
       solution:
-        'Cache (2^14 từ nhớ) nhỏ hơn N · B = 2^18, nên vòng lặp tốn N² + N²/B = 17039360. Cache lại không nhỏ hơn B² = 2^12, nên phép chuyển vị đệ quy tốn 2N²/B = 524288. 17039360 / 524288 = 32.5.',
+        'Cache (2^14 từ nhớ) nhỏ hơn N · B = 2^18, nên vòng lặp tốn N² + N²/B = 17039360. Cache lại không nhỏ hơn B² = 2^12, nên phép chuyển vị đệ quy tốn 2N²/B = 524288. 17039360 / 524288 = 32,5.',
     },
     {
       type: 'choice',
@@ -285,7 +286,7 @@ export const vi = {
       tolerance: 0.005,
       hints: ['Kế hoạch tốt nhất mua vào ngày b.'],
       solution:
-        'Kế hoạch hoà vốn: 2 − 1/24 ≈ 1.96. Mua ngay có tỉ số 24, còn luôn thuê thì không bị chặn.',
+        'Kế hoạch hoà vốn: 2 − 1/24 ≈ 1,96. Mua ngay có tỉ số 24, còn luôn thuê thì không bị chặn.',
     },
     {
       type: 'multi',

@@ -1,7 +1,9 @@
 /** @typedef {import('$lib/algo-engine/centroid-decomposition.js').CentroidFrame} CentroidFrame */
 
+import { formatNumber } from '$lib/components/number-format.js';
+
 /** Half of n, in Vietnamese notation (decimal comma) when n is odd. @param {number} n */
-const half = (n) => String(n / 2).replace('.', ',');
+const half = (n) => formatNumber(n / 2);
 
 export const vi = {
   slug: 'centroid-decomposition',

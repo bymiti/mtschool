@@ -135,7 +135,7 @@ export const vi = {
     ['fact(n), bộ nhớ', 'O(n)', 'Ở điểm sâu nhất, cả n khung cùng nằm trên stack.'],
     [
       'fib(n), thời gian',
-      'O(φⁿ) ≈ O(1.618ⁿ)',
+      'O(φⁿ) ≈ O(1,618ⁿ)',
       'Mỗi tầng có hai lời gọi: tổng cộng 2·fib(n + 1) − 1 lời gọi.',
     ],
     [
