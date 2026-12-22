@@ -305,7 +305,7 @@ export default {
       prompt:
         'Thuỷ tinh có bán kính quỹ đạo $0{,}39$ AU. Coi quỹ đạo là đường tròn, tính góc lệch lớn nhất của Thuỷ tinh với Mặt Trời khi nhìn từ Trái Đất (làm tròn đến độ).',
       answer: 23,
-      tolerance: 1,
+      tolerance: 0.5,
       unit: '°',
       hints: [
         'Đường nhìn từ Trái Đất tiếp xúc với quỹ đạo Thuỷ tinh.',

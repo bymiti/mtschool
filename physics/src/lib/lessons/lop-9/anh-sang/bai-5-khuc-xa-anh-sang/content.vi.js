@@ -204,7 +204,7 @@ export default {
       prompt:
         'Một tia sáng đi từ không khí vào thuỷ tinh có chiết suất $1{,}5$ với góc tới $60^\\circ$. Tính góc khúc xạ (theo độ, làm tròn đến một chữ số thập phân).',
       answer: 35.3,
-      tolerance: 0.15,
+      tolerance: 0.05,
       unit: '°',
       hints: [
         'Dùng $n_1 \\sin i = n_2 \\sin r$ với $n_1 = 1$.',
@@ -258,7 +258,7 @@ export default {
         'Nhìn bảng số liệu: khi $i$ tăng từ $20^\\circ$ lên $60^\\circ$ thì $r$ thay đổi thế nào?',
       ],
       solution:
-        'Với $i = 0^\\circ$ thì $r = 0^\\circ$: tia sáng truyền thẳng. Khi $i$ tăng thì $r$ cũng tăng (tỉ số $\\sin i / \\sin r$ không đổi), nên phát biểu thứ hai sai. Khúc xạ xảy ra do tốc độ ánh sáng thay đổi; mọi môi trường trong suốt có $v < c$ nên $n = c/v > 1$.',
+        'Với $i = 0^\\circ$ thì $r = 0^\\circ$: tia sáng truyền thẳng. Khi $i$ tăng thì $r$ cũng tăng (tỉ số $\\sin i / \\sin r$ không đổi), nên nói góc khúc xạ giảm khi góc tới tăng là sai. Khúc xạ xảy ra do tốc độ ánh sáng thay đổi; mọi môi trường trong suốt có $v < c$ nên $n = c/v > 1$.',
     },
   ],
   takeaways: [

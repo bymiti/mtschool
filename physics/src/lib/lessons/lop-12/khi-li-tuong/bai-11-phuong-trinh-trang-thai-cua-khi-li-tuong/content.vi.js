@@ -169,7 +169,7 @@ export default {
       prompt:
         'Một bình $8{,}31$ lít chứa khí ở áp suất $2 \\cdot 10^5$ Pa và nhiệt độ $27$ °C. Tính số mol khí trong bình (làm tròn đến hàng phần trăm).',
       answer: 0.67,
-      tolerance: 0.01,
+      tolerance: 0.005,
       unit: 'mol',
       hints: ['$n = \\dfrac{pV}{RT}$, với $V$ tính bằng m³.'],
       solution:

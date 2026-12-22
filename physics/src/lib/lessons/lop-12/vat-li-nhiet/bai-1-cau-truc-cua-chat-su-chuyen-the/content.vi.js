@@ -147,7 +147,7 @@ export default {
       answers: [0, 1, 2, 3],
       hints: ['Mô hình gồm ba ý: cấu tạo từ phân tử, chuyển động của phân tử, lực tương tác.'],
       solution:
-        'Bốn phát biểu đầu là nội dung của mô hình. Ngay cả ở thể rắn, các phân tử vẫn dao động quanh vị trí cân bằng, không đứng yên.',
+        'Theo mô hình, chất được cấu tạo từ các phân tử riêng biệt, chúng chuyển động hỗn loạn không ngừng, nhiệt độ càng cao thì chuyển động càng nhanh, và giữa chúng có lực liên kết. Nói các phân tử đứng yên khi vật ở thể rắn là sai: chúng vẫn dao động quanh vị trí cân bằng.',
     },
     {
       type: 'choice',

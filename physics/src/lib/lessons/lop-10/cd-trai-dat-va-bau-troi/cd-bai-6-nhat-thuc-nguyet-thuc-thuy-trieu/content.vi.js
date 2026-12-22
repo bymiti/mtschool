@@ -276,7 +276,7 @@ export default {
       prompt:
         'Đường kính Mặt Trời khoảng $1\\,392\\,000$ km, đường kính Mặt Trăng khoảng $3\\,474$ km. Đường kính Mặt Trời gấp khoảng bao nhiêu lần đường kính Mặt Trăng? (Làm tròn đến hàng đơn vị.)',
       answer: 401,
-      tolerance: 1,
+      tolerance: 0.5,
       hints: ['Lấy đường kính Mặt Trời chia cho đường kính Mặt Trăng.'],
       solution:
         '$\\dfrac{1\\,392\\,000}{3\\,474} \\approx 401$ lần. Khoảng cách từ Trái Đất đến Mặt Trời cũng gấp cỡ đó lần khoảng cách đến Mặt Trăng, nên hai đĩa trông lớn gần bằng nhau.',
@@ -331,7 +331,7 @@ export default {
         'Hãy nhớ chế độ nhật triều ở Hòn Dấu.',
       ],
       solution:
-        'Ba phát biểu đầu là đúng. Tác dụng tạo triều của Mặt Trời chỉ bằng khoảng $0{,}46$ lần của Mặt Trăng. Chế độ triều còn phụ thuộc đường bờ và đáy biển, như Hòn Dấu có nhật triều.',
+        'Lực hấp dẫn của Mặt Trăng và Mặt Trời gây ra thuỷ triều, làm nước phồng lên ở cả phía gần và phía xa Mặt Trăng; triều cường xảy ra lúc trăng non và trăng tròn. Mặt Trời không tạo triều mạnh hơn: tác dụng của nó chỉ bằng khoảng $0{,}46$ lần của Mặt Trăng. Không phải bờ biển nào cũng có đúng hai lần triều lên xuống mỗi ngày: chế độ triều còn phụ thuộc đường bờ và đáy biển, như Hòn Dấu có nhật triều.',
     },
     {
       type: 'number',

@@ -272,9 +272,9 @@ export default {
     {
       type: 'number',
       prompt:
-        'Vẫn với $u = 220\\sqrt{2}\\cos\\left(100\\pi t + \\dfrac{\\pi}{3}\\right)$ (V), tính điện áp tức thời tại $t = 0$ (làm tròn đến một chữ số thập phân).',
+        'Vẫn với $u = 220\\sqrt{2}\\cos\\left(100\\pi t + \\dfrac{\\pi}{3}\\right)$ (V), tính điện áp tức thời tại $t = 0$ (dùng phím $\\pi$ của máy tính cầm tay), làm tròn đến một chữ số thập phân.',
       answer: 155.6,
-      tolerance: 0.1,
+      tolerance: 0.05,
       unit: 'V',
       hints: ['Thay $t = 0$ vào biểu thức: $u = 220\\sqrt{2}\\cos\\dfrac{\\pi}{3}$.'],
       solution:
@@ -300,7 +300,7 @@ export default {
       prompt:
         'Một bàn là ghi $220$ V – $1\\,000$ W hoạt động đúng định mức. Tính cường độ dòng điện cực đại qua bàn là, coi bàn là như một điện trở (làm tròn đến hai chữ số thập phân).',
       answer: 6.43,
-      tolerance: 0.01,
+      tolerance: 0.005,
       unit: 'A',
       hints: ['Tính cường độ hiệu dụng $I = \\dfrac{P}{U}$ trước.', '$I_0 = I\\sqrt{2}$.'],
       solution:

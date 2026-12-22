@@ -148,7 +148,7 @@ export default {
       prompt:
         'Lực $F = 100$ N hợp với hướng chuyển dời góc $30^\\circ$, vật dịch chuyển $10$ m. Tính công của lực (làm tròn đến jun).',
       answer: 866,
-      tolerance: 1,
+      tolerance: 0.5,
       unit: 'J',
       hints: ['$\\cos 30^\\circ = \\dfrac{\\sqrt{3}}{2} \\approx 0{,}866$.'],
       solution:

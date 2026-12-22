@@ -147,7 +147,7 @@ export default {
         'Một lượng khí có thể tích $10$ lít ở $27$ °C được đun nóng đẳng áp đến $127$ °C. Tính thể tích khí lúc sau (theo lít, làm tròn đến hàng phần trăm).',
       answer: 13.33,
       unit: 'lít',
-      tolerance: 0.01,
+      tolerance: 0.005,
       hints: [
         'Đổi ra kelvin: $T_1 = 300$ K, $T_2 = 400$ K.',
         'Dùng $\\dfrac{V_1}{T_1} = \\dfrac{V_2}{T_2}$.',
@@ -174,7 +174,7 @@ export default {
         'Trong phòng thí nghiệm, người ta điều chế được $40$ cm³ khí hydrogen ở áp suất $750$ mmHg và nhiệt độ $27$ °C. Tính thể tích của lượng khí đó ở điều kiện tiêu chuẩn ($760$ mmHg, $0$ °C), theo cm³, làm tròn đến hàng phần mười.',
       answer: 35.9,
       unit: 'cm³',
-      tolerance: 0.1,
+      tolerance: 0.05,
       hints: [
         'Cả $p$, $V$, $T$ đều thay đổi: dùng phương trình trạng thái.',
         '$V_0 = V_1 \\cdot \\dfrac{p_1}{p_0} \\cdot \\dfrac{T_0}{T_1}$, với $T_1 = 300$ K, $T_0 = 273$ K.',
@@ -188,7 +188,7 @@ export default {
         'Một bình dung tích $10$ lít chứa khí oxygen ($M = 32$ g/mol) ở $27$ °C, áp suất $1{,}5 \\cdot 10^{5}$ Pa. Tính khối lượng khí oxygen trong bình (theo g, làm tròn đến hàng phần mười). Cho $R = 8{,}31$ J/(mol.K).',
       answer: 19.3,
       unit: 'g',
-      tolerance: 0.1,
+      tolerance: 0.05,
       hints: [
         'Đổi $V = 10^{-2}$ m³, $T = 300$ K.',
         'Từ $pV = \\dfrac{m}{M}RT$ suy ra $m = \\dfrac{pVM}{RT}$.',
@@ -267,7 +267,7 @@ export default {
       prompt:
         'Tính động năng tịnh tiến trung bình của một phân tử khí ở $87$ °C, theo đơn vị $10^{-21}$ J (làm tròn đến hàng phần trăm). Cho $k = 1{,}38 \\cdot 10^{-23}$ J/K.',
       answer: 7.45,
-      tolerance: 0.01,
+      tolerance: 0.005,
       hints: ['$T = 87 + 273 = 360$ K.', '$\\overline{E}_\\text{đ} = \\dfrac{3}{2}kT$.'],
       solution:
         '$\\overline{E}_\\text{đ} = \\dfrac{3}{2} \\cdot 1{,}38 \\cdot 10^{-23} \\cdot 360 = 7{,}452 \\cdot 10^{-21}$ J $\\approx 7{,}45 \\cdot 10^{-21}$ J.',
@@ -278,7 +278,7 @@ export default {
         'Một khối khí có khối lượng riêng $\\rho = 1{,}25$ kg/m³ và áp suất $p = 1{,}0 \\cdot 10^{5}$ Pa. Tính $\\sqrt{\\overline{v^2}}$ (căn bậc hai của trung bình bình phương tốc độ phân tử), theo m/s, làm tròn đến hàng đơn vị.',
       answer: 490,
       unit: 'm/s',
-      tolerance: 1,
+      tolerance: 0.5,
       hints: [
         'Từ $p = \\dfrac{1}{3}\\rho\\overline{v^2}$ suy ra $\\overline{v^2} = \\dfrac{3p}{\\rho}$.',
       ],

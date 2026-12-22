@@ -164,7 +164,7 @@ export default {
       prompt:
         'Tính góc tới hạn khi ánh sáng đi từ nước (chiết suất $\\dfrac{4}{3}$) ra không khí (theo độ, làm tròn đến một chữ số thập phân).',
       answer: 48.6,
-      tolerance: 0.15,
+      tolerance: 0.05,
       unit: '°',
       hints: ['$\\sin i_\\text{th} = \\dfrac{n_2}{n_1}$ với $n_2 = 1$.'],
       solution:
@@ -175,7 +175,7 @@ export default {
       prompt:
         'Kim cương có chiết suất $2{,}42$. Tính góc tới hạn khi ánh sáng đi từ kim cương ra không khí (theo độ, làm tròn đến một chữ số thập phân).',
       answer: 24.4,
-      tolerance: 0.15,
+      tolerance: 0.05,
       unit: '°',
       hints: ['$\\sin i_\\text{th} = \\dfrac{1}{2{,}42}$.'],
       solution:
@@ -239,7 +239,7 @@ export default {
       prompt:
         'Lõi sợi quang có chiết suất $1{,}6$, vỏ có chiết suất $1{,}4$. Tính góc tới hạn ở mặt phân cách lõi – vỏ (theo độ, làm tròn đến một chữ số thập phân).',
       answer: 61,
-      tolerance: 0.15,
+      tolerance: 0.05,
       unit: '°',
       hints: ['$\\sin i_\\text{th} = \\dfrac{n_\\text{vỏ}}{n_\\text{lõi}}$.'],
       solution:

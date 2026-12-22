@@ -188,7 +188,7 @@ export default {
       prompt:
         'Vệ tinh địa tĩnh quay quanh Trái Đất với chu kì $24$ giờ, bán kính quỹ đạo $42\\,180$ km. Tính gia tốc hướng tâm của vệ tinh (làm tròn đến ba chữ số thập phân).',
       answer: 0.223,
-      tolerance: 0.002,
+      tolerance: 0.0005,
       unit: 'm/s²',
       hints: [
         'Đổi $T$ ra giây và $r$ ra mét.',
@@ -202,7 +202,7 @@ export default {
       prompt:
         'Mặt Trăng quay quanh Trái Đất với bán kính quỹ đạo $3{,}84 \\cdot 10^{8}$ m, chu kì $27{,}2$ ngày. Gia tốc hướng tâm của Mặt Trăng bằng bao nhiêu lần $10^{-3}$ m/s² (làm tròn đến hai chữ số thập phân)?',
       answer: 2.74,
-      tolerance: 0.02,
+      tolerance: 0.005,
       hints: [
         'Đổi chu kì ra giây: một ngày có $86\\,400$ s.',
         'Dùng $a_{ht} = \\left(\\dfrac{2\\pi}{T}\\right)^2 r$.',
@@ -233,7 +233,7 @@ export default {
       prompt:
         'Xe qua khúc cua nằm ngang bán kính $50$ m, hệ số ma sát giữa bánh xe và mặt đường là $0{,}5$. Lấy $g = 9{,}8$ m/s². Tính tốc độ lớn nhất để xe không trượt (làm tròn đến một chữ số thập phân).',
       answer: 15.7,
-      tolerance: 0.1,
+      tolerance: 0.05,
       unit: 'm/s',
       hints: [
         'Lực ma sát lớn nhất là $\\mu mg$.',
@@ -247,7 +247,7 @@ export default {
       prompt:
         'Quả cầu treo vào sợi dây quay đều trong mặt phẳng ngang theo đường tròn bán kính $0{,}5$ m, dây hợp với phương thẳng đứng góc $45^\\circ$. Lấy $g = 9{,}8$ m/s². Tính tốc độ góc của quả cầu (làm tròn đến hai chữ số thập phân).',
       answer: 4.43,
-      tolerance: 0.02,
+      tolerance: 0.005,
       unit: 'rad/s',
       hints: [
         'Hợp lực của lực căng và trọng lực là $P\\tan\\alpha$.',

@@ -189,7 +189,7 @@ export default {
       prompt:
         'Một electron bắt đầu chuyển động từ trạng thái nghỉ, được tăng tốc qua hiệu điện thế $200$ V. Tính tốc độ cuối của electron, viết dưới dạng $x \\cdot 10^6$ m/s; nhập $x$ (làm tròn đến hàng phần trăm). Cho $e = 1{,}6 \\cdot 10^{-19}$ C, $m = 9{,}1 \\cdot 10^{-31}$ kg.',
       answer: 8.39,
-      tolerance: 0.006,
+      tolerance: 0.005,
       hints: [
         'Công của lực điện $A = eU$ biến thành động năng của electron.',
         '$\\dfrac{mv^2}{2} = eU$ nên $v = \\sqrt{\\dfrac{2eU}{m}}$.',

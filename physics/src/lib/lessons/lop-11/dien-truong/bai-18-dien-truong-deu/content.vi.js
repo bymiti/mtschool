@@ -169,7 +169,7 @@ export default {
       prompt:
         'Một proton ($q = 1{,}6 \\cdot 10^{-19}$ C, $m = 1{,}67 \\cdot 10^{-27}$ kg) nằm trong điện trường đều $E = 1\\,000$ V/m. Bỏ qua trọng lực. Gia tốc của proton viết dưới dạng $x \\cdot 10^{10}$ m/s²; nhập $x$ (làm tròn đến hàng phần trăm).',
       answer: 9.58,
-      tolerance: 0.006,
+      tolerance: 0.005,
       hints: ['$a = \\dfrac{F}{m} = \\dfrac{qE}{m}$.'],
       solution:
         '$a = \\dfrac{1{,}6 \\cdot 10^{-19} \\cdot 1\\,000}{1{,}67 \\cdot 10^{-27}} \\approx 9{,}58 \\cdot 10^{10}$ m/s².',

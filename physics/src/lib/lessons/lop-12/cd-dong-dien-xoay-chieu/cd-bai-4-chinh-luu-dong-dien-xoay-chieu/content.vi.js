@@ -236,7 +236,7 @@ export default {
       prompt:
         'Điện áp xoay chiều hiệu dụng $9$ V được chỉnh lưu cả chu kì bằng các diode lí tưởng. Điện áp cực đại trên tải là bao nhiêu vôn (làm tròn đến hai chữ số thập phân)?',
       answer: 12.73,
-      tolerance: 0.01,
+      tolerance: 0.005,
       unit: 'V',
       hints: ['Diode lí tưởng không làm giảm điện áp; đỉnh xung bằng điện áp cực đại của nguồn.'],
       solution: '$U_0 = 9\\sqrt{2} \\approx 12{,}73$ V.',

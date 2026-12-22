@@ -204,7 +204,7 @@ export default {
       prompt:
         'Lăng kính có góc chiết quang $30^\\circ$, chiết suất $1{,}4$. Chiếu tia sáng vuông góc với mặt bên thứ nhất, tia sáng tới mặt bên thứ hai với góc tới $30^\\circ$. Tính góc khúc xạ khi tia ló ra khỏi mặt bên thứ hai (theo độ, làm tròn đến một chữ số thập phân).',
       answer: 44.4,
-      tolerance: 0.15,
+      tolerance: 0.05,
       unit: '°',
       hints: [
         'Ở mặt bên thứ hai, ánh sáng đi từ lăng kính ra không khí: $n_1 \\sin i = n_2 \\sin r$.',

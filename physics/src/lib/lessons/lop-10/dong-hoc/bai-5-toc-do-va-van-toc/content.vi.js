@@ -163,7 +163,7 @@ export default {
       prompt:
         'Một người đi quãng đường $5$ km trong $20$ phút. Tính tốc độ trung bình theo m/s (làm tròn đến hai chữ số thập phân).',
       answer: 4.17,
-      tolerance: 0.01,
+      tolerance: 0.005,
       unit: 'm/s',
       hints: ['Đổi $5$ km ra mét và $20$ phút ra giây.'],
       solution: '$v = \\dfrac{5000}{1200} \\approx 4{,}17$ m/s.',
@@ -228,7 +228,7 @@ export default {
       prompt:
         'Một người đi $600$ m theo hướng Đông trong $5$ phút rồi quay lại $200$ m theo hướng Tây trong $5$ phút. Tính độ lớn vận tốc trung bình của người đó theo m/s (làm tròn đến hai chữ số thập phân).',
       answer: 0.67,
-      tolerance: 0.01,
+      tolerance: 0.005,
       unit: 'm/s',
       hints: [
         'Độ dịch chuyển có độ lớn $600 - 200$ m.',

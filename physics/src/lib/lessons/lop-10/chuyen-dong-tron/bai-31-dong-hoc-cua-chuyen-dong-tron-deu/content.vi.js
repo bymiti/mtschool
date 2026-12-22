@@ -147,7 +147,7 @@ export default {
       type: 'number',
       prompt: 'Đổi góc $60^\\circ$ sang radian (làm tròn đến hai chữ số thập phân).',
       answer: 1.05,
-      tolerance: 0.01,
+      tolerance: 0.005,
       unit: 'rad',
       hints: ['$180^\\circ = \\pi$ rad.'],
       solution: '$60^\\circ = \\dfrac{60}{180}\\pi = \\dfrac{\\pi}{3} \\approx 1{,}05$ rad.',
@@ -165,7 +165,7 @@ export default {
       type: 'number',
       prompt: 'Tính tốc độ góc của kim giây đồng hồ (làm tròn đến ba chữ số thập phân).',
       answer: 0.105,
-      tolerance: 0.001,
+      tolerance: 0.0005,
       unit: 'rad/s',
       hints: ['Kim giây quay một vòng trong bao lâu?', '$\\omega = \\dfrac{2\\pi}{T}$.'],
       solution: '$T = 60$ s nên $\\omega = \\dfrac{2\\pi}{60} \\approx 0{,}105$ rad/s.',
@@ -183,7 +183,7 @@ export default {
       prompt:
         'Cánh quạt dài $20$ cm quay với tần số $20$ Hz. Tính tốc độ của điểm ở đầu cánh quạt (làm tròn đến một chữ số thập phân).',
       answer: 25.1,
-      tolerance: 0.1,
+      tolerance: 0.05,
       unit: 'm/s',
       hints: [
         'Tính $\\omega = 2\\pi f$ trước.',

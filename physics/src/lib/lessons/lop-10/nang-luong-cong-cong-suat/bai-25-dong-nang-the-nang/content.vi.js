@@ -171,7 +171,7 @@ export default {
       prompt:
         'Vật $0{,}5$ kg đang đứng yên, chịu hợp lực $10$ N và đi được $5$ m theo hướng của lực. Tính tốc độ của vật (làm tròn đến hai chữ số thập phân).',
       answer: 14.14,
-      tolerance: 0.02,
+      tolerance: 0.005,
       unit: 'm/s',
       hints: ['Tính công của lực, đó chính là động năng cuối.', '$\\dfrac{1}{2}mv^2 = F\\,s$.'],
       solution:

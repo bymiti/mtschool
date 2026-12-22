@@ -170,7 +170,9 @@ export default {
         'lực đẩy giữa các phân tử khí với nhau',
       ],
       answer: 0,
-      hints: ['Xem nội dung thứ ba của mô hình động học phân tử chất khí.'],
+      hints: [
+        'Xem lại mô hình động học phân tử chất khí: khi chuyển động hỗn loạn, các phân tử tác dụng lực lên thành bình lúc nào?',
+      ],
       solution:
         'Khi va chạm với thành bình, các phân tử khí tác dụng lực lên thành bình; tổng hợp rất nhiều va chạm gây ra áp suất khí.',
     },

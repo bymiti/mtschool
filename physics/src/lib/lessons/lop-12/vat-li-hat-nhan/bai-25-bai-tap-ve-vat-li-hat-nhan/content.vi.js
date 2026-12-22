@@ -148,7 +148,7 @@ export default {
       prompt:
         'Phản ứng ${}^{27}_{13}\\mathrm{Al} + {}^{4}_{2}\\mathrm{He} \\to {}^{30}_{15}\\mathrm{P} + {}^{1}_{0}n$ có $m_{\\mathrm{Al}} = 26{,}9744$ amu, $m_{\\mathrm{He}} = 4{,}0015$ amu, $m_{\\mathrm{P}} = 29{,}9701$ amu, $m_n = 1{,}0087$ amu. Năng lượng của phản ứng bằng bao nhiêu MeV? (Thu năng lượng thì ghi số âm, làm tròn đến hai chữ số sau dấu phẩy.)',
       answer: -2.7,
-      tolerance: 0.02,
+      tolerance: 0.005,
       unit: 'MeV',
       hints: ['$\\Delta E = (m_t - m_s) \\cdot 931{,}5$ MeV.'],
       solution:
@@ -206,7 +206,7 @@ export default {
       prompt:
         'Một mẫu chứa $2 \\cdot 10^{20}$ hạt nhân ${}^{131}_{53}\\mathrm{I}$ (chu kì bán rã $8$ ngày). Độ phóng xạ của mẫu bằng bao nhiêu $10^{14}$ Bq (làm tròn đến hai chữ số sau dấu phẩy)?',
       answer: 2.01,
-      tolerance: 0.02,
+      tolerance: 0.005,
       hints: [
         'Đổi $T$ ra giây: $T = 8 \\cdot 86\\,400$ s.',
         '$H = \\lambda N$ với $\\lambda = \\dfrac{\\ln 2}{T}$.',
@@ -219,7 +219,7 @@ export default {
       prompt:
         'Mỗi phản ứng ${}^{2}_{1}\\mathrm{H} + {}^{3}_{1}\\mathrm{H} \\to {}^{4}_{2}\\mathrm{He} + {}^{1}_{0}n$ toả $17{,}6$ MeV. Năng lượng toả ra khi tổng hợp được $1$ g helium bằng bao nhiêu $10^{11}$ J (làm tròn đến hai chữ số sau dấu phẩy)? Cho $N_A = 6{,}02 \\cdot 10^{23}$ mol⁻¹, $1$ MeV $= 1{,}6 \\cdot 10^{-13}$ J.',
       answer: 4.24,
-      tolerance: 0.03,
+      tolerance: 0.005,
       hints: [
         'Mỗi phản ứng tạo ra một hạt nhân helium; $1$ g helium có $\\dfrac{1}{4} N_A$ hạt nhân.',
       ],

@@ -226,9 +226,9 @@ export default {
     {
       type: 'number',
       prompt:
-        'Khung dây của một máy phát điện xoay chiều có $100$ vòng, mỗi vòng diện tích $200$ cm², quay đều với tốc độ $50$ vòng/s trong từ trường đều $B = 0{,}2$ T quanh trục vuông góc với đường sức. Suất điện động cực đại $E_0$ bằng bao nhiêu vôn (làm tròn đến một chữ số thập phân)?',
+        'Khung dây của một máy phát điện xoay chiều có $100$ vòng, mỗi vòng diện tích $200$ cm², quay đều với tốc độ $50$ vòng/s trong từ trường đều $B = 0{,}2$ T quanh trục vuông góc với đường sức. Suất điện động cực đại $E_0$ bằng bao nhiêu vôn (dùng phím $\\pi$ của máy tính cầm tay), làm tròn đến một chữ số thập phân?',
       answer: 125.7,
-      tolerance: 0.1,
+      tolerance: 0.05,
       unit: 'V',
       hints: ['$\\omega = 2\\pi f$ với $f = 50$ Hz.', '$E_0 = NBS\\omega$, với $S$ tính bằng m².'],
       solution:

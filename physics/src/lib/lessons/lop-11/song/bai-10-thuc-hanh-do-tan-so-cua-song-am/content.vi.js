@@ -191,7 +191,7 @@ export default {
       prompt:
         'Đo được tần số của âm thoa là $440$ Hz. Biết tốc độ âm trong không khí là $340$ m/s, tính bước sóng của âm này (làm tròn đến hai chữ số thập phân).',
       answer: 0.77,
-      tolerance: 0.01,
+      tolerance: 0.005,
       unit: 'm',
       hints: ['$\\lambda = \\dfrac{v}{f}$.'],
       solution: '$\\lambda = \\dfrac{340}{440} \\approx 0{,}77$ m.',

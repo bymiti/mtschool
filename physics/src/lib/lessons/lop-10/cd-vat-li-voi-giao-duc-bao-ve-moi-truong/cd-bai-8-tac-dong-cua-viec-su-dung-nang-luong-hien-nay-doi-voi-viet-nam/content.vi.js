@@ -329,7 +329,7 @@ export default {
         'Mở cửa tủ lạnh lâu để chọn đồ',
       ],
       answers: [0, 1, 2],
-      hints: ['Hai việc làm cuối khiến tủ lạnh phải chạy nhiều hơn.'],
+      hints: ['Những việc nào đưa thêm nhiệt vào tủ lạnh, khiến tủ phải chạy nhiều hơn?'],
       solution:
         'Đèn LED, điều hoà $26\\ ^\\circ\\mathrm{C}$ và tắt hẳn thiết bị đều giảm điện năng. Thức ăn nóng và mở cửa tủ lâu đưa thêm nhiệt vào tủ lạnh, làm máy nén chạy nhiều hơn.',
     },

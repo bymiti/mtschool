@@ -183,9 +183,9 @@ export default {
     {
       type: 'number',
       prompt:
-        'Một vật dao động điều hoà với chu kì $0{,}5$ s. Tính tần số góc của dao động (làm tròn đến hai chữ số thập phân).',
+        'Một vật dao động điều hoà với chu kì $0{,}5$ s. Tính tần số góc của dao động (dùng phím $\\pi$ của máy tính cầm tay), làm tròn đến hai chữ số thập phân.',
       answer: 12.57,
-      tolerance: 0.01,
+      tolerance: 0.005,
       unit: 'rad/s',
       hints: ['$\\omega = \\dfrac{2\\pi}{T}$.'],
       solution: '$\\omega = \\dfrac{2\\pi}{0{,}5} = 4\\pi \\approx 12{,}57$ rad/s.',
@@ -247,7 +247,7 @@ export default {
       prompt:
         'Hai con lắc dao động cùng chu kì $1$ s; con lắc thứ hai luôn đến biên dương muộn hơn con lắc thứ nhất $0{,}25$ s. Tính độ lớn độ lệch pha của hai dao động (rad, làm tròn đến hai chữ số thập phân).',
       answer: 1.57,
-      tolerance: 0.01,
+      tolerance: 0.005,
       unit: 'rad',
       hints: ['$\\Delta\\varphi = 2\\pi\\dfrac{\\Delta t}{T}$.'],
       solution:

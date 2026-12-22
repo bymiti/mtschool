@@ -205,7 +205,7 @@ export default {
       prompt:
         'Tốc độ vũ trụ cấp I của Mặt Trăng khoảng $1{,}66$ km/s. Tốc độ vũ trụ cấp II của Mặt Trăng bằng bao nhiêu km/s? (Làm tròn đến hai chữ số thập phân.)',
       answer: 2.35,
-      tolerance: 0.01,
+      tolerance: 0.005,
       unit: 'km/s',
       hints: [
         '$v_{\\text{II}} = \\sqrt{\\dfrac{2GM}{R}}$. So với $v_{\\text{I}}$ thì gấp mấy lần?',
@@ -218,7 +218,7 @@ export default {
       prompt:
         'Tính công tối thiểu để đưa một vệ tinh $1\\,000$ kg từ mặt đất lên độ cao $400$ km (chỉ tính phần tăng thế năng hấp dẫn). Lấy $GM = 4{,}008 \\cdot 10^{14}\\ \\text{N} \\cdot \\text{m}^2/\\text{kg}$, $R = 6\\,400$ km. Ghi theo đơn vị $10^9$ J, làm tròn đến hai chữ số thập phân.',
       answer: 3.68,
-      tolerance: 0.01,
+      tolerance: 0.005,
       hints: [
         'Độ tăng thế năng: $\\Delta W_t = GMm\\left(\\dfrac{1}{R} - \\dfrac{1}{R + h}\\right)$.',
         '$R = 6{,}4 \\cdot 10^6$ m, $R + h = 6{,}8 \\cdot 10^6$ m.',
@@ -248,7 +248,7 @@ export default {
       prompt:
         'Thế hấp dẫn do Trái Đất gây ra tại trung điểm đường nối tâm Trái Đất và tâm Mặt Trăng lớn gấp bao nhiêu lần (về độ lớn) thế hấp dẫn do Mặt Trăng gây ra tại đó? Biết $M_{\\text{TĐ}} = 6{,}0 \\cdot 10^{24}$ kg, $M_{\\text{MT}} = 7{,}2 \\cdot 10^{22}$ kg. (Làm tròn đến một chữ số thập phân.)',
       answer: 83.3,
-      tolerance: 0.1,
+      tolerance: 0.05,
       hints: ['Tại trung điểm, khoảng cách đến hai tâm bằng nhau.'],
       solution:
         'Với cùng $r$: $\\dfrac{\\Phi_{\\text{TĐ}}}{\\Phi_{\\text{MT}}} = \\dfrac{M_{\\text{TĐ}}}{M_{\\text{MT}}} = \\dfrac{6{,}0 \\cdot 10^{24}}{7{,}2 \\cdot 10^{22}} \\approx 83{,}3$.',
@@ -258,7 +258,7 @@ export default {
       prompt:
         'Trạm vũ trụ quốc tế bay quỹ đạo gần tròn ở độ cao $400$ km. Lấy $GM = 4{,}008 \\cdot 10^{14}\\ \\text{N} \\cdot \\text{m}^2/\\text{kg}$, $R = 6\\,400$ km. Tính tốc độ của trạm (km/s, làm tròn đến hai chữ số thập phân).',
       answer: 7.68,
-      tolerance: 0.01,
+      tolerance: 0.005,
       unit: 'km/s',
       hints: ['$v = \\sqrt{\\dfrac{GM}{r}}$ với $r = R + h$.'],
       solution:

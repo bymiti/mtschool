@@ -241,7 +241,7 @@ export default {
       prompt:
         'Thợ lặn đo được áp suất $2{,}5 \\cdot 10^{5}$ Pa dưới nước biển ($\\rho = 1\\,030$ kg/m³). Biết $p_a = 1{,}013 \\cdot 10^{5}$ Pa, $g = 9{,}8$ m/s². Thợ lặn ở độ sâu khoảng bao nhiêu mét (làm tròn đến một chữ số thập phân)?',
       answer: 14.7,
-      tolerance: 0.1,
+      tolerance: 0.05,
       unit: 'm',
       hints: ['Từ $p = p_a + \\rho g h$ rút ra $h$.'],
       solution:

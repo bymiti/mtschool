@@ -231,7 +231,7 @@ export default {
       prompt:
         'Biết $m_p = 1{,}672\\,62 \\cdot 10^{-27}$ kg và $1$ amu $= 1{,}660\\,54 \\cdot 10^{-27}$ kg. Khối lượng proton bằng bao nhiêu amu (làm tròn đến bốn chữ số sau dấu phẩy)?',
       answer: 1.0073,
-      tolerance: 0.0001,
+      tolerance: 0.00005,
       unit: 'amu',
       hints: ['Chia khối lượng proton cho khối lượng ứng với $1$ amu.'],
       solution: '$m_p = \\dfrac{1{,}672\\,62}{1{,}660\\,54}$ amu $\\approx 1{,}0073$ amu.',

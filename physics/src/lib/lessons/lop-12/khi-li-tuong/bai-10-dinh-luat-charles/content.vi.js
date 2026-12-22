@@ -180,7 +180,7 @@ export default {
       prompt:
         'Một quả bóng bay chứa $2{,}0$ lít khí ở $27$ °C. Đưa bóng ra ngoài nắng, khí trong bóng nóng lên đến $47$ °C. Coi áp suất khí trong bóng không đổi. Thể tích của bóng lúc đó là bao nhiêu lít (làm tròn đến hàng phần trăm)?',
       answer: 2.13,
-      tolerance: 0.01,
+      tolerance: 0.005,
       unit: 'lít',
       hints: ['$T_1 = 300$ K, $T_2 = 320$ K.'],
       solution: '$V_2 = 2{,}0 \\cdot \\dfrac{320}{300} \\approx 2{,}13$ lít.',

@@ -95,7 +95,7 @@ export default {
       prompt:
         'Với vật dao động $x = 2\\cos\\left(4\\pi t - \\dfrac{\\pi}{6}\\right)$ (cm), tính li độ của vật lúc $t = 0$ (làm tròn đến hai chữ số thập phân).',
       answer: 1.73,
-      tolerance: 0.01,
+      tolerance: 0.005,
       unit: 'cm',
       hints: ['Thay $t = 0$ vào phương trình, dùng chế độ radian.'],
       solution:
@@ -147,9 +147,9 @@ export default {
     {
       type: 'number',
       prompt:
-        'Với vật $x = 10\\cos(2\\pi t)$ (cm), tính vận tốc của vật lúc $t = \\dfrac{1}{6}$ s (làm tròn đến hai chữ số thập phân, chú ý dấu).',
+        'Với vật $x = 10\\cos(2\\pi t)$ (cm), tính vận tốc của vật lúc $t = \\dfrac{1}{6}$ s (dùng phím $\\pi$ của máy tính cầm tay), làm tròn đến hai chữ số thập phân, chú ý dấu.',
       answer: -54.41,
-      tolerance: 0.01,
+      tolerance: 0.005,
       unit: 'cm/s',
       hints: ['$v = -\\omega A\\sin(\\omega t + \\varphi)$.'],
       solution:
@@ -167,9 +167,9 @@ export default {
     {
       type: 'number',
       prompt:
-        'Một vật dao động điều hoà với chu kì $1$ s. Tính gia tốc của vật khi nó ở li độ $x = 2$ cm (làm tròn đến hai chữ số thập phân, chú ý dấu).',
+        'Một vật dao động điều hoà với chu kì $1$ s. Tính gia tốc của vật khi nó ở li độ $x = 2$ cm (dùng phím $\\pi$ của máy tính cầm tay), làm tròn đến hai chữ số thập phân, chú ý dấu.',
       answer: -78.96,
-      tolerance: 0.01,
+      tolerance: 0.005,
       unit: 'cm/s²',
       hints: ['$\\omega = \\dfrac{2\\pi}{T}$, rồi $a = -\\omega^2 x$.'],
       solution:
@@ -198,7 +198,7 @@ export default {
       prompt:
         'Một vật dao động điều hoà với biên độ $4$ cm. Tại li độ nào (lấy giá trị dương) thì tốc độ của vật bằng một nửa tốc độ cực đại? Làm tròn đến hai chữ số thập phân.',
       answer: 3.46,
-      tolerance: 0.01,
+      tolerance: 0.005,
       unit: 'cm',
       hints: [
         'Viết $\\omega\\sqrt{A^2 - x^2} = \\dfrac{\\omega A}{2}$.',

@@ -230,7 +230,7 @@ export default {
       prompt:
         'Một con lắc dao động tắt dần chậm, cứ sau mỗi chu kì biên độ giảm $4\\%$. Phần cơ năng bị mất đi trong một dao động toàn phần là bao nhiêu phần trăm? (Làm tròn đến hai chữ số thập phân.)',
       answer: 7.84,
-      tolerance: 0.01,
+      tolerance: 0.005,
       unit: '%',
       hints: [
         'Sau một chu kì biên độ còn $0{,}96A$.',
@@ -244,7 +244,7 @@ export default {
       prompt:
         'Một con lắc dao động tắt dần với biên độ ban đầu $10$ cm, cứ sau mỗi chu kì biên độ giảm $5\\%$ so với chu kì trước. Tính biên độ sau ba chu kì (làm tròn đến hai chữ số thập phân).',
       answer: 8.57,
-      tolerance: 0.01,
+      tolerance: 0.005,
       unit: 'cm',
       hints: [
         'Mỗi chu kì biên độ được nhân với $0{,}95$, không phải trừ đi $0{,}5$ cm.',
@@ -257,7 +257,7 @@ export default {
       prompt:
         'Một con lắc lò xo gồm vật $250$ g và lò xo độ cứng $100$ N/m. Tác dụng vào vật một ngoại lực tuần hoàn. Tần số của ngoại lực bằng bao nhiêu thì xảy ra cộng hưởng? (Làm tròn đến hai chữ số thập phân.)',
       answer: 3.18,
-      tolerance: 0.01,
+      tolerance: 0.005,
       unit: 'Hz',
       hints: [
         'Cộng hưởng khi $f = f_0$.',

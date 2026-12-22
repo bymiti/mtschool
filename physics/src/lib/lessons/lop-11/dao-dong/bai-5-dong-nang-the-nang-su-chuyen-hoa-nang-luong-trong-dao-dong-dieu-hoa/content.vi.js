@@ -189,7 +189,7 @@ export default {
       prompt:
         'Một vật dao động điều hoà với biên độ $8$ cm. Tại li độ nào (lấy giá trị dương) thì động năng bằng thế năng? Làm tròn đến hai chữ số thập phân.',
       answer: 5.66,
-      tolerance: 0.01,
+      tolerance: 0.005,
       unit: 'cm',
       hints: ['Khi $W_đ = W_t$ thì $W_t = \\dfrac{W}{2}$.'],
       solution:
@@ -209,7 +209,7 @@ export default {
       prompt:
         'Một con lắc lò xo có vật nặng $0{,}1$ kg, cơ năng $0{,}02$ J. Tính tốc độ của vật khi qua vị trí cân bằng (làm tròn đến hai chữ số thập phân).',
       answer: 0.63,
-      tolerance: 0.01,
+      tolerance: 0.005,
       unit: 'm/s',
       hints: ['Ở vị trí cân bằng thế năng bằng $0$: $W = \\dfrac{1}{2}mv_{max}^2$.'],
       solution:

@@ -216,7 +216,7 @@ export default {
       prompt:
         'Bước sóng của photon ở câu trên là bao nhiêu nanômét (làm tròn đến hàng đơn vị)? Lấy $h = 6{,}625 \\cdot 10^{-34}$ J·s, $c = 3 \\cdot 10^8$ m/s, $1$ eV $= 1{,}6 \\cdot 10^{-19}$ J.',
       answer: 487,
-      tolerance: 1,
+      tolerance: 0.5,
       unit: 'nm',
       hints: ['Đổi $\\varepsilon$ ra jun rồi dùng $\\lambda = \\dfrac{hc}{\\varepsilon}$.'],
       solution:
@@ -296,7 +296,7 @@ export default {
       prompt:
         'Một vạch tối trong quang phổ Mặt Trời có bước sóng $590$ nm. Năng lượng photon bị hấp thụ bằng bao nhiêu eV (làm tròn đến hai chữ số thập phân)?',
       answer: 2.11,
-      tolerance: 0.01,
+      tolerance: 0.005,
       unit: 'eV',
       hints: ['$\\varepsilon = \\dfrac{hc}{\\lambda}$, rồi chia cho $1{,}6 \\cdot 10^{-19}$.'],
       solution:

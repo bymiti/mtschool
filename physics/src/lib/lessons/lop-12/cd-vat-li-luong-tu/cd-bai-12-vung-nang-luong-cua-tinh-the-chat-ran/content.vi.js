@@ -191,7 +191,7 @@ export default {
       prompt:
         'Germani có độ rộng vùng cấm $0{,}66$ eV. Bước sóng dài nhất của ánh sáng gây ra hiện tượng quang dẫn ở germani là bao nhiêu micrômét (làm tròn đến hai chữ số thập phân)?',
       answer: 1.88,
-      tolerance: 0.01,
+      tolerance: 0.005,
       unit: 'μm',
       hints: ['$\\lambda_{max} = \\dfrac{hc}{E_g}$, đổi $E_g$ ra jun.'],
       solution:

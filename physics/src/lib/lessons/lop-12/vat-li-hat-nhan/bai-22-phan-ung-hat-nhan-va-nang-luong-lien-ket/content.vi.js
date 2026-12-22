@@ -208,7 +208,7 @@ export default {
       prompt:
         'Cho $m_{\\mathrm{Fe}} = 55{,}9207$ amu, $m_p = 1{,}0073$ amu, $m_n = 1{,}0087$ amu, $1$ amu $= 931{,}5$ MeV/$c^2$. Năng lượng liên kết riêng của hạt nhân ${}^{56}_{26}\\mathrm{Fe}$ bằng bao nhiêu MeV/nucleon (làm tròn đến hai chữ số sau dấu phẩy)?',
       answer: 8.82,
-      tolerance: 0.02,
+      tolerance: 0.005,
       unit: 'MeV/nucleon',
       hints: [
         'Hạt nhân có $26$ proton và $56 - 26 = 30$ neutron.',

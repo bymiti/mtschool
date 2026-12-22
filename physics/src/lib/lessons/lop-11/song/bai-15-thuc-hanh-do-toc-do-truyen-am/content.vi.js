@@ -178,7 +178,7 @@ export default {
       prompt:
         'Ba lần đo tốc độ truyền âm được $340$ m/s, $342$ m/s và $338$ m/s. Tính sai số tuyệt đối $\\Delta v$ (trung bình các độ lệch, làm tròn đến hai chữ số thập phân).',
       answer: 1.33,
-      tolerance: 0.01,
+      tolerance: 0.005,
       unit: 'm/s',
       hints: [
         'Tính $\\overline{v}$ trước.',
@@ -192,7 +192,7 @@ export default {
       prompt:
         'Đo được $\\overline{d} = 34{,}5$ cm với $\\Delta d = 0{,}3$ cm; tần số máy phát coi như chính xác ($\\Delta f = 0$). Tính sai số tỉ đối $\\delta v$ theo phần trăm (làm tròn đến hai chữ số thập phân).',
       answer: 0.87,
-      tolerance: 0.01,
+      tolerance: 0.005,
       unit: '%',
       hints: ['$\\delta v = \\dfrac{\\Delta d}{\\overline{d}} + \\dfrac{\\Delta f}{f}$.'],
       solution: '$\\delta v = \\dfrac{0{,}3}{34{,}5} + 0 \\approx 0{,}0087 = 0{,}87\\%$.',

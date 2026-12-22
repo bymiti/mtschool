@@ -154,7 +154,7 @@ export default {
         'Tiếp bài trên: nếu để nước trong ấm sôi thêm $2$ phút thì khối lượng nước còn lại trong ấm là bao nhiêu gam (làm tròn đến một chữ số thập phân)? Cho $L = 2{,}26 \\cdot 10^{6}$ J/kg.',
       answer: 246.9,
       unit: 'g',
-      tolerance: 0.15,
+      tolerance: 0.05,
       hints: [
         'Khi nước đang sôi, nhiệt lượng ấm cung cấp chỉ làm nước hoá hơi, không làm tăng nhiệt độ.',
         'Khối lượng hoá hơi $m = \\dfrac{\\mathscr{P}t}{L}$, rồi lấy $300$ g trừ đi.',
@@ -168,7 +168,7 @@ export default {
         'Dùng bếp điện đun một ấm nhôm khối lượng $600$ g đựng $1{,}5$ lít nước ở $20$ °C. Sau $35$ phút đã có $20\\%$ lượng nước trong ấm hoá hơi ở nhiệt độ sôi $100$ °C. Biết chỉ $75\\%$ nhiệt lượng bếp toả ra được dùng để đun ấm nước. Tính công suất trung bình của bếp (theo W, làm tròn đến hàng đơn vị). Cho $c_{\\text{nhôm}} = 880$ J/kg.K, $c_{\\text{nước}} = 4\\,200$ J/kg.K, $L = 2{,}26 \\cdot 10^{6}$ J/kg, khối lượng riêng của nước $1$ kg/lít.',
       answer: 777,
       unit: 'W',
-      tolerance: 1,
+      tolerance: 0.5,
       hints: [
         'Nhiệt lượng có ích gồm: làm nóng ấm nhôm, làm nóng nước lên $100$ °C, làm hoá hơi $20\\%$ lượng nước.',
         'Nhiệt lượng bếp toả ra bằng nhiệt lượng có ích chia cho $0{,}75$; chia tiếp cho $35$ phút $= 2\\,100$ s.',
@@ -182,7 +182,7 @@ export default {
         'Thả một miếng đồng khối lượng $0{,}2$ kg ở $100$ °C vào $0{,}5$ kg nước ở $20$ °C. Bỏ qua nhiệt lượng bình nhận và toả ra môi trường, tính nhiệt độ cân bằng (theo °C, làm tròn đến một chữ số thập phân). Cho $c_{\\text{đồng}} = 390$ J/kg.K, $c_{\\text{nước}} = 4\\,200$ J/kg.K.',
       answer: 22.9,
       unit: '°C',
-      tolerance: 0.1,
+      tolerance: 0.05,
       hints: [
         'Đồng toả nhiệt: $0{,}2 \\cdot 390(100 - t)$; nước thu nhiệt: $0{,}5 \\cdot 4\\,200(t - 20)$.',
       ],
@@ -195,7 +195,7 @@ export default {
         'Thả một miếng kim loại khối lượng $0{,}1$ kg đã nung tới $100$ °C vào $0{,}2$ kg nước ở $20$ °C. Khi cân bằng, nhiệt độ là $24$ °C. Bỏ qua nhiệt lượng bình nhận và hao phí, tính nhiệt dung riêng của kim loại (theo J/kg.K, làm tròn đến hàng đơn vị).',
       answer: 442,
       unit: 'J/kg.K',
-      tolerance: 1,
+      tolerance: 0.5,
       hints: [
         'Nhiệt lượng nước thu: $0{,}2 \\cdot 4\\,200 \\cdot (24 - 20)$.',
         'Bằng nhiệt lượng kim loại toả: $0{,}1 \\cdot c \\cdot (100 - 24)$.',
@@ -209,7 +209,7 @@ export default {
         'Thả $50$ g nước đá ở $0$ °C vào $0{,}4$ kg nước ở $30$ °C trong bình cách nhiệt (bỏ qua nhiệt dung của bình). Tính nhiệt độ cân bằng (theo °C, làm tròn đến một chữ số thập phân). Cho $c_{\\text{nước}} = 4\\,200$ J/kg.K, $\\lambda = 3{,}34 \\cdot 10^{5}$ J/kg.',
       answer: 17.8,
       unit: '°C',
-      tolerance: 0.1,
+      tolerance: 0.05,
       hints: [
         'Kiểm tra: nước hạ xuống $0$ °C toả ra $50\\,400$ J, làm tan hết nước đá cần $16\\,700$ J. Nước đá có tan hết không?',
         'Nước đá tan hết thành nước ở $0$ °C rồi nóng lên tới $t$: $0{,}4 \\cdot 4\\,200(30 - t) = 16\\,700 + 0{,}05 \\cdot 4\\,200 \\cdot t$.',
@@ -223,7 +223,7 @@ export default {
         'Thả $0{,}2$ kg nước đá ở $-10$ °C vào $0{,}3$ kg nước ở $20$ °C trong bình cách nhiệt (bỏ qua nhiệt dung của bình). Khi cân bằng, có bao nhiêu gam nước đá đã tan (làm tròn đến một chữ số thập phân)? Cho $c_{\\text{đá}} = 2\\,100$ J/kg.K, $c_{\\text{nước}} = 4\\,200$ J/kg.K, $\\lambda = 3{,}34 \\cdot 10^{5}$ J/kg.',
       answer: 62.9,
       unit: 'g',
-      tolerance: 0.15,
+      tolerance: 0.05,
       hints: [
         'Nước hạ xuống $0$ °C toả ra $25\\,200$ J; làm nóng nước đá tới $0$ °C cần $4\\,200$ J, làm tan hết cần thêm $66\\,800$ J.',
         'Không đủ để tan hết: hỗn hợp ở $0$ °C. Nhiệt lượng còn lại sau khi làm nóng nước đá dùng để làm tan một phần.',
@@ -237,7 +237,7 @@ export default {
         'Dẫn $10$ g hơi nước ở $100$ °C vào $0{,}2$ kg nước ở $20$ °C trong bình cách nhiệt (bỏ qua nhiệt dung của bình). Hơi nước ngưng tụ hết. Tính nhiệt độ cân bằng (theo °C, làm tròn đến một chữ số thập phân). Cho $L = 2{,}26 \\cdot 10^{6}$ J/kg, $c = 4\\,200$ J/kg.K.',
       answer: 49.4,
       unit: '°C',
-      tolerance: 0.1,
+      tolerance: 0.05,
       hints: [
         'Hơi nước toả nhiệt hai giai đoạn: ngưng tụ ở $100$ °C ($Lm$), rồi nước ngưng tụ nguội từ $100$ °C xuống $t$.',
         '$0{,}01 \\cdot 2{,}26 \\cdot 10^{6} + 0{,}01 \\cdot 4\\,200(100 - t) = 0{,}2 \\cdot 4\\,200(t - 20)$.',

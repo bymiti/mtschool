@@ -176,7 +176,7 @@ export default {
       prompt:
         'Con lắc đơn dài $2$ m, kéo lệch $60^\\circ$ rồi thả nhẹ, bỏ qua lực cản, lấy $g = 9{,}8$ m/s². Tính tốc độ của quả nặng khi qua vị trí cân bằng (làm tròn đến hai chữ số thập phân).',
       answer: 4.43,
-      tolerance: 0.02,
+      tolerance: 0.005,
       unit: 'm/s',
       hints: [
         'Độ cao của quả nặng so với vị trí cân bằng là $h = \\ell(1 - \\cos\\alpha)$.',
@@ -228,7 +228,7 @@ export default {
       prompt:
         'Từ độ cao $10$ m so với mặt đất, ném một vật với tốc độ $10$ m/s theo hướng bất kì. Bỏ qua lực cản, lấy $g = 10$ m/s². Tính tốc độ khi chạm đất (làm tròn đến hai chữ số thập phân).',
       answer: 17.32,
-      tolerance: 0.02,
+      tolerance: 0.005,
       unit: 'm/s',
       hints: ['Hướng ném không ảnh hưởng đến cơ năng ban đầu.', 'Chọn mốc thế năng ở mặt đất.'],
       solution:

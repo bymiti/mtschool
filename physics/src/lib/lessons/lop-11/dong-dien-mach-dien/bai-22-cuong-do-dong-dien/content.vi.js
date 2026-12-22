@@ -181,7 +181,7 @@ export default {
         'Một dây đồng tiết diện $1$ mm² có dòng điện $2$ A chạy qua. Mật độ electron tự do của đồng là $8{,}5 \\cdot 10^{28}$ m$^{-3}$. Tính tốc độ trôi của electron (theo mm/s, làm tròn đến hàng phần nghìn).',
       answer: 0.147,
       unit: 'mm/s',
-      tolerance: 0.002,
+      tolerance: 0.0005,
       hints: [
         'Đổi $S = 1$ mm² $= 10^{-6}$ m².',
         'Từ $I = Snve$ suy ra $v = \\dfrac{I}{Sne}$, rồi đổi m/s sang mm/s.',

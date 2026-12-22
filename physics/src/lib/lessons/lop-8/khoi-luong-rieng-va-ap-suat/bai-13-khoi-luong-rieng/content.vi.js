@@ -225,7 +225,7 @@ export default {
         'Một cánh cửa sắt và một chiếc đinh sắt có cùng khối lượng riêng không?',
       ],
       solution:
-        'Khối lượng riêng là của chất, không đổi khi cắt vật; $1\\ \\text{g/cm}^3 = 1000\\ \\text{kg/m}^3$; cùng thể tích thì $m = D \\cdot V$ lớn hơn với chì ($11\\,300\\ \\text{kg/m}^3$) so với nhôm ($2700\\ \\text{kg/m}^3$). Câu thứ hai sai: một cánh cửa gỗ to nặng hơn chiếc đinh sắt nhưng gỗ có khối lượng riêng nhỏ hơn sắt.',
+        'Khối lượng riêng là của chất, không đổi khi cắt vật; $1\\ \\text{g/cm}^3 = 1000\\ \\text{kg/m}^3$; cùng thể tích thì $m = D \\cdot V$ lớn hơn với chì ($11\\,300\\ \\text{kg/m}^3$) so với nhôm ($2700\\ \\text{kg/m}^3$). Nói vật có khối lượng càng lớn thì chất làm vật có khối lượng riêng càng lớn là sai: một cánh cửa gỗ to nặng hơn chiếc đinh sắt nhưng gỗ có khối lượng riêng nhỏ hơn sắt.',
     },
     {
       type: 'choice',

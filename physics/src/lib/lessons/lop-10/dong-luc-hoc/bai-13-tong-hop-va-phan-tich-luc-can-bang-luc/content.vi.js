@@ -118,7 +118,7 @@ export default {
       steps: [
         'Áp dụng quy tắc hình bình hành với $F_1 = F_2 = 8\\,000$ N, $\\alpha = 30^\\circ$.',
         '$F = \\sqrt{8\\,000^2 + 8\\,000^2 + 2 \\cdot 8\\,000 \\cdot 8\\,000 \\cdot \\cos 30^\\circ}$.',
-        '$F = 8\\,000\\sqrt{2 + \\sqrt{3}} \\approx 8\\,000 \\cdot 1{,}932 \\approx 15\\,455$ N.',
+        '$F = 8\\,000\\sqrt{2 + \\sqrt{3}} \\approx 8\\,000 \\cdot 1{,}9319 \\approx 15\\,455$ N.',
       ],
       answer: 'Hợp lực có độ lớn khoảng $15\\,455$ N, nhỏ hơn tổng hai lực ($16\\,000$ N).',
     },
@@ -178,7 +178,7 @@ export default {
       prompt:
         'Hai lực cùng có độ lớn $5$ N, hợp với nhau một góc $60^\\circ$. Tính độ lớn hợp lực (làm tròn đến hàng phần trăm).',
       answer: 8.66,
-      tolerance: 0.01,
+      tolerance: 0.005,
       unit: 'N',
       hints: ['$\\cos 60^\\circ = 0{,}5$.', 'Tính $F^2$ trước, rồi lấy căn bậc hai.'],
       solution:
@@ -210,7 +210,7 @@ export default {
       prompt:
         'Lực $F = 100$ N hợp với phương ngang góc $60^\\circ$. Tính thành phần theo phương thẳng đứng của lực (làm tròn đến hàng phần mười).',
       answer: 86.6,
-      tolerance: 0.1,
+      tolerance: 0.05,
       unit: 'N',
       hints: [
         'Vẽ tam giác vuông có cạnh huyền là $F$.',
@@ -256,7 +256,7 @@ export default {
         'Hai lực cân bằng phải làm cho một vật không có gia tốc.',
       ],
       solution:
-        'Hai lực gần ngược chiều cho hợp lực rất nhỏ, nên phát biểu đầu đúng, phát biểu thứ hai sai. Một đường chéo thuộc vô số hình bình hành, nên phát biểu thứ ba đúng. Hai lực cân bằng phải cùng tác dụng lên một vật, nên phát biểu cuối sai.',
+        'Hai lực gần ngược chiều cho hợp lực rất nhỏ, nên hợp lực có thể nhỏ hơn mỗi lực thành phần, không phải luôn lớn hơn. Một đường chéo thuộc vô số hình bình hành, nên một lực có thể phân tích theo nhiều cặp phương khác nhau. Hai lực cân bằng phải cùng tác dụng lên một vật, nên nói chúng đặt vào hai vật khác nhau là sai.',
     },
   ],
   takeaways: [

@@ -218,7 +218,7 @@ export default {
       prompt:
         'Năng lượng photon ở câu trên bằng bao nhiêu electronvôn (làm tròn đến hai chữ số thập phân)? Lấy $1$ eV $= 1{,}6 \\cdot 10^{-19}$ J.',
       answer: 2.48,
-      tolerance: 0.01,
+      tolerance: 0.005,
       unit: 'eV',
       hints: ['Chia năng lượng tính theo jun cho $1{,}6 \\cdot 10^{-19}$.'],
       solution:
@@ -250,7 +250,7 @@ export default {
       prompt:
         'Chiếu bức xạ tử ngoại có bước sóng $0{,}20$ μm vào một tấm bạc có giới hạn quang điện $0{,}26$ μm. Tính hiệu điện thế hãm (làm tròn đến hai chữ số thập phân).',
       answer: 1.43,
-      tolerance: 0.01,
+      tolerance: 0.005,
       unit: 'V',
       hints: [
         '$W_{đmax} = hc\\left(\\dfrac{1}{\\lambda} - \\dfrac{1}{\\lambda_0}\\right)$.',
@@ -264,7 +264,7 @@ export default {
       prompt:
         'Hiệu điện thế hãm của một tế bào quang điện là $1{,}5$ V. Tính tốc độ ban đầu cực đại của quang electron (theo đơn vị $10^5$ m/s, làm tròn đến hai chữ số thập phân).',
       answer: 7.26,
-      tolerance: 0.01,
+      tolerance: 0.005,
       hints: ['$eU_h = \\dfrac{1}{2}mv_{0max}^2$.'],
       solution:
         '$v_{0max} = \\sqrt{\\dfrac{2eU_h}{m}} = \\sqrt{\\dfrac{2 \\cdot 1{,}6 \\cdot 10^{-19} \\cdot 1{,}5}{9{,}1 \\cdot 10^{-31}}} \\approx 7{,}26 \\cdot 10^5$ m/s.',

@@ -257,7 +257,7 @@ export default {
       answers: [0, 2, 3],
       hints: ['Giả thuyết chỉ được chấp nhận sau khi kiểm chứng.'],
       solution:
-        'Phát biểu thứ hai sai: mọi giả thuyết đều phải được kiểm tra. Ba phát biểu còn lại đúng.',
+        'Nói "giả thuyết hợp lí thì không cần kiểm tra" là sai: mọi giả thuyết đều phải được kiểm tra. Các phát biểu còn lại đúng.',
     },
     {
       type: 'number',

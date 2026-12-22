@@ -139,7 +139,7 @@ export default {
       prompt:
         'Tính $\\sqrt{\\overline{v^2}}$ của phân tử oxygen ($M = 32$ g/mol) ở $27$ °C (theo m/s, làm tròn đến hàng đơn vị). Cho $R = 8{,}31$ J/(mol.K).',
       answer: 483,
-      tolerance: 1,
+      tolerance: 0.5,
       unit: 'm/s',
       hints: ['$\\overline{v^2} = \\dfrac{3RT}{M}$, với $M$ tính bằng kg/mol.'],
       solution:
@@ -187,7 +187,7 @@ export default {
       prompt:
         'Không khí ở $27$ °C có áp suất $1{,}0 \\cdot 10^5$ Pa. Tính mật độ phân tử $\\mu$ (số phân tử trong $1$ m³), theo đơn vị $10^{25}$ m⁻³ (làm tròn đến hàng phần trăm). Cho $k = 1{,}38 \\cdot 10^{-23}$ J/K.',
       answer: 2.42,
-      tolerance: 0.02,
+      tolerance: 0.005,
       hints: [
         'Kết hợp $p = \\dfrac{2}{3}\\mu\\overline{E}_\\text{đ}$ và $\\overline{E}_\\text{đ} = \\dfrac{3}{2}kT$ được $p = \\mu kT$.',
       ],

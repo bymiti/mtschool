@@ -193,7 +193,7 @@ export default {
         'Một ấm điện công suất $1\\,500$ W đun $0{,}5$ kg nước đang sôi ở $100$ °C thêm $3$ phút. Bỏ qua hao phí, tính khối lượng nước đã hoá hơi (theo g, làm tròn đến một chữ số thập phân). Cho $L = 2{,}26 \\cdot 10^{6}$ J/kg.',
       answer: 119.5,
       unit: 'g',
-      tolerance: 0.15,
+      tolerance: 0.05,
       hints: [
         'Nhiệt lượng ấm cung cấp: $Q = \\mathscr{P}t$ với $t$ tính bằng giây.',
         'Toàn bộ nhiệt lượng này làm nước hoá hơi: $m = \\dfrac{Q}{L}$.',

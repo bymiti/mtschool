@@ -245,7 +245,7 @@ export default {
       prompt:
         'Hiệu điện thế giữa anot và catot là $10$ kV. Tính tốc độ của electron khi đập vào anot (theo đơn vị $10^7$ m/s, làm tròn đến hai chữ số thập phân). Lấy $e = 1{,}6 \\cdot 10^{-19}$ C, $m = 9{,}1 \\cdot 10^{-31}$ kg.',
       answer: 5.93,
-      tolerance: 0.01,
+      tolerance: 0.005,
       hints: ['$v = \\sqrt{\\dfrac{2eU}{m}}$.'],
       solution:
         '$v = \\sqrt{\\dfrac{2 \\cdot 1{,}6 \\cdot 10^{-19} \\cdot 10^4}{9{,}1 \\cdot 10^{-31}}} = \\sqrt{3{,}516 \\cdot 10^{15}} \\approx 5{,}93 \\cdot 10^7$ m/s.',

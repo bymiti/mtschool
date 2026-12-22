@@ -153,7 +153,7 @@ export default {
       prompt:
         'Trụ thép rơi $0{,}50$ m trong $0{,}32$ s. Tính gia tốc rơi tự do (làm tròn đến hai chữ số thập phân).',
       answer: 9.77,
-      tolerance: 0.01,
+      tolerance: 0.005,
       unit: 'm/s²',
       hints: ['Áp dụng $g = \\dfrac{2s}{t^2}$; chú ý bình phương thời gian.'],
       solution:

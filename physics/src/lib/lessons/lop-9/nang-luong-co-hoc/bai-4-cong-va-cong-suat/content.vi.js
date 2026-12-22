@@ -253,7 +253,7 @@ export default {
       answers: [0, 1, 2],
       hints: ['Công còn phụ thuộc thời gian máy làm việc: $A = \\mathcal{P} \\cdot t$.'],
       solution:
-        'Ba phát biểu đầu đúng. Phát biểu cuối sai: máy công suất lớn nhưng chạy trong thời gian ngắn có thể thực hiện công nhỏ hơn máy công suất nhỏ chạy lâu.',
+        '$1$ W $= 1$ J/s, $1$ kJ $= 1\\,000$ J và lực vuông góc với phương dịch chuyển không thực hiện công đều là các phát biểu đúng. Nói máy có công suất lớn hơn luôn thực hiện công lớn hơn là sai: máy công suất lớn nhưng chạy trong thời gian ngắn có thể thực hiện công nhỏ hơn máy công suất nhỏ chạy lâu.',
     },
     {
       type: 'number',

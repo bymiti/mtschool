@@ -191,7 +191,7 @@ export default {
       prompt:
         'Electron được tăng tốc từ trạng thái nghỉ bởi hiệu điện thế $50$ V. Tính bước sóng de Broglie của electron (theo nm, làm tròn đến ba chữ số thập phân).',
       answer: 0.174,
-      tolerance: 0.001,
+      tolerance: 0.0005,
       unit: 'nm',
       hints: ['$\\lambda = \\dfrac{h}{\\sqrt{2meU}}$.'],
       solution:

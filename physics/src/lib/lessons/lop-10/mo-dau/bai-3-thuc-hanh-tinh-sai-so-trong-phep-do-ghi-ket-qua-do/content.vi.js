@@ -243,7 +243,7 @@ export default {
       answers: [0, 1, 2],
       hints: ['Một phương án chỉ làm con số dài ra, không làm phép đo tốt hơn.'],
       solution:
-        'Ba việc đầu làm giảm sai số hệ thống và sai số ngẫu nhiên. Viết nhiều chữ số không làm phép đo chính xác hơn.',
+        'Hiệu chỉnh vạch $0$ làm giảm sai số hệ thống, đo nhiều lần rồi lấy trung bình làm giảm sai số ngẫu nhiên, chọn ĐCNN phù hợp làm giảm sai số dụng cụ. Viết nhiều chữ số không làm phép đo chính xác hơn.',
     },
     {
       type: 'number',
@@ -289,7 +289,7 @@ export default {
       prompt:
         'Tiếp tục số liệu trên: với $t = 2{,}42 \\pm 0{,}02$ s, tính sai số tỉ đối $\\delta t$ theo %, làm tròn đến hàng phần trăm.',
       answer: 0.83,
-      tolerance: 0.01,
+      tolerance: 0.005,
       unit: '%',
       hints: ['$\\delta t = \\dfrac{\\Delta t}{\\overline{t}} \\cdot 100\\%$.'],
       solution: '$\\delta t = \\dfrac{0{,}02}{2{,}42} \\cdot 100\\% \\approx 0{,}83\\%$.',

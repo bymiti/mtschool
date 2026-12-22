@@ -186,7 +186,7 @@ export default {
         'Một lò nung có công suất $20\\,000$ W, hiệu suất $50\\%$, dùng để nấu chảy hoàn toàn $2$ kg đồng ban đầu ở $30$ °C. Tính thời gian nung (theo s, làm tròn đến hàng đơn vị). Cho đồng có $c = 390$ J/kg.K, nhiệt độ nóng chảy $1\\,084$ °C, $\\lambda = 1{,}8 \\cdot 10^{5}$ J/kg.',
       answer: 118,
       unit: 's',
-      tolerance: 1,
+      tolerance: 0.5,
       hints: [
         'Tính nhiệt lượng làm nóng đồng tới $1\\,084$ °C và nhiệt lượng làm nóng chảy hoàn toàn.',
         'Công suất có ích chỉ bằng $50\\%$ công suất lò.',

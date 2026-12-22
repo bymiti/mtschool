@@ -204,7 +204,7 @@ export default {
       prompt:
         'Ở mặt đất $g_0 = 9{,}79$ N/kg. Tại điểm cách tâm Trái Đất một khoảng bằng $3R$, cường độ trường hấp dẫn bằng bao nhiêu? (Làm tròn đến hai chữ số thập phân.)',
       answer: 1.09,
-      tolerance: 0.01,
+      tolerance: 0.005,
       unit: 'N/kg',
       hints: ['Khoảng cách đến tâm gấp $3$ lần thì $g$ giảm mấy lần?'],
       solution: '$g = \\dfrac{g_0}{3^2} = \\dfrac{9{,}79}{9} \\approx 1{,}09$ N/kg.',
@@ -214,7 +214,7 @@ export default {
       prompt:
         'Trạm vũ trụ quốc tế bay ở độ cao khoảng $400$ km. Lấy $M = 6{,}0 \\cdot 10^{24}$ kg, $R = 6\\,400$ km, $G = 6{,}68 \\cdot 10^{-11}\\ \\text{N} \\cdot \\text{m}^2/\\text{kg}^2$. Tính cường độ trường hấp dẫn ở đó (làm tròn đến hai chữ số thập phân).',
       answer: 8.67,
-      tolerance: 0.01,
+      tolerance: 0.005,
       unit: 'N/kg',
       hints: ['$r = R + h = 6\\,800$ km. Nhớ đổi ra mét.'],
       solution:
@@ -225,7 +225,7 @@ export default {
       prompt:
         'Với $M = 7{,}2 \\cdot 10^{22}$ kg, $R = 1\\,738$ km, tính cường độ trường hấp dẫn ở bề mặt Mặt Trăng (làm tròn đến hai chữ số thập phân).',
       answer: 1.59,
-      tolerance: 0.01,
+      tolerance: 0.005,
       unit: 'N/kg',
       hints: ['Dùng $g_0 = \\dfrac{GM}{R^2}$ với $R = 1{,}738 \\cdot 10^6$ m.'],
       solution:
@@ -236,7 +236,7 @@ export default {
       prompt:
         'Ở bề mặt Hoả tinh $g_0 \\approx 3{,}71$ N/kg. Một nhà du hành có khối lượng $60$ kg chịu lực hấp dẫn bao nhiêu niutơn khi đứng trên Hoả tinh? (Làm tròn đến hàng đơn vị.)',
       answer: 223,
-      tolerance: 1,
+      tolerance: 0.5,
       unit: 'N',
       hints: ['$F = mg_0$. Khối lượng không đổi khi lên Hoả tinh.'],
       solution:
@@ -247,7 +247,7 @@ export default {
       prompt:
         'Cường độ trường hấp dẫn ở mặt đất ($9{,}79$ N/kg) lớn gấp bao nhiêu lần ở bề mặt Mặt Trăng ($1{,}59$ N/kg)? (Làm tròn đến một chữ số thập phân.)',
       answer: 6.2,
-      tolerance: 0.1,
+      tolerance: 0.05,
       hints: ['Lập tỉ số hai giá trị.'],
       solution:
         '$\\dfrac{9{,}79}{1{,}59} \\approx 6{,}2$. Vì vậy trên Mặt Trăng, nhà du hành chỉ nặng khoảng $\\dfrac{1}{6}$ so với ở Trái Đất.',

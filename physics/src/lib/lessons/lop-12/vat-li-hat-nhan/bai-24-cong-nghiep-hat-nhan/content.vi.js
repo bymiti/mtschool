@@ -217,7 +217,7 @@ export default {
       prompt:
         'Một lò phản ứng có công suất nhiệt $3\\,000$ MW, mỗi phân hạch ${}^{235}_{92}\\mathrm{U}$ toả $200$ MeV. Mỗi ngày lò tiêu thụ bao nhiêu kilôgam ${}^{235}_{92}\\mathrm{U}$ (làm tròn đến hai chữ số sau dấu phẩy)? Cho $N_A = 6{,}02 \\cdot 10^{23}$ mol⁻¹, $1$ MeV $= 1{,}6 \\cdot 10^{-13}$ J.',
       answer: 3.16,
-      tolerance: 0.03,
+      tolerance: 0.005,
       unit: 'kg',
       hints: [
         'Năng lượng mỗi ngày: $E = Pt$ với $t = 86\\,400$ s.',

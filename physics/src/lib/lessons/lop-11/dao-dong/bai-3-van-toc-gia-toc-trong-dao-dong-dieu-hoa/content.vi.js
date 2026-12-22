@@ -138,9 +138,9 @@ export default {
     {
       type: 'number',
       prompt:
-        'Một vật dao động điều hoà theo phương trình $x = 6\\cos(\\pi t)$ (cm). Tính tốc độ cực đại của vật (làm tròn đến hai chữ số thập phân).',
+        'Một vật dao động điều hoà theo phương trình $x = 6\\cos(\\pi t)$ (cm). Tính tốc độ cực đại của vật (dùng phím $\\pi$ của máy tính cầm tay), làm tròn đến hai chữ số thập phân.',
       answer: 18.85,
-      tolerance: 0.01,
+      tolerance: 0.005,
       unit: 'cm/s',
       hints: ['$v_{max} = \\omega A$.'],
       solution: '$v_{max} = \\omega A = \\pi \\cdot 6 = 6\\pi \\approx 18{,}85$ cm/s.',
@@ -148,9 +148,9 @@ export default {
     {
       type: 'number',
       prompt:
-        'Với vật $x = 6\\cos(\\pi t)$ (cm), tính độ lớn gia tốc cực đại (làm tròn đến hai chữ số thập phân).',
+        'Với vật $x = 6\\cos(\\pi t)$ (cm), tính độ lớn gia tốc cực đại (dùng phím $\\pi$ của máy tính cầm tay), làm tròn đến hai chữ số thập phân.',
       answer: 59.22,
-      tolerance: 0.01,
+      tolerance: 0.005,
       unit: 'cm/s²',
       hints: ['$a_{max} = \\omega^2 A$.'],
       solution: '$a_{max} = \\omega^2 A = \\pi^2 \\cdot 6 = 6\\pi^2 \\approx 59{,}22$ cm/s².',
@@ -221,7 +221,7 @@ export default {
       prompt:
         'Một vật dao động điều hoà có tốc độ cực đại $31{,}4$ cm/s và gia tốc cực đại $197{,}2$ cm/s². Tính chu kì dao động (làm tròn đến hai chữ số thập phân).',
       answer: 1,
-      tolerance: 0.01,
+      tolerance: 0.005,
       unit: 's',
       hints: ['$\\dfrac{a_{max}}{v_{max}} = \\omega$.', '$T = \\dfrac{2\\pi}{\\omega}$.'],
       solution:

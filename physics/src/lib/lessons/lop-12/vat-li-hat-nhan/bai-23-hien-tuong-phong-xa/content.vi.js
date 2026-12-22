@@ -286,7 +286,7 @@ export default {
       prompt:
         'Chu kì bán rã của ${}^{131}_{53}\\mathrm{I}$ là $8$ ngày. Hằng số phóng xạ của nó bằng bao nhiêu $10^{-6}$ s⁻¹ (làm tròn đến hai chữ số sau dấu phẩy)?',
       answer: 1.0,
-      tolerance: 0.01,
+      tolerance: 0.005,
       hints: ['Đổi $T$ ra giây: $1$ ngày $= 86\\,400$ s.', '$\\lambda = \\dfrac{\\ln 2}{T}$.'],
       solution:
         '$T = 8 \\cdot 86\\,400 = 691\\,200$ s; $\\lambda = \\dfrac{0{,}693}{691\\,200} \\approx 1{,}00 \\cdot 10^{-6}$ s⁻¹.',

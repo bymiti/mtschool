@@ -234,7 +234,7 @@ export default {
         'Hai điện tích $q_1 = q_2 = 2\\,\\mu\\text{C}$ đặt tại $A$ và $B$. Điện tích $q_0 = 1\\,\\mu\\text{C}$ đặt tại $C$ với $CA = CB = 20$ cm và $\\widehat{ACB} = 90^\\circ$, tất cả trong chân không. Tính độ lớn lực điện tổng hợp tác dụng lên $q_0$ (theo N, làm tròn đến hàng phần trăm).',
       answer: 0.64,
       unit: 'N',
-      tolerance: 0.006,
+      tolerance: 0.005,
       hints: [
         'Tính $F_{10} = F_{20}$ bằng định luật Coulomb.',
         'Hai lực vuông góc với nhau: $F = \\sqrt{F_{10}^2 + F_{20}^2}$.',

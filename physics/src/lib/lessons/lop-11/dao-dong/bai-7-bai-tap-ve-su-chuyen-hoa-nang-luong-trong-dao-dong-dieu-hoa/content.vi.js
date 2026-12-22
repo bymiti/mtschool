@@ -186,7 +186,7 @@ export default {
       prompt:
         'Một vật dao động điều hoà với biên độ $10$ cm. Tại vị trí thế năng bằng ba lần động năng, li độ của vật có độ lớn bao nhiêu? (Làm tròn đến hai chữ số thập phân.)',
       answer: 8.66,
-      tolerance: 0.01,
+      tolerance: 0.005,
       unit: 'cm',
       hints: ['$W_t = 3W_đ$ thì $W = W_t + \\dfrac{W_t}{3} = \\dfrac{4}{3}W_t$.'],
       solution:
@@ -210,7 +210,7 @@ export default {
       prompt:
         'Một con lắc lò xo có vật nặng $0{,}4$ kg và cơ năng $0{,}08$ J. Tính tốc độ của vật tại vị trí động năng bằng thế năng (làm tròn đến hai chữ số thập phân).',
       answer: 0.45,
-      tolerance: 0.01,
+      tolerance: 0.005,
       unit: 'm/s',
       hints: ['Khi $W_đ = W_t$ thì mỗi phần bằng $\\dfrac{W}{2}$.'],
       solution:
@@ -221,7 +221,7 @@ export default {
       prompt:
         'Một con lắc đơn có vật nặng $100$ g, dây dài $1$ m, được kéo lệch $60^\\circ$ rồi thả nhẹ. Bỏ qua lực cản, lấy $g = 10$ m/s². Tính tốc độ của vật khi dây treo lệch $30^\\circ$ (làm tròn đến hai chữ số thập phân).',
       answer: 2.71,
-      tolerance: 0.01,
+      tolerance: 0.005,
       unit: 'm/s',
       hints: [
         'Từ $60^\\circ$ xuống $30^\\circ$, vật hạ độ cao $h = l(\\cos 30^\\circ - \\cos 60^\\circ)$.',
@@ -235,7 +235,7 @@ export default {
       prompt:
         'Một con lắc đơn có vật nặng $200$ g, dây dài $0{,}5$ m, dao động với biên độ góc $0{,}1$ rad tại nơi có $g = 9{,}8$ m/s². Tính cơ năng của con lắc theo mJ (làm tròn đến hai chữ số thập phân).',
       answer: 4.9,
-      tolerance: 0.01,
+      tolerance: 0.005,
       unit: 'mJ',
       hints: ['Góc nhỏ: $W \\approx \\dfrac{1}{2}mgl\\alpha_0^2$, với $\\alpha_0$ tính bằng rad.'],
       solution:

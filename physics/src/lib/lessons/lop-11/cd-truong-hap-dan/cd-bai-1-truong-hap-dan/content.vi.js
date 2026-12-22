@@ -263,7 +263,7 @@ export default {
       prompt:
         'Dùng số liệu ở Ví dụ 2: Trái Đất $6{,}0 \\cdot 10^{24}$ kg, Mặt Trăng $7{,}2 \\cdot 10^{22}$ kg. Nếu khoảng cách giữa hai tâm giảm còn một nửa ($1{,}92 \\cdot 10^8$ m), lực hấp dẫn giữa chúng bằng bao nhiêu? Ghi theo đơn vị $10^{20}$ N, làm tròn đến hai chữ số thập phân.',
       answer: 7.83,
-      tolerance: 0.02,
+      tolerance: 0.005,
       hints: [
         'Khoảng cách giảm $2$ lần thì lực tăng mấy lần?',
         'Ví dụ 2 cho $F \\approx 1{,}957 \\cdot 10^{20}$ N.',

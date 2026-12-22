@@ -190,6 +190,7 @@ export default {
       prompt:
         'Đường kính Mộc tinh khoảng $142\\,984$ km, đường kính Trái Đất khoảng $12\\,756$ km. Đường kính Mộc tinh gấp khoảng bao nhiêu lần đường kính Trái Đất? (làm tròn đến hàng đơn vị)',
       answer: 11,
+      tolerance: 0.5,
       hints: ['Chia đường kính Mộc tinh cho đường kính Trái Đất.'],
       solution: '$142\\,984 : 12\\,756 \\approx 11{,}2$, làm tròn được $11$ lần.',
     },
