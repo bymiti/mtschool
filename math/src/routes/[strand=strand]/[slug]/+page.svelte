@@ -1,5 +1,6 @@
 <script>
   import { resolve } from '$app/paths';
+  import { page } from '$app/state';
   import { t } from '#lib/i18n/index.js';
   import SiteShell from '#lib/core/site-shell.svelte';
   import { moved } from '#lib/core/copy.vi.js';
@@ -15,7 +16,7 @@
 <svelte:head>
   <title>{moved.title} — {site.title}</title>
   <meta http-equiv="refresh" content="0; url={href}" />
-  <link rel="canonical" {href} />
+  <link rel="canonical" href={new URL(href, page.url).href} />
   <meta name="robots" content="noindex" />
 </svelte:head>
 

@@ -51,9 +51,12 @@ export async function load({ params, data }) {
   if (!g || !c || !l) error(404, errorPage.notFound);
   const { prev, next } = prevNext(g.grade, c.slug, l.slug);
   const base = { grade: g, chapter: c, lesson: l, prev, next, terms: data.terms ?? [] };
-  if (!data.content) return { ...base, content: null, widget: null, widgets: {} };
+  if (!data.content) {
+    return { ...base, content: null, plan: data.plan, widget: null, widgets: {} };
+  }
   return {
     ...base,
+    plan: null,
     content: data.content,
     ...(await loadWidgets(`${params.grade}/${c.slug}/${l.slug}`)),
   };

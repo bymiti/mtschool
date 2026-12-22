@@ -38,7 +38,7 @@ vi.mock('#lib/curriculum/index.js', async (importOriginal) => {
     /** @type {typeof actual.lesson} */
     lesson: (g, c, b) =>
       g === UNWRITTEN.grade && c === UNWRITTEN.chapter && b === UNWRITTEN.lesson
-        ? /** @type {any} */ ({ slug: b })
+        ? /** @type {any} */ ({ slug: b, keyIdeas: ['Ý chính'], interactiveIdea: 'Kéo thử.' })
         : actual.lesson(g, c, b),
   };
 });
@@ -125,7 +125,11 @@ describe('lesson loads', () => {
   const params = { grade: `lop-${g.grade}`, chapter: c.slug, lesson: l.slug };
 
   it('returns null content for an unwritten lesson and 404s outside the curriculum', () => {
-    expect(run(lessonServer.load, UNWRITTEN)).toEqual({ content: null, terms: [] });
+    expect(run(lessonServer.load, UNWRITTEN)).toEqual({
+      content: null,
+      plan: { ideas: ['Ý chính'], preview: 'Kéo thử.' },
+      terms: [],
+    });
     expect(statusOf(() => run(lessonServer.load, { ...params, lesson: 'missing' }))).toBe(404);
   });
 

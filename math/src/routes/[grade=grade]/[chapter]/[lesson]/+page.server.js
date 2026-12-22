@@ -36,14 +36,17 @@ export function entries() {
 /**
  * Renders the lesson's TeX to HTML here, so the client never loads KaTeX for
  * content, and picks the lesson's glossary entries, so glossary data never
- * ships to the client. A stub returns `content: null`.
+ * ships to the client. A stub returns `content: null` and, as `plan`, the
+ * authoring notes that the browser's curriculum leaves out.
  * @type {import('./$types').PageServerLoad}
  */
 export function load({ params }) {
-  if (!lesson(params.grade, params.chapter, params.lesson)) error(404, errorPage.notFound);
+  const l = lesson(params.grade, params.chapter, params.lesson);
+  if (!l) error(404, errorPage.notFound);
   const content = contents[`${params.grade}/${params.chapter}/${params.lesson}`];
   return {
     content: content ? renderLesson(content) : null,
+    plan: content ? null : { ideas: l.keyIdeas, preview: l.interactiveIdea },
     terms: termsForLesson(Number(params.grade.slice('lop-'.length)), params.chapter, params.lesson),
   };
 }

@@ -40,5 +40,6 @@
     lesson={data.lesson}
     prev={data.prev}
     next={data.next}
+    plan={data.plan}
   />
 {/if}
