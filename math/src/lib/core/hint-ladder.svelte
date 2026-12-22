@@ -1,10 +1,11 @@
 <script>
+  import { tick } from 'svelte';
   import RichText from './rich-text.svelte';
   import ReadAloud from './read-aloud.svelte';
   import { hints as copy } from './copy.vi.js';
   import { partOf } from './kid/kid-copy.vi.js';
   import { htmlSpeech } from './speech-text.js';
-  import { button } from './ui.js';
+  import { button, focusRing } from './ui.js';
 
   /**
    * Hints revealed one rung at a time, then the full solution. `revealSolution`
@@ -18,6 +19,22 @@
   let shown = $state(0);
   let solutionOpen = $state(false);
   const showSolution = $derived(solutionOpen || revealSolution);
+  /** @type {HTMLElement | undefined} */
+  let solutionBox = $state();
+
+  /**
+   * Opens the next hint, then the solution. One button does both, so it keeps
+   * the keyboard focus; it goes away with the solution, which takes the focus.
+   */
+  async function next() {
+    if (shown < hints.length) {
+      shown += 1;
+      return;
+    }
+    solutionOpen = true;
+    await tick();
+    solutionBox?.focus();
+  }
 </script>
 
 {#snippet listen(/** @type {string} */ what, /** @type {string} */ html)}
@@ -43,20 +60,18 @@
 
   {#if showSolution}
     <div
-      class="rounded-lg border border-sky-200 bg-sky-50 px-3 py-2 text-sky-950"
+      bind:this={solutionBox}
+      tabindex="-1"
+      class="rounded-lg border border-sky-200 bg-sky-50 px-3 py-2 text-sky-950 {focusRing}"
       aria-live="polite"
     >
       <span class="font-semibold">{copy.solutionTitle}:</span>
       <RichText html={solution} />
       {@render listen(copy.solutionTitle, solution)}
     </div>
-  {:else if shown < hints.length}
-    <button type="button" class={button.quiet} onclick={() => (shown += 1)}
-      >{copy.show(shown + 1, hints.length)}</button
-    >
   {:else}
-    <button type="button" class={button.quiet} onclick={() => (solutionOpen = true)}
-      >{copy.solution}</button
+    <button type="button" class={button.quiet} onclick={next}
+      >{shown < hints.length ? copy.show(shown + 1, hints.length) : copy.solution}</button
     >
   {/if}
 </div>

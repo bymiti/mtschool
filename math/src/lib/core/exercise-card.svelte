@@ -1,4 +1,5 @@
 <script>
+  import { tick } from 'svelte';
   import RichText from './rich-text.svelte';
   import HintLadder from './hint-ladder.svelte';
   import OrderInput from './order-input.svelte';
@@ -92,9 +93,19 @@
     }
   }
 
-  function check() {
+  /** @type {HTMLElement | undefined} */
+  let feedback = $state();
+
+  /**
+   * A right answer disables the controls, the focused one too, so the focus
+   * moves to the feedback instead of dropping to the top of the page.
+   */
+  async function check() {
     result = checkAnswer(exercise, response());
     oncheck?.(result);
+    if (!correct) return;
+    await tick();
+    feedback?.focus();
   }
 
   function retry() {
@@ -287,9 +298,13 @@
     </div>
 
     <p
+      bind:this={feedback}
       id={feedbackId}
       role="status"
-      class="min-h-6 font-semibold {correct ? 'text-emerald-700' : 'text-rose-700'}"
+      tabindex="-1"
+      class="min-h-6 rounded font-semibold {focusRing} {correct
+        ? 'text-emerald-700'
+        : 'text-rose-700'}"
     >
       {result ? copy.feedback[result.reason] : ''}
     </p>
