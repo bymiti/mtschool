@@ -118,6 +118,8 @@ export const practice = {
   title: 'Luyện tập',
   /** @param {number} solved @param {number} total */
   progress: (solved, total) => `Đã giải ${solved}/${total}`,
+  /** The progress mark of a lesson whose questions are all solved. */
+  allSolved: 'Xong',
   /** @param {number} i @param {number} n */
   questionOf: (i, n) => `Câu ${i}/${n}`,
   solved: 'Đã giải',

@@ -3,6 +3,7 @@
   import { t } from '$lib/i18n/index.js';
   import { chapters } from '$lib/curriculum/index.js';
   import { lessonPath } from '$lib/lessons/paths.js';
+  import ProgressMark from '$lib/components/progress-mark.svelte';
 
   let { data } = $props();
 
@@ -42,6 +43,7 @@
         >
           <div class="mb-2 text-xs font-semibold tracking-wide text-slate-500 uppercase">
             {lesson.level}
+            <ProgressMark id={lesson.slug} total={lesson.questions} />
           </div>
           <h2 class="mb-1 text-lg font-bold text-slate-900">
             <a

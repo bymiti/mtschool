@@ -38,6 +38,7 @@ function render(Page, props = {}) {
 }
 
 afterEach(() => {
+  localStorage.clear();
   if (app) unmount(app);
   app = null;
   document.body.innerHTML = '';
@@ -501,6 +502,61 @@ describe('site chrome', () => {
   });
 });
 
+describe('progress marks', () => {
+  /** @param {string} slug @param {number[]} solved */
+  const save = (slug, solved) =>
+    localStorage.setItem(`mtinformatics:practice:${slug}`, JSON.stringify(solved));
+  /** Each mark's lesson link and its texts for sighted and screen-reader users. */
+  const marks = () =>
+    [...document.querySelectorAll('[data-testid="progress-mark"]')].map((el) => [
+      el.closest('li')?.querySelector('a')?.getAttribute('href'),
+      ...[...el.children].map((c) => c.textContent),
+    ]);
+  const homeProps = () => ({ data: homeLoad(/** @type {any} */ ({})) });
+  /** @type {[string, import('svelte').Component<any>, () => Record<string, any>][]} */
+  const pages = [
+    ['topic page', HubPage, () => ({ data: hubData('greedy') })],
+    ['home page', HomePage, homeProps],
+  ];
+  const huffman = lessons.find((l) => l.slug === 'huffman-coding')?.practice?.length ?? 0;
+  const greedy = lessons.find((l) => l.slug === 'practice-greedy')?.practice?.length ?? 0;
+
+  it.each(pages)('shows done and part-done lessons on the %s', (_, Page, props) => {
+    save(
+      'huffman-coding',
+      Array.from({ length: huffman }, (_, i) => i),
+    );
+    save('practice-greedy', [0]);
+    render(Page, props());
+    expect(marks()).toEqual([
+      ['/greedy/huffman-coding/', '✓ Xong', `Đã giải ${huffman}/${huffman}`],
+      ['/greedy/practice-greedy/', `1/${greedy}`, `Đã giải 1/${greedy}`],
+    ]);
+  });
+
+  it.each(pages)('is absent from the %s with empty or blocked storage', (_, Page, props) => {
+    render(Page, props());
+    expect(marks()).toEqual([]);
+    if (app) unmount(app);
+    app = null;
+    save('practice-greedy', [0]);
+    const read = vi.spyOn(Storage.prototype, 'getItem').mockImplementation(() => {
+      throw new Error('blocked');
+    });
+    render(Page, props());
+    expect(read).toHaveBeenCalled();
+    expect(marks()).toEqual([]);
+    read.mockRestore();
+  });
+
+  it('never marks a lesson without questions', () => {
+    expect(lessons.find((l) => l.slug === 'binary-search')?.practice).toBeUndefined();
+    save('binary-search', [0]);
+    render(HomePage, homeProps());
+    expect(marks()).toEqual([]);
+  });
+});
+
 describe('home page', () => {
   it('ships only the fields its lesson list shows', () => {
     const data = homeLoad(/** @type {any} */ ({}));
@@ -510,6 +566,7 @@ describe('home page', () => {
         slug: l.slug,
         title: l.title,
         level: l.level,
+        questions: l.practice?.length ?? 0,
       })),
     });
   });

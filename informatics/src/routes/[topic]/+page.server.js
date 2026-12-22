@@ -10,5 +10,9 @@ export function entries() {
 /** @type {import('./$types').PageServerLoad} */
 export function load({ params }) {
   if (!Object.hasOwn(t().topics, params.topic)) error(404, t().notFound.title);
-  return { topic: params.topic, written: lessonsByTopic(params.topic).map(lessonCard) };
+  const written = lessonsByTopic(params.topic).map((l) => ({
+    ...lessonCard(l),
+    questions: l.practice?.length ?? 0,
+  }));
+  return { topic: params.topic, written };
 }

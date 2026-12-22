@@ -3,6 +3,7 @@
   import { resolve } from '$app/paths';
   import { levels } from '$lib/curriculum/index.js';
   import { lessonPath, topicPath } from '$lib/lessons/paths.js';
+  import ProgressMark from '$lib/components/progress-mark.svelte';
 
   let { data } = $props();
 
@@ -87,6 +88,7 @@
                       class="focus-ring rounded font-medium text-teal-700 hover:underline"
                       ><span aria-hidden="true">→</span> {lesson.title}</a
                     ><span class="ml-1 text-xs text-slate-500">· {lesson.level}</span>
+                    <ProgressMark id={lesson.slug} total={lesson.questions} />
                   </li>
                 {/each}
               </ul>

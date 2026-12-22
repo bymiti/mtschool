@@ -7,6 +7,12 @@ import { lessons } from '$lib/lessons/registry.js';
  */
 export function load() {
   return {
-    lessons: lessons.map(({ topic, slug, title, level }) => ({ topic, slug, title, level })),
+    lessons: lessons.map(({ topic, slug, title, level, practice }) => ({
+      topic,
+      slug,
+      title,
+      level,
+      questions: practice?.length ?? 0,
+    })),
   };
 }
