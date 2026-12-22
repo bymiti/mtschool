@@ -208,7 +208,7 @@ export default {
     {
       type: 'number',
       prompt:
-        'Mỡ lợn có chỉ số xà phòng hoá $198$. Tính khối lượng NaOH (gam) cần để xà phòng hoá hoàn toàn $100$ g mỡ lợn, làm tròn đến hàng phần trăm.',
+        'Mỡ lợn có chỉ số xà phòng hoá $198$. Tính khối lượng NaOH (gam) cần để xà phòng hoá hoàn toàn $100$ g mỡ lợn, không làm tròn các kết quả trung gian, kết quả làm tròn đến hàng phần trăm.',
       answer: 14.14,
       tolerance: 0.005,
       unit: 'g',

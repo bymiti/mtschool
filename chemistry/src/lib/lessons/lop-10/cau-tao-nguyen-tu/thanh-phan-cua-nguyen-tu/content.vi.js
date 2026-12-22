@@ -244,12 +244,12 @@ export default {
     {
       type: 'number',
       prompt:
-        'Dựa vào khối lượng tính theo kg trong bảng các hạt, khối lượng của một proton gấp khoảng bao nhiêu lần khối lượng của một electron (làm tròn đến hàng đơn vị)?',
-      answer: 1837,
-      tolerance: 0.5,
+        'Dựa vào khối lượng tính theo kg trong bảng các hạt, khối lượng của một proton gấp khoảng bao nhiêu lần khối lượng của một electron (làm tròn đến hàng chục)?',
+      answer: 1840,
+      tolerance: 5,
       hints: ['Chia $1{,}673 \\cdot 10^{-27}$ cho $9{,}109 \\cdot 10^{-31}$.'],
       solution:
-        '$\\dfrac{1{,}673 \\cdot 10^{-27}}{9{,}109 \\cdot 10^{-31}} \\approx 1{,}837 \\cdot 10^{3}$: proton nặng gấp khoảng $1\\,837$ lần electron (giá trị chính xác hơn là khoảng $1\\,836$).',
+        '$\\dfrac{1{,}673 \\cdot 10^{-27}}{9{,}109 \\cdot 10^{-31}} \\approx 1\\,837$, làm tròn đến hàng chục được $1\\,840$: proton nặng gấp khoảng $1\\,840$ lần electron (giá trị chính xác hơn là khoảng $1\\,836$, cũng làm tròn thành $1\\,840$).',
     },
     {
       type: 'number',

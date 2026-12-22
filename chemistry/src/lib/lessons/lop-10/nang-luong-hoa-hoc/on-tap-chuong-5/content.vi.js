@@ -130,7 +130,7 @@ export default {
     {
       type: 'number',
       prompt:
-        'Oxi hoá hoàn toàn $1$ mol glucose ($M = 180$ g/mol) toả ra $2\\,803{,}0$ kJ. Một bệnh nhân được truyền $500$ mL dung dịch glucose $5\\%$, khối lượng riêng $1{,}02$ g/mL. Năng lượng tối đa từ lượng glucose này là bao nhiêu kJ? Làm tròn đến hai chữ số thập phân.',
+        'Oxi hoá hoàn toàn $1$ mol glucose ($M = 180$ g/mol) toả ra $2\\,803{,}0$ kJ. Một bệnh nhân được truyền $500$ mL dung dịch glucose $5\\%$, khối lượng riêng $1{,}02$ g/mL. Năng lượng tối đa từ lượng glucose này là bao nhiêu kJ? Không làm tròn các kết quả trung gian, kết quả làm tròn đến hai chữ số thập phân.',
       answer: 397.09,
       tolerance: 0.005,
       unit: 'kJ',

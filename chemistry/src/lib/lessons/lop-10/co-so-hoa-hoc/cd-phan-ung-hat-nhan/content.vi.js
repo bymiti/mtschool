@@ -297,7 +297,7 @@ export default {
     {
       type: 'number',
       prompt:
-        '${}^{131}\\mathrm{I}$ có chu kì bán rã $8$ ngày. Sau $12$ ngày, lượng ${}^{131}\\mathrm{I}$ còn lại khoảng bao nhiêu phần trăm? (làm tròn đến một chữ số thập phân)',
+        '${}^{131}\\mathrm{I}$ có chu kì bán rã $8$ ngày. Sau $12$ ngày, lượng ${}^{131}\\mathrm{I}$ còn lại khoảng bao nhiêu phần trăm? (không làm tròn các kết quả trung gian, kết quả làm tròn đến một chữ số thập phân)',
       answer: 35.4,
       tolerance: 0.05,
       unit: '%',
