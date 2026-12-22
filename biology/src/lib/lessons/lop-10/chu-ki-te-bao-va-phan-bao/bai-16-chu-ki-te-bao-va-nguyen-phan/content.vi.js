@@ -322,7 +322,7 @@ export default {
       answers: [0, 1, 2],
       hints: ['Tia tử ngoại cũng là một tác nhân gây đột biến.'],
       solution:
-        'Ba biện pháp đầu giúp giảm nguy cơ. Phơi nắng gắt lâu làm tăng lượng tia tử ngoại, một tác nhân gây đột biến.',
+        'Tránh khói thuốc, không ăn thực phẩm nấm mốc, tập thể dục và khám sức khoẻ định kì đều giúp giảm nguy cơ. Phơi nắng gắt lâu làm tăng lượng tia tử ngoại, một tác nhân gây đột biến.',
     },
   ],
   takeaways: [

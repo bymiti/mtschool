@@ -369,7 +369,7 @@ export default {
       answers: [0, 1, 2, 3],
       hints: ['Một nguyên tắc đạo đức không thể cho phép gây rủi ro cho môi trường.'],
       solution:
-        'Bốn nguyên tắc đầu là nguyên tắc đạo đức sinh học. Tự do thả sinh vật biến đổi gene ra môi trường là sai, vì có thể làm phát tán gene lạ và ảnh hưởng đến đa dạng sinh học.',
+        'Không tạo sinh vật biến đổi gene gây nguy hiểm, phòng ngừa rủi ro, giảm đau đớn cho động vật thí nghiệm và không biến đổi gene trên người là các nguyên tắc đạo đức sinh học. Tự do thả sinh vật biến đổi gene ra môi trường là sai, vì có thể làm phát tán gene lạ và ảnh hưởng đến đa dạng sinh học.',
     },
   ],
   takeaways: [

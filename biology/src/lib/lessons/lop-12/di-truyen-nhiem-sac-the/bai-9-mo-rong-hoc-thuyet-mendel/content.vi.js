@@ -273,7 +273,7 @@ export default {
       answers: [0, 1],
       hints: ['Gene đa hiệu: một gene, nhiều tính trạng.'],
       solution:
-        'Hai ví dụ đầu là một gene ảnh hưởng nhiều tính trạng. Màu hạt lúa mì là nhiều gene – một tính trạng (tương tác gene); nhóm máu ABO là gene đa allele.',
+        'Allele $Hb^S$ và gene quy định hoa tím ở đậu Hà Lan đều ảnh hưởng đến nhiều tính trạng. Màu hạt lúa mì là nhiều gene – một tính trạng (tương tác gene); nhóm máu ABO là gene đa allele.',
     },
   ],
   takeaways: [

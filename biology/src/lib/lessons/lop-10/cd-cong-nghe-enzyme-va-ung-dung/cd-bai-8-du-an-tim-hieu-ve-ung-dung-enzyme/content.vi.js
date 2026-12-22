@@ -212,7 +212,7 @@ export default {
       prompt:
         'Điểm độ sạch của ba mảnh vải dính dầu ăn giặt bằng bột giặt không có enzyme là $2$, $3$, $3$. Điểm trung bình là bao nhiêu? (làm tròn đến hai chữ số thập phân)',
       answer: 2.67,
-      tolerance: 0.01,
+      tolerance: 0.005,
       hints: ['Tổng điểm bằng $8$.', 'Chia tổng điểm cho $3$ rồi làm tròn.'],
       solution: '$\\dfrac{2 + 3 + 3}{3} = \\dfrac{8}{3} \\approx 2{,}67$ điểm.',
     },

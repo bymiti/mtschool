@@ -266,8 +266,8 @@ export default {
       prompt:
         'Thu gọn $4{,}6$ tỉ năm lịch sử Trái Đất vào một ngày $24$ giờ. Khủng long tuyệt chủng khoảng $66$ triệu năm trước. Sự kiện này xảy ra bao nhiêu phút trước nửa đêm? (làm tròn đến hàng phần mười)',
       answer: 20.7,
+      tolerance: 0.05,
       unit: 'phút',
-      tolerance: 0.1,
       hints: ['Một ngày có $1\\,440$ phút.', 'Số phút $= \\dfrac{66}{4\\,600} \\cdot 1\\,440$.'],
       solution:
         '$\\dfrac{66}{4\\,600} \\cdot 1\\,440 \\approx 20{,}66 \\approx 20{,}7$ phút trước nửa đêm.',

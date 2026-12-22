@@ -80,7 +80,7 @@ export default [
     id: 'ho-hap-hieu-khi',
     term: 'hô hấp hiếu khí',
     en: 'aerobic respiration',
-    def: 'Con đường hô hấp cần O₂, gồm đường phân, chu trình Krebs và chuỗi truyền electron; một glucose cho khoảng 30 đến 32 ATP.',
+    def: 'Con đường hô hấp cần O₂, gồm đường phân, chu trình Krebs và chuỗi truyền electron; một glucose cho khoảng 30 đến 32 ATP (cách tính ở Sinh học 10: 36 đến 38).',
     lesson: `${TRAO_DOI}/bai-6-ho-hap-o-thuc-vat`,
   },
   {

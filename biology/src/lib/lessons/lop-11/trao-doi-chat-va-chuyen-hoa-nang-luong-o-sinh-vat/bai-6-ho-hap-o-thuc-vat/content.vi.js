@@ -58,7 +58,7 @@ export default {
         },
         {
           type: 'p',
-          text: 'Ở chuỗi truyền electron, electron từ NADH và $\\mathrm{FADH_2}$ được chuyển dần tới $\\mathrm{O_2}$ tạo thành nước; mỗi NADH cho khoảng $2{,}5$ ATP, mỗi $\\mathrm{FADH_2}$ khoảng $1{,}5$ ATP. Tổng cộng, một phân tử glucose cho khoảng $30$ đến $32$ ATP. Hô hấp hiếu khí diễn ra mạnh ở mô đang hoạt động mạnh như hạt đang nảy mầm, cây đang ra hoa, kết quả.',
+          text: 'Ở chuỗi truyền electron, electron từ NADH và $\\mathrm{FADH_2}$ được chuyển dần tới $\\mathrm{O_2}$ tạo thành nước; mỗi NADH cho khoảng $2{,}5$ ATP, mỗi $\\mathrm{FADH_2}$ khoảng $1{,}5$ ATP. Tổng cộng, một phân tử glucose cho khoảng $30$ đến $32$ ATP. Sinh học 10 (Bài 14) dùng cách tính quen thuộc là $3$ ATP mỗi NADH và $2$ ATP mỗi $\\mathrm{FADH_2}$, nên ghi tổng $36$ đến $38$ ATP. Hô hấp hiếu khí diễn ra mạnh ở mô đang hoạt động mạnh như hạt đang nảy mầm, cây đang ra hoa, kết quả.',
         },
         {
           type: 'callout',

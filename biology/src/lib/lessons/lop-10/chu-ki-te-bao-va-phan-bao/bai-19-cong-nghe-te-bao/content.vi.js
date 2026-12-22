@@ -237,7 +237,7 @@ export default {
       answers: [0, 1, 2],
       hints: ['Công nghệ tế bào làm việc trực tiếp với tế bào sống được nuôi cấy.'],
       solution:
-        'Ba ứng dụng đầu đều nuôi cấy và sử dụng tế bào sống. Phơi khô chỉ là cách bảo quản thực phẩm.',
+        'Nuôi cấy mô, truyền tế bào gốc và nhân bản vô tính đều nuôi cấy và sử dụng tế bào sống. Phơi khô chỉ là cách bảo quản thực phẩm.',
     },
     {
       type: 'choice',

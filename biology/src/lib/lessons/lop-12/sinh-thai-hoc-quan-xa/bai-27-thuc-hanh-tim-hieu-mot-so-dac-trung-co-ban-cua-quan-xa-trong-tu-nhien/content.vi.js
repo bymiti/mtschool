@@ -183,7 +183,7 @@ export default {
       prompt:
         "Một quần xã có $2$ loài với số cá thể bằng nhau. Tính chỉ số Shannon $H' = -\\sum p_i \\ln p_i$ (làm tròn đến hai chữ số thập phân).",
       answer: 0.69,
-      tolerance: 0.01,
+      tolerance: 0.005,
       hints: ['Mỗi loài có $p_i = 0{,}5$.', "$H' = -2 \\cdot 0{,}5 \\cdot \\ln 0{,}5 = \\ln 2$."],
       solution:
         "$H' = -(0{,}5 \\ln 0{,}5 + 0{,}5 \\ln 0{,}5) = -\\ln 0{,}5 = \\ln 2 \\approx 0{,}69$.",

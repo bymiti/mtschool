@@ -269,7 +269,7 @@ export default {
       answers: [0, 1, 2, 3],
       hints: ['Enzyme chỉ làm việc trong những điều kiện phù hợp, nên có thay được mọi thứ không?'],
       solution:
-        'Bốn hướng đầu là những triển vọng được nêu. Enzyme đặc hiệu và dễ biến tính nên không thể thay thế mọi chất xúc tác trong mọi phản ứng.',
+        'Tìm nguồn enzyme mới, chẩn đoán và điều trị bệnh, tổng hợp thuốc ít tạp chất, xử lí ô nhiễm đều là những triển vọng được nêu. Enzyme đặc hiệu và dễ biến tính nên không thể thay thế mọi chất xúc tác trong mọi phản ứng.',
     },
     {
       type: 'text',

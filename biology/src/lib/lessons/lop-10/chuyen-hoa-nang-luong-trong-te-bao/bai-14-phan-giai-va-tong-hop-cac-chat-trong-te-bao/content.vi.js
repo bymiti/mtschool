@@ -57,7 +57,7 @@ export default {
           type: 'callout',
           tone: 'note',
           title: 'Cách đếm ATP',
-          text: 'Trên $1$ glucose có tất cả $10$ NADH và $2\\ \\mathrm{FADH_2}$. Theo cách tính quen thuộc, mỗi NADH cho khoảng $3$ ATP, mỗi $\\mathrm{FADH_2}$ cho khoảng $2$ ATP, nên tối đa $10 \\cdot 3 + 2 \\cdot 2 = 34$ ATP ở chuỗi truyền electron. Hai NADH từ đường phân phải đi vào ti thể nên có thể bị hao $2$ ATP, do đó tổng là $36$ đến $38$ ATP.',
+          text: 'Trên $1$ glucose có tất cả $10$ NADH và $2\\ \\mathrm{FADH_2}$. Theo cách tính quen thuộc, mỗi NADH cho khoảng $3$ ATP, mỗi $\\mathrm{FADH_2}$ cho khoảng $2$ ATP, nên tối đa $10 \\cdot 3 + 2 \\cdot 2 = 34$ ATP ở chuỗi truyền electron. Hai NADH từ đường phân phải đi vào ti thể nên có thể bị hao $2$ ATP, do đó tổng là $36$ đến $38$ ATP. Các phép đo hiện nay cho khoảng $2{,}5$ ATP mỗi NADH và $1{,}5$ ATP mỗi $\\mathrm{FADH_2}$, nên tổng thực tế khoảng $30$ đến $32$ ATP (xem Sinh học 11, Bài 6).',
         },
         {
           type: 'p',

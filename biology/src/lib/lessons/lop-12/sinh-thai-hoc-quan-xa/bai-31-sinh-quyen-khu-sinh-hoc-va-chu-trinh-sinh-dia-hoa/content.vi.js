@@ -278,7 +278,7 @@ export default {
       prompt:
         'Khí quyển có nồng độ $\\mathrm{CO_2}$ là $420$ ppm. Biết $1$ ppm ứng với khoảng $2{,}13$ GtC, khí quyển chứa khoảng bao nhiêu GtC carbon ở dạng $\\mathrm{CO_2}$? (Làm tròn đến hàng phần mười.)',
       answer: 894.6,
-      tolerance: 0.1,
+      tolerance: 0.05,
       unit: 'GtC',
       hints: ['Nhân nồng độ (ppm) với lượng carbon ứng với $1$ ppm.'],
       solution: '$420 \\cdot 2{,}13 = 894{,}6$ GtC.',
@@ -288,7 +288,7 @@ export default {
       prompt:
         'Một năm con người thải $10$ GtC vào khí quyển, đại dương và thực vật hấp thụ thêm $5{,}4$ GtC. Với $1$ ppm ứng với $2{,}13$ GtC, nồng độ $\\mathrm{CO_2}$ tăng bao nhiêu ppm? (Làm tròn đến hai chữ số thập phân.)',
       answer: 2.16,
-      tolerance: 0.01,
+      tolerance: 0.005,
       unit: 'ppm',
       hints: [
         'Tìm lượng carbon ở lại khí quyển: thải vào trừ hấp thụ.',

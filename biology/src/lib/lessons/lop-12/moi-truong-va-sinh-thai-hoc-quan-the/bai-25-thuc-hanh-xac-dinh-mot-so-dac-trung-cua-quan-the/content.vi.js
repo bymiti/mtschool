@@ -240,7 +240,7 @@ export default {
         'Công thức dựa trên giả định tỉ lệ có dấu trong mẫu bằng tỉ lệ có dấu trong cả quần thể.',
       ],
       solution:
-        'Ba điều kiện đầu giữ cho tỉ lệ $\\dfrac{M}{N}$ không đổi và mẫu thứ hai ngẫu nhiên. Bắt đúng chỗ cá thể đánh dấu tụ tập làm $R$ lớn bất thường, $N$ ước tính nhỏ hơn thực tế.',
+        'Dấu không mất và không hại cá thể, cá thể đánh dấu hoà nhập ngẫu nhiên, không có sinh, tử, di cư đáng kể: các điều kiện này giữ cho tỉ lệ $\\dfrac{M}{N}$ không đổi và mẫu thứ hai ngẫu nhiên. Bắt đúng chỗ cá thể đánh dấu tụ tập làm $R$ lớn bất thường, $N$ ước tính nhỏ hơn thực tế.',
     },
     {
       type: 'order',

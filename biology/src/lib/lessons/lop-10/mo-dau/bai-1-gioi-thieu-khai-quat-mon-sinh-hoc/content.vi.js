@@ -230,7 +230,7 @@ export default {
       answers: [0, 1, 2],
       hints: ['Mục tiêu đi từ hiểu biết đến sử dụng.', 'Có một lựa chọn trái với ý "bền vững".'],
       solution:
-        'Ba nội dung đầu là mục tiêu nghiên cứu sinh học. Khai thác hết tài nguyên làm mất khả năng đáp ứng nhu cầu của các thế hệ sau nên không phải mục tiêu của sinh học.',
+        'Tìm hiểu các cấp độ tổ chức sống, sử dụng tối ưu tài nguyên và phục vụ phát triển bền vững là mục tiêu nghiên cứu sinh học. Khai thác hết tài nguyên làm mất khả năng đáp ứng nhu cầu của các thế hệ sau nên không phải mục tiêu của sinh học.',
     },
     {
       type: 'match',

@@ -196,7 +196,7 @@ export default {
         'Không hỏi thông tin cá nhân không cần thiết.',
       ],
       solution:
-        'Hai câu đầu ngắn, có sẵn lựa chọn, trung lập. Câu "ai không phân loại là thiếu ý thức" dẫn dắt người trả lời; hỏi số căn cước xâm phạm thông tin cá nhân và không cần cho đề tài.',
+        'Câu về phân loại rác tại nguồn và câu về số túi rác mỗi ngày ngắn, có sẵn lựa chọn, trung lập. Câu "ai không phân loại là thiếu ý thức" dẫn dắt người trả lời; hỏi số căn cước xâm phạm thông tin cá nhân và không cần cho đề tài.',
     },
     {
       type: 'choice',

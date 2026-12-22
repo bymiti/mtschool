@@ -189,7 +189,7 @@ export default [
     id: 'ho-hap-te-bao',
     term: 'hô hấp tế bào',
     en: 'cellular respiration',
-    def: 'Quá trình phân giải hoàn toàn glucose thành CO₂ và H₂O khi có O₂, qua đường phân, chu trình Krebs và chuỗi truyền electron, tích luỹ khoảng 36 đến 38 ATP từ một phân tử glucose.',
+    def: 'Quá trình phân giải hoàn toàn glucose thành CO₂ và H₂O khi có O₂, qua đường phân, chu trình Krebs và chuỗi truyền electron, tích luỹ khoảng 36 đến 38 ATP từ một phân tử glucose (số đo hiện nay: 30 đến 32).',
     lesson: BAI_14,
     see: ['len-men', 'ti-the'],
   },

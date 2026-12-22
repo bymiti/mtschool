@@ -192,6 +192,7 @@ export default {
       prompt:
         'Một xe bán hàng rong đạt $3$ trong $7$ tiêu chí. Tỉ lệ đạt là bao nhiêu phần trăm (làm tròn đến hàng đơn vị)?',
       answer: 43,
+      tolerance: 0.5,
       unit: '%',
       hints: ['Tính $\\dfrac{3}{7} \\cdot 100\\%$ rồi làm tròn.'],
       solution:

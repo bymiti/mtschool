@@ -272,7 +272,7 @@ export default {
         'Giống phù hợp nhu cầu con người là kết quả của hình thức chọn lọc nào?',
       ],
       solution:
-        'Chọn lọc tự nhiên không tạo ra biến dị, nó chỉ sàng lọc những biến dị đã có. Giống phù hợp nhu cầu con người là kết quả của chọn lọc nhân tạo. Các phát biểu đúng: thứ nhất, thứ ba và thứ tư.',
+        'Chọn lọc tự nhiên không tạo ra biến dị, nó chỉ sàng lọc những biến dị đã có. Giống phù hợp nhu cầu con người là kết quả của chọn lọc nhân tạo. Các phát biểu còn lại đúng.',
     },
     {
       type: 'choice',
