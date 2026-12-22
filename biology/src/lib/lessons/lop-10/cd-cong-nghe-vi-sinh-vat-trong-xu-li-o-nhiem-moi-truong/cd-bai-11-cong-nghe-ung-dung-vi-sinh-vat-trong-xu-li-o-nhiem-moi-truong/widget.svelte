@@ -66,9 +66,8 @@
         <div class="mt-2 flex items-center gap-2 text-xs text-slate-700">
           <span class="h-3 min-w-0 flex-1 rounded bg-slate-200" aria-hidden="true">
             <span
-              class="block h-3 rounded {tank.tint}"
+              class={['block h-3 rounded', tank.tint, !on[tank.id] && 'opacity-40']}
               style:width="{share(stage.out)}%"
-              class:opacity-40={!on[tank.id]}
             ></span>
           </span>
           <span class="w-28 shrink-0 text-right font-semibold tabular-nums">
