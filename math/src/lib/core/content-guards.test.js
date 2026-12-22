@@ -61,6 +61,7 @@ describe('optionsNamedByPlace', () => {
     'Câu đúng nói về hai chữ số cuối.',
     'Khẳng định 25 chia hết cho 5 là đúng.',
     'Chọn phương án Anh đề xuất vì đáp án đúng là hình vuông.',
+    'Đọc gợi ý đầu tiên và gợi ý 2.',
     'Chú ý 2 điều kiện; đáp án $A$ nằm trên đường tròn.',
   ])('leaves "%s" alone', (text) => {
     expect(optionsNamedByPlace(multi(text))).toEqual([]);

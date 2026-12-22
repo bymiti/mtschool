@@ -9,8 +9,8 @@
 /** Words that can only mean an option, so a prompt may not place them either. */
 const OPTION_WORD = 'lựa chọn|phương án|đáp án|nguyên nhân';
 
-/** "ý" as a statement, not the end of "chú ý" or "đồng ý". */
-const IDEA = '(?<!(?:chú|lưu|để|đồng)\\s)ý';
+/** "ý" as a statement, not the end of "gợi ý" or "chú ý". */
+const IDEA = '(?<!(?:gợi|chú|lưu|để|đồng)\\s)ý';
 
 /** Nouns the lessons use for the options of a choice or multi exercise. */
 const OPTION_NOUN = `${OPTION_WORD}|phát biểu|khẳng định|mệnh đề|câu|ví dụ|việc(?: làm)?|biện pháp|nội dung|ứng dụng|nguyên tắc|điều kiện|phản ứng|phương trình|nhận xét|cặp|đẳng thức|tỉ lệ thức|dãy|bảng|hệ|tổng|sự kiện|biến cố|cách viết|cách vẽ|${IDEA}`;
