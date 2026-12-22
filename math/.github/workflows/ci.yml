@@ -1,17 +1,15 @@
 name: CI
 
+# Pull requests only: a push to main runs the same gate in deploy.yml.
 on:
   pull_request:
-  push:
-    branches:
-      - main
 
 permissions:
   contents: read
 
 concurrency:
   group: ci-${{ github.ref }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  cancel-in-progress: true
 
 jobs:
   ci:
@@ -49,5 +47,5 @@ jobs:
       - name: Build
         run: npm run build
 
-      - name: Lesson chunk sizes
+      - name: Chunk sizes
         run: npm run size-report
