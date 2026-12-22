@@ -4,10 +4,11 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { render } from 'svelte/server';
 import { afterAll, describe, it, expect, vi } from 'vitest';
-import { grades, lessonPath, strands } from '#lib/curriculum/index.js';
+import { grades, lessonPath, lessonStatus, strands } from '#lib/curriculum/index.js';
 import { legacyRedirects } from '#lib/curriculum/legacy-redirects.js';
 import * as gradeRoute from './[grade=grade]/+page.js';
 import * as chapterRoute from './[grade=grade]/[chapter]/+page.js';
+import * as chapterServer from './[grade=grade]/[chapter]/+page.server.js';
 import * as lessonServer from './[grade=grade]/[chapter]/[lesson]/+page.server.js';
 import * as lessonRoute from './[grade=grade]/[chapter]/[lesson]/+page.js';
 import * as strandRoute from './[strand=strand]/+page.js';
@@ -108,6 +109,23 @@ describe('hub loads', () => {
       chapter: c,
     });
     expect(statusOf(() => run(chapterRoute.load, { grade: slug, chapter: 'missing' }))).toBe(404);
+  });
+
+  it('counts the exercises of every written lesson for its chapter hub', async () => {
+    const written = allLessons.find(
+      ({ g, c, l }) => lessonStatus(g.grade, c.slug, l.slug) === 'live',
+    );
+    if (!written) return;
+    const params = { grade: `lop-${written.g.grade}`, chapter: written.c.slug };
+    const data = run(chapterServer.load, params);
+    const lesson = run(lessonServer.load, { ...params, lesson: written.l.slug });
+    expect(data.practiceCounts[written.l.slug]).toBe(lesson.content.practice.length);
+    expect(run(chapterRoute.load, params, data)).toEqual({
+      grade: written.g,
+      chapter: written.c,
+      ...data,
+    });
+    expect(statusOf(() => run(chapterServer.load, { ...params, chapter: 'missing' }))).toBe(404);
   });
 
   it('resolves every strand', () => {
