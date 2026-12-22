@@ -127,6 +127,7 @@ export const practice = {
   countLabel: (n, noun) => `${n} ${noun}`,
   countCards: 'Chọn số',
   countGroup: 'Nhóm',
+  /** One line per check result. @type {Record<import('./answer-check.js').CheckReason, string>} */
   feedback: {
     correct: 'Đúng rồi!',
     wrong: 'Chưa đúng, thử lại nhé.',
@@ -138,6 +139,7 @@ export const practice = {
     'negative-denominator':
       'Bằng đáp số, nhưng em hãy viết phân số với mẫu dương, ví dụ −1/4 thay cho 1/−4.',
     'not-fraction': 'Bằng đáp số, nhưng em hãy viết dưới dạng phân số, ví dụ 3/10 thay cho 0,3.',
+    case: 'Đúng chữ, nhưng em kiểm tra lại chữ hoa, chữ thường.',
   },
 };
 

@@ -29,12 +29,6 @@
    */
   let { exercise, n, solved = false, kid = false, oncheck, onretry } = $props();
 
-  /** @type {Record<CheckResult['reason'], string>} */
-  const feedback = {
-    ...copy.feedback,
-    case: 'Đúng chữ, nhưng em kiểm tra lại chữ hoa, chữ thường.',
-  };
-
   const id = $props.id();
   const promptId = `${id}-prompt`;
   const feedbackId = `${id}-feedback`;
@@ -297,7 +291,7 @@
       role="status"
       class="min-h-6 font-semibold {correct ? 'text-emerald-700' : 'text-rose-700'}"
     >
-      {result ? feedback[result.reason] : ''}
+      {result ? copy.feedback[result.reason] : ''}
     </p>
   </form>
 
