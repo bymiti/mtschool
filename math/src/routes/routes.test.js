@@ -16,7 +16,7 @@ import * as legacyRoute from './[strand=strand]/[slug]/+page.js';
 import * as glossaryServer from './thuat-ngu/+page.server.js';
 import * as searchServer from './tim-bai/+page.server.js';
 import { site } from '#lib/i18n/site.vi.js';
-import { lessonRows } from '#lib/core/lesson-search.js';
+import { lessonRows, searchLessons } from '#lib/core/lesson-search.js';
 import LessonSearchPage from '#lib/core/lesson-search-page.svelte';
 import SisterChapters from '#lib/core/sister-chapters.svelte';
 import SiteShell from '#lib/core/site-shell.svelte';
@@ -195,7 +195,9 @@ describe('lesson search page', () => {
   it('prerenders the field with a hint and no result', () => {
     const { body } = render(LessonSearchPage, { props: { index: out.index } });
     expect(body).toContain('type="search"');
-    expect(body).toContain('bài 24 lớp 8');
+    const rows = lessonRows(out.index);
+    const example = /ví dụ (?:"|&quot;)(.+?)(?:"|&quot;)/.exec(body)?.[1] ?? '';
+    expect(searchLessons(rows, example)).not.toEqual([]);
     for (const { l } of allLessons.slice(0, 5)) expect(body).not.toContain(l.slug);
   });
 });

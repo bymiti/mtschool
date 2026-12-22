@@ -2,16 +2,17 @@
   import { resolve } from '$app/paths';
   import { t } from '#lib/i18n/index.js';
   import SiteShell from './site-shell.svelte';
-  import { lessonRows, searchLessons } from './lesson-search.js';
+  import { exampleQuery, isOpenQuery, lessonRows, searchLessons } from './lesson-search.js';
   import { hubCard, pageTitle, textInput } from './ui.js';
 
   /**
    * The "Tìm bài" page: a field that filters every lesson of the site by title,
    * chapter, lesson number and grade. Lesson numbers repeat across grades, so
    * each result names its grade. An empty field shows a hint instead of the list.
-   * @type {{ index: import('./lesson-search.js').IndexGrade[] }}
+   * The route binds `query` to bring it back when the learner returns from a result.
+   * @type {{ index: import('./lesson-search.js').IndexGrade[], query?: string }}
    */
-  let { index } = $props();
+  let { index, query = $bindable('') } = $props();
 
   /** Most results shown at once; the status line says when there are more. */
   const LIMIT = 50;
@@ -20,7 +21,9 @@
     title: 'Tìm bài',
     lead: 'Tìm bài học theo tên bài, tên chương hoặc số bài.',
     field: 'Tên bài hoặc số bài',
-    hint: 'Em gõ tên bài hoặc số bài kèm lớp, ví dụ "bài 24 lớp 8". Không cần gõ dấu.',
+    /** @param {string | null} example */
+    hint: (example) =>
+      `Em gõ tên bài hoặc số bài kèm lớp${example ? `, ví dụ "${example}"` : ''}. Không cần gõ dấu.`,
     none: 'Không tìm thấy bài nào. Em thử gõ ít chữ hơn hoặc kiểm tra lại số bài và lớp.',
     /** @param {number} n */
     found: (n) =>
@@ -30,11 +33,10 @@
   };
 
   const site = t();
-  let query = $state('');
   const rows = $derived(lessonRows(index));
   const results = $derived(searchLessons(rows, query));
   const status = $derived.by(() => {
-    if (!query.trim()) return copy.hint;
+    if (isOpenQuery(query)) return copy.hint(exampleQuery(rows));
     return results.length ? copy.found(results.length) : copy.none;
   });
 </script>

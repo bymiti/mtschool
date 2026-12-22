@@ -1,4 +1,4 @@
-import { fold } from './fold.js';
+import { searchFold } from './fold.js';
 
 /**
  * Search on the "Tìm bài" page. The server builds the index and only that page
@@ -57,7 +57,7 @@ export function lessonIndex(grades) {
  * @param {string} text
  */
 function words(text) {
-  return fold(text)
+  return searchFold(text)
     .replace(/[^\p{L}\p{N}]+/gu, ' ')
     .trim();
 }
@@ -113,6 +113,28 @@ export function parseQuery(input) {
   return { lesson, grade, text };
 }
 
+/**
+ * Whether a query asks for nothing yet: blank, only punctuation, or a "lớp"
+ * still waiting for its number.
+ * @param {string} input
+ */
+export function isOpenQuery(input) {
+  const { lesson, grade, text } = parseQuery(input);
+  return lesson === null && grade === null && !text;
+}
+
+/**
+ * A query to show as an example, "bài 24 lớp 8", taken from the middle of the
+ * site's own lessons so that it always finds one. Null without numbered lessons.
+ * @param {readonly Row[]} rows
+ * @returns {string | null}
+ */
+export function exampleQuery(rows) {
+  const numbered = rows.filter((r) => r.number !== null);
+  const row = numbered[Math.floor(numbered.length / 2)];
+  return row ? `bài ${row.number} lớp ${row.grade}` : null;
+}
+
 /** @param {string} key @param {string} text whether `text` starts at a word of `key` */
 const startsWord = (key, text) => ` ${key} `.includes(` ${text}`);
 
@@ -141,8 +163,8 @@ function rank(row, text) {
  * @returns {Row[]}
  */
 export function searchLessons(rows, input) {
+  if (isOpenQuery(input)) return [];
   const { lesson, grade, text } = parseQuery(input);
-  if (lesson === null && grade === null && !text) return [];
   /** @type {Array<{ row: Row, score: number }>} */
   const hits = [];
   for (const row of rows) {

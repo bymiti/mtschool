@@ -1,5 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { lessonIndex, lessonRows, parseQuery, searchLessons } from './lesson-search.js';
+import {
+  exampleQuery,
+  isOpenQuery,
+  lessonIndex,
+  lessonRows,
+  parseQuery,
+  searchLessons,
+} from './lesson-search.js';
 
 /** @param {string[]} titles */
 const lessons = (...titles) => titles.map((title, i) => ({ title, slug: `b-${i}`, kind: 'x' }));
@@ -94,6 +101,25 @@ describe('parseQuery', () => {
   });
 });
 
+describe('isOpenQuery', () => {
+  it('is true until there is something to look for', () => {
+    for (const q of ['', '  ', '.,!', 'lớp', 'Lớp ']) expect(isOpenQuery(q), q).toBe(true);
+    for (const q of ['lơ', 'lớp 8', 'bài 2', 'x']) expect(isOpenQuery(q), q).toBe(false);
+  });
+});
+
+describe('exampleQuery', () => {
+  it('names a lesson the site has', () => {
+    const example = exampleQuery(rows) ?? '';
+    expect(example).toMatch(/^bài \d+ lớp \d+$/);
+    expect(found(example)).not.toEqual([]);
+  });
+
+  it('is null when no lesson has a number', () => {
+    expect(exampleQuery(rows.filter((r) => r.number === null))).toBeNull();
+  });
+});
+
 describe('searchLessons', () => {
   it('finds nothing for a query without letters or digits', () => {
     for (const q of ['', '   ', '.,!', 'lớp']) expect(found(q), q).toEqual([]);
@@ -102,6 +128,29 @@ describe('searchLessons', () => {
   it('matches with and without diacritics', () => {
     expect(found('đa thức')).toEqual(['8: Bài 2. Đa thức']);
     expect(found('da thuc')).toEqual(found('đa thức'));
+  });
+
+  it('takes the i and y spellings of one syllable for the same', () => {
+    const lawRows = lessonRows(
+      lessonIndex([
+        {
+          grade: 8,
+          chapters: [
+            {
+              slug: 'thales',
+              title: 'Định lí Thalès',
+              lessons: lessons('Bài 1. Tỉ lệ thức', 'Quy tắc'),
+            },
+          ],
+        },
+      ]),
+    );
+    const titles = (/** @type {string} */ q) => searchLessons(lawRows, q).map((r) => r.title);
+    expect(titles('định lý Thalès')).toEqual(titles('định lí Thalès'));
+    expect(titles('dinh ly')).toHaveLength(2);
+    expect(titles('tỷ lệ')).toEqual(['Bài 1. Tỉ lệ thức']);
+    expect(titles('quy tắc')).toEqual(['Quy tắc']);
+    expect(titles('qui')).toEqual([]);
   });
 
   it('ranks a title that starts with the text, then one holding it, its words, its chapter', () => {

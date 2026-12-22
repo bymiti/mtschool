@@ -13,3 +13,14 @@ export function fold(text) {
     .replace(/\s+/g, ' ')
     .trim();
 }
+
+/**
+ * `fold` for search fields: also takes the two spellings of a syllable that is
+ * one consonant and i or y for the same (`định lý` and `định lí`, `tỷ lệ` and
+ * `tỉ lệ`). `uy`, `ay` and `ây` are other sounds and keep their y. Use it on
+ * both the text searched and the query.
+ * @param {string} text
+ */
+export function searchFold(text) {
+  return fold(text).replace(/(?<![\p{L}\p{N}])([b-df-hj-np-tv-z])y(?![\p{L}\p{N}])/gu, '$1i');
+}

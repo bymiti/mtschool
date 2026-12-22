@@ -2,6 +2,17 @@
   import LessonSearchPage from '#lib/core/lesson-search-page.svelte';
 
   let { data } = $props();
+
+  let query = $state('');
+
+  /**
+   * Brings the query back when the learner returns from a result.
+   * @type {import('./$types').Snapshot<string>}
+   */
+  export const snapshot = {
+    capture: () => query,
+    restore: (saved) => (query = saved),
+  };
 </script>
 
-<LessonSearchPage index={data.index} />
+<LessonSearchPage index={data.index} bind:query />
