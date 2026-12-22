@@ -48,7 +48,12 @@ import { KID_MAX_GRADE } from './band.js';
 /** @typedef {ExerciseBase & { type: 'fraction', answer: [number, number], simplest?: boolean }} FractionExercise */
 /** @typedef {ExerciseBase & { type: 'choice', options: string[], answer: number }} ChoiceExercise */
 /** @typedef {ExerciseBase & { type: 'multi', options: string[], answers: number[] }} MultiExercise */
-/** @typedef {ExerciseBase & { type: 'text', accept: string[] }} TextExercise */
+/**
+ * @typedef {ExerciseBase & { type: 'text', accept: string[], caseSensitive?: boolean }} TextExercise
+ * With `caseSensitive`, an `accept` entry that has an upper-case letter (a
+ * formula such as `CO`) must be typed in that exact case; an entry all in
+ * lower case (a name such as `carbon monoxide`) still ignores case.
+ */
 /** @typedef {ExerciseBase & { type: 'order', items: string[], answer: number[] }} OrderExercise `answer` lists item indices in the correct order. */
 /** @typedef {ExerciseBase & { type: 'match', left: string[], right: string[], pairs: Array<[number, number]> }} MatchExercise `pairs` holds `[leftIndex, rightIndex]`. */
 /**
@@ -153,7 +158,7 @@ const EXERCISE_KEYS = {
   fraction: ['answer', 'simplest'],
   choice: ['options', 'answer'],
   multi: ['options', 'answers'],
-  text: ['accept'],
+  text: ['accept', 'caseSensitive'],
   order: ['items', 'answer'],
   match: ['left', 'right', 'pairs'],
   count: ['picture', 'answer', 'choices', 'groups'],
@@ -394,6 +399,9 @@ function validateExercise(r, ex, path) {
             r.add(`${path}.accept[${i}]`, 'must be a non-empty string');
           }
         });
+      }
+      if (ex.caseSensitive !== undefined && typeof ex.caseSensitive !== 'boolean') {
+        r.add(`${path}.caseSensitive`, 'must be a boolean');
       }
       break;
     case 'order':

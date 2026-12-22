@@ -13,7 +13,8 @@ export function formatVnd(amount) {
 /**
  * Parse a number typed the Vietnamese way ('2,5', '1.000', '1.250,75') or the
  * English way ('2.5'). Returns NaN for anything else. A single '.' followed
- * by exactly three digits is read as a thousands separator.
+ * by exactly three digits is read as a thousands separator, unless the whole
+ * part is 0 ('0.125'), which no thousands group starts with.
  * @param {string} text
  */
 export function parseNumber(text) {
@@ -21,7 +22,7 @@ export function parseNumber(text) {
   if (s === '') return NaN;
   if (s.includes(',')) {
     s = s.replace(/\./g, '').replace(',', '.');
-  } else if (/^-?\d{1,3}(\.\d{3})+$/.test(s)) {
+  } else if (/^-?[1-9]\d{0,2}(\.\d{3})+$/.test(s)) {
     s = s.replace(/\./g, '');
   }
   return /^-?(\d+\.?\d*|\.\d+)$/.test(s) ? Number(s) : NaN;

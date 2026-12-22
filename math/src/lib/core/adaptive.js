@@ -12,7 +12,8 @@
 
 import { fraction, simplify } from '#lib/fraction-engine/index.js';
 import { int, splitUnit } from '#lib/core/drill.js';
-import { normalizeUnit } from '#lib/core/answer-check.js';
+import { sameUnit } from '#lib/core/answer-check.js';
+import { readGrouped } from '#lib/core/number-format.js';
 
 /** @typedef {import('#lib/fraction-engine/fraction.js').Fraction} Fraction */
 
@@ -112,8 +113,11 @@ export function questionUnit(question) {
  * Reads a typed review answer. A unit after the number ('35%', '12 cm',
  * '60 độ') is accepted when it is the question's unit (`questionUnit`);
  * any other unit gives 'unit', so the board can say which unit belongs there
- * without using up the try. Null when the number cannot be read.
- * @param {Pick<ReviewQuestion, 'prompt' | 'unit'>} question
+ * without using up the try. When the first reading misses, a whole number with
+ * its thousands grouped ('6.889' for 6889) is accepted if it is the answer,
+ * and `number` then holds it ungrouped. `value` is null when the number
+ * cannot be read.
+ * @param {Pick<ReviewQuestion, 'prompt' | 'unit'> & { answer?: Fraction }} question
  * @param {string} text
  * @returns {{ value: Fraction | null, number: string } | 'unit'}
  */
@@ -121,9 +125,17 @@ export function readReviewAnswer(question, text) {
   const { number, unit } = splitUnit(text);
   if (unit) {
     const expected = questionUnit(question);
-    if (!expected || normalizeUnit(unit) !== normalizeUnit(expected)) return 'unit';
+    if (!expected || !sameUnit(unit, expected)) return 'unit';
   }
-  return { value: readValue(number), number };
+  const value = readValue(number);
+  const { answer } = question;
+  if (answer && !(value && sameValue(value, answer))) {
+    const grouped = readGrouped(number);
+    if (grouped !== null && sameValue(fraction(grouped), answer)) {
+      return { value: fraction(grouped), number: String(grouped) };
+    }
+  }
+  return { value, number };
 }
 
 /**

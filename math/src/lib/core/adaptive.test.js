@@ -158,6 +158,36 @@ describe('answers with a unit', () => {
     });
   });
 
+  it('accepts grouped thousands when they are the answer', () => {
+    const square = { ...plain, answer: fraction(6889) };
+    const big = { ...plain, answer: fraction(4000000) };
+    const decimal = { ...plain, answer: fraction(1475, 1000) };
+    // Ungrouped, so the text still counts as written in lowest terms.
+    expect(readReviewAnswer(square, '6.889')).toEqual({ value: fraction(6889), number: '6889' });
+    expect(readReviewAnswer(square, '6 889')).toEqual({ value: fraction(6889), number: '6 889' });
+    expect(readReviewAnswer(big, '4.000.000')).toEqual({
+      value: fraction(4000000),
+      number: '4000000',
+    });
+    expect(readReviewAnswer(decimal, '1.475')).toEqual({
+      value: fraction(59, 40),
+      number: '1.475',
+    });
+    expect(readReviewAnswer(square, '6.890')).toEqual({
+      value: fraction(689, 100),
+      number: '6.890',
+    });
+    expect(readReviewAnswer(square, '4.000.000')).toEqual({ value: null, number: '4.000.000' });
+  });
+
+  it('tells milli from mega in the unit', () => {
+    expect(readReviewAnswer({ ...plain, unit: 'mA' }, '5 MA')).toBe('unit');
+    expect(readReviewAnswer({ ...plain, unit: 'mA' }, '5 mA')).toEqual({
+      value: fraction(5),
+      number: '5',
+    });
+  });
+
   it('flags a unit the question is not counted in', () => {
     expect(readReviewAnswer(cm, '5 m')).toBe('unit');
     expect(readReviewAnswer(plain, '12 học sinh')).toBe('unit');

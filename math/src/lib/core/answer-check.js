@@ -25,8 +25,11 @@ import { gcd } from '#lib/numtheory-engine/index.js';
  *   negative denominator (`1/-4`), where lowest terms are asked for.
  * - `not-fraction`: a decimal equal to the fraction (`0,3` for 3/10), where
  *   lowest terms are asked for, so a fraction must be written.
+ * - `case`: the letters of a case-sensitive text answer are right but
+ *   an upper or lower case letter is not (`Co` for the formula `CO`). Shown as
+ *   'Đúng chữ, nhưng em kiểm tra lại chữ hoa, chữ thường.'
  * - `wrong`: a readable, complete answer that is not right.
- * @typedef {'correct' | 'empty' | 'incomplete' | 'invalid' | 'unit' | 'not-simplest' | 'negative-denominator' | 'not-fraction' | 'wrong'} CheckReason
+ * @typedef {'correct' | 'empty' | 'incomplete' | 'invalid' | 'unit' | 'not-simplest' | 'negative-denominator' | 'not-fraction' | 'case' | 'wrong'} CheckReason
  */
 
 /** @typedef {{ correct: boolean, reason: CheckReason }} CheckResult */
@@ -106,13 +109,33 @@ const PREFIX_POWERS = /** @type {Record<string, number>} */ ({
 });
 
 /**
- * Whether two units are the same: equal once normalised, or the expected unit
- * starts with the micro sign and the learner typed an ASCII `u` for it (`uC`
- * for `µC`), as a keyboard without µ makes them do.
+ * A milli or mega prefix on a unit where mixing the two up is a real mistake
+ * (`mW` and `MW`). Units such as `mol`, `min`, `mm` or `mL` are left out: there
+ * a capital M is only a keyboard capitalising the first letter.
+ */
+const MILLI_MEGA_RE = /(?<!\p{L})[mM](?=(?:W|A|V|J|N|Hz|Wb|eV|Pa|Ω)(?!\p{L}))/gu;
+
+/**
+ * Whether two units differ only by milli against mega (`mA` and `MA`, `MW/m²`
+ * and `mW/m²`).
  * @param {string} given
  * @param {string} expected
  */
-function sameUnit(given, expected) {
+function milliMegaMixUp(given, expected) {
+  const [g, e] = [given, expected].map((unit) => tidyUnit(unit).replace(UNIT_PRODUCT_RE, '·'));
+  return g !== e && g.replace(MILLI_MEGA_RE, 'm') === e.replace(MILLI_MEGA_RE, 'm');
+}
+
+/**
+ * Whether two units are the same: equal once normalised, or the expected unit
+ * starts with the micro sign and the learner typed an ASCII `u` for it (`uC`
+ * for `µC`), as a keyboard without µ makes them do. Case is ignored except
+ * between milli and mega (`mW` is not `MW`).
+ * @param {string} given
+ * @param {string} expected
+ */
+export function sameUnit(given, expected) {
+  if (milliMegaMixUp(given, expected)) return false;
   const g = normalizeUnit(given);
   const e = normalizeUnit(expected);
   return g === e || (e.startsWith(MICRO) && g.startsWith('u') && MICRO + g.slice(1) === e);
@@ -154,6 +177,22 @@ function rightAfterPrefix(value, given, expected, close) {
 }
 
 /**
+ * A unit without the marks that never change its meaning (spaces, `^`, a
+ * trailing full stop, superscript digits, a second code point for `µ` or `Ω`),
+ * its letter case kept.
+ * @param {string} unit
+ */
+function tidyUnit(unit) {
+  return unit
+    .replace(/\u03bc/g, MICRO)
+    .replace(/\u2126/g, '\u03a9')
+    .replace(SPACE_RE, '')
+    .replace(/[.!?;]+$/, '')
+    .replace(/\^/g, '')
+    .replace(/[²³¹]/g, (c) => SUPERSCRIPTS[c]);
+}
+
+/**
  * Normalises a unit for comparison: case, spaces, `^` and superscript digits
  * are ignored, so `cm²`, `cm^2` and `CM2` match, and a Vietnamese unit word
  * stands for its symbol (`độ` for `°`, `đồng` or `VND` for `đ`, `phần trăm`
@@ -166,16 +205,13 @@ function rightAfterPrefix(value, given, expected, close) {
  * @param {string} unit
  */
 export function normalizeUnit(unit) {
-  const u = unit
-    .replace(/\u03bc/g, MICRO)
-    .toLowerCase()
-    .replace(SPACE_RE, '')
-    .replace(/[.!?;]+$/, '')
-    .replace(/\^/g, '')
-    .replace(/[²³¹]/g, (c) => SUPERSCRIPTS[c]);
+  const u = tidyUnit(unit).toLowerCase();
   const folded = u.normalize('NFD').replace(/\p{M}/gu, '').replace(/đ/g, 'd');
   return UNIT_WORDS[folded.replace(/[-./]/g, '')] ?? folded.replace(UNIT_PRODUCT_RE, '·');
 }
+
+/** One dot before exactly three digits: thousands first, a decimal second. */
+const SINGLE_DOT_GROUP_RE = /^[1-9]\d{0,2}\.\d{3}$/;
 
 /**
  * Reads the digits part of a number the Vietnamese way: `,` is the decimal
@@ -210,7 +246,7 @@ function readDigits(digits) {
     if (s.indexOf(decimal) !== at) return null;
     intPart = s.slice(0, at);
     frac = s.slice(at + 1);
-  } else if (dots === 1 && !commas && /^[1-9]\d{0,2}\.\d{3}$/.test(s)) {
+  } else if (dots === 1 && !commas && SINGLE_DOT_GROUP_RE.test(s)) {
     group = '.';
   } else if (dots + commas === 1) {
     const at = Math.max(s.indexOf('.'), s.indexOf(','));
@@ -232,19 +268,46 @@ function readDigits(digits) {
 }
 
 /**
- * Parses a typed number with an optional trailing unit.
+ * Splits typed text into the sign, the digits part and an optional trailing
+ * unit, or null when it does not start with a number.
  * @param {string} input
- * @returns {{ value: number, unit: string } | null}
  */
-export function parseNumber(input) {
+function splitNumber(input) {
   const s = input.trim().replace(MINUS_RE, '-');
   const m = /^([+-]?)\s*((?:\d|[.,](?=\d))[\d.,\s]*?)\s*([^\d\s.,].*)?$/u.exec(s);
   if (!m) return null;
   const [, sign, digits, unit = ''] = m;
   if (!/\d$/.test(digits)) return null;
-  const value = readDigits(digits);
+  return { negative: sign === '-', digits, unit: unit.trim() };
+}
+
+/**
+ * Parses a typed number with an optional trailing unit.
+ * @param {string} input
+ * @returns {{ value: number, unit: string } | null}
+ */
+export function parseNumber(input) {
+  const parts = splitNumber(input);
+  if (!parts) return null;
+  const value = readDigits(parts.digits);
   if (value === null) return null;
-  return { value: sign === '-' ? -value : value, unit: unit.trim() };
+  return { value: parts.negative ? -value : value, unit: parts.unit };
+}
+
+/**
+ * The second reading of a number `parseNumber` takes for grouped thousands
+ * because of its single dot before three digits: `2.125` as 2.125. Null for
+ * any other text. An exact answer is never written with a trailing zero, so
+ * there `2.100` stays a thousands group; a rounded one may be (`2.480`).
+ * @param {string} input
+ * @param {boolean} rounded whether the answer allows a tolerance
+ * @returns {number | null}
+ */
+function dotAsDecimal(input, rounded) {
+  const parts = splitNumber(input);
+  if (!parts || !SINGLE_DOT_GROUP_RE.test(parts.digits)) return null;
+  if (!rounded && parts.digits.endsWith('0')) return null;
+  return parts.negative ? -Number(parts.digits) : Number(parts.digits);
 }
 
 /**
@@ -285,6 +348,22 @@ export function isSimplest([p, q]) {
 }
 
 /**
+ * Folds everything `normalizeText` does except letter case.
+ * @param {string} s
+ */
+function foldKeepingCase(s) {
+  return s
+    .replace(APOSTROPHE_RE, "'")
+    .normalize('NFD')
+    .replace(/\p{M}/gu, '')
+    .replace(/đ/g, 'd')
+    .replace(/Đ/g, 'D')
+    .replace(SPACE_RE, ' ')
+    .trim()
+    .replace(/\s*[.!?;]+$/, '');
+}
+
+/**
  * Folds case, diacritics (including đ), surrounding spaces, inner runs of
  * spaces and trailing sentence punctuation, so `Hình Vuông.` equals
  * `hinh vuong`. Typographic apostrophes and primes (`’`, `′`) fold to the
@@ -292,15 +371,24 @@ export function isSimplest([p, q]) {
  * @param {string} s
  */
 export function normalizeText(s) {
-  return s
-    .replace(APOSTROPHE_RE, "'")
-    .normalize('NFD')
-    .replace(/\p{M}/gu, '')
-    .toLowerCase()
-    .replace(/đ/g, 'd')
-    .replace(SPACE_RE, ' ')
-    .trim()
-    .replace(/\s*[.!?;]+$/, '');
+  return foldKeepingCase(s).toLowerCase();
+}
+
+/**
+ * Checks typed text against the accepted answers. In a case-sensitive exercise
+ * an accepted answer with an upper-case letter (a formula such as `CO`) needs
+ * that exact case; one all in lower case (a name) still ignores case.
+ * @param {import('./content-schema.js').TextExercise} exercise
+ * @param {string} response
+ * @returns {CheckReason}
+ */
+function checkText({ accept, caseSensitive }, response) {
+  const matches = accept.filter((a) => normalizeText(a) === normalizeText(response));
+  if (matches.length === 0) return 'wrong';
+  const exact = matches.some(
+    (a) => !caseSensitive || !/\p{Lu}/u.test(a) || foldKeepingCase(a) === foldKeepingCase(response),
+  );
+  return exact ? 'correct' : 'case';
 }
 
 /** @param {unknown} v */
@@ -337,10 +425,17 @@ export function checkAnswer(exercise, response) {
       const parsed =
         typeof response === 'number' ? { value: response, unit: '' } : parseNumber(response);
       if (!parsed || !Number.isFinite(parsed.value)) return result('invalid');
-      const tol = exercise.tolerance ?? 1e-9 * Math.max(1, Math.abs(exercise.answer));
+      // The slack keeps binary noise from deciding a value right on the
+      // tolerance boundary (18,84 for 18,85 ± 0,01).
+      const slack = 1e-9 * Math.max(1, Math.abs(exercise.answer));
+      const tol = (exercise.tolerance ?? 0) + slack;
       /** @param {number} v */
       const near = (v) => Math.abs(v - exercise.answer) <= tol;
-      const close = near(parsed.value);
+      let close = near(parsed.value);
+      if (!close && typeof response === 'string') {
+        const decimal = dotAsDecimal(response, exercise.tolerance !== undefined);
+        close = decimal !== null && near(decimal);
+      }
       if (parsed.unit !== '') {
         if (!exercise.unit) return result('invalid');
         if (!sameUnit(parsed.unit, exercise.unit)) {
@@ -362,9 +457,9 @@ export function checkAnswer(exercise, response) {
         if (!decimal || decimal.unit !== '' || !Number.isFinite(decimal.value)) {
           return result('invalid');
         }
-        if (Math.abs(decimal.value * q - p) > 1e-9 * Math.max(1, Math.abs(p))) {
-          return result('wrong');
-        }
+        /** @param {number | null} v */
+        const equal = (v) => v !== null && Math.abs(v * q - p) <= 1e-9 * Math.max(1, Math.abs(p));
+        if (!equal(decimal.value) && !equal(dotAsDecimal(response, false))) return result('wrong');
         return result(exercise.simplest ? 'not-fraction' : 'correct');
       }
       if (f[0] * q !== p * f[1]) return result('wrong');
@@ -390,8 +485,7 @@ export function checkAnswer(exercise, response) {
     case 'text': {
       if (isBlank(response)) return result('empty');
       if (typeof response !== 'string') return result('invalid');
-      const given = normalizeText(response);
-      return result(exercise.accept.some((a) => normalizeText(a) === given) ? 'correct' : 'wrong');
+      return result(checkText(exercise, response));
     }
     case 'order': {
       const got = indexList(response);
