@@ -1,19 +1,32 @@
 <script>
   import RichText from './rich-text.svelte';
+  import ReadAloud from './read-aloud.svelte';
   import { hints as copy } from './copy.vi.js';
+  import { partOf } from './kid/kid-copy.vi.js';
+  import { htmlSpeech } from './speech-text.js';
   import { button } from './ui.js';
 
   /**
    * Hints revealed one rung at a time, then the full solution. `revealSolution`
    * opens the solution from outside, for example once the answer is right.
-   * @type {{ hints: string[], solution: string, revealSolution?: boolean }}
+   * `speakAs` names the exercise and gives every opened hint and the solution a
+   * read-aloud button.
+   * @type {{ hints: string[], solution: string, revealSolution?: boolean, speakAs?: string }}
    */
-  let { hints, solution, revealSolution = false } = $props();
+  let { hints, solution, revealSolution = false, speakAs } = $props();
 
   let shown = $state(0);
   let solutionOpen = $state(false);
   const showSolution = $derived(solutionOpen || revealSolution);
 </script>
+
+{#snippet listen(/** @type {string} */ what, /** @type {string} */ html)}
+  {#if speakAs}
+    <div class="mt-2 flex flex-wrap justify-end gap-2">
+      <ReadAloud compact what={partOf(what, speakAs)} getText={() => htmlSpeech(html)} />
+    </div>
+  {/if}
+{/snippet}
 
 <div class="space-y-2">
   {#if shown > 0}
@@ -22,6 +35,7 @@
         <li class="rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-amber-950">
           <span class="font-semibold">{copy.title} {i + 1}:</span>
           <RichText html={hint} />
+          {@render listen(`${copy.title} ${i + 1}`, hint)}
         </li>
       {/each}
     </ol>
@@ -34,6 +48,7 @@
     >
       <span class="font-semibold">{copy.solutionTitle}:</span>
       <RichText html={solution} />
+      {@render listen(copy.solutionTitle, solution)}
     </div>
   {:else if shown < hints.length}
     <button type="button" class={button.quiet} onclick={() => (shown += 1)}

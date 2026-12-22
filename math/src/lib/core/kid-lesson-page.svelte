@@ -12,6 +12,8 @@
   import KidCard from './kid/kid-card.svelte';
   import GlossaryTerms from './glossary-terms.svelte';
   import { crumbs } from './crumbs.js';
+  import { jumpLinks } from './kid/kid-copy.vi.js';
+  import { button } from './ui.js';
   import { scrollRegions } from '#lib/actions/scroll-focus.js';
   import { lesson as copy, readAloud } from './copy.vi.js';
 
@@ -61,6 +63,17 @@
       <RichText as="p" html={content.intro} class="text-slate-800" />
     </KidCard>
 
+    {#if content.practice.length || content.takeaways.length}
+      <nav aria-label={jumpLinks} class="flex flex-wrap gap-3">
+        {#if content.practice.length}
+          <a href="#practice" class="{button.secondary} min-h-12 text-base">{copy.practice}</a>
+        {/if}
+        {#if content.takeaways.length}
+          <a href="#takeaways" class="{button.secondary} min-h-12 text-base">{copy.takeaways}</a>
+        {/if}
+      </nav>
+    {/if}
+
     {#if Widget}
       <KidCard what={copy.explore} tone="accent" labelledby="explore" speak={!!content.explore}>
         <RichText
@@ -106,22 +119,28 @@
     {/each}
 
     {#if content.examples.length}
-      <h2 class="pt-2 text-2xl font-bold text-slate-900">{copy.examples}</h2>
+      <h2 id="examples" class="scroll-mt-4 pt-2 text-2xl font-bold text-slate-900">
+        {copy.examples}
+      </h2>
       {#each content.examples as example, i (i)}
-        <StepPlayer {example} n={i + 1} />
+        <StepPlayer {example} n={i + 1} kid />
       {/each}
     {/if}
 
     {#if content.practice.length}
       <section class="space-y-4" aria-labelledby="practice">
-        <h2 id="practice" class="pt-2 text-2xl font-bold text-slate-900">{copy.practice}</h2>
-        <PracticeBlock exercises={content.practice} {storageKey} />
+        <h2 id="practice" class="scroll-mt-4 pt-2 text-2xl font-bold text-slate-900">
+          {copy.practice}
+        </h2>
+        <PracticeBlock exercises={content.practice} {storageKey} kid />
       </section>
     {/if}
 
     {#if content.takeaways.length}
       <KidCard what={copy.takeaways} tone="success" labelledby="takeaways">
-        <h2 id="takeaways" class="text-2xl font-bold text-emerald-900">{copy.takeaways}</h2>
+        <h2 id="takeaways" class="scroll-mt-10 text-2xl font-bold text-emerald-900">
+          {copy.takeaways}
+        </h2>
         <ul class="list-disc space-y-2 pl-7 text-emerald-950">
           {#each content.takeaways as item, i (i)}
             <li><RichText html={item} /></li>

@@ -3,10 +3,12 @@
   import HintLadder from './hint-ladder.svelte';
   import OrderInput from './order-input.svelte';
   import MatchInput from './match-input.svelte';
+  import ReadAloud from './read-aloud.svelte';
   import Picture from './kid/picture.svelte';
   import { pictures } from './kid/pictures/index.js';
   import { checkAnswer } from './answer-check.js';
   import { choiceOrder, isAttempt, matchOrder, scrambledOrder } from './practice-state.js';
+  import { exerciseSpeech } from './speech-text.js';
   import { practice as copy } from './copy.vi.js';
   import { button, card, focusRing, textInput } from './ui.js';
 
@@ -14,16 +16,24 @@
 
   /**
    * One practice exercise: prompt, the input its type needs, a check button
-   * with feedback, and the hint ladder. Rich fields arrive as HTML.
+   * with feedback, and the hint ladder. Rich fields arrive as HTML. `kid` adds
+   * buttons that read the exercise, its opened hints and its solution aloud.
    * @type {{
    *   exercise: import('./content-schema.js').Exercise;
    *   n: number;
    *   solved?: boolean;
+   *   kid?: boolean;
    *   oncheck?: (result: CheckResult) => void;
    *   onretry?: () => void;
    * }}
    */
-  let { exercise, n, solved = false, oncheck, onretry } = $props();
+  let { exercise, n, solved = false, kid = false, oncheck, onretry } = $props();
+
+  /** @type {Record<CheckResult['reason'], string>} */
+  const feedback = {
+    ...copy.feedback,
+    case: 'Đúng chữ, nhưng em kiểm tra lại chữ hoa, chữ thường.',
+  };
 
   const id = $props.id();
   const promptId = `${id}-prompt`;
@@ -73,6 +83,21 @@
     }
   }
 
+  /** The exercise as spoken, its choices in the order they are shown now. */
+  function spoken() {
+    switch (exercise.type) {
+      case 'choice':
+      case 'multi':
+        return exerciseSpeech(exercise, choiceOrder(exercise));
+      case 'order':
+        return exerciseSpeech(exercise, arrangement);
+      case 'match':
+        return exerciseSpeech(exercise, matchOrder(exercise));
+      default:
+        return exerciseSpeech(exercise);
+    }
+  }
+
   function check() {
     result = checkAnswer(exercise, response());
     oncheck?.(result);
@@ -103,12 +128,17 @@
 </script>
 
 <article class="{card} p-4 sm:p-5" aria-labelledby={promptId}>
-  <div class="mb-2 flex items-center justify-between gap-3">
+  <div class="mb-2 flex items-center {kid ? 'flex-wrap' : 'justify-between'} gap-3">
     <h3 class="text-sm font-semibold uppercase tracking-wide text-slate-500">
       {copy.exercise(n)}
     </h3>
+    {#if kid}
+      <ReadAloud compact what={copy.exercise(n)} getText={spoken} />
+    {/if}
     {#if solved}
-      <span class="flex items-center gap-1 text-sm font-semibold text-emerald-700">
+      <span
+        class={['flex items-center gap-1 text-sm font-semibold text-emerald-700', kid && 'ml-auto']}
+      >
         <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" fill="currentColor"
           ><path
             d="M16.7 5.3a1 1 0 0 1 0 1.4l-8 8a1 1 0 0 1-1.4 0l-4-4a1 1 0 1 1 1.4-1.4L8 12.6l7.3-7.3a1 1 0 0 1 1.4 0z"
@@ -267,9 +297,14 @@
       role="status"
       class="min-h-6 font-semibold {correct ? 'text-emerald-700' : 'text-rose-700'}"
     >
-      {result ? copy.feedback[result.reason] : ''}
+      {result ? feedback[result.reason] : ''}
     </p>
   </form>
 
-  <HintLadder hints={exercise.hints} solution={exercise.solution} revealSolution={correct} />
+  <HintLadder
+    hints={exercise.hints}
+    solution={exercise.solution}
+    revealSolution={correct}
+    speakAs={kid ? copy.exercise(n) : undefined}
+  />
 </article>
