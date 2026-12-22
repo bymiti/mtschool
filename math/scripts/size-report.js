@@ -14,7 +14,8 @@
  *
  * A shared chunk is one that pages load up front: a chunk that a route or the app
  * entry imports statically, directly or through other chunks. Lazy chunks, KaTeX
- * among them, are left out. The three largest are listed.
+ * among them, are left out, and so is the hidden `/_gallery/` page, which loads
+ * every demo at once and which no page links to. The three largest are listed.
  *
  * Budgets: a lesson's chunks should total 30 KB gzip or less (a warning), and no
  * single lesson chunk may pass 60 KB gzip (a failure). No shared chunk may pass
@@ -66,6 +67,16 @@ function glossaryReport() {
 }
 
 /**
+ * Whether a client entry is the node of the hidden gallery page. SvelteKit
+ * numbers the nodes, so the generated module is read for the route it exports.
+ * @param {ManifestEntry} entry
+ */
+const isGallery = (entry) =>
+  entry.src !== undefined &&
+  existsSync(entry.src) &&
+  readFileSync(entry.src, 'utf8').includes('src/routes/_gallery/+page.svelte');
+
+/**
  * Prints the largest shared chunks against the limit, and returns how many pass it.
  * @param {Record<string, ManifestEntry>} manifest
  */
@@ -80,7 +91,8 @@ function sharedReport(manifest) {
       collect(manifest[key]);
     }
   };
-  for (const entry of Object.values(manifest)) if (entry.isEntry) collect(entry);
+  for (const entry of Object.values(manifest))
+    if (entry.isEntry && !isGallery(entry)) collect(entry);
   if (shared.size === 0) {
     console.log('FAIL  found no shared chunk in the manifest');
     return 1;
