@@ -25,6 +25,15 @@ describe('spokenMath', () => {
     expect(spokenMath('8cm^2 và acm')).toBe('8xăng-ti-mét vuông và acm');
   });
 
+  it('rests between list items instead of joining their numbers', () => {
+    expect(spokenMath('Số bị chia là 10.\u206420 chia 2 = 10.\u2064')).toBe(
+      'Số bị chia là 10. 20 chia 2 = 10.',
+    );
+    expect(spokenMath('bảng nhân 2\u2064Tính nhẩm: \u20643 + 4')).toBe(
+      'bảng nhân 2. Tính nhẩm: 3 + 4',
+    );
+  });
+
   it('tidies the separators added between table cells', () => {
     expect(spokenMath('Đơn vị\u2063Dụng cụ\u2063\u2064 2,5 kg\u2063Cân\u2063\u2064')).toBe(
       'Đơn vị, Dụng cụ. 2,5 kg, Cân',

@@ -1,7 +1,7 @@
 import { andSoOn, blank, emptyBox, matchSides, signNames } from './kid/kid-copy.vi.js';
 import { htmlText, spokenUnits } from './tex-text.js';
 
-/** Marks the end of a table cell and of a table row in the copied text. */
+/** Marks the end of a table cell, and of a table row or a block, in the copied text. */
 const CELL = '\u2063';
 const ROW = '\u2064';
 
@@ -10,7 +10,8 @@ const ROW = '\u2064';
  * Formulas keep their accessible text (see `tex-text.js`), the KaTeX drawing
  * and anything else marked `aria-hidden` is dropped, and controls marked
  * `data-no-speech` are skipped. A table is read row by row, its cells
- * separated, so neighbouring cells do not run into one word.
+ * separated, so neighbouring cells do not run into one word; list items,
+ * paragraphs and headings are kept apart the same way.
  * @param {Element | null | undefined} el
  * @returns {string}
  */
@@ -22,7 +23,9 @@ export function speechText(el) {
     .forEach((node) => node.remove());
   const doc = copy.ownerDocument;
   copy.querySelectorAll('th, td, caption').forEach((cell) => cell.append(doc.createTextNode(CELL)));
-  copy.querySelectorAll('tr').forEach((row) => row.append(doc.createTextNode(ROW)));
+  copy
+    .querySelectorAll('tr, li, p, h1, h2, h3, h4, h5, h6')
+    .forEach((block) => block.append(doc.createTextNode(ROW)));
   return spokenMath(copy.textContent ?? '');
 }
 
@@ -94,8 +97,8 @@ export function spokenMath(text) {
     .replace(/\s*[×✕]\s*/g, ' nhân ')
     .replace(/\s*÷\s*/g, ' chia ')
     .replace(DIVISION, '$1 chia ')
-    .replace(/[\s\u2063\u2064]*[\u2063\u2064][\s\u2063\u2064]*/g, (run) =>
-      run.includes(ROW) ? '. ' : ', ',
+    .replace(/([.,;:!?]?)[\s\u2063\u2064]*[\u2063\u2064][\s\u2063\u2064]*/g, (run, mark) =>
+      mark ? `${mark} ` : run.includes(ROW) ? '. ' : ', ',
     )
     .replace(/\s+/g, ' ')
     .trim();
