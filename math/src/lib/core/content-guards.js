@@ -9,8 +9,11 @@
 /** Words that can only mean an option, so a prompt may not place them either. */
 const OPTION_WORD = 'lựa chọn|phương án|đáp án|nguyên nhân';
 
+/** "ý" as a statement, not the end of "chú ý" or "đồng ý". */
+const IDEA = '(?<!(?:chú|lưu|để|đồng)\\s)ý';
+
 /** Nouns the lessons use for the options of a choice or multi exercise. */
-const OPTION_NOUN = `${OPTION_WORD}|phát biểu|khẳng định|mệnh đề|câu|ví dụ|việc(?: làm)?|biện pháp|nội dung|ứng dụng|nguyên tắc|điều kiện|phản ứng|phương trình|nhận xét|cặp|đẳng thức|tỉ lệ thức|dãy|bảng|hệ|tổng|sự kiện|biến cố|cách viết|cách vẽ`;
+const OPTION_NOUN = `${OPTION_WORD}|phát biểu|khẳng định|mệnh đề|câu|ví dụ|việc(?: làm)?|biện pháp|nội dung|ứng dụng|nguyên tắc|điều kiện|phản ứng|phương trình|nhận xét|cặp|đẳng thức|tỉ lệ thức|dãy|bảng|hệ|tổng|sự kiện|biến cố|cách viết|cách vẽ|${IDEA}`;
 
 /**
  * A place after the noun: "khẳng định thứ hai", "ba phát biểu đầu", "hai đẳng
@@ -18,13 +21,20 @@ const OPTION_NOUN = `${OPTION_WORD}|phát biểu|khẳng định|mệnh đề|c�
  * which are left alone.
  */
 const PLACE =
-  '\\s+(?:thứ\\s+(?:nhất|hai|ba|tư|bốn|năm|sáu)' +
+  '\\s+(?:thứ\\s+(?:nhất|hai|ba|tư|bốn|năm|sáu|bảy|tám|chín|mười|\\d+)' +
   '|đầu(?!\\s+(?:tư|vào|ra|mút|cơ|bếp|đề|óc|năm|tháng|tuần|kì|ngày|giờ))' +
   '|cuối(?!\\s+(?:năm|tháng|tuần|kì|ngày|giờ|chương|bài)))';
 
-/** An option called by a number, as if the options were numbered: "khẳng định 2". */
+/** An option called by a number, as if the options were numbered: "khẳng định 2", "ý (3)". */
 const NUMBERED =
-  '(?:lựa chọn|phương án|phát biểu|khẳng định|mệnh đề|nhận xét)\\s+(?:số\\s+)?\\d(?![\\d.,]*\\d)';
+  '(?:lựa chọn|phương án|phát biểu|khẳng định|mệnh đề|nhận xét|' +
+  IDEA +
+  ')\\s+(?:số\\s+)?(?:\\d(?![\\d.,]*\\d)|\\(\\d\\))';
+
+/** An option called by a letter: "phương án A", "Đáp án B". The letter is a capital. */
+const LETTERED = /(?<!\p{L})(?:lựa chọn|phương án|đáp án)\s+\(?[A-F](?![\p{L}\d'])/u;
+const lettered = (/** @type {string} */ text) =>
+  LETTERED.test(text.replace(/(?:lựa chọn|phương án|đáp án)/giu, (noun) => noun.toLowerCase()));
 
 const REST_IN_ORDER = '(?:lựa chọn|phương án)\\s+còn lại\\s+lần lượt';
 
@@ -47,8 +57,8 @@ const OPTION_WORD_BY_PLACE = byPlace(OPTION_WORD);
 export function optionsNamedByPlace(ex) {
   if (ex.type !== 'choice' && ex.type !== 'multi') return [];
   return [
-    ...[ex.prompt].filter((text) => OPTION_WORD_BY_PLACE.test(text)),
-    ...[...ex.hints, ex.solution].filter((text) => OPTION_BY_PLACE.test(text)),
+    ...[ex.prompt].filter((text) => OPTION_WORD_BY_PLACE.test(text) || lettered(text)),
+    ...[...ex.hints, ex.solution].filter((text) => OPTION_BY_PLACE.test(text) || lettered(text)),
   ];
 }
 
@@ -61,6 +71,9 @@ const PLACE_UNITS = /** @type {[string, number][]} */ ([
   ['phần trăm', 1e-2],
   ['phần mười', 1e-1],
   ['đơn vị', 1],
+  ['trăm triệu', 1e8],
+  ['chục triệu', 1e7],
+  ['triệu', 1e6],
   ['trăm nghìn', 1e5],
   ['chục nghìn', 1e4],
   ['nghìn', 1e3],
@@ -87,14 +100,17 @@ const countOf = (word) => COUNT_WORDS[word.toLowerCase()] ?? Number(word);
  * @returns {number | null}
  */
 export function roundingUnit(prompt) {
-  for (const m of prompt.matchAll(/(?:đến|tới)\s+hàng\s+/giu)) {
+  for (const m of prompt.matchAll(/(?:đến|tới)\s+(?:chữ số\s+)?hàng\s+/giu)) {
     const rest = prompt.slice(m.index + m[0].length);
     const place = PLACE_UNITS.find(({ re }) => re.test(rest));
     if (place) return place.unit;
   }
   const digits =
     /chữ số thập phân thứ\s+(nhất|hai|ba|tư|bốn|\d)(?!\p{L})/iu.exec(prompt) ??
-    /(?:đến|tới|lấy|giữ)\s+(một|hai|ba|bốn|\d)\s+chữ số thập phân/iu.exec(prompt);
+    /chữ số thứ\s+(nhất|hai|ba|tư|bốn|\d)\s+(?:ở\s+)?sau dấu phẩy/iu.exec(prompt) ??
+    /(?:đến|tới|lấy|giữ)\s+(một|hai|ba|bốn|\d)\s+chữ số\s+(?:thập phân|(?:ở\s+)?sau dấu phẩy)/iu.exec(
+      prompt,
+    );
   return digits ? 10 ** -countOf(digits[1]) : null;
 }
 

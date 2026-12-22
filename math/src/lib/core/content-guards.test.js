@@ -42,6 +42,12 @@ describe('optionsNamedByPlace', () => {
     'Đúng: khẳng định 2 và 3.',
     'Phương án 1: nội tiếp.',
     'Các phương án còn lại lần lượt là hình thoi, hình thang.',
+    'Lựa chọn thứ 2 đúng.',
+    'Có khẳng định thứ bảy sai.',
+    'Phương án A đúng.',
+    'Đáp án B.',
+    'Phát biểu (2) sai.',
+    'Ý thứ hai sai.',
   ])('flags "%s"', (text) => {
     expect(optionsNamedByPlace(multi(text))).toEqual([text]);
     expect(optionsNamedByPlace(multi('Xem lại lí thuyết.', { hints: [text] }))).toEqual([text]);
@@ -54,6 +60,8 @@ describe('optionsNamedByPlace', () => {
     'Việc cuối tuần là ôn tập; nội dung cuối chương ở trang sau.',
     'Câu đúng nói về hai chữ số cuối.',
     'Khẳng định 25 chia hết cho 5 là đúng.',
+    'Chọn phương án Anh đề xuất vì đáp án đúng là hình vuông.',
+    'Chú ý 2 điều kiện; đáp án $A$ nằm trên đường tròn.',
   ])('leaves "%s" alone', (text) => {
     expect(optionsNamedByPlace(multi(text))).toEqual([]);
   });
@@ -80,11 +88,18 @@ describe('roundingUnit', () => {
       ['làm tròn đến hàng đơn vị', 1],
       ['Làm tròn đến hàng chục.', 10],
       ['Làm tròn đến hàng chục nghìn.', 10000],
+      ['làm tròn đến hàng triệu', 1e6],
+      ['làm tròn đến hàng chục triệu', 1e7],
+      ['làm tròn đến hàng trăm triệu', 1e8],
+      ['làm tròn đến chữ số hàng phần trăm', 0.01],
+      ['làm tròn đến hai chữ số sau dấu phẩy', 0.01],
+      ['làm tròn đến chữ số thứ ba sau dấu phẩy', 0.001],
       ['làm tròn đến hàng phần mười của độ', 0.1],
       ['làm tròn đến chữ số thập phân thứ ba', 0.001],
       ['làm tròn đến hai chữ số thập phân', 0.01],
       ['lấy 3 chữ số thập phân', 0.001],
       ['Tính diện tích hình tròn.', null],
+      ['Tìm chữ số thứ hai của số đó.', null],
       ['Khách hàng trăm tuổi đến hàng quán.', null],
     ]),
   )('reads "%s"', (prompt, unit) => {
