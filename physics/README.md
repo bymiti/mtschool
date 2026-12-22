@@ -4,10 +4,11 @@ Vật lí tương tác cho học sinh Việt Nam lớp 6-12, theo bộ sách K�
 
 ## Status
 
-Mọi bài trong sách đều có trang; bài chưa soạn hiện dạng "Sắp ra mắt" (noindex). Bài mẫu đã soạn: Lớp 10 — Bài 1. Làm quen với Vật lí.
+Cả 189 bài của lớp 6-12 đã được soạn, không còn bài trống (`npm run stubs`). Bài mới thêm vào chương trình mà chưa soạn sẽ hiện dạng "Sắp ra mắt" (noindex).
 
 - `/` chọn lớp; `/lop-N/` các chương theo tập; `/lop-N/<chương>/` các bài; `/lop-N/<chương>/<bài>/` bài học.
 - `/co-hoc/`, `/dien-hoc/`, `/quang-hoc/`, ... gom chương của một mạch kiến thức qua mọi lớp.
+- `/tim-bai/` tìm bài theo tên bài, tên chương, số bài và lớp (gõ không dấu cũng được).
 - `/_gallery/` (noindex) hiển thị mọi thành phần trực quan để rà soát.
 
 Live URL: https://bymiti.github.io/mtphysics/
@@ -17,14 +18,14 @@ Live URL: https://bymiti.github.io/mtphysics/
 Yêu cầu: Node 24+, npm.
 
 ```sh
-npm install
+npm ci
 npm run dev           # http://localhost:5173/mtphysics/
 npm run lint          # ESLint (eslint-plugin-svelte)
 npm run format:check  # Prettier --check
 npm run check         # svelte-kit sync + svelte-check --fail-on-warnings (JSDoc strict)
 npm test              # Vitest
 npm run build         # Static output → build/
-npm run size-report   # Kích thước gzip JS của từng bài (sau build)
+npm run size-report   # Kích thước gzip JS của từng bài và chunk dùng chung (sau build)
 npm run stubs         # Đếm bài chưa soạn theo lớp, chương
 npm run preview       # Serve build/
 ```
@@ -33,15 +34,15 @@ npm run preview       # Serve build/
 
 ## Deploy
 
-CI (`.github/workflows/ci.yml`) chạy lint, format:check, check, test, build và size-report cho mỗi push/PR; deploy (`.github/workflows/deploy.yml`) chạy lại toàn bộ các bước đó rồi đưa bản build lên GitHub Pages từ `main`, với `SITE_BASE=/<tên repo>`. Xem `RUNBOOK.md` để rollback.
+Push lên `main` được kiểm tra và xuất bản bởi một workflow duy nhất, `.github/workflows/deploy.yml`: kiểm tra `VERSION` khớp `package.json`, lint, format:check, check, test, `stubs -- --strict`, build (với `SITE_BASE=/<tên repo>`) và size-report; bước nào lỗi thì không có gì lên GitHub Pages. `.github/workflows/ci.yml` chạy đúng các bước đó cho pull request. Xem `RUNBOOK.md` để rollback.
 
 ## Architecture
 
 mtphysics là site anh em của [mtmath](https://github.com/bymiti/mtmath) và dùng chung phần lõi với nó.
 
 - **Phần dùng chung (đồng bộ)**: `src/lib/core/`, các engine `src/lib/*-engine/`, `src/routes/`, `src/params/`, `scripts/`, config, workflow và skill soạn bài được chép từ mtmath bằng `scripts/sync-core.sh` của mtmath. Mỗi file có dòng ghi chú "Synced from bymiti/mtmath"; commit nguồn nằm trong `CORE_VERSION`. Không sửa các file này ở đây: sửa ở mtmath, commit, rồi chạy `scripts/sync-core.sh <đường dẫn tới mtphysics>` trong mtmath.
-- **Phần riêng của mtphysics**: `src/lib/curriculum/lop-6.json` … `lop-12.json` và `strands.json` (sinh một lần từ manifest bằng `node scripts/import-curriculum.js --grades 6-12 <manifest>`, sau đó sửa tay), `src/lib/curriculum/curriculum.test.js`, `src/lib/curriculum/legacy-redirects.js` (rỗng), `src/lib/i18n/site.vi.js` (tên site, các mạch kiến thức), `src/lib/domain/`, `src/lib/lessons/`, `src/lib/glossary/lop-6.js` … `lop-12.js` (dữ liệu trang "Thuật ngữ") và `static/`.
-- **Static**: SvelteKit + `@sveltejs/adapter-static`, cấu hình trong `vite.config.js`: `paths.base` là `/mtphysics` (tên package; đổi bằng `SITE_BASE`), `paths.origin` là `https://bymiti.github.io` (đổi bằng `SITE_ORIGIN`), CSP chế độ `hash`, Tailwind 4, Be Vietnam Pro, KaTeX render sẵn lúc prerender. `/sitemap.xml` liệt kê trang chủ, mọi trang lớp, chương, mạch kiến thức, bài học và trang "Thuật ngữ" (`/thuat-ngu/`).
+- **Phần riêng của mtphysics**: `src/lib/curriculum/lop-6.json` … `lop-12.json` và `strands.json` (sinh một lần từ manifest bằng `node scripts/import-curriculum.js --grades 6-12 <manifest>`, sau đó sửa tay), `src/lib/curriculum/curriculum.test.js`, `src/lib/curriculum/legacy-redirects.js` (rỗng), `src/lib/curriculum/sister-chapters.json` (các chương Khoa học tự nhiên lớp 6-9 nằm ở mtchemistry và mtbiology, sinh bằng `scripts/build-sister-chapters.js` của mtmath), `src/lib/i18n/site.vi.js` (tên site, các mạch kiến thức), `src/lib/domain/`, `src/lib/lessons/`, `src/lib/glossary/lop-6.js` … `lop-12.js` (dữ liệu trang "Thuật ngữ") và `static/`.
+- **Static**: SvelteKit + `@sveltejs/adapter-static`, cấu hình trong `vite.config.js`: `paths.base` là `/mtphysics` (tên package; đổi bằng `SITE_BASE`), `paths.origin` là `https://bymiti.github.io` (đổi bằng `SITE_ORIGIN`), CSP chế độ `hash`, Tailwind 4, Be Vietnam Pro, KaTeX render sẵn lúc prerender. `/sitemap.xml` liệt kê trang chủ, mọi trang lớp, chương, mạch kiến thức, bài học, trang "Thuật ngữ" (`/thuat-ngu/`) và trang "Tìm bài" (`/tim-bai/`).
 - **Language**: JavaScript only (Svelte 5 runes, JSDoc qua `jsconfig.json` với `checkJs: true`).
 - **Thành phần Vật lí** (`src/lib/domain/`): mỗi thành phần có engine thuần (không DOM) kèm test Vitest và một demo `<tên>.gallery.svelte` hiện ở `/_gallery/`. Props được mô tả bằng JSDoc ở đầu mỗi file `.svelte`. Góc đo ngược chiều kim đồng hồ từ trục +x, trục y hướng lên.
 
