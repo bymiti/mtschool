@@ -264,7 +264,7 @@ export default {
     {
       type: 'number',
       prompt:
-        'Thu gọn $4{,}6$ tỉ năm lịch sử Trái Đất vào một ngày $24$ giờ. Khủng long tuyệt chủng khoảng $66$ triệu năm trước. Sự kiện này xảy ra bao nhiêu phút trước nửa đêm? (làm tròn đến hàng phần mười)',
+        'Thu gọn $4{,}6$ tỉ năm lịch sử Trái Đất vào một ngày $24$ giờ. Khủng long tuyệt chủng khoảng $66$ triệu năm trước. Sự kiện này xảy ra bao nhiêu phút trước nửa đêm? (không làm tròn các kết quả trung gian, kết quả làm tròn đến hàng phần mười)',
       answer: 20.7,
       tolerance: 0.05,
       unit: 'phút',

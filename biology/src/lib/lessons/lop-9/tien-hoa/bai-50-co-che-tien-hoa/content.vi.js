@@ -294,7 +294,7 @@ export default {
     {
       type: 'number',
       prompt:
-        'Một quần thể có cấu trúc $0{,}36\\,AA : 0{,}48\\,Aa : 0{,}16\\,aa$. Chọn lọc tự nhiên đào thải toàn bộ cá thể $aa$ trước khi sinh sản. Tính tần số allele $A$ trong số cá thể còn lại (làm tròn đến hàng phần trăm).',
+        'Một quần thể có cấu trúc $0{,}36\\,AA : 0{,}48\\,Aa : 0{,}16\\,aa$. Chọn lọc tự nhiên đào thải toàn bộ cá thể $aa$ trước khi sinh sản. Tính tần số allele $A$ trong số cá thể còn lại (không làm tròn các kết quả trung gian, kết quả làm tròn đến hàng phần trăm).',
       answer: 0.71,
       tolerance: 0.005,
       hints: [

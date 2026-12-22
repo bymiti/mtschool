@@ -166,7 +166,7 @@ export default {
     {
       type: 'number',
       prompt:
-        'Một quần thể có $200$ chim non mỏ dày và $600$ chim non mỏ mảnh. Năm đó chỉ có hạt to, cứng: $40\\%$ chim mỏ dày và $5\\%$ chim mỏ mảnh sống sót. Trong số chim sống sót, chim mỏ dày chiếm bao nhiêu phần trăm?',
+        'Một quần thể có $200$ chim non mỏ dày và $600$ chim non mỏ mảnh. Năm đó chỉ có hạt to, cứng: $40\\%$ chim mỏ dày và $5\\%$ chim mỏ mảnh sống sót. Trong số chim sống sót, chim mỏ dày chiếm bao nhiêu phần trăm? (làm tròn đến hàng phần mười)',
       answer: 72.72727,
       unit: '%',
       tolerance: 0.05,

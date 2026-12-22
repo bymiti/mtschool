@@ -105,7 +105,7 @@ export default {
             [
               'Ung thư',
               'Đột biến gene hoặc đột biến NST làm tế bào phân chia không kiểm soát',
-              'Ung thư bạch cầu Burkitt (còn gọi là u lympho Burkitt; chuyển đoạn giữa NST 8 và 14), ung thư phổi',
+              'Ung thư bạch cầu Burkitt (cách gọi trong SGK; tên y khoa là u lympho Burkitt; chuyển đoạn giữa NST 8 và 14), ung thư phổi',
             ],
           ],
         },
