@@ -9,3 +9,13 @@ export function chapterStatus(live, total) {
   if (live <= 0) return 'stub';
   return live >= total ? 'live' : 'partial';
 }
+
+/**
+ * Whether authoring badges say anything: once every lesson of a chapter is
+ * live, an "Đã có" on each of them is noise.
+ * @param {number} live
+ * @param {number} total
+ */
+export function showsAuthoringStatus(live, total) {
+  return chapterStatus(live, total) !== 'live';
+}

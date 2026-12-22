@@ -9,10 +9,16 @@ export function entries() {
   );
 }
 
-/** @type {import('./$types').PageLoad} */
-export function load({ params }) {
+/**
+ * `practiceCounts` (exercises per lesson slug) comes from the server load,
+ * because the lesson content itself never ships to the hub.
+ * @type {import('./$types').PageLoad}
+ */
+export function load({ params, data }) {
   const g = grade(params.grade);
   const c = chapter(params.grade, params.chapter);
   if (!g || !c) error(404, errorPage.notFound);
-  return { grade: g, chapter: c };
+  const { practiceCounts } =
+    /** @type {{ practiceCounts?: Record<string, number> } | null} */ (data) ?? {};
+  return { grade: g, chapter: c, practiceCounts };
 }

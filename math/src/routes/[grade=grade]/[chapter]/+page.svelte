@@ -4,4 +4,4 @@
   let { data } = $props();
 </script>
 
-<ChapterHub grade={data.grade} chapter={data.chapter} />
+<ChapterHub grade={data.grade} chapter={data.chapter} practiceCounts={data.practiceCounts} />

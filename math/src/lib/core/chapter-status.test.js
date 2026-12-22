@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { chapterStatus } from './chapter-status.js';
+import { chapterStatus, showsAuthoringStatus } from './chapter-status.js';
 
 describe('chapterStatus', () => {
   it('is live only when every lesson is live', () => {
@@ -14,5 +14,13 @@ describe('chapterStatus', () => {
   it('is a stub when no lesson is live', () => {
     expect(chapterStatus(0, 5)).toBe('stub');
     expect(chapterStatus(0, 0)).toBe('stub');
+  });
+});
+
+describe('showsAuthoringStatus', () => {
+  it('is off once the whole chapter is live and on while a lesson is missing', () => {
+    expect(showsAuthoringStatus(5, 5)).toBe(false);
+    expect(showsAuthoringStatus(4, 5)).toBe(true);
+    expect(showsAuthoringStatus(0, 5)).toBe(true);
   });
 });

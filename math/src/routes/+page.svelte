@@ -3,6 +3,7 @@
   import { t } from '#lib/i18n/index.js';
   import { gradeSlug, grades, strands } from '#lib/curriculum/index.js';
   import SiteShell from '#lib/core/site-shell.svelte';
+  import ResumeCard from '#lib/core/resume-card.svelte';
   import { bandOf } from '#lib/core/band.js';
   import { glossary } from '#lib/core/copy.vi.js';
   import { hubCard, hubCardShape } from '#lib/core/ui.js';
@@ -43,7 +44,9 @@
 
 <SiteShell width="wide">
   <header class="py-6 text-center sm:py-10">
-    <div class="decor-spot mx-auto mb-4 size-24" aria-hidden="true"></div>
+    <ResumeCard>
+      <div class="decor-spot mx-auto mb-4 size-24" aria-hidden="true"></div>
+    </ResumeCard>
     <h1 class="mb-3 text-4xl font-bold text-slate-900 sm:text-5xl">{copy.site.title}</h1>
     <p class="mx-auto max-w-2xl text-lg leading-relaxed text-slate-600">
       {copy.site.description}
