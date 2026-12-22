@@ -1,6 +1,6 @@
 ---
 title: "Lesson 4 + 5: GCD Euclidean game + factor a²-b² visualizer"
-status: in-progress
+status: completed
 created: 2026-05-03
 priority: P2
 ---
@@ -37,7 +37,7 @@ priority: P2
 | 02 | Số học engine + GCD lesson | completed | `numtheory-engine/` (12 tests), `/so-hoc/uoc-chung-lon-nhat/` |
 | 03 | Đại số factor a²-b² lesson | completed | `/dai-so/hieu-hai-binh-phuong/` |
 | 04 | Registry + landing glue | completed | `registry.js`, `site.vi.js`, topic landings, root tiles |
-| 05 | Test + a11y verify | partial | check ✓, test 46/46 ✓, build ✓ — **manual a11y/mobile pending user verify** |
+| 05 | Test + a11y verify | closed | check ✓, test 46/46 ✓, build ✓; both lessons were later replaced by curriculum lessons, so the manual check was dropped |
 
 ## Outcomes
 - 5 routes added: `/so-hoc/`, `/so-hoc/uoc-chung-lon-nhat/`, `/dai-so/`, `/dai-so/hieu-hai-binh-phuong/` (and reuses `/hinh-hoc/`)

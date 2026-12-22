@@ -22,8 +22,9 @@ If the workflow itself is broken (e.g., bad `deploy.yml` change), use the GitHub
 
 ## CI
 
-- `.github/workflows/ci.yml` runs build on every PR and push to `main`. Build failure on `main` blocks the deploy job.
-- Local equivalent: `npm install && npm run build`
+- A push to `main` is gated by `.github/workflows/deploy.yml` alone: version files agree, lint, format:check, check, test, `stubs -- --strict`, build, size-report. Any failure stops the deploy, so the live site keeps the previous version.
+- `.github/workflows/ci.yml` runs the same steps on pull requests only.
+- Local equivalent: `npm ci`, then `npm run lint && npm run format:check && npm run check && npm test && npm run stubs -- --strict && npm run build && npm run size-report`
 
 ## Domain migration trigger
 
@@ -41,7 +42,7 @@ When the trigger fires:
 2. Add `CNAME` file at repo root with the new domain (e.g. `example.com`)
 3. Configure custom domain in GitHub Pages settings (Settings → Pages → Custom domain)
 4. Update `vite.config.js`: change the SvelteKit `paths.base` default from `/mtmath` to `/`, update any hardcoded references. Or update the workflow `env:` block.
-5. Update OpenGraph + canonical URLs (handled automatically once `vite.config.js` reflects the new domain)
+5. Set the new host in `paths.origin` in `vite.config.js` (or `SITE_ORIGIN` in the workflow). Canonical links, `og:url` and `/sitemap.xml` all follow it
 6. Wait 24h, then update sitemap submission in Google Search Console
 7. Set up 301 redirects (GitHub Pages handles this automatically once the custom domain is the primary)
 
@@ -50,12 +51,13 @@ When the trigger fires:
 - Never `git push --force` to `main`.
 - Never edit `VERSION` or `package.json.version` independently — they must agree.
 - Never change the `paths.base` default in `vite.config.js` without simultaneously updating the deploy workflow `env:` and any hardcoded internal links.
-- Never run `npm install` in CI without committing the resulting `package-lock.json` locally first.
+- Never run `npm install` in CI. Workflows use `npm ci`, so change dependencies locally and commit `package-lock.json`.
 
-## Initial CI note
+## Dependency holds
 
-Initial CI uses `npm install` (no lockfile committed yet). After first successful run, user commits `package-lock.json` locally and we switch CI to `npm ci` in a follow-up PR.
+- `typescript` stays at 6: with TypeScript 7, `svelte-check` needs the experimental `@sveltejs/ts-content-mapper` package and also reports errors inside `node_modules`.
+- `prettier-plugin-svelte` stays at 4.1: version 4.2 lays out about 600 templates differently. Move up in a commit that holds only the reformatting, together with the sites that share this code.
 
 ## Bundle notes
 
-- **KaTeX** (`katex@^0.16`) is loaded site-wide via `import 'katex/dist/katex.min.css'` in `+layout.svelte`. CSS + woff2 fonts add ~280KB total to the static asset payload. Math is server-rendered via `katex.renderToString` (in `src/lib/components/tex.svelte`), so KaTeX **JavaScript runs only at build time** — the runtime cost is the CSS + fonts, not the JS module. If Lighthouse perf drops below 90 after content growth, consider scoping CSS imports per-route.
+- **KaTeX** (`katex@^0.19`) is loaded site-wide via `import 'katex/dist/katex.min.css'` in `+layout.svelte`. CSS + woff2 fonts add ~280KB total to the static asset payload. Lesson content is rendered at build time (`src/lib/core/render-content.server.js`), so reading a lesson costs only the CSS + fonts. KaTeX **JavaScript** is a separate lazy chunk that loads only with a widget whose formulas change (`src/lib/components/tex.svelte`). If Lighthouse perf drops below 90 after content growth, consider scoping CSS imports per-route.

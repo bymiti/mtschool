@@ -141,11 +141,11 @@ Exercises all have `prompt`, `hints` (one or more, revealed one at a time) and
 
 | `type` | Fields | Checked as |
 | --- | --- | --- |
-| `number` | `answer`, `tolerance?`, `unit?` | `3,5` and `3.5` both parse; unit compared when set |
+| `number` | `answer`, `tolerance?`, `unit?` | `3,5` and `3.5` both parse; one dot before three digits is thousands first, a decimal if that is the answer (`2.125`); both ends of the tolerance are accepted; unit compared when set, ignoring case except milli against mega (`mW` is not `MW`) |
 | `fraction` | `answer: [p, q]`, `simplest?` | equal value; `simplest` demands lowest terms |
 | `choice` | `options` (2+), `answer` index | single choice; the page shows the options in a seeded order, so list them in any order and name an option in hints and solutions by its content, never by its place ("Lựa chọn cuối") |
 | `multi` | `options`, `answers` indices | exact set, shown in a seeded order like `choice` |
-| `text` | `accept: string[]` | ignores case, diacritics, extra spaces, final `.` |
+| `text` | `accept: string[]`, `caseSensitive?` | ignores case, diacritics, extra spaces, final `.`; with `caseSensitive: true` an accepted entry holding an upper-case letter (`CO`) needs that exact case, while an all-lower-case one (`carbon monoxide`) still ignores it, so write names in lower case |
 | `order` | `items`, `answer` (item indices in correct order) | drag to sort |
 | `match` | `left`, `right` (at least as many), `pairs: [[l, r]]` | each left once; the page shows `right` in a seeded order, so list it in any order and never scramble it by hand |
 | `count` | `picture`, `answer` 0-100, `choices?` (must include it), `groups?` | kids count and tap; `groups` (2 or more, dividing `answer`) draws the items in that many framed groups, so "3 đĩa, mỗi đĩa 6 quả" is `answer: 18, groups: 3`; leave it out when the story pours them together |
@@ -153,6 +153,18 @@ Exercises all have `prompt`, `hints` (one or more, revealed one at a time) and
 `picture` names come from `src/lib/core/kid/pictures/index.js` (apple, banana,
 orange, strawberry, grapes, fish, cat, chick, rabbit, butterfly, star, flower,
 balloon, pencil, ball, coin, banknote, block, cube).
+
+Three rules that `src/lib/core/content-guards.js` checks in every lesson:
+
+- **Name options by content, never by place.** The options of `choice` and
+  `multi` are shuffled, so a hint or solution quotes the statement; "khẳng định
+  thứ hai", "ba phát biểu đầu" or "phương án 2" points at the wrong one.
+- **State the value of π.** A prompt whose answer uses an approximate π says
+  which one: "dùng phím $\\pi$ của máy tính cầm tay" or
+  "lấy $\\pi \\approx 3{,}14$".
+- **Tolerance is half a unit of the asked digit.** "Làm tròn đến hàng phần
+  trăm" allows `tolerance: 0.005` at most; a wider one accepts a wrongly
+  rounded answer. Do not round intermediate results on the way to `answer`.
 
 ## 4. Minimums (checked by `src/lib/core/content.test.js`)
 
@@ -179,8 +191,12 @@ The page picks the layout from the grade; there is no flag to set.
   is headed "Ghi nhớ" here, never "Định lí", and one of tone `definition` is
   headed "Em cần biết", never "Định nghĩa": set the tone as usual, with no
   per-lesson override, and never title a block "Ghi nhớ" by hand (a fact to
-  remember is a `theorem`). Tables get a "Nghe" button too, read row by row. Exercises favour `count`,
-  `choice`, `match` and `order`; use pictures, not long word problems. Widgets
+  remember is a `theorem`). Tables get a "Nghe" button too, read row by row. So
+  do exercises (the prompt, then the choices in the order shown), opened hints,
+  solutions and examples. Write a gap as ` ... ` with a space before it, read as
+  "chỗ trống"; dots attached to a word or after a comma or semicolon are read as
+  a pause, and `□` as "ô trống". Exercises favour `count`, `choice`, `match` and
+  `order`; use pictures, not long word problems. Widgets
   use large buttons and kid pictures (`#lib/core/kid/picture.svelte`), and
   the kid building blocks in `#lib/core/kid/` (section 6). In a how-many
   question the picture's screen-reader label must let the child count and never
