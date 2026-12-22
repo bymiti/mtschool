@@ -12,6 +12,7 @@
   } from '$lib/algo-engine/geometry-orientation.js';
   import { vi as m } from '$lib/lessons/geometry-orientation/copy.vi.js';
   import PointPlane from '$lib/components/point-plane.svelte';
+  import { formatNumber } from '$lib/components/number-format.js';
   import { createPlayer } from '$lib/player/player.svelte.js';
 
   /** @typedef {import('$lib/algo-engine/geometry-orientation.js').Point} Point */
@@ -181,7 +182,7 @@
         <div class="rounded-xl border border-slate-200 bg-white p-3">
           <dt class="text-xs text-slate-500">{m.stats.area}</dt>
           <dd class="text-2xl font-bold tabular-nums" data-testid="area">
-            {frame.cross === null ? m.pending : Math.abs(frame.cross) / 2}
+            {frame.cross === null ? m.pending : formatNumber(Math.abs(frame.cross) / 2)}
           </dd>
         </div>
         <div class="rounded-xl border border-slate-200 bg-white p-3">

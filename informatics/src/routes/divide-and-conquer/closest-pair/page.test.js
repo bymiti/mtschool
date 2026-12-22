@@ -105,7 +105,7 @@ describe('closest pair lesson', () => {
   it('finds E–F across the dividing line with fewer checks than all pairs', () => {
     render();
     click(button('Đến bước cuối'));
-    expect(narration()).toContain('Cặp gần nhất là E–F với khoảng cách 5.39 (√29)');
+    expect(narration()).toContain('Cặp gần nhất là E–F với khoảng cách 5,39 (√29)');
     expect(Number(stat('Số lần tính khoảng cách'))).toBeLessThan(45);
     expect(points()[4].getAttribute('aria-label')).toContain('thuộc cặp gần nhất');
   });
@@ -115,7 +115,7 @@ describe('closest pair lesson', () => {
     const trace = closestTrace(EXAMPLE);
     const at = trace.findIndex((f) => f.kind === 'strip' && f.range?.[0] === 0 && f.range[1] === 9);
     seek(at);
-    expect(narration()).toContain('Dải |x − 53| < 17.69 có 5 điểm, theo thứ tự y: D, H, E, F, G.');
+    expect(narration()).toContain('Dải |x − 53| < 17,69 có 5 điểm, theo thứ tự y: D, H, E, F, G.');
     const inStrip = points().filter((p) => p.getAttribute('aria-label')?.includes('nằm trong dải'));
     expect(inStrip).toHaveLength(4);
     expect(document.querySelector('svg rect.stroke-state-frontier')).not.toBeNull();

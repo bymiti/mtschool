@@ -139,13 +139,13 @@ describe('universal and perfect hashing lesson', () => {
     render();
     commit(field('preset'), 'attack');
     expect(stat('fixed')).toBe('45');
-    expect(stat('bound')).toBe('4.5');
+    expect(stat('bound')).toBe('4,5');
     expect(stat('exact')).toBe(m.twoDp(exactMeanPairs(HASH_PRESETS.attack)));
     expect(stat('draws')).toBe('0');
     click(buttonByText(m.sampleMany(SAMPLE_BATCH)));
     click(buttonByText(m.sampleMany(SAMPLE_BATCH)));
     expect(stat('draws')).toBe('200');
-    expect(Number(stat('mean'))).toBeLessThan(6);
+    expect(Number(stat('mean')?.replace(',', '.'))).toBeLessThan(6);
     expect(Number(stat('good')?.split('/')[0])).toBeGreaterThan(100);
     expect(document.querySelector('[data-testid="histogram"]')?.children.length).toBe(46);
     click(buttonByText(m.clear));

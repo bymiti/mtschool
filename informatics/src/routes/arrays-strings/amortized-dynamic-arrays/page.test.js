@@ -123,7 +123,7 @@ describe('amortized dynamic arrays lesson', () => {
     pickMethod('aggregate');
     click(button('Đến bước cuối'));
     expect(text()).toContain('9 lần thêm: 9 lần ghi + sao chép 1 + 2 + 4 + 8 = 9 + 15 = 24 bước.');
-    expect(text()).toContain('24 < 3 × 9 = 27, trung bình 2.67 bước mỗi lần thêm.');
+    expect(text()).toContain('24 < 3 × 9 = 27, trung bình 2,67 bước mỗi lần thêm.');
   });
 
   it('keeps the last valid values and submits with Enter', () => {

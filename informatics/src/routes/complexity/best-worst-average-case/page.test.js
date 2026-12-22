@@ -78,7 +78,7 @@ describe('best, worst and average case lesson', () => {
     expect(narration()).toContain('So sánh A[0] = 42 với 25: không bằng.');
     click(button('Đến bước cuối'));
     expect(stat(m.stats.comparisons)).toBe('5');
-    expect(narration()).toContain('trung bình là (n + 1)/2 = 4.5');
+    expect(narration()).toContain('trung bình là (n + 1)/2 = 4,5');
   });
 
   it('runs the best and worst cases and logs them', () => {
@@ -102,7 +102,7 @@ describe('best, worst and average case lesson', () => {
     render();
     click(buttonByText(m.caseButtons.random));
     click(buttonByText(m.caseButtons.random));
-    expect(text()).toContain('Trung bình 2 lần chạy ngẫu nhiên của em: 4.5');
+    expect(text()).toContain('Trung bình 2 lần chạy ngẫu nhiên của em: 4,5');
     click(buttonByText(m.clearRuns));
     expect(text()).toContain(m.randomAverage(0, 0));
   });

@@ -74,7 +74,7 @@ describe('approximation algorithms lesson', () => {
     expect(narration()).toContain('A chạm tới 3 cạnh chưa phủ, nhiều nhất trong mọi đỉnh');
     click(button('Đến bước cuối'));
     expect(byTest('cover')).toBe('4');
-    expect(byTest('ratio')).toBe('1.33');
+    expect(byTest('ratio')).toBe('1,33');
     expect(narration()).toContain('Tối ưu {B, C, D} có 3 đỉnh');
   });
 

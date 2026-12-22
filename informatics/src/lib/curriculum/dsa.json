@@ -990,7 +990,7 @@
               "title": "Thuật toán Karatsuba và Strassen",
               "slug": "karatsuba-strassen",
               "kind": "theory",
-              "keyIdeas": ["ít phép nhân đệ quy hơn", "O(n^1.585)", "nhân ma trận"],
+              "keyIdeas": ["ít phép nhân đệ quy hơn", "O(n^1,585)", "nhân ma trận"],
               "interactiveIdea": "Cây phép nhân so sánh bốn và ba tích đệ quy."
             },
             {

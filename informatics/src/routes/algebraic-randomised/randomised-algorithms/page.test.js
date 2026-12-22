@@ -115,7 +115,9 @@ describe('randomised algorithms lesson', () => {
     click(buttonByText(m.runMany(RUN_BATCH)));
     expect(stat('runs')).toBe('200');
     expect(stat('correct')).toBe('200/200');
-    expect(Math.abs(Number(stat('mean')) - expectedComparisons(16))).toBeLessThan(5);
+    expect(
+      Math.abs(Number(stat('mean')?.replace(',', '.')) - expectedComparisons(16)),
+    ).toBeLessThan(5);
     expect(document.querySelector('[data-testid="histogram"]')?.children.length).toBeGreaterThan(1);
     pickRule('last');
     expect(stat('runs')).toBe('0');

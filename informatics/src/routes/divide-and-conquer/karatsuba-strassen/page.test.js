@@ -131,7 +131,7 @@ describe('Karatsuba and Strassen lesson', () => {
     expect(narration()).toContain('8 × 7 = 56, dùng 1 phép nhân một chữ số trong 1 lời gọi');
   });
 
-  it('tabulates n² against n^1.585', () => {
+  it('tabulates n² against n^1,585', () => {
     render();
     expect(text()).toMatch(/1024\s*1048576\s*59049/);
   });

@@ -8,6 +8,7 @@
   import SegmentedControl from '$lib/components/segmented-control.svelte';
   import StepControls from '$lib/components/step-controls.svelte';
   import { STATE_BG } from '$lib/components/visual-state.js';
+  import { formatNumber } from '$lib/components/number-format.js';
   import {
     ELEMENT_BYTES,
     GROWTHS,
@@ -262,7 +263,7 @@
         <div class="rounded-xl border border-slate-200 bg-white p-3">
           <dt class="text-xs text-slate-500">{m.stats.average}</dt>
           <dd class="text-2xl font-bold tabular-nums">
-            {Number.isInteger(average) ? average : average.toFixed(2)}
+            {Number.isInteger(average) ? average : formatNumber(average, 2)}
           </dd>
         </div>
       </dl>

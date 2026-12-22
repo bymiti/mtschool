@@ -69,7 +69,7 @@ describe('segment intersection lesson', () => {
     expect(cell('tests')).toBe('4');
     expect(redLines()).toBe(2);
     expect(cell('t')).toBe('7 / 13');
-    expect(cell('where')).toBe('(≈ 5.31, ≈ 3.69)');
+    expect(cell('where')).toBe('(≈ 5,31; ≈ 3,69)');
   });
 
   it('fills o1 to o4 one step at a time', () => {

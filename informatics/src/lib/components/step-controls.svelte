@@ -3,6 +3,7 @@
   import { t } from '$lib/i18n/index.js';
   import { SPEEDS } from '$lib/player/player.svelte.js';
   import { playerKey } from './step-keys.js';
+  import { formatNumber } from './number-format.js';
 
   /** @type {{player: import('$lib/player/player.svelte.js').Player}} */
   let { player } = $props();
@@ -100,7 +101,7 @@
         onchange={(e) => (player.speed = Number(e.currentTarget.value))}
       >
         {#each SPEEDS as s (s)}
-          <option value={s}>{s}×</option>
+          <option value={s}>{formatNumber(s)}×</option>
         {/each}
       </select>
     </label>

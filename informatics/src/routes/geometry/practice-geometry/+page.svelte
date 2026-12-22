@@ -20,6 +20,7 @@
   } from '$lib/algo-engine/practice-geometry.js';
   import { vi as m } from '$lib/lessons/practice-geometry/copy.vi.js';
   import PointPlane from '$lib/components/point-plane.svelte';
+  import { formatNumber, formatRounded } from '$lib/components/number-format.js';
   import { createPlayer } from '$lib/player/player.svelte.js';
 
   /** @typedef {import('$lib/algo-engine/practice-geometry.js').GeoPoint} GeoPoint */
@@ -309,17 +310,17 @@
       const done = frame.kind === 'done';
       rows.push([m.stats.corners, frame.hull ? frame.hull.length : m.pending, 'corners']);
       rows.push([m.stats.twice, String(frame.twice).replace('-', '−'), 'twice']);
-      rows.push([m.stats.area, done ? frame.twice / 2 : m.pending, 'area']);
+      rows.push([m.stats.area, done ? formatNumber(frame.twice / 2) : m.pending, 'area']);
       rows.push([
         m.stats.perimeter,
-        frame.steps ? Math.round(frame.perimeter * 100) / 100 : m.pending,
+        frame.steps ? formatRounded(frame.perimeter) : m.pending,
         'perimeter',
       ]);
     } else {
       rows.push([m.stats.best, frame.best >= 0 ? frame.best : m.pending, 'best']);
       rows.push([
         m.stats.distance,
-        frame.best >= 0 ? Math.round(Math.sqrt(frame.best) * 100) / 100 : m.pending,
+        frame.best >= 0 ? formatRounded(Math.sqrt(frame.best)) : m.pending,
         'distance',
       ]);
       rows.push([m.stats.pairs, frame.steps, 'pairs']);

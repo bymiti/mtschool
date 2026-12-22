@@ -10,6 +10,7 @@
   import TreeView from '$lib/components/tree-view.svelte';
   import { heapForest } from '$lib/components/tree-layout.js';
   import { STATE_BG } from '$lib/components/visual-state.js';
+  import { formatNumber } from '$lib/components/number-format.js';
   import {
     MAX_COORD,
     MAX_K,
@@ -178,7 +179,7 @@
   }
 
   const medianChips = $derived(
-    (mf?.medians ?? []).map((x, i, all) => ({ label: String(x), hot: i === all.length - 1 })),
+    (mf?.medians ?? []).map((x, i, all) => ({ label: formatNumber(x), hot: i === all.length - 1 })),
   );
 
   // K closest: the plane, the max-heap and the counts.
@@ -400,7 +401,9 @@
         <dl class="grid grid-cols-2 gap-3">
           <div class="rounded-xl border border-slate-200 bg-white p-3">
             <dt class="text-xs text-slate-500">{m.stats.median}</dt>
-            <dd class="text-2xl font-bold tabular-nums">{mf.median ?? '—'}</dd>
+            <dd class="text-2xl font-bold tabular-nums">
+              {mf.median === null ? '—' : formatNumber(mf.median)}
+            </dd>
           </div>
           <div class="rounded-xl border border-slate-200 bg-white p-3">
             <dt class="text-xs text-slate-500">{m.stats.moves}</dt>

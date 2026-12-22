@@ -4,6 +4,7 @@
   import LessonLayout from '$lib/components/lesson-layout.svelte';
   import SegmentedControl from '$lib/components/segmented-control.svelte';
   import StepControls from '$lib/components/step-controls.svelte';
+  import { formatNumber } from '$lib/components/number-format.js';
   import {
     MAX_KEYS,
     MAX_KEY,
@@ -179,7 +180,7 @@
   const stats = $derived([
     [m.stats.comparisons, String(frame.comparisons)],
     [m.stats.collisions, String(frame.collisions)],
-    [m.stats.load, frame.load.toFixed(2)],
+    [m.stats.load, formatNumber(frame.load, 2)],
     [m.stats.longest, String(frame.longest)],
     [m.stats.size, String(frame.m)],
   ]);

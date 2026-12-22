@@ -9,6 +9,7 @@
   import SegmentedControl from '$lib/components/segmented-control.svelte';
   import StepControls from '$lib/components/step-controls.svelte';
   import { STATE_BG } from '$lib/components/visual-state.js';
+  import { groupDigits } from '$lib/components/number-format.js';
   import {
     MATCHER_IDS,
     MAX_PATTERN,
@@ -152,7 +153,6 @@
     mode = /** @type {'search'|'structure'} */ (modeChoice);
   }
 
-  const count = (/** @type {number} */ x) => x.toLocaleString('en-US');
   const share = (/** @type {number} */ part) => (part / barScale) * 100;
 
   // The pattern row sits where the matcher has lined it up; while preparing, under the start.
@@ -356,7 +356,7 @@
                       {/if}
                     </span>
                     <span class="text-xl font-bold tabular-nums" data-testid="{id}-steps"
-                      >{count(r.steps)}</span
+                      >{groupDigits(r.steps)}</span
                     >
                   </span>
                   <span
@@ -367,8 +367,9 @@
                     <span class="h-2 {STATE_BG.active}" style="width: {share(r.search)}%"></span>
                   </span>
                   <span class="mt-1 block text-xs text-slate-600">
-                    {m.stats.prep} <span data-testid="{id}-prep">{count(r.prep)}</span>
-                    · {m.stats.search} <span data-testid="{id}-search">{count(r.search)}</span>
+                    {m.stats.prep} <span data-testid="{id}-prep">{groupDigits(r.prep)}</span>
+                    · {m.stats.search}
+                    <span data-testid="{id}-search">{groupDigits(r.search)}</span>
                     · {m.stats.matches}
                     <span data-testid="{id}-matches">{r.matches.length}</span>
                   </span>
@@ -500,11 +501,15 @@
         <dl class="grid grid-cols-2 gap-3">
           <div class="rounded-xl border border-slate-200 bg-white p-3">
             <dt class="text-xs text-slate-500">{m.stats.steps}</dt>
-            <dd class="text-2xl font-bold tabular-nums" data-testid="steps">{count(run.steps)}</dd>
+            <dd class="text-2xl font-bold tabular-nums" data-testid="steps">
+              {groupDigits(run.steps)}
+            </dd>
           </div>
           <div class="rounded-xl border border-slate-200 bg-white p-3">
             <dt class="text-xs text-slate-500">{m.stats.prepTotal}</dt>
-            <dd class="text-2xl font-bold tabular-nums" data-testid="prep">{count(run.prep)}</dd>
+            <dd class="text-2xl font-bold tabular-nums" data-testid="prep">
+              {groupDigits(run.prep)}
+            </dd>
           </div>
           <div class="rounded-xl border border-slate-200 bg-white p-3">
             <dt class="text-xs text-slate-500">{m.stats.found}</dt>
@@ -547,7 +552,7 @@
           <div class="rounded-xl border border-slate-200 bg-white p-3">
             <dt class="text-xs text-slate-500">{m.stats.palindromes}</dt>
             <dd class="text-2xl font-bold tabular-nums" data-testid="palindromes">
-              {count(structure.palindromes)}
+              {groupDigits(structure.palindromes)}
             </dd>
           </div>
         </dl>
@@ -557,25 +562,25 @@
             <div>
               <dt class="text-xs text-slate-500">{m.stats.piComparisons}</dt>
               <dd class="text-lg font-bold tabular-nums" data-testid="pi-comparisons">
-                {count(structure.piComparisons)}
+                {groupDigits(structure.piComparisons)}
               </dd>
             </div>
             <div>
               <dt class="text-xs text-slate-500">{m.stats.tryPeriods}</dt>
               <dd class="text-lg font-bold tabular-nums" data-testid="try-periods">
-                {count(structure.tryPeriods)}
+                {groupDigits(structure.tryPeriods)}
               </dd>
             </div>
             <div>
               <dt class="text-xs text-slate-500">{m.stats.palComparisons}</dt>
               <dd class="text-lg font-bold tabular-nums" data-testid="pal-comparisons">
-                {count(structure.palComparisons)}
+                {groupDigits(structure.palComparisons)}
               </dd>
             </div>
             <div>
               <dt class="text-xs text-slate-500">{m.stats.tryCentres}</dt>
               <dd class="text-lg font-bold tabular-nums" data-testid="try-centres">
-                {count(structure.tryCentres)}
+                {groupDigits(structure.tryCentres)}
               </dd>
             </div>
           </dl>

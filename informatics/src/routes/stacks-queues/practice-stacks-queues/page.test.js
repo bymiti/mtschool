@@ -99,7 +99,7 @@ describe('practice: stacks and queues lesson', () => {
     click(button('Đến bước cuối'));
     expect(byTest('transfers')).toBe('4');
     expect(byTest('stack-ops')).toBe('16');
-    expect(byTest('per-op')).toBe('2.00');
+    expect(byTest('per-op')).toBe('2,00');
   });
 
   it('enqueues from the form and reports an empty queue', () => {

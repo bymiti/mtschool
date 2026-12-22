@@ -6,6 +6,7 @@
   import PracticeBlock from '$lib/components/practice-block.svelte';
   import SegmentedControl from '$lib/components/segmented-control.svelte';
   import StepControls from '$lib/components/step-controls.svelte';
+  import { formatNumber } from '$lib/components/number-format.js';
   import {
     MAX_INSERTS,
     loadPseudocode,
@@ -91,7 +92,7 @@
     [m.stats.n, String(frame.n), 'n'],
     [m.stats.m, String(frame.m), 'm'],
     [m.stats.work, String(frame.work), 'work'],
-    [m.stats.perInsert, frame.n ? (frame.work / frame.n).toFixed(2) : m.none, 'per-insert'],
+    [m.stats.perInsert, frame.n ? formatNumber(frame.work / frame.n, 2) : m.none, 'per-insert'],
     [m.stats.grows, String(frame.grows), 'grows'],
     [m.stats.longest, String(frame.longest), 'longest'],
   ]);

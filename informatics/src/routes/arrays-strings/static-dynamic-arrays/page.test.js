@@ -91,7 +91,7 @@ describe('static and dynamic arrays lesson', () => {
     // Pushes 1 and 2 wrote, push 3 has made one copy: 3 steps over 3 started pushes.
     expect(stat(m.stats.average)).toBe('1');
     stepUntil('Lần thêm 3: ghi');
-    expect(stat(m.stats.average)).toBe('1.67');
+    expect(stat(m.stats.average)).toBe('1,67');
   });
 
   it('doubles from capacity 2 through 9 pushes', () => {
@@ -105,7 +105,7 @@ describe('static and dynamic arrays lesson', () => {
     expect(stat(m.stats.copies)).toBe('14');
     expect(stat(m.stats.resizes)).toBe('3');
     expect(stat(m.stats.spare)).toBe('7');
-    expect(stat(m.stats.average)).toBe('2.56');
+    expect(stat(m.stats.average)).toBe('2,56');
     expect(narration()).toContain(
       '9 lần thêm gồm 9 lần ghi và 14 lần sao chép qua 3 lần đổi kích thước',
     );

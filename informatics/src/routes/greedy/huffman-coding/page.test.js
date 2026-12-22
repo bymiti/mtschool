@@ -96,10 +96,10 @@ describe('Huffman coding lesson', () => {
     render();
     click(button('Đến bước cuối'));
     expect(narration()).toContain(
-      'Xong: tổng cộng 224 bit, trung bình 2.24 bit mỗi kí hiệu, so với 300 bit nếu dùng mã cố định 3 bit.',
+      'Xong: tổng cộng 224 bit, trung bình 2,24 bit mỗi kí hiệu, so với 300 bit nếu dùng mã cố định 3 bit.',
     );
     expect(stat('Số lần gộp')).toBe('5');
-    expect(stat('Số bit mỗi kí hiệu')).toBe('2.24');
+    expect(stat('Số bit mỗi kí hiệu')).toBe('2,24');
     expect(rows()).toEqual([
       'a 45 0 45',
       'b 13 101 39',

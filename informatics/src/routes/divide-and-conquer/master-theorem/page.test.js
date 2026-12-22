@@ -84,7 +84,7 @@ describe('master theorem lesson', () => {
     render();
     commit(field('preset'), 'strassen');
     click(button('Đến bước cuối'));
-    expect(text()).toContain('Trường hợp 1: T(n) = Θ(n^(log₂ 7)) ≈ Θ(n^2.81)');
+    expect(text()).toContain('Trường hợp 1: T(n) = Θ(n^(log₂ 7)) ≈ Θ(n^2,81)');
     const dominant = nodeTitles().filter((t) => t.endsWith('trội'));
     expect(dominant).toHaveLength(49);
     expect(dominant.every((t) => t.startsWith('Lời gọi cỡ 1 '))).toBe(true);
@@ -95,7 +95,7 @@ describe('master theorem lesson', () => {
     commit(field('preset'), 'root');
     click(button('Đến bước cuối'));
     click(button('Bước trước'));
-    expect(narration()).toContain('a·f(n/b) ≤ 0.5·f(n), với 0.5 < 1');
+    expect(narration()).toContain('a·f(n/b) ≤ 0,5·f(n), với 0,5 < 1');
     expect(nodeTitles().filter((t) => t.endsWith('trội'))).toEqual([
       'Lời gọi cỡ 16 ở tầng 0, chi phí 256, trội',
     ]);

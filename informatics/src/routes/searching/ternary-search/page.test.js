@@ -61,22 +61,22 @@ function practice() {
 describe('ternary search lesson', () => {
   it('opens on the parabola and closes in on 3.7 in 11 rounds', () => {
     render();
-    expect(text()).toContain('Ta tìm điểm cao nhất của f trên [0.000, 6.000]');
+    expect(text()).toContain('Ta tìm điểm cao nhất của f trên [0,000; 6,000]');
     click(button('Bước tiếp'));
     expect(text()).toContain(
-      'f(m1) = f(2.000) = 3.555 và f(m2) = f(4.000) = 4.955, nên f(m1) < f(m2).',
+      'f(m1) = f(2,000) = 3,555 và f(m2) = f(4,000) = 4,955, nên f(m1) < f(m2).',
     );
     click(button('Bước tiếp'));
-    expect(text()).toContain('lo = 2.000; giờ khoảng rộng 4.000.');
+    expect(text()).toContain('lo = 2,000; giờ khoảng rộng 4,000.');
     expect(byTest('cut-left')).not.toBeNull();
     expect(byTest('cut-right')).toBeNull();
     click(button('Bước tiếp'));
     click(button('Bước tiếp'));
-    expect(text()).toContain('hi = 4.667');
+    expect(text()).toContain('hi = 4,667');
     expect(byTest('cut-right')).not.toBeNull();
     click(button('Đến bước cuối'));
     expect(text()).toContain(
-      'Đỉnh ở khoảng x = 3.695, f(x) = 5.000, sau 11 vòng và 22 lần tính f.',
+      'Đỉnh ở khoảng x = 3,695, f(x) = 5,000, sau 11 vòng và 22 lần tính f.',
     );
     expect(byTest('rounds')?.textContent?.trim()).toBe('11');
     expect(byTest('answer')).not.toBeNull();
@@ -88,15 +88,15 @@ describe('ternary search lesson', () => {
     click(button('Đến bước cuối'));
     expect(byTest('rounds')?.textContent?.trim()).toBe('22');
     expect(byTest('evaluations')?.textContent?.trim()).toBe('44');
-    expect(text()).toContain('x = 3.700');
+    expect(text()).toContain('x = 3,700');
   });
 
   it('the peak slider moves the answer', () => {
     render();
     commit(/** @type {HTMLInputElement} */ (document.querySelector('input[name="peak"]')), '1.2');
-    expect(text()).toContain('Đỉnh tại x = 1.2');
+    expect(text()).toContain('Đỉnh tại x = 1,2');
     click(button('Đến bước cuối'));
-    expect(text()).toMatch(/x = 1\.(19|20|21)\d/);
+    expect(text()).toMatch(/x = 1,(19|20|21)\d/);
   });
 
   it('dragging the peak slider rebuilds the run before the drag ends', () => {
@@ -105,9 +105,9 @@ describe('ternary search lesson', () => {
     slider.value = '4.5';
     slider.dispatchEvent(new Event('input', { bubbles: true }));
     flushSync();
-    expect(text()).toContain('Đỉnh tại x = 4.5');
+    expect(text()).toContain('Đỉnh tại x = 4,5');
     click(button('Đến bước cuối'));
-    expect(text()).toMatch(/x = 4\.(49|50|51)\d/);
+    expect(text()).toMatch(/x = 4,(49|50|51)\d/);
   });
 
   it('two peaks hides the slider and explains the miss', () => {
@@ -115,7 +115,7 @@ describe('ternary search lesson', () => {
     click(radio('shape', 'two-peaks'));
     expect(document.querySelector('input[name="peak"]')).toBeNull();
     click(button('Bước tiếp'));
-    expect(text()).toContain('f(m1) = f(2.000) = 0.646 và f(m2) = f(4.000) = 3.200');
+    expect(text()).toContain('f(m1) = f(2,000) = 0,646 và f(m2) = f(4,000) = 3,200');
     click(button('Đến bước cuối'));
     expect(text()).toContain('đã bị bỏ ngay vòng đầu');
   });
@@ -124,7 +124,7 @@ describe('ternary search lesson', () => {
     render();
     click(radio('shape', 'tent'));
     click(button('Đến bước cuối'));
-    expect(text()).toMatch(/x = 3\.(69|70)\d, f\(x\) = 4\.9/);
+    expect(text()).toMatch(/x = 3,(69|70)\d, f\(x\) = 4,9/);
   });
 
   it('zoom narrows the axis to the kept interval', () => {
@@ -135,7 +135,7 @@ describe('ternary search lesson', () => {
     expect(ticks()).toContain('6');
     click(/** @type {HTMLElement} */ (document.querySelector('input[name="zoom"]')));
     expect(ticks()).not.toContain('6');
-    expect(ticks().some((t) => /^3\.\d\d$/.test(t ?? ''))).toBe(true);
+    expect(ticks().some((t) => /^3,\d\d$/.test(t ?? ''))).toBe(true);
   });
 
   it('lists the interval after each round', () => {
@@ -143,7 +143,7 @@ describe('ternary search lesson', () => {
     expect(text()).toContain(m.intervalsEmpty);
     click(button('Bước tiếp'));
     click(button('Bước tiếp'));
-    expect(text()).toContain('[2.000, 6.000]');
+    expect(text()).toContain('[2,000; 6,000]');
   });
 
   it('checks a practice answer, wrong then right, with a hint', () => {

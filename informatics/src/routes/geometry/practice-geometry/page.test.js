@@ -130,8 +130,8 @@ describe('geometry practice', () => {
     guess('-7');
     expect(cell('twice')).toBe('−7');
     click(button('Đến bước cuối'));
-    expect(cell('area')).toBe('46.5');
-    expect(cell('perimeter')).toBe('27.38');
+    expect(cell('area')).toBe('46,5');
+    expect(cell('perimeter')).toBe('27,38');
   });
 
   it('compares only hull corners for the farthest pair', () => {

@@ -89,7 +89,7 @@ describe('online algorithms lesson', () => {
     click(buttonByText(m.buy));
     // The secret season lasts 13 days: 2 rented days and the skis, 12, against min(13, 10).
     expect(text()).toContain('Mùa trượt kéo dài 13 ngày. Em đã trả 12');
-    expect(stat(m.skiStats.ratio)).toBe('1.2');
+    expect(stat(m.skiStats.ratio)).toBe('1,2');
     click(buttonByText(m.rent));
     expect(text()).toContain(m.notices.over);
     click(button('Về bước đầu'));
@@ -104,7 +104,7 @@ describe('online algorithms lesson', () => {
     for (let i = 0; i < 4; i++) click(buttonByText(m.rent));
     click(buttonByText(m.buy));
     expect(text()).toContain('Mùa trượt kéo dài 5 ngày. Em đã trả 14');
-    expect(stat(m.skiStats.ratio)).toBe('2.8');
+    expect(stat(m.skiStats.ratio)).toBe('2,8');
     click(buttonByText(m.newSeason));
     expect(stat(m.skiStats.day)).toBe('0');
   });
@@ -113,10 +113,10 @@ describe('online algorithms lesson', () => {
     render();
     click(radio('plan', 'fixed'));
     expect(input('buy-day').value).toBe('10');
-    expect(text()).toContain('Kế hoạch tốt nhất, k = b, đảm bảo 2 − 1/b = 1.9.');
+    expect(text()).toContain('Kế hoạch tốt nhất, k = b, đảm bảo 2 − 1/b = 1,9.');
     commit(input('season'), '10');
     click(button('Đến bước cuối'));
-    expect(stat(m.skiStats.ratio)).toBe('1.9');
+    expect(stat(m.skiStats.ratio)).toBe('1,9');
     commit(input('buy-day'), '1');
     expect(text()).toContain('Tỉ số cạnh tranh của kế hoạch này: 10.');
     click(radio('plan', 'never'));

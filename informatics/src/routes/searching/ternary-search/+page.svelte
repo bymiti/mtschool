@@ -6,6 +6,7 @@
   import ScrollFrame from '$lib/components/scroll-frame.svelte';
   import SegmentedControl from '$lib/components/segmented-control.svelte';
   import StepControls from '$lib/components/step-controls.svelte';
+  import { formatNumber } from '$lib/components/number-format.js';
   import {
     DOMAIN,
     EPSILONS,
@@ -141,7 +142,7 @@
     <SegmentedControl
       legend={m.epsLabel}
       name="eps"
-      options={EPSILONS.map((e) => ({ value: String(e), label: String(e) }))}
+      options={EPSILONS.map((e) => ({ value: String(e), label: formatNumber(e) }))}
       bind:value={epsText}
       onchange={rebuild}
     />
@@ -207,7 +208,7 @@
                 text-anchor="middle"
                 font-size="10"
                 class="fill-slate-500"
-                aria-hidden="true">{t.toFixed(tickDigits)}</text
+                aria-hidden="true">{formatNumber(t, tickDigits)}</text
               >
             {/each}
             <path d={path} class="fill-none stroke-slate-900" stroke-width="2" />
@@ -251,7 +252,7 @@
                   stroke="white"
                   stroke-width="3"
                   paint-order="stroke"
-                  class="fill-slate-900">✓ x ≈ {frame.answer.toFixed(3)}</text
+                  class="fill-slate-900">✓ x ≈ {formatNumber(frame.answer, 3)}</text
                 >
               </g>
             {/if}
@@ -317,7 +318,7 @@
         <div class="rounded-xl border border-slate-200 bg-white p-3">
           <dt class="text-xs text-slate-500">{m.stats.width}</dt>
           <dd class="text-2xl font-bold tabular-nums" data-testid="width">
-            {(frame.hi - frame.lo).toFixed(3)}
+            {formatNumber(frame.hi - frame.lo, 3)}
           </dd>
         </div>
         <div class="rounded-xl border border-slate-200 bg-white p-3">

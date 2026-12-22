@@ -5,6 +5,7 @@
   import StepControls from '$lib/components/step-controls.svelte';
   import TreeView from '$lib/components/tree-view.svelte';
   import { STATE_BG } from '$lib/components/visual-state.js';
+  import { groupDigits } from '$lib/components/number-format.js';
   import {
     MAX_A,
     MAX_B,
@@ -200,7 +201,7 @@
         </div>
         <div class="rounded-xl border border-slate-200 bg-white p-3">
           <dt class="text-xs text-slate-500">{m.stats.total}</dt>
-          <dd class="text-2xl font-bold tabular-nums">{frame.total.toLocaleString('en-US')}</dd>
+          <dd class="text-2xl font-bold tabular-nums">{groupDigits(frame.total)}</dd>
         </div>
       </dl>
       <div class="rounded-xl border border-slate-200 bg-white p-3 text-sm text-slate-700">
@@ -228,12 +229,12 @@
               >
                 <td class="py-0.5">{row.depth}</td>
                 <td class="py-0.5">{m.levelCell(row.nodes, row.nodeCost)}</td>
-                <td class="py-0.5">{row.cost.toLocaleString('en-US')}</td>
+                <td class="py-0.5">{groupDigits(row.cost)}</td>
               </tr>
             {/each}
             <tr class="border-t-2 border-slate-300 font-semibold text-slate-900">
               <td class="py-0.5" colspan="2">{m.totalRow}</td>
-              <td class="py-0.5">{frame.total.toLocaleString('en-US')}</td>
+              <td class="py-0.5">{groupDigits(frame.total)}</td>
             </tr>
           </tbody>
         </table>

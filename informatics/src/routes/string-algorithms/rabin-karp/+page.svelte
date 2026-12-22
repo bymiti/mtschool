@@ -8,6 +8,7 @@
   import ScrollFrame from '$lib/components/scroll-frame.svelte';
   import StepControls from '$lib/components/step-controls.svelte';
   import { STATE_BG } from '$lib/components/visual-state.js';
+  import { decimalComma } from '$lib/components/number-format.js';
   import {
     MAX_BASE,
     MAX_MOD,
@@ -378,7 +379,7 @@
         <div class="rounded-xl border border-slate-200 bg-white p-3">
           <dt class="text-xs text-slate-500">{m.stats.expected}</dt>
           <dd class="text-2xl font-bold tabular-nums" data-testid="expected">
-            {expected < 0.01 ? expected.toPrecision(2) : expected.toFixed(2)}
+            {decimalComma(expected < 0.01 ? expected.toPrecision(2) : expected.toFixed(2))}
           </dd>
         </div>
       </dl>

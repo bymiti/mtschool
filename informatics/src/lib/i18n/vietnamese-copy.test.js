@@ -144,6 +144,15 @@ const FORMS = english
 /** The English term whose Vietnamese form a parenthesis holds, if any. @param {string} inner */
 const glossedTerm = (inner) => FORMS.find((f) => f.re.test(inner))?.en;
 const LABEL_PATH_RE = /legend|title|label|aria|heading|button|summary/i;
+// A point between two digits: the English decimal mark, where Vietnamese writes a comma.
+const POINT_DECIMAL_RE = /\d\.\d/;
+/** The first point decimal outside code spans, if any. @param {string} text */
+const pointDecimal = (text) => POINT_DECIMAL_RE.exec(text.replace(/`[^`]*`/g, ' '))?.[0];
+// The spellings a text answer accepts: what a learner may type, so both marks belong there.
+const ACCEPT_PATH_RE = /\.accept\[\d+\]$/;
+// Functions whose numbers are whole for every input the page allows, but not for the samples:
+// 2^(n − 1) masks need n ≥ 1, and √u clusters need u to be a square.
+const WHOLE_ON_PAGE_RE = /\.(tableCaption|gridAria|split)\(/;
 // How far before the parenthesis the English term may start, past its own length.
 const GLOSS_REACH = 25;
 
@@ -190,6 +199,16 @@ describe('the English-term and voice patterns', () => {
   });
 });
 
+describe('pointDecimal', () => {
+  it('finds a decimal written with a point, except inside a code span', () => {
+    expect(pointDecimal('tỉ số ≈ 3.96')).toBe('3.9');
+    expect(pointDecimal('O(n^1.585)')).toBe('1.5');
+    expect(pointDecimal('tỉ số ≈ 3,96')).toBeUndefined();
+    expect(pointDecimal('Có 3. Còn 4.')).toBeUndefined();
+    expect(pointDecimal('dòng `if n / m > 0.75`')).toBeUndefined();
+  });
+});
+
 describe.each(sources)('Vietnamese copy in %s', (_, strings) => {
   it('is NFC', () => {
     for (const [path, s] of strings) expect(s.normalize('NFC'), path).toBe(s);
@@ -203,6 +222,13 @@ describe.each(sources)('Vietnamese copy in %s', (_, strings) => {
     for (const [path, s] of strings) {
       const hit = STOPWORD_RE.exec(withoutAllowedEnglish(s));
       expect(hit?.[0], `${path}: ${s}`).toBeUndefined();
+    }
+  });
+
+  it('writes decimals with a comma', () => {
+    for (const [path, s] of strings) {
+      if (ACCEPT_PATH_RE.test(path) || WHOLE_ON_PAGE_RE.test(path)) continue;
+      expect(pointDecimal(s), `${path}: ${s}`).toBeUndefined();
     }
   });
 

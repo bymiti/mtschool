@@ -270,8 +270,12 @@ practice: [
 ],
 ```
 
-- `number` reads `3.5` or `3,5` as 3.5 and `−2`; digits are never grouped, so `1,024` reads as
-  1.024 and `1 000` is rejected. A unit is optional when the learner leaves it out.
+- `number` reads `3.5` or `3,5` as 3.5 and `−2`. Digits may be grouped in threes: `9 700` is
+  9700, and `9.700` or `9,700` is accepted for 9700 when that is the answer, else read as 9.7. A
+  unit is optional when the learner leaves it out.
+- Write decimals in the copy with a comma (`3,96`), and format every number a label shows with
+  `src/lib/components/number-format.js`; the point stays in pseudocode and in `accept` lists.
+  `vietnamese-copy.test.js` rejects a decimal point in prose.
 - `text` ignores case, accents, extra spaces, spaces around brackets and operators, `²` vs
   `^2` and trailing punctuation, so `O( N² )` matches `O(n^2)`. List every other accepted
   spelling in `accept`.

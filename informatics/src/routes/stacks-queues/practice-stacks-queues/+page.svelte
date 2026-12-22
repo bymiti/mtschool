@@ -8,6 +8,7 @@
   import StackQueueView from '$lib/components/stack-queue-view.svelte';
   import StepControls from '$lib/components/step-controls.svelte';
   import { STATE_BG } from '$lib/components/visual-state.js';
+  import { formatNumber } from '$lib/components/number-format.js';
   import {
     MAX_ITEMS,
     MAX_OPS,
@@ -305,7 +306,7 @@
           <div class="rounded-xl border border-slate-200 bg-white p-3">
             <dt class="text-xs text-slate-500">{m.stats.perOp}</dt>
             <dd class="text-2xl font-bold tabular-nums" data-testid="per-op">
-              {frame.done ? (frame.stackOps / frame.done).toFixed(2) : m.none}
+              {frame.done ? formatNumber(frame.stackOps / frame.done, 2) : m.none}
             </dd>
           </div>
         {:else}

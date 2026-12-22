@@ -103,7 +103,7 @@ describe('practice heaps lesson', () => {
     const last = medianTrace([5, 15, 1, 3, 8, 7, 9, 10, 2]).at(-1);
     expect(last?.medians).toEqual([5, 10, 5, 4, 5, 6, 7, 7.5, 7]);
     const chips = document.body.textContent?.split(m.mediansTitle)[1] ?? '';
-    expect(chips).toContain('7.5');
+    expect(chips).toContain('7,5');
     expect(svgLabel('Nửa dưới')).toBe(`Nửa dưới, max-heap: ${last?.low.join(', ')}.`);
     expect(svgLabel('Nửa trên')).toBe(`Nửa trên, min-heap: ${last?.high.join(', ')}.`);
   });

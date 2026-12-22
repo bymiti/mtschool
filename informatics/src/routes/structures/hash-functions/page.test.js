@@ -104,7 +104,7 @@ describe('designing hash functions lesson', () => {
     click(field('input[name="fixed"][value="multiply"]'));
     next(3);
     expect(narration()).toBe(
-      'Khoá 13: ⌊16 · frac(13 · 0.618…)⌋ = 0; ((389·13 + 120) mod 1009) mod 16 = 4.',
+      'Khoá 13: ⌊16 · frac(13 · 0,618…)⌋ = 0; ((389·13 + 120) mod 1009) mod 16 = 4.',
     );
     click(button('Đến bước cuối'));
     expect(byTest('left-pairs')).toBe('Số cặp va chạm: 496');
