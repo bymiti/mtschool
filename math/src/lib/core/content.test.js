@@ -3,6 +3,7 @@ import { lesson } from '#lib/curriculum/index.js';
 import { checkMinimums, validateLesson } from './content-schema.js';
 import { renderLesson } from './render-content.server.js';
 import { matchOrder } from './practice-state.js';
+import { looseRounding, optionsNamedByPlace, unnamedPi } from './content-guards.js';
 
 /**
  * Every written lesson, validated against the content schema and the per-kind
@@ -19,9 +20,37 @@ const svelteFiles = Object.keys(import.meta.glob('/src/lib/lessons/*/*/*/*.svelt
 
 const PREFIX = '/src/lib/lessons/';
 
-/** Words that name an option by where it sits ("Lựa chọn cuối", "Hai phương án đầu"). */
-const OPTION_BY_PLACE =
-  /(?:lựa chọn|phương án|đáp án)\s+(?:thứ\s+(?:nhất|hai|ba|tư|năm)|đầu|cuối)|(?:hai|ba|bốn)\s+(?:lựa chọn|phương án|nguyên nhân)\s+(?:đầu|cuối)|(?:lựa chọn|phương án)\s+còn lại\s+lần lượt/iu;
+/**
+ * Exercises whose hints or solution rightly say "thứ nhất", "đầu" or "cuối":
+ * the words point at something with a fixed order, never at a shuffled option.
+ * Keyed by lesson folder and 0-based practice index.
+ * @type {Record<string, string>}
+ */
+const PLACE_IS_FIXED = {
+  'lop-1/on-tap-hoc-ki-1/bai-19-on-tap-hinh-hoc#10': 'the second sentence of the prompt',
+  'lop-8/tu-giac/luyen-tap-chung-trang-56#10': 'the second worked example of the lesson',
+  'lop-10/chuyen-de-he-phuong-trinh-bac-nhat-ba-an/cd-bai-1-he-phuong-trinh-bac-nhat-ba-an#6':
+    'equations of the system in the prompt',
+  'lop-10/chuyen-de-he-phuong-trinh-bac-nhat-ba-an/cd-bai-1-he-phuong-trinh-bac-nhat-ba-an#7':
+    'equations of the system in the prompt',
+  'lop-10/chuyen-de-he-phuong-trinh-bac-nhat-ba-an/cd-bai-tap-cuoi-chuyen-de-1#10':
+    'equations of the system in the prompt',
+  'lop-9/phuong-trinh-va-he-hai-phuong-trinh-bac-nhat-hai-an/bai-2-giai-he-hai-phuong-trinh-bac-nhat-hai-an#2':
+    'equations of the system in the prompt',
+  'lop-9/phuong-trinh-va-he-hai-phuong-trinh-bac-nhat-hai-an/bai-tap-cuoi-chuong-1#3':
+    'equations of the system in the prompt',
+  'lop-9/phuong-trinh-va-he-hai-phuong-trinh-bac-nhat-hai-an/luyen-tap-chung-trang-19#2':
+    'equations of the system in the prompt',
+  'lop-9/phuong-trinh-va-he-hai-phuong-trinh-bac-nhat-hai-an/luyen-tap-chung-trang-19#3':
+    'equations of the system in the prompt',
+  'lop-9/phuong-trinh-va-he-hai-phuong-trinh-bac-nhat-hai-an/luyen-tap-chung-trang-19#11':
+    'equations of the system in the prompt',
+  // Lessons of the chemistry site, which runs this same test.
+  'lop-12/so-luoc-ve-day-kim-loai-chuyen-tiep-thu-nhat-va-phuc-chat/dai-cuong-ve-kim-loai-chuyen-tiep-day-thu-nhat#0':
+    'the first transition series is the name of the series',
+  'lop-12/so-luoc-ve-day-kim-loai-chuyen-tiep-thu-nhat-va-phuc-chat/on-tap-chuong-8#2':
+    'the first transition series is the name of the series',
+};
 
 /** @param {string} path */
 const lessonDir = (path) => path.slice(PREFIX.length, path.lastIndexOf('/'));
@@ -85,15 +114,16 @@ describe('lesson content', () => {
       expect(strict, 'TeX that KaTeX strict mode warns about').toEqual([]);
       const broken = [...rendered.matchAll(/katex-error[^>]*title=\\"([^"\\]*)/g)].map((m) => m[1]);
       expect(broken, 'TeX that KaTeX cannot parse').toEqual([]);
+      /** @param {(ex: import('./content-schema.js').Exercise, i: number) => string[]} guard */
+      const found = (guard) =>
+        content.practice.flatMap((ex, i) => guard(ex, i).map((text) => `practice[${i}]: ${text}`));
       // Choice options are shown in a seeded order, so nothing may name one by its place.
-      const placed = content.practice.flatMap((ex, i) =>
-        ex.type === 'choice' || ex.type === 'multi'
-          ? [ex.prompt, ...ex.hints, ex.solution]
-              .filter((text) => OPTION_BY_PLACE.test(text))
-              .map((text) => `practice[${i}]: ${text}`)
-          : [],
+      const placed = found((ex, i) =>
+        `${e.dir}#${i}` in PLACE_IS_FIXED ? [] : optionsNamedByPlace(ex),
       );
       expect(placed, 'text that names an option by its position').toEqual([]);
+      expect(found(looseRounding), 'tolerance that accepts a wrongly rounded answer').toEqual([]);
+      expect(found(unnamedPi), 'prompt that leaves the value of π open').toEqual([]);
       // The right column is shown in a seeded order taken from the rendered
       // exercise; no left item may sit level with its partner.
       page.practice.forEach((ex, i) => {
