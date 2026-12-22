@@ -6,6 +6,9 @@ All notable changes to **mtinformatics** are documented here. Format: [Keep a Ch
 
 ### Added
 
+- The home page and the topic hubs mark lessons with solved practice questions: a count such as "2/5", then "Xong". The marks read the progress already saved in the browser.
+- The footer links the other four subject sites: Toán, Vật lí, Hoá học and Sinh học.
+- Number answers may group their digits in threes: `9 700`, `9.700` and `9,700` are all accepted for 9700.
 - A "Thuật ngữ" glossary at `/thuat-ngu/`, linked from the header, the home page and each lesson's "Thuật ngữ trong bài" block: about 190 terms A–Z with their Vietnamese meaning or English name, a short definition and the lesson that teaches them, searchable without tone marks. Data lives in `src/lib/glossary/`.
 - A curriculum of three levels and 34 topics (`src/lib/curriculum/dsa.json`), imported from a syllabus manifest by `scripts/import-curriculum.js`. Topics, their order, and the lesson order now come from it.
 - The home page groups topics by level and shows how many of each topic's lessons are ready; topic hubs list the planned lessons as coming soon. The header links to the three levels.
@@ -17,12 +20,19 @@ All notable changes to **mtinformatics** are documented here. Format: [Keep a Ch
 
 ### Changed
 
+- Lesson text, labels and statistics write decimals with a comma ("3,96"), as Vietnamese does; whole numbers that used comma grouping are grouped by spaces. Pseudocode keeps the point.
+- The home page no longer carries every lesson's intro in its data, which more than halves its download size.
+- The deploy workflow is the only gate on a push to `main` and gains the version and stub checks; the CI workflow runs on pull requests only.
 - The site addresses the reader as "em". Common data-structure and algorithm names (stack, queue, hash table, heap, segment tree, BFS, the sort names and the rest of `english` in `src/lib/i18n/glossary.js`) are written in English, and the curriculum titles that held them changed to match ("Stack và queue", "Merge sort và quicksort"); URLs and saved practice progress are unchanged.
 - The site is renamed from TinTưởng to mtinformatics: the repo moved to `bymiti/mtinformatics` and the site now lives at `https://bymiti.github.io/mtinformatics/`. The sister sites moved to `bymiti` too: ToánTốt is now mtmath, LíLẽ is mtphysics, HoáHợp is mtchemistry and SinhSôi is mtbiology. Practice progress saved at the old address does not carry over to the new one.
 - The site is renamed from AlgorithmAlly to TinTưởng and now lives at `https://tiennm99dev.github.io/tintuong/`. Practice progress saved under either earlier name (AlgorithmAlly or AlgoAtlas) moves to the new storage key on the first visit.
 - The site is renamed from AlgoAtlas to AlgorithmAlly and now lives at `https://tiennm99dev.github.io/algorithmally/`. Practice progress saved under the old name moves to the new storage key on the first visit.
 - Lessons register themselves: `registry.js` discovers every `copy.en.js` and orders them by the curriculum.
 - The binary search tree moved to `/trees/bst/` and Dijkstra on a grid to `/shortest-paths/dijkstra-grid/`. The "Data structures" topic is now "Hashing".
+
+### Removed
+
+- The move of practice progress saved under the site's earlier names. Those sites had another address, so their saved progress was never readable here.
 
 ### Fixed
 

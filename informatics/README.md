@@ -6,25 +6,13 @@ Live: https://bymiti.github.io/mtinformatics/
 
 ## Lessons
 
-The curriculum in `src/lib/curriculum/dsa.json` drives the site. It plans 186 lessons in 34 topics over three levels: Foundations, Core algorithms, and Advanced topics. A topic is a curriculum chapter, and its slug is the first part of every lesson URL (`/<topic>/<slug>/`). Each lesson has a kind:
+The curriculum in `src/lib/curriculum/dsa.json` drives the site. It holds 186 lessons in 34 topics over three levels: Foundations, Core algorithms, and Advanced topics. All 186 are written. A topic is a curriculum chapter, and its slug is the first part of every lesson URL (`/<topic>/<slug>/`). Each lesson has a kind:
 
 - **Theory**: one algorithm or structure, stepped through on input you control.
 - **Practice**: a hands-on problem runner or sandbox for the topic, with answer-checked questions.
 - **Review**: one per level, a quiz that mixes every topic of that level.
 
-The home page groups topics by level, each topic hub lists all of its planned lessons in book order, and previous and next links follow the same order. A lesson that is not written yet is a `noindex` stub page with its key ideas and planned interaction, so every link works from the start. `npm run stubs` shows what is left. These lessons are written so far:
-
-| Topic          | Lesson                         | Path                              | Interaction                                                                                                     |
-| -------------- | ------------------------------ | --------------------------------- | --------------------------------------------------------------------------------------------------------------- |
-| Sorting        | Bubble sort & insertion sort   | `/sorting/bubble-insertion-sort/` | Pick algorithm and starting array, step through, compare both algorithms’ totals on the same array              |
-| Sorting        | Merge sort & quicksort         | `/sorting/merge-quick-sort/`      | Toggle merge sort / quicksort, pick array and pivot rule, watch the call stack and merge buffer, compare totals |
-| Searching      | Binary search                  | `/searching/binary-search/`       | Watch mode, or "you drive" — probe cells yourself and compare with binary search                                |
-| Searching      | Lower bound & upper bound      | `/searching/lower-upper-bound/`   | Pick lower or upper bound and a target, watch the half-open window, see the equal range and count               |
-| Hashing        | Hash table                     | `/structures/hash-table/`         | Pick a hash function and key set, watch chains grow and the table rehash, search present or missing keys        |
-| Trees          | Binary search tree             | `/trees/bst/`                     | Insert, search, and delete keys, step through each walk, see sorted inserts degenerate into a list              |
-| Graphs         | Breadth-first search on a grid | `/graphs/bfs-grid/`               | Paint walls, move start/goal, watch the frontier expand and the shortest path appear                            |
-| Graphs         | Depth-first search on a grid   | `/graphs/dfs-grid/`               | Paint walls, watch the stack dive, compare the DFS path with the BFS shortest path                              |
-| Shortest paths | Dijkstra’s algorithm on a grid | `/shortest-paths/dijkstra-grid/`  | Paint walls and mud, watch the priority queue settle cells, compare costs with the BFS route                    |
+The home page groups topics by level, each topic hub lists all of its planned lessons in book order, and previous and next links follow the same order. Once a learner has solved practice questions, the home page and the topic hubs mark each of those lessons with its count ("2/5") or "Xong" (done). A lesson added to the curriculum before it is written gets a `noindex` stub page with its key ideas and planned interaction, so every link works; `npm run stubs` lists any.
 
 ## Develop
 
@@ -43,11 +31,11 @@ npm run stubs     # unwritten lessons per topic; `-- <topic>` lists one, `--stri
 npm run preview   # serve build/
 ```
 
-Size budget: no client JS chunk may pass 60 KB gzip. CI runs `npm run size-report` after the build and fails on a bigger one, so a page-wide import such as the whole lesson registry cannot slip into every page unnoticed. It also fails when `build/thuat-ngu/index.html` is missing or passes 540 KB raw, 100 KB gzip, or 40 KB of `class` attributes.
+Size budget: no client JS chunk may pass 60 KB gzip. The deploy and pull-request workflows run `npm run size-report` after the build and fail on a bigger one, so a page-wide import such as the whole lesson registry cannot slip into every page unnoticed. It also fails when `build/thuat-ngu/index.html` is missing or passes 540 KB raw, 100 KB gzip, or 40 KB of `class` attributes.
 
 ## Deploy
 
-`main` deploys to GitHub Pages through `.github/workflows/deploy.yml`, which reruns lint, format, type check, and tests before building. See `RUNBOOK.md` for rollback.
+`main` deploys to GitHub Pages through `.github/workflows/deploy.yml`, the only gate on a push: it checks that `VERSION` and `package.json` agree, then runs lint, format check, type check, tests, `npm run stubs -- --strict`, build and size report, and publishes only when all pass. `.github/workflows/ci.yml` runs the same steps on pull requests. See `RUNBOOK.md` for rollback.
 
 `static/404.html` is a hand-written, script-free page that GitHub Pages serves for unknown URLs; its home link assumes the `/mtinformatics/` base path.
 
@@ -55,12 +43,14 @@ Size budget: no client JS chunk may pass 60 KB gzip. CI runs `npm run size-repor
 
 - **Static site**: SvelteKit + `@sveltejs/adapter-static`, every route prerendered, `paths.base = '/mtinformatics'` (override with `SITE_BASE`), prerender origin `https://bymiti.github.io` (override with `SITE_ORIGIN`). `/sitemap.xml` lists the home page, every topic hub and every lesson.
 - **Language**: JavaScript only. Types live in JSDoc and are checked by `svelte-check` (`checkJs` + `strict`).
+- **Numbers**: decimals are shown with a comma through `src/lib/components/number-format.js`; the point stays in pseudocode and `accept` lists, and `vietnamese-copy.test.js` rejects it in copy.
 - **Styling**: Tailwind 4 via `@tailwindcss/vite`. The shared visualizer palette (`state-compare`, `state-sorted`, `state-path`, …) is defined in `@theme` in `src/app.css`.
 - **Algorithm engines** (`src/lib/algo-engine/`): pure, DOM-free modules. Each algorithm runs once and returns a trace — an array of immutable frames carrying the data state, highlighted indices, running counters, and the pseudocode line. Rewinding is just showing an earlier frame.
 - **Player** (`src/lib/player/player.svelte.js`): shared step/rewind/scrub/autoplay over any trace, driven by `step-controls.svelte`, which also stops playback on unmount. `code-panel.svelte` highlights the pseudocode lines each frame executes.
 - **Shared visualizers** (`src/lib/components/`): SVG building blocks that lessons configure with plain data and state callbacks: `array-strip` (cells, named pointers, half-open windows), `linked-list-view`, `stack-queue-view`, `tree-view` (binary or n-ary trees and forests), `heap-view` (implicit tree plus array), `union-find-forest` (parent array as a forest), `graph-canvas` (fixed-position graph that can also be an editor), and `dp-table` (table with dependency arrows). They share the state palette through `visual-state.js`, name every element for screen readers, and with an `onselect` prop turn into roving-focus buttons. Their pure logic lives beside them in `tree-layout.js` and `graph-editor.js`.
-- **Practice**: `practice-block.svelte` renders answer-checked questions (number, choice, multi, text, order) from plain data, with hints revealed one at a time, a solution after the first try, and a per-viewer "Solved" tick in `localStorage`. `answer-check.js` checks answers (a point or a comma as the decimal mark, no digit grouping, Big-O spelling folded) and `exerciseProblems()` lets tests reject a malformed question. Review lessons are quiz pages built from it.
+- **Practice**: `practice-block.svelte` renders answer-checked questions (number, choice, multi, text, order) from plain data, with hints revealed one at a time, a solution after the first try, and a per-viewer "Solved" tick in `localStorage`. `answer-check.js` checks answers (a point or a comma as the decimal mark; digits may be grouped in threes by spaces, or by points or commas when the grouped value is the answer; Big-O spelling folded) and `exerciseProblems()` lets tests reject a malformed question. Review lessons are quiz pages built from it. `progress.js` reads and writes the solved questions, stored per lesson under `mtinformatics:practice:<slug>`; `progress-mark.svelte` shows them beside the lesson on the home page and topic hubs, after mount only, so the first render equals the prerendered page. The question counts come from the pages' server load, not from lesson copy in the client.
 - **Shared UI**: button tiers (`btn-primary`, `btn-secondary`, `btn-outline`, `btn-icon`), `field`, and `focus-ring` are Tailwind `@utility` classes in `src/app.css`; `segmented-control.svelte` is the shared radio toggle. Visualizer building blocks: `bar-chart.svelte` (bars with an optional buffer row), `chip-list.svelte` (queue, stack, and log chips), and `grid-board.svelte` (editable grid with pointer painting, keyboard navigation, and a transposed layout on phones); the `terrain-mud` utility hatches weighted cells. Grid lessons share their editing state (walls, start, goal, tools, notices) through `src/lib/player/grid-editor.svelte.js` and their cell copy through `src/lib/lessons/grid-copy.vi.js`.
+- **Sister sites**: the footer links the other four subject sites, listed in `src/lib/site/sister-sites.js`. They share the host, so the links are plain `rel="external"` hrefs outside this site's base path.
 - **Security**: `svelte.config.js` sets a hash-based Content Security Policy, emitted as a meta tag on every prerendered page.
 - **Theme**: the whole site uses the THPT age band (`data-band="thpt"` on the layout root): tokens and the `decor-*` classes live in the theme block of `src/app.css`, and the subject artwork (hand-drawn SVGs) and tints in `src/lib/site/`. Decoration sits only in the page gutters, the ribbon under the header and the home spot, never behind text; `src/lib/site/decor.test.js` enforces the byte budget and the SVG element allowlist.
 - **Curriculum** (`src/lib/curriculum/`): `dsa.json` lists three levels of chapters and their lessons (title, kind, key ideas, planned interaction). A chapter is a topic: its slug is the topic key in every URL, and `index.js` derives `topics` and `topicOrder` from it, so `src/lib/i18n/site.vi.js` holds only chrome strings. The site is written in Vietnamese; `src/lib/i18n/glossary.js` lists the English it may keep (glosses in parentheses, names), and `vietnamese-copy.test.js` checks every copy module for NFC text, new-style tone marks and English leftovers. The home page groups topics by level, and topic hubs list every planned lesson, marking unwritten ones as coming soon.

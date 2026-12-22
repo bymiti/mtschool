@@ -19,7 +19,7 @@ If the workflow itself is broken, open the last successful **Deploy to GitHub Pa
 
 ## CI
 
-`.github/workflows/ci.yml` runs lint, format check, type check, tests, and build on every PR and push to `main`. The deploy workflow repeats the same gate before it builds, so a failing commit on `main` is never published.
+A push to `main` is gated by `.github/workflows/deploy.yml` alone: version files agree, lint, format check, type check, tests, `npm run stubs -- --strict`, build, size report. Any failure stops the deploy, so the live site keeps the previous version. `.github/workflows/ci.yml` runs the same steps on pull requests only.
 
 ## Things to not do
 
