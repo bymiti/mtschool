@@ -71,6 +71,7 @@ describe('validateLesson', () => {
       { ...base, type: 'choice', options: ['a', 'b'], answer: 1 },
       { ...base, type: 'multi', options: ['a', 'b', 'c'], answers: [0, 2] },
       { ...base, type: 'text', accept: ['vuông'] },
+      { ...base, type: 'text', accept: ['CO', 'carbon monoxide'], caseSensitive: true },
       { ...base, type: 'order', items: ['a', 'b', 'c'], answer: [2, 0, 1] },
       {
         ...base,
@@ -136,6 +137,11 @@ describe('validateLesson', () => {
     ['zero denominator', { type: 'fraction', answer: [1, 0] }, 'practice[0].answer: must be ['],
     ['choice range', { type: 'choice', options: ['a', 'b'], answer: 2 }, 'from 0 to 1'],
     ['multi repeat', { type: 'multi', options: ['a', 'b'], answers: [1, 1] }, 'must not repeat'],
+    [
+      'text caseSensitive',
+      { type: 'text', accept: ['CO'], caseSensitive: 'yes' },
+      'practice[0].caseSensitive: must be a boolean',
+    ],
     ['text accept', { type: 'text', accept: [] }, 'practice[0].accept: needs at least 1'],
     ['order perm', { type: 'order', items: ['a', 'b'], answer: [0, 0] }, 'permutation of 0..1'],
     [

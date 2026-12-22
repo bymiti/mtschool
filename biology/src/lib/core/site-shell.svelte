@@ -4,6 +4,7 @@
   import { t } from '#lib/i18n/index.js';
   import { bandOf } from './band.js';
   import { nav } from './copy.vi.js';
+  import { sisterHref, sisterSites } from './sister-sites.js';
   import { focusRing } from './ui.js';
 
   /**
@@ -21,8 +22,11 @@
   let { children, width = 'narrow', grade, spot = false } = $props();
 
   const site = t().site;
+  const sisters = sisterSites(site.title);
   const inner = $derived(width === 'wide' ? 'max-w-5xl' : 'max-w-3xl');
   const band = $derived(bandOf(grade));
+
+  const navLink = `inline-flex min-h-11 items-center whitespace-nowrap rounded px-2 text-sm text-slate-600 hover:underline ${focusRing}`;
 </script>
 
 <div data-band={band} class="contents">
@@ -33,19 +37,17 @@
   >
 
   <header class="border-b border-slate-200 bg-white">
-    <div class="mx-auto flex {inner} items-center justify-between px-4 py-3">
+    <div class="mx-auto flex {inner} flex-wrap items-center justify-between gap-x-2 px-4 py-2">
       <a
         href={resolve('/')}
         class="rounded text-xl font-bold tracking-tight text-indigo-600 {focusRing}">{site.title}</a
       >
-      <nav aria-label={nav.main}>
-        <a
-          href={resolve('/')}
-          class="rounded px-2 py-2 text-sm text-slate-600 hover:underline {focusRing}">{nav.home}</a
+      <nav aria-label={nav.main} class="-mx-2 flex">
+        <a href={resolve('/')} class={navLink}>{nav.home}</a>
+        <a href={resolve(/** @type {import('$app/types').Path} */ ('/tim-bai/'))} class={navLink}
+          >Tìm bài</a
         >
-        <a
-          href={resolve(/** @type {import('$app/types').Path} */ ('/thuat-ngu/'))}
-          class="rounded px-2 py-2 text-sm text-slate-600 hover:underline {focusRing}"
+        <a href={resolve(/** @type {import('$app/types').Path} */ ('/thuat-ngu/'))} class={navLink}
           >{nav.glossary}</a
         >
       </nav>
@@ -69,8 +71,19 @@
 
   <footer class="border-t border-slate-200 bg-white">
     <div class="mx-auto {inner} px-4 py-6 text-center text-sm text-slate-500">
+      <!-- eslint-disable svelte/no-navigation-without-resolve -- sister sites and external URLs -->
+      <p class="mb-2 flex flex-wrap items-center justify-center">
+        Các môn khác:
+        {#each sisters as s (s.site)}
+          <a
+            href={sisterHref(s.site)}
+            rel="external"
+            class="inline-flex min-h-11 items-center rounded px-2 text-indigo-600 hover:underline {focusRing}"
+            >{s.subject}</a
+          >
+        {/each}
+      </p>
       © {new Date().getFullYear()} ·
-      <!-- eslint-disable svelte/no-navigation-without-resolve -- external repository URL -->
       <a
         href={site.repo}
         class="rounded text-indigo-600 hover:underline {focusRing}"

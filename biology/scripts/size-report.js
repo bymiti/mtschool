@@ -1,9 +1,10 @@
 #!/usr/bin/env node
 // Synced from bymiti/mtmath by scripts/sync-core.sh. Do not edit it here; change it in mtmath and sync again.
 /**
- * Reports the gzip size of every lesson's client JS and the size of the
- * prerendered "Thuật ngữ" page after `npm run build`, and exits 1 when any
- * lesson chunk is over the hard limit or the glossary page passes its budget.
+ * Reports the gzip size of every lesson's client JS, of the largest shared
+ * chunks and of the prerendered "Thuật ngữ" page after `npm run build`, and
+ * exits 1 when a lesson or shared chunk is over its limit or the glossary page
+ * passes its budget.
  *
  *   npm run size-report
  *
@@ -12,9 +13,14 @@
  * lesson's own helpers folded in). Shared code they import, such as core visuals
  * or the lazy KaTeX chunk behind `tex.svelte`, is not counted against a lesson.
  *
+ * A shared chunk is one that pages load up front: a chunk that a route or the app
+ * entry imports statically, directly or through other chunks. Lazy chunks, KaTeX
+ * among them, are left out, and so is the hidden `/_gallery/` page, which loads
+ * every demo at once and which no page links to. The three largest are listed.
+ *
  * Budgets: a lesson's chunks should total 30 KB gzip or less (a warning), and no
- * single lesson chunk may pass 60 KB gzip (a failure). `build/thuat-ngu/index.html`
- * must exist and stay within 540 KB raw and 100 KB gzip, with all its
+ * single lesson chunk may pass 60 KB gzip (a failure). No shared chunk may pass
+ * 40 KB gzip (a failure). `build/thuat-ngu/index.html` must exist and stay within 540 KB raw and 100 KB gzip, with all its
  * `class="…"` attributes together within 40 KB (each a failure).
  */
 import { existsSync, readFileSync } from 'node:fs';
@@ -26,8 +32,12 @@ const MANIFEST = path.join(CLIENT_DIR, '.vite/manifest.json');
 const LESSON_PREFIX = 'src/lib/lessons/';
 const CHUNK_LIMIT = 60 * 1024;
 const LESSON_BUDGET = 30 * 1024;
+const SHARED_LIMIT = 40 * 1024;
+const SHARED_SHOWN = 3;
 const GLOSSARY_PAGE = 'build/thuat-ngu/index.html';
 const GLOSSARY_LIMITS = { raw: 540 * 1024, gzip: 100 * 1024, classes: 40 * 1024 };
+
+/** @typedef {{ file: string, src?: string, isEntry?: boolean, imports?: string[] }} ManifestEntry */
 
 /** @param {number} bytes */
 const kb = (bytes) => `${(bytes / 1024).toFixed(1)} KB`;
@@ -57,12 +67,56 @@ function glossaryReport() {
   return over;
 }
 
+/**
+ * Whether a client entry is the node of the hidden gallery page. SvelteKit
+ * numbers the nodes, so the generated module is read for the route it exports.
+ * @param {ManifestEntry} entry
+ */
+const isGallery = (entry) =>
+  entry.src !== undefined &&
+  existsSync(entry.src) &&
+  readFileSync(entry.src, 'utf8').includes('src/routes/_gallery/+page.svelte');
+
+/**
+ * Prints the largest shared chunks against the limit, and returns how many pass it.
+ * @param {Record<string, ManifestEntry>} manifest
+ */
+function sharedReport(manifest) {
+  /** @type {Set<string>} */
+  const shared = new Set();
+  /** @param {ManifestEntry} entry */
+  const collect = (entry) => {
+    for (const key of entry.imports ?? []) {
+      if (shared.has(key)) continue;
+      shared.add(key);
+      collect(manifest[key]);
+    }
+  };
+  for (const entry of Object.values(manifest))
+    if (entry.isEntry && !isGallery(entry)) collect(entry);
+  if (shared.size === 0) {
+    console.log('FAIL  found no shared chunk in the manifest');
+    return 1;
+  }
+
+  const chunks = [...shared]
+    .map((key) => manifest[key].file)
+    .map((file) => ({ file, gzip: gzipSync(readFileSync(path.join(CLIENT_DIR, file))).length }))
+    .sort((a, b) => b.gzip - a.gzip);
+  const over = chunks.filter((c) => c.gzip > SHARED_LIMIT);
+  for (const { file, gzip } of chunks.slice(0, Math.max(SHARED_SHOWN, over.length))) {
+    const flag = gzip > SHARED_LIMIT ? 'FAIL' : 'ok  ';
+    console.log(`${flag}  ${kb(gzip).padStart(9)}  shared ${file} (limit ${kb(SHARED_LIMIT)})`);
+  }
+  return over.length;
+}
+
 function main() {
   if (!existsSync(MANIFEST)) {
     console.error(`${MANIFEST} is missing; run npm run build first.`);
     process.exit(2);
   }
-  /** @type {Record<string, { file: string, src?: string }>} */
+  /** @type {Record<string, ManifestEntry>} */
   const manifest = JSON.parse(readFileSync(MANIFEST, 'utf8'));
 
   /** @type {Map<string, Array<{ src: string, file: string, gzip: number }>>} */
@@ -97,8 +151,9 @@ function main() {
     `${rows.length} lesson(s) with client JS; ${warnings} over the ${kb(LESSON_BUDGET)} budget, ` +
       `${failures} with a chunk over ${kb(CHUNK_LIMIT)} gzip`,
   );
+  const sharedFailures = sharedReport(manifest);
   const glossaryFailures = glossaryReport();
-  if (failures > 0 || glossaryFailures > 0) process.exit(1);
+  if (failures > 0 || sharedFailures > 0 || glossaryFailures > 0) process.exit(1);
 }
 
 main();
