@@ -262,7 +262,7 @@ export default {
       prompt:
         'Phản ứng $\\mathrm{C(graphite)} + \\mathrm{CO_2(g)} \\rightarrow \\mathrm{2CO(g)}$ bắt đầu tự xảy ra ở nhiệt độ nào (K)? Dùng bảng giá trị, làm tròn đến hàng đơn vị.',
       answer: 982,
-      tolerance: 2,
+      tolerance: 0.5,
       unit: 'K',
       hints: [
         'Tìm $T$ làm $\\Delta_r G^\\circ = 0$.',
@@ -291,7 +291,7 @@ export default {
       prompt:
         'Tính $\\Delta_r G^\\circ_{298}$ của phản ứng $\\mathrm{Fe_2O_3(s)} + \\mathrm{3CO(g)} \\rightarrow \\mathrm{2Fe(s)} + \\mathrm{3CO_2(g)}$ theo bảng giá trị (làm tròn đến một chữ số thập phân). Đây là lí do người ta dùng CO khử quặng sắt trong lò cao.',
       answer: -28.2,
-      tolerance: 0.1,
+      tolerance: 0.05,
       unit: 'kJ',
       hints: ['Đơn chất Fe có $\\Delta_f H^\\circ_{298} = 0$ nhưng entropy khác không.'],
       solution:

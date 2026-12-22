@@ -203,7 +203,7 @@ export default {
       prompt:
         'Hemoglobin chứa $0{,}34\\%$ sắt về khối lượng, mỗi phân tử chứa $4$ nguyên tử Fe. Tính phân tử khối gần đúng của hemoglobin (làm tròn đến hàng trăm).',
       answer: 65900,
-      tolerance: 100,
+      tolerance: 50,
       hints: [
         'Khối lượng sắt trong một mol hemoglobin là $4 \\cdot 56$ g.',
         '$M = \\dfrac{4 \\cdot 56}{0{,}0034}$.',

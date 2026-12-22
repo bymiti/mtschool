@@ -177,9 +177,9 @@ export default {
     {
       type: 'number',
       prompt:
-        'Phản ứng $\\mathrm{2N_2O_5(g)} \\rightarrow \\mathrm{4NO_2(g)} + \\mathrm{O_2(g)}$ ở $45\\ ^\\circ\\mathrm{C}$ có $k_1 = 8{,}17 \\cdot 10^{-3}$ s⁻¹ và $E_a = 103{,}5$ kJ/mol. Tính hằng số tốc độ ở $65\\ ^\\circ\\mathrm{C}$ (đơn vị s⁻¹, viết dưới dạng số thập phân, làm tròn đến ba chữ số có nghĩa).',
+        'Phản ứng $\\mathrm{2N_2O_5(g)} \\rightarrow \\mathrm{4NO_2(g)} + \\mathrm{O_2(g)}$ ở $45\\ ^\\circ\\mathrm{C}$ có $k_1 = 8{,}17 \\cdot 10^{-3}$ s⁻¹ và $E_a = 103{,}5$ kJ/mol. Tính hằng số tốc độ ở $65\\ ^\\circ\\mathrm{C}$ (đơn vị s⁻¹, viết dưới dạng số thập phân, lấy $T = t + 273$, làm tròn đến ba chữ số có nghĩa).',
       answer: 0.0828,
-      tolerance: 0.001,
+      tolerance: 0.00005,
       hints: [
         'Đổi nhiệt độ: $T_1 = 318$ K, $T_2 = 338$ K.',
         'Tính $\\ln\\dfrac{k_2}{k_1}$ rồi suy ra tỉ số.',

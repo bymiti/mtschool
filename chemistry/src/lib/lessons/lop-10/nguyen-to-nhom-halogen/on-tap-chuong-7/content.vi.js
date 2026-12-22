@@ -221,7 +221,7 @@ export default {
       answers: [0, 2],
       hints: ['Tìm nguyên tố có số oxi hoá thay đổi ở hai vế.'],
       solution:
-        'Phản ứng đầu: Cl đổi từ $0$ thành $-1$, $+1$. Phản ứng thứ ba: Br từ $0$ xuống $-1$, I từ $-1$ lên $0$. Hai phản ứng còn lại là trao đổi ion, không đổi số oxi hoá.',
+        'Phản ứng của $\\mathrm{Cl_2}$ với NaOH: Cl đổi từ $0$ thành $-1$, $+1$. Phản ứng của $\\mathrm{Br_2}$ với NaI: Br từ $0$ xuống $-1$, I từ $-1$ lên $0$. Hai phản ứng còn lại là trao đổi ion, không đổi số oxi hoá.',
     },
     {
       type: 'number',

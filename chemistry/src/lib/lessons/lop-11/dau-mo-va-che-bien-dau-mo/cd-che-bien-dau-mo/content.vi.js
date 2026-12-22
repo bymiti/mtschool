@@ -340,7 +340,7 @@ export default {
       prompt:
         'Một tấn dầu diesel chứa $0{,}5\\%$ lưu huỳnh. Khi làm sạch bằng hydrogen, toàn bộ lưu huỳnh chuyển thành $\\mathrm{H_2S}$. Tính khối lượng $\\mathrm{H_2S}$ (kg), làm tròn đến hàng phần trăm.',
       answer: 5.31,
-      tolerance: 0.01,
+      tolerance: 0.005,
       unit: 'kg',
       hints: [
         'Khối lượng lưu huỳnh là $1\\,000 \\cdot 0{,}5\\%$ kg.',

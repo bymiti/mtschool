@@ -302,7 +302,7 @@ export default {
       prompt:
         'Trên mô hình 3D của ammonia, $\\mathrm{N{-}H} = 1{,}01$ Å và góc $\\mathrm{H{-}N{-}H} = 106{,}7^\\circ$. Tính khoảng cách giữa hai nguyên tử H theo Å, làm tròn đến hàng phần trăm.',
       answer: 1.62,
-      tolerance: 0.01,
+      tolerance: 0.005,
       unit: 'Å',
       hints: [
         'Tam giác $\\mathrm{HNH}$ cân tại N; kẻ đường cao từ N.',

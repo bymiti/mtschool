@@ -339,7 +339,7 @@ export default {
       answers: [0, 1, 2],
       hints: ['Ống khói cao có làm thay đổi lượng khí sinh ra không?'],
       solution:
-        'Ba phát biểu đầu đúng. Ống khói cao chỉ đưa khí đi xa, không làm giảm lượng thải. Thêm phân chỉ làm thừa dinh dưỡng và phú dưỡng nặng hơn.',
+        'Đúng: mưa acid có pH nhỏ hơn $5{,}6$; $\\mathrm{NO_x}$ và $\\mathrm{SO_2}$ là tác nhân chính; phú dưỡng do thừa nitrogen và phosphorus. Sai: ống khói cao chỉ đưa khí đi xa, không làm giảm lượng thải; bón thêm phân chỉ làm thừa dinh dưỡng và phú dưỡng nặng hơn.',
     },
   ],
   takeaways: [

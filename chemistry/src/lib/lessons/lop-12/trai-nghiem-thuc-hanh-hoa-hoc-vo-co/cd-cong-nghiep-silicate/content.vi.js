@@ -267,7 +267,7 @@ export default {
       prompt:
         'Tính phần trăm khối lượng $\\mathrm{CaO}$ trong thuỷ tinh có thành phần $\\mathrm{Na_2O \\cdot CaO \\cdot 6SiO_2}$, làm tròn đến hàng phần trăm.',
       answer: 11.72,
-      tolerance: 0.01,
+      tolerance: 0.005,
       unit: '%',
       hints: ['Khối lượng mol của thuỷ tinh: $62 + 56 + 6 \\cdot 60$.'],
       solution:
@@ -278,7 +278,7 @@ export default {
       prompt:
         'Cần bao nhiêu kilôgam soda $\\mathrm{Na_2CO_3}$ để sản xuất $1$ tấn thuỷ tinh $\\mathrm{Na_2O \\cdot CaO \\cdot 6SiO_2}$? Làm tròn đến hàng phần mười.',
       answer: 221.8,
-      tolerance: 0.1,
+      tolerance: 0.05,
       unit: 'kg',
       hints: ['Mỗi mol thuỷ tinh ($478$ g) cần $1$ mol $\\mathrm{Na_2CO_3}$ ($106$ g).'],
       solution: '$m = \\dfrac{106}{478} \\cdot 1\\,000 \\approx 221{,}8$ kg.',

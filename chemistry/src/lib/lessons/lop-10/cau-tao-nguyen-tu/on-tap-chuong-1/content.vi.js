@@ -155,7 +155,7 @@ export default {
       prompt:
         'Magnesium có ba đồng vị: ${}^{24}\\mathrm{Mg}$ ($78{,}99\\%$), ${}^{25}\\mathrm{Mg}$ ($10{,}00\\%$) và ${}^{26}\\mathrm{Mg}$ ($11{,}01\\%$). Tính nguyên tử khối trung bình của magnesium (làm tròn đến hàng phần trăm).',
       answer: 24.32,
-      tolerance: 0.006,
+      tolerance: 0.005,
       hints: ['Tử số có ba số hạng, mỗi số hạng là số khối nhân phần trăm.'],
       solution:
         '$\\overline{A}_{\\mathrm{Mg}} = \\dfrac{24 \\cdot 78{,}99 + 25 \\cdot 10 + 26 \\cdot 11{,}01}{100} = \\dfrac{1\\,895{,}76 + 250 + 286{,}26}{100} = 24{,}3202 \\approx 24{,}32$.',

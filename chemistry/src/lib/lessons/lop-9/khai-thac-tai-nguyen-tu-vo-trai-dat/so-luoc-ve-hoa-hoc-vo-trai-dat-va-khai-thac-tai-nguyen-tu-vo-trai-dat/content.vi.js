@@ -268,7 +268,7 @@ export default {
       prompt:
         'Tính phần trăm khối lượng của aluminium trong $\\mathrm{Al_2O_3}$ (Al = 27, O = 16), làm tròn đến hàng phần mười.',
       answer: 52.9,
-      tolerance: 0.06,
+      tolerance: 0.05,
       unit: '%',
       hints: ['$M_{\\mathrm{Al_2O_3}} = 2 \\times 27 + 3 \\times 16$.'],
       solution:

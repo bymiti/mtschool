@@ -257,7 +257,7 @@ export default {
       prompt:
         'Một loại phân kali có độ dinh dưỡng $60\\%$. Phần trăm khối lượng nguyên tố K trong phân là bao nhiêu? Làm tròn đến hàng phần trăm.',
       answer: 49.79,
-      tolerance: 0.02,
+      tolerance: 0.005,
       unit: '%',
       hints: [
         'Độ dinh dưỡng của phân kali tính theo $\\mathrm{K_2O}$.',

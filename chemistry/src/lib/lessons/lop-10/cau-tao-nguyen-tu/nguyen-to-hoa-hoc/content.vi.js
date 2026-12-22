@@ -216,7 +216,7 @@ export default {
       prompt:
         'Bromine có hai đồng vị: ${}^{79}\\mathrm{Br}$ chiếm $50{,}69\\%$ và ${}^{81}\\mathrm{Br}$ chiếm $49{,}31\\%$ số nguyên tử. Tính nguyên tử khối trung bình của bromine (làm tròn đến hàng phần trăm).',
       answer: 79.99,
-      tolerance: 0.006,
+      tolerance: 0.005,
       hints: [
         'Coi nguyên tử khối mỗi đồng vị bằng số khối.',
         '$\\overline{A} = \\dfrac{79 \\cdot 50{,}69 + 81 \\cdot 49{,}31}{100}$.',
@@ -229,7 +229,7 @@ export default {
       prompt:
         'Phổ khối lượng của neon cho biết: ${}^{20}\\mathrm{Ne}$ chiếm $90{,}9\\%$, ${}^{21}\\mathrm{Ne}$ chiếm $0{,}3\\%$ và ${}^{22}\\mathrm{Ne}$ chiếm $8{,}8\\%$ số nguyên tử. Tính nguyên tử khối trung bình của neon (làm tròn đến hàng phần trăm).',
       answer: 20.18,
-      tolerance: 0.006,
+      tolerance: 0.005,
       hints: ['Với ba đồng vị, tử số có ba số hạng.'],
       solution:
         '$\\overline{A}_{\\mathrm{Ne}} = \\dfrac{20 \\cdot 90{,}9 + 21 \\cdot 0{,}3 + 22 \\cdot 8{,}8}{100} = \\dfrac{1\\,818 + 6{,}3 + 193{,}6}{100} = 20{,}179 \\approx 20{,}18$.',

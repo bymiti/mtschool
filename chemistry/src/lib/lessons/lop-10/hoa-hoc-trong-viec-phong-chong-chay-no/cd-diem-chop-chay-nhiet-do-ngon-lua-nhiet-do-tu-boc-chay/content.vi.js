@@ -233,7 +233,7 @@ export default {
       prompt:
         'Không khí chứa $21\\%$ oxygen và $79\\%$ nitrogen theo thể tích. Mỗi mol oxygen đi kèm bao nhiêu mol nitrogen? Làm tròn đến hàng phần trăm.',
       answer: 3.76,
-      tolerance: 0.02,
+      tolerance: 0.005,
       hints: ['Với khí, tỉ lệ thể tích bằng tỉ lệ số mol.'],
       solution: '$\\dfrac{79}{21} \\approx 3{,}76$.',
     },

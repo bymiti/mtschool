@@ -250,7 +250,7 @@ export default {
       answers: [1, 2],
       hints: ['Chỉ cần nhìn dấu của $\\Delta_r H^\\circ_{298}$.'],
       solution:
-        'Dấu âm là toả nhiệt: phản ứng thứ hai và thứ ba. Phản ứng đầu có dấu dương nên thu nhiệt.',
+        'Dấu âm là toả nhiệt: phản ứng của $\\mathrm{C_2H_4}$ với $\\mathrm{H_2}$ và phản ứng của $\\mathrm{Fe_2O_3}$ với Al. Phản ứng phân huỷ $\\mathrm{CaCO_3}$ có dấu dương nên thu nhiệt.',
     },
     {
       type: 'number',

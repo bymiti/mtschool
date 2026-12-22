@@ -271,7 +271,7 @@ export default {
       answer: 1,
       hints: ['Tìm bữa ăn có đủ bốn nhóm chất, nhiều rau quả, ít đồ chiên rán.'],
       solution:
-        'Cơm (carbohydrate), cá kho (protein, lipid), rau luộc và chuối (vitamin, chất khoáng): đủ các nhóm chất. Bữa thứ nhất thiếu rau quả và nhiều chất béo; bữa thứ ba nhiều đường, thiếu chất; bữa thứ tư thiếu lương thực và chất đạm.',
+        'Cơm (carbohydrate), cá kho (protein, lipid), rau luộc và chuối (vitamin, chất khoáng): đủ các nhóm chất. Bữa cơm với thịt rang, cá rán, trứng rán thiếu rau quả và nhiều chất béo; bữa bánh ngọt và nước ngọt nhiều đường, thiếu chất; bữa rau luộc và quả cam thiếu lương thực và chất đạm.',
     },
   ],
   takeaways: [

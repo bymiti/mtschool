@@ -181,7 +181,7 @@ export default {
       prompt:
         'Cinnamaldehyde trong tinh dầu quế có công thức phân tử $\\mathrm{C_9H_8O}$. Tính phần trăm khối lượng của carbon, làm tròn đến hai chữ số thập phân.',
       answer: 81.82,
-      tolerance: 0.02,
+      tolerance: 0.005,
       unit: '%',
       hints: ['Tính phân tử khối, rồi lấy khối lượng carbon chia cho phân tử khối.'],
       solution:

@@ -247,7 +247,7 @@ export default {
       prompt:
         'Điện phân NaCl nóng chảy với dòng điện $9{,}65$ A trong $1\\,000$ giây ($F = 96\\,500$ C/mol). Tính thể tích khí chlorine thoát ra ở anode (L, đkc, lấy $24{,}79$ L/mol), làm tròn đến hai chữ số thập phân.',
       answer: 1.24,
-      tolerance: 0.01,
+      tolerance: 0.005,
       unit: 'L',
       hints: [
         '$n_e = \\dfrac{9{,}65 \\cdot 1\\,000}{96\\,500}$.',

@@ -283,7 +283,7 @@ export default {
       prompt:
         'Lên men $90$ g glucose thành ethanol với hiệu suất $75\\%$. Tính thể tích khí $\\mathrm{CO_2}$ thu được (đkc, $24{,}79$ L/mol), làm tròn đến hàng phần trăm.',
       answer: 18.59,
-      tolerance: 0.02,
+      tolerance: 0.005,
       unit: 'L',
       hints: [
         '$\\mathrm{C_6H_{12}O_6} \\rightarrow 2\\mathrm{C_2H_5OH} + 2\\mathrm{CO_2}$.',

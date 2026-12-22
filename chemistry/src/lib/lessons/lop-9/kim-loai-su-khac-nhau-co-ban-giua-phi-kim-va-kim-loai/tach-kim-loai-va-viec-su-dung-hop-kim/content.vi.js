@@ -250,7 +250,7 @@ export default {
       answers: [0, 2, 3],
       hints: ['Gang là hợp kim của sắt với carbon, một phi kim.'],
       solution:
-        'Hợp kim chứa kim loại cơ bản cùng kim loại hoặc phi kim khác (gang có carbon), thường cứng, bền hơn kim loại nguyên chất; inox gồm Fe, Cr, Ni, C. Phát biểu thứ hai sai.',
+        'Hợp kim chứa kim loại cơ bản cùng kim loại hoặc phi kim khác (gang có carbon), thường cứng, bền hơn kim loại nguyên chất; inox gồm Fe, Cr, Ni, C. Sai: "Hợp kim chỉ gồm các kim loại, không chứa phi kim".',
     },
     {
       type: 'text',

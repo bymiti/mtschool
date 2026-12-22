@@ -265,7 +265,7 @@ export default {
       prompt:
         'Đốt $1$ kg củi khô toả ra $9\\,600$ kJ. Biết $1$ kg nước hoá hơi hấp thụ $2\\,260$ kJ. Cần bao nhiêu kg nước hoá hơi để hấp thụ hết lượng nhiệt đó? Làm tròn đến hàng phần trăm.',
       answer: 4.25,
-      tolerance: 0.02,
+      tolerance: 0.005,
       unit: 'kg',
       hints: ['Lấy nhiệt lượng cần hấp thụ chia cho nhiệt hoá hơi của $1$ kg nước.'],
       solution:

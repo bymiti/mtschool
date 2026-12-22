@@ -279,7 +279,7 @@ export default {
       prompt:
         'Khí gas có tỉ lệ mol $\\mathrm{C_3H_8 : C_4H_{10}} = 2 : 3$. Tính tỉ khối của khí gas so với không khí ($M = 29$), làm tròn đến hàng phần trăm.',
       answer: 1.81,
-      tolerance: 0.02,
+      tolerance: 0.005,
       hints: [
         'Phần trăm mol là $40\\%$ và $60\\%$.',
         'Tính khối lượng mol trung bình rồi chia cho $29$.',

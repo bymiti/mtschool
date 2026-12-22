@@ -259,7 +259,7 @@ export default {
       prompt:
         'Tính độ dinh dưỡng của superphosphate kép nguyên chất $\\mathrm{Ca(H_2PO_4)_2}$. Làm tròn đến hàng phần trăm.',
       answer: 60.68,
-      tolerance: 0.02,
+      tolerance: 0.005,
       unit: '%',
       hints: [
         'Độ dinh dưỡng của phân lân tính theo $\\mathrm{P_2O_5}$.',

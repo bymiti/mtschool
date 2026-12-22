@@ -247,7 +247,7 @@ export default {
       prompt:
         'Nồng độ $\\mathrm{H_2O_2}$ trong phản ứng $\\mathrm{H_2O_2} \\rightarrow \\mathrm{H_2O} + \\frac{1}{2}\\mathrm{O_2}$ giảm từ $0{,}500$ M (sau $6$ giờ) xuống $0{,}354$ M (sau $9$ giờ). Tính tốc độ trung bình trong khoảng này theo mol/(L·h). Làm tròn đến ba chữ số thập phân.',
       answer: 0.049,
-      tolerance: 0.001,
+      tolerance: 0.0005,
       unit: 'mol/(L·h)',
       hints: [
         'Hệ số của $\\mathrm{H_2O_2}$ là $1$.',

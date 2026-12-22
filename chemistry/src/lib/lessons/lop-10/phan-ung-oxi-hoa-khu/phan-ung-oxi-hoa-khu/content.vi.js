@@ -237,7 +237,7 @@ export default {
       answer: 2,
       hints: ['Tìm phản ứng có nguyên tố thay đổi số oxi hoá.'],
       solution:
-        'Chỉ ở phản ứng thứ ba, Fe đổi từ $0$ thành $+3$ và Cl đổi từ $0$ thành $-1$. Ba phản ứng còn lại không có nguyên tố nào đổi số oxi hoá.',
+        'Chỉ ở phản ứng của Fe với $\\mathrm{Cl_2}$, Fe đổi từ $0$ thành $+3$ và Cl đổi từ $0$ thành $-1$. Ba phản ứng còn lại không có nguyên tố nào đổi số oxi hoá.',
     },
     {
       type: 'match',

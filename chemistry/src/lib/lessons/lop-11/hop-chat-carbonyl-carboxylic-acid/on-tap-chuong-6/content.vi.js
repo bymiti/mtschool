@@ -250,7 +250,7 @@ export default {
       prompt:
         'Lên men giấm $1$ L rượu $10^\\circ$ (khối lượng riêng của ethanol $0{,}8$ g/mL) với hiệu suất $80\\%$. Tính khối lượng acetic acid thu được (làm tròn đến hàng phần mười).',
       answer: 83.5,
-      tolerance: 0.1,
+      tolerance: 0.05,
       unit: 'g',
       hints: [
         'Rượu $10^\\circ$: $100$ mL rượu có $10$ mL ethanol nguyên chất.',

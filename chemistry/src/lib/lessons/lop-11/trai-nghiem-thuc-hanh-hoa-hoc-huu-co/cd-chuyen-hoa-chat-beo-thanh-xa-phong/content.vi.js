@@ -210,7 +210,7 @@ export default {
       prompt:
         'Mỡ lợn có chỉ số xà phòng hoá $198$. Tính khối lượng NaOH (gam) cần để xà phòng hoá hoàn toàn $100$ g mỡ lợn, làm tròn đến hàng phần trăm.',
       answer: 14.14,
-      tolerance: 0.01,
+      tolerance: 0.005,
       unit: 'g',
       hints: [
         'Tính khối lượng KOH, đổi sang số mol, rồi nhân với $40$.',

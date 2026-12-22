@@ -203,7 +203,7 @@ export default {
       prompt:
         'Thuỷ phân $1$ tấn mùn cưa chứa $50\\%$ cellulose, hiệu suất $100\\%$. Tính khối lượng glucose thu được, theo kilôgam (làm tròn đến hàng phần trăm).',
       answer: 555.56,
-      tolerance: 0.01,
+      tolerance: 0.005,
       unit: 'kg',
       hints: [
         'Khối lượng cellulose là $1000 \\times 50\\%$ kg.',

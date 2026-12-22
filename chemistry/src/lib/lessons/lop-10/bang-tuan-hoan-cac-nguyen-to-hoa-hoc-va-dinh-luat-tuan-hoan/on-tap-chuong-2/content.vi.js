@@ -148,7 +148,7 @@ export default {
       answer: 1,
       hints: ['Trong chu kì, độ âm điện tăng theo chiều tăng $Z$.'],
       solution:
-        'Na, Mg, P, Cl cùng chu kì 3, theo chiều tăng $Z$, nên độ âm điện tăng dần ($0{,}93 < 1{,}31 < 2{,}19 < 3{,}16$). Các dãy F, O, N, C và Cl, S, P, Si giảm dần; trong dãy cuối K có độ âm điện nhỏ nhất nên không tăng.',
+        'Na, Mg, P, Cl cùng chu kì 3, theo chiều tăng $Z$, nên độ âm điện tăng dần ($0{,}93 < 1{,}31 < 2{,}19 < 3{,}16$). Các dãy F, O, N, C và Cl, S, P, Si giảm dần; trong dãy I, Br, Cl, K thì K có độ âm điện nhỏ nhất nên không tăng.',
     },
     {
       type: 'choice',

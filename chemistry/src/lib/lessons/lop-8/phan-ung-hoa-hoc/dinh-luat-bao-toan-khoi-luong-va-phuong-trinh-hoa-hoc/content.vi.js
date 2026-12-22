@@ -204,7 +204,7 @@ export default {
       answer: 2,
       hints: ['Đếm số nguyên tử P và O ở hai vế của từng phương trình; không được đổi chỉ số.'],
       solution:
-        '$4\\mathrm{P} + 5\\mathrm{O_2} \\rightarrow 2\\mathrm{P_2O_5}$: mỗi vế có $4$ P và $10$ O. Phương trình cuối sai vì đã đổi công thức của chất.',
+        '$4\\mathrm{P} + 5\\mathrm{O_2} \\rightarrow 2\\mathrm{P_2O_5}$: mỗi vế có $4$ P và $10$ O. Phương trình viết $\\mathrm{P_2} + \\mathrm{O_5}$ sai vì đã đổi công thức của chất.',
     },
     {
       type: 'number',

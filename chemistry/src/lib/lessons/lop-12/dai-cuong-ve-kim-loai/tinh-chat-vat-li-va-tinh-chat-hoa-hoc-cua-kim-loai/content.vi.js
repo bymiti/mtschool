@@ -303,7 +303,7 @@ export default {
       prompt:
         'Cho 2,7 g Al tác dụng hết với dung dịch $\\mathrm{HCl}$ dư. Tính thể tích khí $\\mathrm{H_2}$ (L) thu được ở điều kiện chuẩn, biết thể tích mol khí là 24,79 L/mol (làm tròn đến hai chữ số thập phân).',
       answer: 3.72,
-      tolerance: 0.01,
+      tolerance: 0.005,
       unit: 'L',
       hints: [
         '$2\\mathrm{Al} + 6\\mathrm{HCl} \\longrightarrow 2\\mathrm{AlCl_3} + 3\\mathrm{H_2}$.',

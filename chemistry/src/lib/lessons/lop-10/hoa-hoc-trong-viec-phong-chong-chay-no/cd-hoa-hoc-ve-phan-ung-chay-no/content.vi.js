@@ -255,7 +255,7 @@ export default {
       prompt:
         'Một người ngủ trong ô tô đóng kín cửa. Khi oxygen giảm từ $21\\%$ xuống $16\\%$ thể tích, tốc độ phản ứng hô hấp giảm bao nhiêu lần? Giả định tốc độ tỉ lệ thuận với nồng độ oxygen; làm tròn đến hàng phần trăm.',
       answer: 1.31,
-      tolerance: 0.01,
+      tolerance: 0.005,
       hints: ['Lập tỉ số $\\dfrac{v_1}{v_2}$.'],
       solution: '$\\dfrac{v_1}{v_2} = \\dfrac{21}{16} \\approx 1{,}31$ lần.',
     },
@@ -264,7 +264,7 @@ export default {
       prompt:
         'Trên đỉnh Fansipan, áp suất không khí khoảng $0{,}66$ atm, không khí vẫn chứa $21\\%$ thể tích oxygen. So với nơi có áp suất $1$ atm, tốc độ hô hấp giảm bao nhiêu lần? Giả định tốc độ tỉ lệ thuận với áp suất riêng phần của oxygen; làm tròn đến hàng phần trăm.',
       answer: 1.52,
-      tolerance: 0.02,
+      tolerance: 0.005,
       hints: [
         'Áp suất riêng phần bằng áp suất chung nhân với phần trăm thể tích.',
         'Phần trăm oxygen như nhau nên có thể giản ước.',
@@ -287,7 +287,7 @@ export default {
       prompt:
         'Tính phần trăm thể tích methane trong hỗn hợp với không khí mà oxygen vừa đủ đốt cháy hoàn toàn, coi không khí chứa $21\\%$ oxygen. Làm tròn đến hàng phần mười.',
       answer: 9.5,
-      tolerance: 0.1,
+      tolerance: 0.05,
       unit: '%',
       hints: [
         '$1$ mol methane cần $2$ mol oxygen.',

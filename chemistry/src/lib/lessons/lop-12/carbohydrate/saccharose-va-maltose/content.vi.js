@@ -259,7 +259,7 @@ export default {
       prompt:
         'Tính phần trăm khối lượng carbon trong saccharose $\\mathrm{C_{12}H_{22}O_{11}}$, làm tròn đến hàng phần trăm.',
       answer: 42.11,
-      tolerance: 0.02,
+      tolerance: 0.005,
       unit: '%',
       hints: ['$M = 342$ g/mol; khối lượng carbon là $12 \\cdot 12$.'],
       solution: '$\\%C = \\dfrac{144}{342} \\cdot 100\\% \\approx 42{,}11\\%$.',

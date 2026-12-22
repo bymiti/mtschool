@@ -329,7 +329,7 @@ export default {
       prompt:
         'Một loại dầu có tỉ trọng API bằng $20$. Tính tỉ trọng $d$ của dầu, làm tròn đến hàng phần nghìn.',
       answer: 0.934,
-      tolerance: 0.0006,
+      tolerance: 0.0005,
       hints: ['Biến đổi công thức: $d = \\dfrac{141{,}5}{\\text{API} + 131{,}5}$.'],
       solution:
         '$d = \\dfrac{141{,}5}{20 + 131{,}5} = \\dfrac{141{,}5}{151{,}5} \\approx 0{,}934$.',

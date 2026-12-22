@@ -220,7 +220,7 @@ export default {
       prompt:
         'Tính phần trăm khối lượng carbon trong retinol $\\mathrm{C_{20}H_{30}O}$, làm tròn đến hai chữ số thập phân.',
       answer: 83.92,
-      tolerance: 0.02,
+      tolerance: 0.005,
       unit: '%',
       hints: ['Khối lượng carbon trong một phân tử là $12 \\cdot 20$.'],
       solution: '$\\%\\mathrm{C} = \\dfrac{240}{286} \\cdot 100\\% \\approx 83{,}92\\%$.',

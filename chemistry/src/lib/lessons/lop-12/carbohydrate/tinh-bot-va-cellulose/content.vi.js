@@ -231,7 +231,7 @@ export default {
       prompt:
         'Cho $48{,}6$ g cellulose tác dụng với nitric acid dư (xúc tác $\\mathrm{H_2SO_4}$ đặc), hiệu suất $80\\%$. Tính khối lượng cellulose trinitrate thu được (làm tròn đến hàng phần trăm).',
       answer: 71.28,
-      tolerance: 0.02,
+      tolerance: 0.005,
       unit: 'g',
       hints: ['$M$ của một gốc cellulose trinitrate $\\mathrm{C_6H_7O_2(ONO_2)_3}$ là $297$.'],
       solution:

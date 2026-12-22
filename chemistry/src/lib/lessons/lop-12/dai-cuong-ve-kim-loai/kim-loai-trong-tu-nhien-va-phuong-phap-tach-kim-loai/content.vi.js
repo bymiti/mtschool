@@ -299,7 +299,7 @@ export default {
       answers: [0, 1, 2],
       hints: ['Nhôm, đồng có thể tái chế nhiều lần mà không mất tính chất.'],
       solution:
-        'Ba phát biểu đầu đúng. Phát biểu cuối sai: nhôm, đồng, sắt có thể tái chế nhiều lần.',
+        'Sai: "Kim loại chỉ tái chế được một lần rồi mất hết tính chất"; nhôm, đồng, sắt có thể tái chế nhiều lần. Ba phát biểu còn lại đúng.',
     },
   ],
   takeaways: [

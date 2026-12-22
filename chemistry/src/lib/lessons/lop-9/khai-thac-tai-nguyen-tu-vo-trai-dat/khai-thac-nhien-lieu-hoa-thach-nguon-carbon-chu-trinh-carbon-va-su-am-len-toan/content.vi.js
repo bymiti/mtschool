@@ -138,7 +138,7 @@ export default {
       problem:
         'So sánh khối lượng khí $\\mathrm{CO_2}$ sinh ra khi đốt cháy hoàn toàn $1$ kg than (coi là carbon) và $1$ kg methane (C = 12, H = 1, O = 16).',
       steps: [
-        'Than: $\\mathrm{C + O_2 \\xrightarrow{t^\\circ} CO_2}$; $n_{\\mathrm{C}} = \\dfrac{1\\,000}{12} \\approx 83{,}3$ mol, nên $m_{\\mathrm{CO_2}} = 83{,}3 \\times 44 \\approx 3\\,667$ g $\\approx 3{,}67$ kg.',
+        'Than: $\\mathrm{C + O_2 \\xrightarrow{t^\\circ} CO_2}$; $n_{\\mathrm{C}} = \\dfrac{1\\,000}{12} \\approx 83{,}3$ mol, nên $m_{\\mathrm{CO_2}} = \\dfrac{1\\,000}{12} \\times 44 \\approx 3\\,667$ g $\\approx 3{,}67$ kg.',
         'Methane: $\\mathrm{CH_4 + 2O_2 \\xrightarrow{t^\\circ} CO_2 + 2H_2O}$; $n_{\\mathrm{CH_4}} = \\dfrac{1\\,000}{16} = 62{,}5$ mol, nên $m_{\\mathrm{CO_2}} = 62{,}5 \\times 44 = 2\\,750$ g $= 2{,}75$ kg.',
         'Mặt khác $1$ kg methane toả khoảng $55$ MJ, nhiều hơn $1$ kg than (khoảng $29$ MJ).',
       ],

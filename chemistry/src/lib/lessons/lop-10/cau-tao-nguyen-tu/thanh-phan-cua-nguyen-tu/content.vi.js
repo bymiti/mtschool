@@ -232,7 +232,7 @@ export default {
       prompt:
         'Nguyên tử sodium có 11 proton, 12 neutron và 11 electron. Khối lượng của nguyên tử này bằng bao nhiêu amu (làm tròn đến hàng đơn vị)?',
       answer: 23,
-      tolerance: 0.01,
+      tolerance: 0.5,
       unit: 'amu',
       hints: [
         'Proton và neutron mỗi hạt nặng khoảng $1$ amu.',
@@ -244,9 +244,9 @@ export default {
     {
       type: 'number',
       prompt:
-        'Dựa vào bảng khối lượng các hạt, khối lượng của một proton gấp khoảng bao nhiêu lần khối lượng của một electron (làm tròn đến hàng đơn vị)?',
+        'Dựa vào khối lượng tính theo kg trong bảng các hạt, khối lượng của một proton gấp khoảng bao nhiêu lần khối lượng của một electron (làm tròn đến hàng đơn vị)?',
       answer: 1837,
-      tolerance: 2,
+      tolerance: 0.5,
       hints: ['Chia $1{,}673 \\cdot 10^{-27}$ cho $9{,}109 \\cdot 10^{-31}$.'],
       solution:
         '$\\dfrac{1{,}673 \\cdot 10^{-27}}{9{,}109 \\cdot 10^{-31}} \\approx 1{,}837 \\cdot 10^{3}$: proton nặng gấp khoảng $1\\,837$ lần electron (giá trị chính xác hơn là khoảng $1\\,836$).',

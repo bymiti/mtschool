@@ -209,7 +209,7 @@ export default {
       prompt:
         'Cho $2{,}64$ g $\\mathrm{(NH_4)_2SO_4}$ tác dụng hết với NaOH dư, đun nóng. Thể tích $\\mathrm{NH_3}$ thu được ở điều kiện chuẩn là bao nhiêu lít? (Làm tròn hai chữ số thập phân.)',
       answer: 0.99,
-      tolerance: 0.01,
+      tolerance: 0.005,
       unit: 'L',
       hints: [
         '$n = \\dfrac{2{,}64}{132} = 0{,}02$ mol; mỗi mol muối tạo $2$ mol $\\mathrm{NH_3}$.',

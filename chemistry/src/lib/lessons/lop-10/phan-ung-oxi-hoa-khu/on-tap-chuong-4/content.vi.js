@@ -177,7 +177,7 @@ export default {
       answer: 0,
       hints: ['Chất khử chứa nguyên tố có số oxi hoá tăng; tìm phản ứng N đổi số oxi hoá.'],
       solution:
-        'Chỉ ở phản ứng đầu N của $\\mathrm{NH_3}$ tăng từ $-3$ lên $+2$. Ba phản ứng còn lại N của $\\mathrm{NH_3}$ vẫn là $-3$ trong ion $\\mathrm{NH_4^+}$.',
+        'Chỉ ở phản ứng với $\\mathrm{O_2}$, N của $\\mathrm{NH_3}$ tăng từ $-3$ lên $+2$. Ba phản ứng còn lại N của $\\mathrm{NH_3}$ vẫn là $-3$ trong ion $\\mathrm{NH_4^+}$.',
     },
     {
       type: 'match',
@@ -257,7 +257,7 @@ export default {
       answers: [0, 3],
       hints: ['Nhớ tên gọi: chất khử thì bị oxi hoá. Nhớ các ngoại lệ của oxygen.'],
       solution:
-        'Phát biểu thứ nhất và thứ tư đúng. Chất khử là chất bị oxi hoá. Oxygen trong $\\mathrm{H_2O_2}$ có số oxi hoá $-1$.',
+        'Đúng: tổng số electron nhường bằng tổng số electron nhận; trong đơn chất, số oxi hoá của nguyên tử bằng $0$. Sai: chất khử là chất bị oxi hoá, không phải bị khử; oxygen trong $\\mathrm{H_2O_2}$ có số oxi hoá $-1$, không phải $-2$.',
     },
   ],
   takeaways: [

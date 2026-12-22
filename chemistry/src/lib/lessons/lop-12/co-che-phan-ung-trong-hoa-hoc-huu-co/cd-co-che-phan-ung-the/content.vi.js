@@ -180,7 +180,7 @@ export default {
       prompt:
         'Chlorine hoá 2-methylpropane $\\mathrm{(CH_3)_3CH}$ khi chiếu sáng. Khả năng phản ứng tương đối của H ở carbon bậc III so với bậc I là $5 : 1$. Tính phần trăm 2-chloro-2-methylpropane trong hỗn hợp sản phẩm monochloro (làm tròn đến hàng phần mười).',
       answer: 35.7,
-      tolerance: 0.1,
+      tolerance: 0.05,
       unit: '%',
       hints: [
         'Đếm số H ở carbon bậc I và số H ở carbon bậc III.',

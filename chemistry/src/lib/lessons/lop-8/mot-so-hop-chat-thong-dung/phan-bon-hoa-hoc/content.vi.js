@@ -256,7 +256,7 @@ export default {
       prompt:
         'Một bao urea $\\mathrm{(NH_2)_2CO}$ nặng $50$ kg. Tính khối lượng nitrogen có trong bao, theo kilogam, làm tròn đến hàng phần trăm.',
       answer: 23.33,
-      tolerance: 0.01,
+      tolerance: 0.005,
       unit: 'kg',
       hints: ['Cứ $60$ kg urea có $28$ kg N.'],
       solution: '$m_{\\mathrm{N}} = 50 \\times \\dfrac{28}{60} \\approx 23{,}33$ kg.',

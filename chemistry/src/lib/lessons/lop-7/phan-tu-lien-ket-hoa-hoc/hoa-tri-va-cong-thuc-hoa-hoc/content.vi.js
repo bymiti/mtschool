@@ -278,7 +278,7 @@ export default {
       prompt:
         'Tính phần trăm khối lượng của C trong carbon dioxide $\\mathrm{CO_2}$, theo $\\%$, làm tròn đến hàng phần trăm.',
       answer: 27.27,
-      tolerance: 0.01,
+      tolerance: 0.005,
       hints: ['KLPT của $\\mathrm{CO_2}$ là $12 + 2 \\cdot 16 = 44$ amu.'],
       solution: '$\\%\\mathrm{C} = \\dfrac{12}{44} \\cdot 100\\% \\approx 27{,}27\\%$.',
     },
