@@ -90,6 +90,7 @@ export const lessonChrome = {
   complexityHead: ['Trường hợp', 'Chi phí', 'Vì sao'],
   navLabel: 'Điều hướng chính',
   skipLink: 'Bỏ qua đến nội dung',
+  sisterSites: 'Các môn khác:',
   sourceLink: 'Mã nguồn',
 };
 

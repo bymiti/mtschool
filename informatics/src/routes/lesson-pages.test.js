@@ -392,6 +392,17 @@ describe('site chrome', () => {
     expect(hrefs).toEqual(['/#level-1', '/#level-2', '/#level-3', '/thuat-ngu/']);
   });
 
+  it('links the other four subjects in the footer, outside this site', () => {
+    render(Layout, { children });
+    const links = [...document.querySelectorAll('footer a[rel="external"]')];
+    expect(links.map((a) => [a.textContent, a.getAttribute('href')])).toEqual([
+      ['Toán', '/mtmath/'],
+      ['Vật lí', '/mtphysics/'],
+      ['Hoá học', '/mtchemistry/'],
+      ['Sinh học', '/mtbiology/'],
+    ]);
+  });
+
   it('marks the glossary link while the glossary is open', () => {
     expect(currentTopics('/thuat-ngu/').at(-1)).toEqual(['Thuật ngữ', 'page']);
   });

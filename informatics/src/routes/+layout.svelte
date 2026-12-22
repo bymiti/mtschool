@@ -6,6 +6,7 @@
   import { t } from '$lib/i18n/index.js';
   import { levels } from '$lib/curriculum/index.js';
   import { topicPath } from '$lib/lessons/paths.js';
+  import { sisterHref, sisterSites } from '$lib/site/sister-sites.js';
 
   let { children } = $props();
   const copy = t();
@@ -82,10 +83,21 @@
     {@render children()}
   </main>
 
-  <footer class="border-t border-slate-200 bg-white">
-    <div
-      class="mx-auto flex max-w-5xl flex-wrap items-center justify-center gap-x-4 gap-y-2 px-4 py-6 text-sm text-slate-500"
-    >
+  <footer class="border-t border-slate-200 bg-white py-6 text-sm text-slate-500">
+    <p class="mx-auto mb-2 flex max-w-5xl flex-wrap items-center justify-center px-4">
+      {copy.lessonChrome.sisterSites}
+      {#each sisterSites as s (s.site)}
+        <!-- eslint-disable svelte/no-navigation-without-resolve -- another site, outside this app's base -->
+        <a
+          href={sisterHref(s.site)}
+          rel="external"
+          class="focus-ring inline-flex min-h-11 items-center rounded px-2 text-teal-700 hover:underline"
+          >{s.subject}</a
+        >
+        <!-- eslint-enable svelte/no-navigation-without-resolve -->
+      {/each}
+    </p>
+    <div class="mx-auto flex max-w-5xl flex-wrap items-center justify-center gap-x-4 gap-y-2 px-4">
       <span
         >© 2026 <a
           href="https://miti99.com"
