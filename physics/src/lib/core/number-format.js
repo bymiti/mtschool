@@ -19,6 +19,8 @@
  *   superscript exponents (2⁵).
  * - `MINUS`, `intText`, `operand`, `readInteger`: integers with the book's
  *   minus sign (−1 234), bracketed inside an operation ((−5) + 3).
+ * - `readGrouped`: an integer typed with its thousands grouped, for a board
+ *   that knows the answer and wants to try that reading second.
  */
 
 const SUPERSCRIPT = '⁰¹²³⁴⁵⁶⁷⁸⁹';
@@ -103,8 +105,10 @@ export function numTex(value, maxDecimals = 6) {
  * @param {number} hours
  */
 export function hoursText(hours) {
-  const h = Math.floor(hours);
-  const m = Math.round((hours - h) * 60);
+  // Round the whole time to minutes first, so 59.7 minutes carries into the hour.
+  const total = Math.round(hours * 60);
+  const h = Math.floor(total / 60);
+  const m = total % 60;
   if (m === 0) return `$${h}$ giờ`;
   return h === 0 ? `$${m}$ phút` : `$${h}$ giờ $${m}$ phút`;
 }
@@ -181,6 +185,22 @@ export function readInteger(text) {
   if (!m) return null;
   const n = Number(m[2].replace(/\./g, ''));
   return m[1] === '-' ? (n === 0 ? 0 : -n) : n;
+}
+
+/**
+ * Reads an integer whose thousands are grouped by dots or by spaces, one kind
+ * throughout: '6.889' → 6889, '4 000 000', '−1.024'. Null for anything else,
+ * ungrouped digits included. '1.475' may just as well be a decimal, so call
+ * this only when a board's own reading missed, and compare it with the answer.
+ * @param {string} text
+ * @returns {number | null}
+ */
+export function readGrouped(text) {
+  const s = text.trim().replace(/[−–—]/g, '-').replace(/\s/g, ' ');
+  const m = /^([+-]?) ?([1-9]\d{0,2}([. ])\d{3}(?:\3\d{3})*)$/.exec(s);
+  if (!m) return null;
+  const n = Number(m[2].replace(/[. ]/g, ''));
+  return m[1] === '-' ? -n : n;
 }
 
 /**

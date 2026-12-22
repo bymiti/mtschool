@@ -15,23 +15,26 @@
   /**
    * Placeholder for a curriculum lesson without content yet: title, kind,
    * "Sắp ra mắt", the planned key ideas and widget, and prev/next. Not indexed.
+   * `plan` comes from the server load, because browser code does not carry it.
    * @type {{
    *   grade: import('#lib/curriculum/index.js').Grade;
    *   chapter: import('#lib/curriculum/index.js').Chapter;
    *   lesson: import('#lib/curriculum/index.js').Lesson;
    *   prev: import('#lib/curriculum/index.js').LessonRef | null;
    *   next: import('#lib/curriculum/index.js').LessonRef | null;
+   *   plan?: import('#lib/curriculum/index.js').LessonPlan | null;
    * }}
    */
-  let { grade, chapter, lesson, prev, next } = $props();
+  let { grade, chapter, lesson, prev, next, plan = null } = $props();
 
   const site = t();
+  const description = $derived([lesson.title, plan?.ideas.join(', ')].filter(Boolean).join('. '));
   const chapterPath = $derived(`/${gradeSlug(grade.grade)}/${chapter.slug}/`);
 </script>
 
 <svelte:head>
   <title>{lesson.title} — {site.site.title}</title>
-  <meta name="description" content={`${lesson.title}. ${lesson.keyIdeas.join(', ')}.`} />
+  <meta name="description" content={`${description}.`} />
   <meta name="robots" content="noindex" />
 </svelte:head>
 
@@ -50,24 +53,24 @@
       <p class="leading-relaxed text-slate-600">{copy.stubNote}</p>
     </header>
 
-    {#if lesson.keyIdeas.length}
+    {#if plan?.ideas.length}
       <section class="{card} p-4 sm:p-5" aria-labelledby="will-have">
         <h2 id="will-have" class="mb-2 text-lg font-bold text-slate-900">{copy.willHave}</h2>
         <ul class="list-disc space-y-1 pl-6 text-slate-800">
-          {#each lesson.keyIdeas as idea, i (i)}
+          {#each plan.ideas as idea, i (i)}
             <li>{idea}</li>
           {/each}
         </ul>
       </section>
     {/if}
 
-    {#if lesson.interactiveIdea}
+    {#if plan?.preview}
       <section
         class="rounded-[var(--card-radius)] border border-dashed border-indigo-300 bg-indigo-50 p-4 sm:p-5"
         aria-labelledby="preview"
       >
         <h2 id="preview" class="mb-1 text-lg font-bold text-indigo-900">{copy.preview}</h2>
-        <p class="text-indigo-950">{lesson.interactiveIdea}</p>
+        <p class="text-indigo-950">{plan.preview}</p>
       </section>
     {/if}
 

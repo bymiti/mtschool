@@ -268,6 +268,142 @@ describe('checkAnswer: number', () => {
     expect(reason(speed, '36 km/h')).toBe('wrong');
   });
 
+  it('tells milli from mega as a unit slip', () => {
+    /** @param {number} answer @param {string} unit @returns {Exercise} */
+    const measure = (answer, unit) => ({ ...base, type: 'number', answer, unit });
+    expect(reason(measure(2, 'mW'), '2 MW')).toBe('unit');
+    expect(reason(measure(250, 'mA'), '250 MA')).toBe('unit');
+    expect(reason(measure(6, 'MW'), '6 mW')).toBe('unit');
+    expect(reason(measure(6, 'MW'), '7 mW')).toBe('wrong');
+    for (const base of ['W', 'A', 'V', 'J', 'N', 'Hz', 'Wb', 'eV', 'Pa', 'Ω']) {
+      expect(reason(measure(3, `m${base}`), `3 M${base}`), base).toBe('unit');
+      expect(reason(measure(3, `M${base}`), `3 m${base}`), base).toBe('unit');
+      expect(reason(measure(3, `m${base}`), `3 m${base}`), base).toBe('correct');
+      expect(reason(measure(3, `M${base}`), `3 M${base}.`), base).toBe('correct');
+    }
+    expect(reason(measure(3, 'm\u03a9'), '3 M\u2126')).toBe('unit');
+    expect(reason(measure(3, 'm\u03a9'), '3 m\u2126')).toBe('correct');
+    expect(reason(measure(8, 'MeV/nucleon'), '8 meV/nucleon')).toBe('unit');
+    expect(reason(measure(8, 'mW/m²'), '8 MW/m2')).toBe('unit');
+  });
+
+  it.each([
+    ['mol', 'Mol'],
+    ['min', 'Min'],
+    ['mm', 'Mm'],
+    ['mL', 'ML'],
+    ['mL', 'ml'],
+    ['cm²', 'CM2'],
+    ['kg', 'KG'],
+    ['mmol/L', 'Mmol/L'],
+    ['m', 'M'],
+    ['m/s', 'M/s'],
+    ['N·m', 'N.M'],
+    ['MHz', 'mhz'],
+    ['mA', 'ma'],
+    ['MeV', 'Mev'],
+    ['kW', 'KW'],
+  ])('still ignores the case of %s typed as %s', (unit, typed) => {
+    expect(reason({ ...base, type: 'number', answer: 5, unit }, `5 ${typed}`)).toBe('correct');
+  });
+
+  it('reads one dot before three digits as a decimal when that is the answer', () => {
+    /** @param {number} answer @param {number} [tolerance] @returns {Exercise} */
+    const number = (answer, tolerance) => ({
+      ...base,
+      type: 'number',
+      answer,
+      ...(tolerance === undefined ? {} : { tolerance }),
+    });
+    expect(reason(number(2.125), '2.125')).toBe('correct');
+    expect(reason(number(2.125), '2,125')).toBe('correct');
+    expect(reason(number(-2.125), '−2.125')).toBe('correct');
+    expect(reason(number(-2.125), '2.125')).toBe('wrong');
+    expect(reason(number(2125), '2.125')).toBe('correct');
+    expect(reason(number(2.125), '2.126')).toBe('wrong');
+    expect(reason(number(2.48, 0.01), '2.479')).toBe('correct');
+    expect(reason(number(2.4796, 0.0005), '2.480')).toBe('correct');
+    expect(reason(number(2.48, 0.01), '2.495')).toBe('wrong');
+    // The other way round there is no second reading: a comma is a decimal mark.
+    expect(reason(number(2125), '2,125')).toBe('wrong');
+  });
+
+  it('keeps a group ending in 0 as thousands, so an unconverted unit is wrong', () => {
+    /** @param {number} answer @param {number} tolerance @param {string} unit @returns {Exercise} */
+    const number = (answer, tolerance, unit) => ({
+      ...base,
+      type: 'number',
+      answer,
+      tolerance,
+      unit,
+    });
+    expect(reason(number(452, 1, 'kJ'), '452.000')).toBe('wrong');
+    expect(reason(number(2.5, 0.01, 'kg'), '2.500')).toBe('wrong');
+    expect(reason(number(3, 0.05, 'mm'), '3.000')).toBe('wrong');
+    expect(reason(number(2.5, 0, 'kg'), '2.500')).toBe('wrong');
+    expect(reason(number(3, 0.0005, 'mm'), '3.000')).toBe('wrong');
+    expect(reason(number(2500, 1, 'g'), '2.500')).toBe('correct');
+    expect(reason(number(2.5, 0.01, 'kg'), '2,500')).toBe('correct');
+  });
+
+  it('reads a dot as a decimal before converting the prefix', () => {
+    /** @type {Exercise} */
+    const length = { ...base, type: 'number', answer: 212.5, unit: 'cm' };
+    expect(reason(length, '2,125 m')).toBe('unit');
+    expect(reason(length, '2.125 m')).toBe('unit');
+    expect(reason(length, '2.126 m')).toBe('wrong');
+  });
+
+  it.each([
+    ['mT', 'MT'],
+    ['mC', 'MC'],
+    ['mF', 'MF'],
+    ['mH', 'MH'],
+    ['MWh', 'mWh'],
+    ['MBq', 'mBq'],
+    ['mSv', 'MSv'],
+    ['MVA', 'mVA'],
+  ])('tells %s from %s', (unit, typed) => {
+    const ex = /** @type {Exercise} */ ({ ...base, type: 'number', answer: 5, unit });
+    expect(reason(ex, `5 ${typed}`)).toBe('unit');
+    expect(reason(ex, `5 ${unit}`)).toBe('correct');
+  });
+
+  it('takes the short form of a large money unit, and no other one', () => {
+    /** @param {string} unit @returns {Exercise} */
+    const money = (unit) => ({ ...base, type: 'number', answer: 1.03, unit });
+    for (const typed of ['1,03 tỉ', '1,03 tỷ', '1,03 tỷ đồng'])
+      expect(reason(money('tỉ đồng'), typed), typed).toBe('correct');
+    expect(reason(money('triệu đồng'), '1,03 triệu')).toBe('correct');
+    expect(reason(money('nghìn đồng'), '1,03 nghìn')).toBe('correct');
+    expect(reason(money('tỉ đồng'), '1,03 triệu')).toBe('unit');
+    expect(reason(money('triệu người'), '1,03 triệu đồng')).toBe('unit');
+  });
+
+  it('keeps the unit check for a dot read as a decimal', () => {
+    /** @type {Exercise} */
+    const mass = { ...base, type: 'number', answer: 2.125, unit: 'kg' };
+    expect(reason(mass, '2.125 kg')).toBe('correct');
+    expect(reason(mass, '2.125 m')).toBe('unit');
+  });
+
+  it('accepts both ends of the tolerance whatever the binary noise', () => {
+    /** @type {Exercise} */
+    const speed = { ...base, type: 'number', answer: 18.85, tolerance: 0.01 };
+    /** @type {Exercise} */
+    const field = { ...base, type: 'number', answer: 125.7, tolerance: 0.1 };
+    /** @type {Exercise} */
+    const exact = { ...base, type: 'number', answer: 5, tolerance: 0 };
+    expect(reason(speed, '18,84')).toBe('correct');
+    expect(reason(speed, '18,86')).toBe('correct');
+    expect(reason(speed, '18,839')).toBe('wrong');
+    expect(reason(speed, '18,861')).toBe('wrong');
+    expect(reason(field, '125,6')).toBe('correct');
+    expect(reason(field, '125,8')).toBe('correct');
+    expect(reason(exact, '5')).toBe('correct');
+    expect(reason(exact, '5,001')).toBe('wrong');
+  });
+
   it('honours tolerance', () => {
     expect(reason(approx, '3,14')).toBe('correct');
     expect(reason(approx, '3,15')).toBe('correct');
@@ -368,6 +504,14 @@ describe('checkAnswer: fraction', () => {
     expect(reason(tenth, '0,4')).toBe('wrong');
   });
 
+  it('reads one dot before three digits as a decimal equal to the fraction', () => {
+    /** @type {Exercise} */
+    const eighths = { ...base, type: 'fraction', answer: [9, 8] };
+    expect(reason(eighths, '1.125')).toBe('correct');
+    expect(reason(eighths, '1.126')).toBe('wrong');
+    expect(reason({ ...eighths, simplest: true }, '1.125')).toBe('not-fraction');
+  });
+
   it('asks for a fraction when lowest terms are required and a decimal is typed', () => {
     expect(checkAnswer(simplest, '0,75')).toEqual({ correct: false, reason: 'not-fraction' });
     expect(reason(simplest, '0,8')).toBe('wrong');
@@ -435,6 +579,35 @@ describe('checkAnswer: text', () => {
   it('reports empty and junk', () => {
     expect(reason(ex, '')).toBe('empty');
     expect(reason(ex, 4)).toBe('invalid');
+  });
+});
+
+describe('checkAnswer: case-sensitive text', () => {
+  /** @type {Exercise} */
+  const gas = { ...base, type: 'text', accept: ['CO', 'carbon monoxide'], caseSensitive: true };
+  /** @type {Exercise} */
+  const oxide = { ...base, type: 'text', accept: ['Fe2O3'], caseSensitive: true };
+
+  it('needs the exact case of a formula and ignores the case of a name', () => {
+    expect(reason(gas, 'CO')).toBe('correct');
+    expect(reason(gas, ' CO. ')).toBe('correct');
+    expect(reason(gas, 'Carbon monoxide')).toBe('correct');
+    expect(reason(gas, 'CARBON MONOXIDE')).toBe('correct');
+    expect(reason(oxide, 'Fe2O3')).toBe('correct');
+  });
+
+  it('says so when only the case is off', () => {
+    expect(checkAnswer(gas, 'Co')).toEqual({ correct: false, reason: 'case' });
+    expect(reason(gas, 'co')).toBe('case');
+    expect(reason(oxide, 'FE2O3')).toBe('case');
+    expect(reason(gas, 'CO2')).toBe('wrong');
+  });
+
+  it('ignores case without the flag', () => {
+    for (const caseSensitive of [undefined, false]) {
+      expect(reason({ ...gas, caseSensitive }, 'Co')).toBe('correct');
+      expect(reason({ ...gas, caseSensitive }, 'co')).toBe('correct');
+    }
   });
 });
 

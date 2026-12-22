@@ -34,7 +34,7 @@
     {@render children()}
   </div>
   {#if speak}
-    <div class="mt-4 flex justify-end">
+    <div class="mt-4 flex flex-wrap justify-end gap-2">
       <ReadAloud {what} getText={() => speechText(body)} />
     </div>
   {/if}

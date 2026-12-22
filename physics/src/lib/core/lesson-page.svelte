@@ -15,8 +15,9 @@
   import { crumbs } from './crumbs.js';
   import { scrollRegions } from '#lib/actions/scroll-focus.js';
   import { KID_MAX_GRADE, bandOf } from './band.js';
+  import { jumpLinks, lessonNav } from './progress.js';
   import { lesson as copy } from './copy.vi.js';
-  import { card, pageTitle } from './ui.js';
+  import { card, focusRing, pageTitle } from './ui.js';
 
   /** @type {import('./content-schema.js').LessonPageProps} */
   let props = $props();
@@ -27,6 +28,14 @@
   const widgets = $derived(props.widgets ?? {});
   const path = $derived(lessonPath(grade.grade, chapter.slug, lesson.slug));
   const storageKey = $derived(resolve(/** @type {import('$app/types').Path} */ (path)));
+  const jumps = $derived(
+    jumpLinks({
+      explore: Widget !== null,
+      examples: content.examples.length > 0,
+      practice: content.practice.length > 0,
+      takeaways: content.takeaways.length > 0,
+    }),
+  );
 </script>
 
 <svelte:head>
@@ -47,6 +56,22 @@
         </p>
         <h1 class="mb-3 mt-1 {pageTitle(bandOf(grade.grade))}">{lesson.title}</h1>
         <RichText as="p" html={content.intro} class="text-lg leading-relaxed text-slate-700" />
+        {#if jumps.length}
+          <nav aria-label={lessonNav.label} class="mt-2">
+            <ul class="-mx-2 flex flex-wrap items-center text-slate-400">
+              {#each jumps as jump, i (jump.id)}
+                <li class="flex items-center">
+                  {#if i > 0}<span aria-hidden="true">·</span>{/if}
+                  <a
+                    href="#{jump.id}"
+                    class="inline-flex min-h-11 min-w-11 items-center justify-center rounded px-2 font-semibold text-indigo-700 underline underline-offset-2 hover:text-indigo-900 {focusRing}"
+                    >{jump.label}</a
+                  >
+                </li>
+              {/each}
+            </ul>
+          </nav>
+        {/if}
       </header>
 
       {#if content.objectives.length}
@@ -88,7 +113,7 @@
             as="h2"
             id="explore"
             html={content.explore?.title ?? copy.explore}
-            class="mb-1 text-2xl font-bold text-slate-900"
+            class="mb-1 scroll-mt-14 text-2xl font-bold text-slate-900"
           />
           {#if content.explore}
             <RichText as="p" html={content.explore.instruction} class="mb-4 text-slate-600" />
@@ -99,7 +124,9 @@
 
       {#if content.examples.length}
         <section class="space-y-4" aria-labelledby="examples">
-          <h2 id="examples" class="text-2xl font-bold text-slate-900">{copy.examples}</h2>
+          <h2 id="examples" class="scroll-mt-4 text-2xl font-bold text-slate-900">
+            {copy.examples}
+          </h2>
           {#each content.examples as example, i (i)}
             <StepPlayer {example} n={i + 1} />
           {/each}
@@ -108,7 +135,9 @@
 
       {#if content.practice.length}
         <section class="space-y-4" aria-labelledby="practice">
-          <h2 id="practice" class="text-2xl font-bold text-slate-900">{copy.practice}</h2>
+          <h2 id="practice" class="scroll-mt-4 text-2xl font-bold text-slate-900">
+            {copy.practice}
+          </h2>
           <PracticeBlock exercises={content.practice} {storageKey} />
         </section>
       {/if}
@@ -118,7 +147,9 @@
           class="rounded-[var(--card-radius)] border border-emerald-200 bg-emerald-50 p-4 sm:p-5"
           aria-labelledby="takeaways"
         >
-          <h2 id="takeaways" class="mb-2 text-lg font-bold text-emerald-900">{copy.takeaways}</h2>
+          <h2 id="takeaways" class="scroll-mt-8 mb-2 text-lg font-bold text-emerald-900">
+            {copy.takeaways}
+          </h2>
           <ul class="list-disc space-y-1 pl-6 text-emerald-950">
             {#each content.takeaways as item, i (i)}
               <li><RichText html={item} /></li>

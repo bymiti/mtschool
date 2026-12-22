@@ -10,6 +10,7 @@ import {
   numTex,
   operand,
   powText,
+  readGrouped,
   readInteger,
   readNatural,
   roundToTotal,
@@ -115,6 +116,27 @@ describe('readInteger', () => {
   });
 });
 
+describe('readGrouped', () => {
+  it.each([
+    ['6.889', 6889],
+    ['4.000.000', 4000000],
+    ['4 000 000', 4000000],
+    ['12\u202f345', 12345],
+    [' −1.024 ', -1024],
+    ['- 1 024', -1024],
+    ['+1.024', 1024],
+  ])('reads %j as %d', (text, value) => {
+    expect(readGrouped(text)).toBe(value);
+  });
+
+  it.each(['', '6889', '0.125', '1.47', '1234.567', '1.000 000', '1,475', '1.475,5', '12 34', 'a'])(
+    'leaves %j alone',
+    (text) => {
+      expect(readGrouped(text)).toBeNull();
+    },
+  );
+});
+
 describe('roundToTotal', () => {
   it('keeps the total and stays within one of each value', () => {
     const values = [70.4, 109.4, 90.4, 89.8];
@@ -154,6 +176,12 @@ describe('hoursText', () => {
     expect(hoursText(0.5)).toBe('$30$ phút');
     expect(hoursText(4)).toBe('$4$ giờ');
     expect(hoursText(3.75)).toBe('$3$ giờ $45$ phút');
+  });
+
+  it('carries minutes that round up to 60 into the hour', () => {
+    expect(hoursText(1.9999999999999998)).toBe('$2$ giờ');
+    expect(hoursText(2.995)).toBe('$3$ giờ');
+    expect(hoursText(0.999)).toBe('$1$ giờ');
   });
 });
 

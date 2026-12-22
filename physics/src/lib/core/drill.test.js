@@ -20,6 +20,7 @@ import {
   withUnit,
 } from './drill.js';
 import { GROUP, readNatural } from './number-format.js';
+import { readNumber } from './decimal.js';
 
 /** @type {import('./drill.js').Skill[]} */
 const SKILLS = [
@@ -153,6 +154,22 @@ describe('per-question answers', () => {
     expect(readAnswer({}, '45%', readNatural)).toBe('unit');
     expect(readAnswer({}, '45 đồng', readNatural)).toBe('unit');
     expect(readAnswer({ unit: '°' }, '130 độ', readNatural)).toBe(130);
+  });
+
+  it('accepts grouped thousands when they are the answer', () => {
+    expect(readAnswer({ answer: 6889 }, '6.889', readNumber)).toBe(6889);
+    expect(readAnswer({ answer: 4000000 }, '4.000.000', readNumber)).toBe(4000000);
+    expect(readAnswer({ answer: -1475 }, '−1.475', readNumber)).toBe(-1475);
+    expect(readAnswer({ answer: 6889, unit: 'cm' }, '6.889 cm', readNumber)).toBe(6889);
+    expect(readAnswer({ answer: 6889, read: readNumber }, '6.889', readNatural)).toBe(6889);
+    expect(readAnswer({ answer: 1.475 }, '1.475', readNumber)).toBe(1.475);
+    expect(readAnswer({ answer: 7000 }, '6.889', readNumber)).toBe(6.889);
+    expect(readAnswer({ answer: 7000 }, '4.000.000', readNumber)).toBeNull();
+  });
+
+  it('tells milli from mega in the unit', () => {
+    expect(readAnswer({ unit: 'MeV' }, '28 MeV', readNatural)).toBe(28);
+    expect(readAnswer({ unit: 'MeV' }, '28 meV', readNatural)).toBe('unit');
   });
 
   it('lets a question bring its own reader', () => {

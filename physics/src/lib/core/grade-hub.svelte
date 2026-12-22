@@ -2,17 +2,20 @@
 <script>
   import { resolve } from '$app/paths';
   import { t } from '#lib/i18n/index.js';
+  import sisterChapters from '#lib/curriculum/sister-chapters.json';
   import { gradeSlug } from '#lib/curriculum/index.js';
   import SiteShell from './site-shell.svelte';
   import Breadcrumbs from './breadcrumbs.svelte';
   import ChapterCard from './chapter-card.svelte';
+  import SisterChapters from './sister-chapters.svelte';
   import { crumbs } from './crumbs.js';
   import { glossary, hub as copy } from './copy.vi.js';
   import { bandOf } from './band.js';
   import { focusRing, pageTitle } from './ui.js';
 
   /**
-   * A grade's chapters grouped by volume (Tập 1, Tập 2, Chuyên đề), in book order.
+   * A grade's chapters grouped by volume (Tập 1, Tập 2, Chuyên đề), in book order,
+   * then the chapters of the same book that sister sites hold, if any.
    * @type {{ grade: import('#lib/curriculum/index.js').Grade }}
    */
   let { grade } = $props();
@@ -52,6 +55,8 @@
         </ul>
       </section>
     {/each}
+
+    <SisterChapters grade={grade.grade} data={sisterChapters} />
 
     <p>
       <a

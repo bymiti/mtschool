@@ -1,6 +1,7 @@
 // Synced from bymiti/mtmath by scripts/sync-core.sh. Do not edit it here; change it in mtmath and sync again.
 import { describe, it, expect } from 'vitest';
-import { calloutLabel } from './copy.vi.js';
+import { checkAnswer } from './answer-check.js';
+import { calloutLabel, practice } from './copy.vi.js';
 
 describe('calloutLabel', () => {
   it('keeps the book word from grade 6 up', () => {
@@ -13,5 +14,21 @@ describe('calloutLabel', () => {
     expect(calloutLabel('definition', true)).toBe('Em cần biết');
     expect(calloutLabel('note', true)).toBe('Ghi chú');
     expect(calloutLabel('warning', true)).toBe('Lưu ý');
+  });
+});
+
+describe('practice feedback', () => {
+  it('tells a learner who typed the right letters in the wrong case what to look at', () => {
+    /** @type {import('./content-schema.js').Exercise} */
+    const formula = {
+      type: 'text',
+      prompt: '',
+      accept: ['CO'],
+      caseSensitive: true,
+      hints: [''],
+      solution: '',
+    };
+    expect(practice.feedback[checkAnswer(formula, 'Co').reason]).toContain('chữ hoa, chữ thường');
+    expect(practice.feedback[checkAnswer(formula, 'CO').reason]).toBe('Đúng rồi!');
   });
 });

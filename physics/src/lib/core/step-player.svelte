@@ -1,15 +1,18 @@
 <!-- Synced from bymiti/mtmath by scripts/sync-core.sh. Do not edit it here; change it in mtmath and sync again. -->
 <script>
   import RichText from './rich-text.svelte';
+  import ReadAloud from './read-aloud.svelte';
   import { lesson as lessonCopy, steps as copy } from './copy.vi.js';
+  import { partOf } from './kid/kid-copy.vi.js';
+  import { htmlSpeech } from './speech-text.js';
   import { button, card } from './ui.js';
 
   /**
    * A worked example whose steps are revealed one at a time; the answer
-   * appears once every step is shown.
-   * @type {{ example: import('./content-schema.js').Example, n: number }}
+   * appears once every step is shown. `kid` adds a button that reads the problem.
+   * @type {{ example: import('./content-schema.js').Example, n: number, kid?: boolean }}
    */
-  let { example, n } = $props();
+  let { example, n, kid = false } = $props();
 
   const id = $props.id();
   let shown = $state(0);
@@ -26,6 +29,15 @@
   <div class="mb-3 leading-relaxed text-slate-800">
     <span class="font-semibold text-slate-600">{copy.problem}:</span>
     <RichText html={example.problem} />
+    {#if kid}
+      <div class="mt-2 flex flex-wrap justify-end gap-2">
+        <ReadAloud
+          compact
+          what={partOf(copy.problem, `${lessonCopy.example} ${n}`)}
+          getText={() => htmlSpeech(example.problem)}
+        />
+      </div>
+    {/if}
   </div>
 
   <ol class="mb-3 space-y-2" aria-live="polite">

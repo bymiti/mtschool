@@ -7,7 +7,7 @@
   import SiteShell from './site-shell.svelte';
   import { bandOf } from './band.js';
   import { glossary as copy } from './copy.vi.js';
-  import { fold } from './fold.js';
+  import { searchFold } from './fold.js';
   import { filterSections, searchKey, showsEnglish } from './glossary-search.js';
   import { card, focusRing, pageTitle, textInput } from './ui.js';
 
@@ -24,7 +24,7 @@
 
   const site = t();
   let query = $state('');
-  const needle = $derived(fold(query));
+  const needle = $derived(searchFold(query));
   const keys = $derived(
     new Map(sections.flatMap((s) => s.entries.map((e) => [e.anchor, searchKey(e)]))),
   );

@@ -18,7 +18,9 @@
 # static/, README, RUNBOOK, LICENSE, VERSION, CHANGELOG, package.json
 # name/version/description and package-lock.json.
 # The synced routes import src/lib/curriculum/legacy-redirects.js, so a target
-# without one gets an empty table it then owns.
+# without one gets an empty table it then owns. The grade hub imports
+# src/lib/curriculum/sister-chapters.json the same way: created empty when missing,
+# never overwritten. scripts/build-sister-chapters.js fills it for the science sites.
 #
 # Run it from a clean mtmath checkout so CORE_VERSION names exactly what was
 # copied, into a target whose index is clean (nothing staged), so the sync
@@ -216,6 +218,13 @@ export function findRedirect(strand, slug) {
 }
 EOF
   echo "sync-core: created an empty $redirects"
+fi
+
+sister_chapters="$target/src/lib/curriculum/sister-chapters.json"
+if [[ ! -f "$sister_chapters" ]]; then
+  mkdir -p "$(dirname "$sister_chapters")"
+  echo '{}' >"$sister_chapters"
+  echo "sync-core: created an empty $sister_chapters"
 fi
 
 echo "$sha" >"$target/CORE_VERSION"

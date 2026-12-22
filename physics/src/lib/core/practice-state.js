@@ -10,68 +10,18 @@ import { rng, shuffle } from './drill.js';
 
 const PREFIX = 'practice:';
 
+/** @typedef {Pick<Storage, 'getItem' | 'setItem'>} SimpleStorage */
+
 /**
- * Base paths each site served from before it was renamed, newest first. Keys
- * hold the resolved lesson path, base included, so progress saved under an old
- * base is moved to the new one the first time the lesson loads.
- * @type {Record<string, string[]>}
+ * The browser's storage, or null where it is missing or blocked.
+ * @returns {SimpleStorage | null}
  */
-const RENAMED_BASES = {
-  mtmath: ['mathmate', 'mathmax'],
-  mtinformatics: ['algorithmally', 'algoatlas'],
-  mtphysics: ['physicsfriend', 'physmax'],
-  mtchemistry: ['chemcoach', 'chemmax'],
-  mtbiology: ['biobuddy', 'biomax'],
-};
-
-/** @typedef {Pick<Storage, 'getItem' | 'setItem'> & Partial<Pick<Storage, 'removeItem'>>} SimpleStorage */
-
-/** @returns {SimpleStorage | null} */
-function defaultStorage() {
+export function defaultStorage() {
   try {
     return globalThis.localStorage ?? null;
   } catch {
     return null;
   }
-}
-
-/**
- * The keys a lesson had before its site was renamed, newest first; empty when
- * its base was never renamed.
- * @param {string} key
- * @returns {string[]}
- */
-export function legacyKeys(key) {
-  const match = /^\/([^/]+)(\/.*)?$/.exec(key);
-  const olds = match ? (RENAMED_BASES[match[1]] ?? []) : [];
-  return olds.map((old) => `/${old}${match?.[2] ?? ''}`);
-}
-
-/**
- * The stored value for `key`, moving it over from a pre-rename key once: when
- * only old keys hold progress, the newest of them is written under the new key
- * and every old key is removed.
- * @param {string} key
- * @param {SimpleStorage} storage
- * @returns {string | null}
- */
-function readMigrated(key, storage) {
-  const raw = storage.getItem(PREFIX + key);
-  if (raw !== null) return raw;
-  const olds = legacyKeys(key);
-  let legacy = null;
-  for (const old of olds) {
-    legacy = storage.getItem(PREFIX + old);
-    if (legacy !== null) break;
-  }
-  if (legacy === null) return null;
-  try {
-    storage.setItem(PREFIX + key, legacy);
-    for (const old of olds) storage.removeItem?.(PREFIX + old);
-  } catch {
-    // A failed move still shows the old progress; the next visit tries again.
-  }
-  return legacy;
 }
 
 /**
@@ -84,7 +34,7 @@ function readMigrated(key, storage) {
  */
 export function loadSolved(key, count, storage = defaultStorage()) {
   try {
-    const raw = storage ? readMigrated(key, storage) : null;
+    const raw = storage?.getItem(PREFIX + key);
     const parsed = raw ? JSON.parse(raw) : [];
     if (!Array.isArray(parsed)) return [];
     const valid = parsed.filter((i) => Number.isInteger(i) && i >= 0 && i < count);
