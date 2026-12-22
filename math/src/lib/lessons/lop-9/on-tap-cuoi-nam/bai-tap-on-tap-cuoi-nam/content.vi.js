@@ -299,15 +299,15 @@ export default {
     {
       type: 'number',
       prompt:
-        'Một chiếc thang dài $4$ m dựa vào tường, tạo với mặt đất một góc $65^\\circ$. Đỉnh thang cách mặt đất bao nhiêu mét (làm tròn đến hàng phần trăm)?',
-      answer: 3.63,
-      tolerance: 0.005,
+        'Một chiếc thang dài $4$ m dựa vào tường, tạo với mặt đất một góc $65^\\circ$. Đỉnh thang cách mặt đất bao nhiêu mét (làm tròn đến hàng phần mười)?',
+      answer: 3.6,
+      tolerance: 0.05,
       unit: 'm',
       hints: [
         'Thang là cạnh huyền; chiều cao là cạnh đối diện với góc $65^\\circ$.',
         'Dùng $h = 4 \\cdot \\sin 65^\\circ$ và máy tính cầm tay.',
       ],
-      solution: '$h = 4 \\cdot \\sin 65^\\circ \\approx 4 \\cdot 0{,}9063 \\approx 3{,}63$ (m).',
+      solution: '$h = 4 \\cdot \\sin 65^\\circ \\approx 4 \\cdot 0{,}9063 \\approx 3{,}6$ (m).',
     },
     {
       type: 'number',

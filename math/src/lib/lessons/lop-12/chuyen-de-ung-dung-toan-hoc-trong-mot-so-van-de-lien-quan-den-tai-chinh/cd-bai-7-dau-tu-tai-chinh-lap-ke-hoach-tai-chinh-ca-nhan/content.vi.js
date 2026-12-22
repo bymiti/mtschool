@@ -256,7 +256,7 @@ export default {
     {
       type: 'number',
       prompt:
-        'Tiếp câu trên: anh Dương rút số tiền bằng nhau vào cuối mỗi tuần trong $36$ tuần (lãi vẫn là $0{,}4\\%$ mỗi tuần) cho đến khi hết tiền. Mỗi tuần anh rút được nhiều nhất bao nhiêu nghìn đồng? Làm tròn đến hàng đơn vị.',
+        'Tiếp câu trên: anh Dương rút số tiền bằng nhau vào cuối mỗi tuần trong $36$ tuần (lãi vẫn là $0{,}4\\%$ mỗi tuần) cho đến khi hết tiền. Mỗi tuần anh rút được nhiều nhất bao nhiêu nghìn đồng? Làm tròn đến hàng đơn vị, không làm tròn các kết quả trung gian.',
       answer: 550,
       tolerance: 0.5,
       unit: 'nghìn đồng',

@@ -164,7 +164,7 @@ export default {
     {
       type: 'number',
       prompt:
-        'Năm $2020$ dân số thế giới khoảng $7\\,795$ triệu người. Giả sử tỉ lệ tăng dân số là $1{,}05\\%$ mỗi năm và không đổi, dân số tăng theo mô hình $A(t) = A_0e^{rt}$. Ước tính dân số thế giới năm $2050$ (đơn vị triệu người, làm tròn đến hàng đơn vị).',
+        'Năm $2020$ dân số thế giới khoảng $7\\,795$ triệu người. Giả sử tỉ lệ tăng dân số là $1{,}05\\%$ mỗi năm và không đổi, dân số tăng theo mô hình $A(t) = A_0e^{rt}$. Ước tính dân số thế giới năm $2050$ (đơn vị triệu người, làm tròn đến hàng đơn vị, không làm tròn các kết quả trung gian).',
       answer: 10681,
       tolerance: 0.5,
       unit: 'triệu người',

@@ -123,7 +123,7 @@ export default {
     {
       type: 'number',
       prompt:
-        'Tính thể tích hình trụ có bán kính đáy $2$ cm và chiều cao $7$ cm (làm tròn đến hàng phần mười).',
+        'Tính thể tích hình trụ có bán kính đáy $2$ cm và chiều cao $7$ cm (dùng phím $\\pi$ của máy tính cầm tay, làm tròn đến hàng phần mười).',
       answer: 88,
       tolerance: 0.05,
       unit: 'cm³',

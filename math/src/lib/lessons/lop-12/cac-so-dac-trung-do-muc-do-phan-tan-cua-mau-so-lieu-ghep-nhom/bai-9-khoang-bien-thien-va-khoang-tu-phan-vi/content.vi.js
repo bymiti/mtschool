@@ -143,7 +143,7 @@ export default {
     {
       type: 'number',
       prompt:
-        'Vẫn với bảng thời gian hoàn thành bài kiểm tra, tính khoảng tứ phân vị $\\Delta_Q$ (làm tròn đến hàng phần trăm).',
+        'Vẫn với bảng thời gian hoàn thành bài kiểm tra, tính khoảng tứ phân vị $\\Delta_Q$ (làm tròn đến hàng phần trăm, không làm tròn các kết quả trung gian).',
       answer: 8.54,
       tolerance: 0.005,
       hints: [
@@ -151,7 +151,7 @@ export default {
         'Nhóm chứa $Q_3$ là $[35; 40)$ với $C = 27$, $m_4 = 9$. Tính $Q_3$ rồi trừ $Q_1 = 28{,}125$.',
       ],
       solution:
-        '$Q_3 = 35 + \\dfrac{30 - 27}{9} \\cdot 5 = \\dfrac{110}{3} \\approx 36{,}67$. $\\Delta_Q = \\dfrac{110}{3} - 28{,}125 \\approx 8{,}54$ (phút).',
+        '$Q_3 = 35 + \\dfrac{30 - 27}{9} \\cdot 5 = \\dfrac{110}{3}$. $\\Delta_Q = \\dfrac{110}{3} - 28{,}125 \\approx 8{,}54$ (phút).',
     },
     {
       type: 'choice',

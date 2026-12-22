@@ -203,7 +203,7 @@ export default {
     {
       type: 'number',
       prompt:
-        'Một quả bóng bàn có đường kính $4$ cm. Tính diện tích mặt ngoài của quả bóng (làm tròn đến hàng phần mười).',
+        'Một quả bóng bàn có đường kính $4$ cm. Tính diện tích mặt ngoài của quả bóng (dùng phím $\\pi$ của máy tính cầm tay, làm tròn đến hàng phần mười).',
       answer: 50.3,
       tolerance: 0.05,
       unit: 'cm²',

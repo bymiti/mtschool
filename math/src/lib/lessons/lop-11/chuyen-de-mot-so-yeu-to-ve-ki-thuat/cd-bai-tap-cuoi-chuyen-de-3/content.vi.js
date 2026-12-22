@@ -189,7 +189,7 @@ export default {
     {
       type: 'number',
       prompt:
-        'Một khối lập phương cạnh $9$ cm được chiếu theo phép chiếu trục đo vuông góc đều, không dùng quy ước. Mỗi cạnh của hình chiếu dài bao nhiêu xentimét? (Làm tròn đến hàng phần trăm.)',
+        'Một khối lập phương cạnh $9$ cm được chiếu theo phép chiếu trục đo vuông góc đều, không dùng quy ước. Mỗi cạnh của hình chiếu dài bao nhiêu xentimét? (Dùng hệ số $\\dfrac{\\sqrt 6}{3}$, không làm tròn hệ số; làm tròn kết quả đến hàng phần trăm.)',
       answer: 7.35,
       tolerance: 0.005,
       unit: 'cm',

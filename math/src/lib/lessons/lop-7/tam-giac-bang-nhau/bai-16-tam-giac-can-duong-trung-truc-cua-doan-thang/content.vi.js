@@ -198,7 +198,7 @@ export default {
       answers: [0, 3],
       hints: ['Đường trung trực cần đủ hai điều kiện: vuông góc và đi qua trung điểm.'],
       solution:
-        'Đúng: trường hợp 1 (định nghĩa) và 4 (hai điểm cách đều $A$, $B$ đều nằm trên đường trung trực). Chỉ đi qua trung điểm, hoặc chỉ vuông góc, thì chưa đủ.',
+        'Đúng: "$d$ vuông góc với $AB$ tại trung điểm của $AB$" (định nghĩa) và "$d$ đi qua hai điểm phân biệt, mỗi điểm cách đều $A$ và $B$" (cả hai điểm đều nằm trên đường trung trực). Chỉ đi qua trung điểm, hoặc chỉ vuông góc, thì chưa đủ.',
     },
     {
       type: 'number',

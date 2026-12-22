@@ -151,7 +151,7 @@ export default {
     {
       type: 'number',
       prompt:
-        'Vẫn với bảng điểm đánh giá năng lực, tính độ lệch chuẩn $s$ (làm tròn đến hàng phần trăm).',
+        'Vẫn với bảng điểm đánh giá năng lực, tính độ lệch chuẩn $s$ (dùng $\\overline{x} = \\dfrac{205}{3}$, không làm tròn các kết quả trung gian, làm tròn $s$ đến hàng phần trăm).',
       answer: 11.64,
       tolerance: 0.005,
       hints: [

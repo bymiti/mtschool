@@ -203,7 +203,7 @@ export default {
     {
       type: 'number',
       prompt:
-        'Đầu mỗi tháng gửi $1$ triệu đồng, lãi suất $0{,}5\\%$ mỗi tháng, lãi nhập vào gốc. Cuối tháng thứ $6$ có bao nhiêu triệu đồng? Làm tròn đến hàng phần nghìn.',
+        'Đầu mỗi tháng gửi $1$ triệu đồng, lãi suất $0{,}5\\%$ mỗi tháng, lãi nhập vào gốc. Cuối tháng thứ $6$ có bao nhiêu triệu đồng? Làm tròn đến hàng phần nghìn, không làm tròn các kết quả trung gian.',
       answer: 6.106,
       tolerance: 0.0005,
       unit: 'triệu đồng',

@@ -333,7 +333,7 @@ export default {
     {
       type: 'number',
       prompt:
-        'Một khối lập phương cạnh $6$ cm được chiếu theo phép chiếu trục đo vuông góc đều (hệ số $\\dfrac{\\sqrt 6}{3}$, không dùng quy ước). Hình chiếu của mỗi cạnh dài bao nhiêu xentimét? (Làm tròn đến hàng phần trăm.)',
+        'Một khối lập phương cạnh $6$ cm được chiếu theo phép chiếu trục đo vuông góc đều (hệ số $\\dfrac{\\sqrt 6}{3}$, không dùng quy ước). Hình chiếu của mỗi cạnh dài bao nhiêu xentimét? (Không làm tròn hệ số; làm tròn kết quả đến hàng phần trăm.)',
       answer: 4.9,
       tolerance: 0.005,
       unit: 'cm',
