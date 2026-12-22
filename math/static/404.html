@@ -48,6 +48,7 @@
         color: #fff;
         font-weight: 600;
         text-decoration: none;
+        margin: 0.25rem;
       }
       a.home:hover {
         background: #4338ca;
@@ -62,8 +63,22 @@
     <header>mtmath</header>
     <main>
       <h1>Trang này không tồn tại</h1>
-      <p>Đường dẫn có thể đã cũ hoặc gõ nhầm. Mọi bài học đều nằm cách trang chủ một cú nhấp.</p>
+      <p>Đường dẫn có thể đã cũ hoặc gõ nhầm. Em quay về trang chủ để chọn lớp và bài học nhé.</p>
       <a class="home" href="/mtmath/">Về trang chủ mtmath</a>
     </main>
+    <script>
+      // A bad address under /lop-N/ also gets a button to that grade's page.
+      const home = document.querySelector('a.home');
+      const base = home.getAttribute('href');
+      const path = location.pathname;
+      const grade =
+        path.startsWith(base) && /^lop-([1-9]|1[0-2])(?:\/|$)/.exec(path.slice(base.length));
+      if (grade) {
+        const link = home.cloneNode();
+        link.href = `${base}lop-${grade[1]}/`;
+        link.textContent = `Đến Lớp ${grade[1]}`;
+        home.after(' ', link);
+      }
+    </script>
   </body>
 </html>
