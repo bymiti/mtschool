@@ -63,22 +63,38 @@ export function normalizeUnit(unit) {
 
 /**
  * Reads the digits part of a typed number. The decimal mark is a point or, as Vietnamese writes
- * it, a comma (`3.5` and `3,5` are both 3.5). Digits are never grouped: a space inside the digits
- * or a second mark makes the input unreadable, so `1 000` and `1,000.5` are rejected rather than
- * guessed at, and `1,000` reads as 1.
+ * it, a comma (`3.5` and `3,5` are both 3.5). Digits may be grouped in threes:
+ *
+ * - by spaces, as the lessons print large numbers: `9 700` and `1 003 003 000,5`;
+ * - by one repeated point or comma: `1.048.576` and `1,048,576`.
+ *
+ * A single mark before exactly three digits is ambiguous. `9.700` reads as the decimal 9.7, and
+ * `grouped` carries the other reading, 9700, for the caller to compare with what it expects.
+ * A leading zero is never a group, so `0,667` is only a decimal. Anything else (`12 34`,
+ * `1,000.5`, `1.2.3`) is unreadable rather than guessed at.
  * @param {string} digits
- * @returns {number | null}
+ * @returns {{ value: number, grouped?: number } | null}
  */
 function readDigits(digits) {
+  if (/^[1-9]\d{0,2}(?:\s\d{3})+(?:[.,]\d+)?$/.test(digits)) {
+    return { value: Number(digits.replace(SPACE_RE, '').replace(',', '.')) };
+  }
+  const grouped = /^[1-9]\d{0,2}([.,])\d{3}(?:\1\d{3})*$/.test(digits)
+    ? Number(digits.replace(/[.,]/g, ''))
+    : undefined;
   const m = /^(\d*)(?:[.,](\d+))?$/.exec(digits);
-  if (!m || (m[1] === '' && m[2] === undefined)) return null;
-  return Number(`${m[1] || '0'}${m[2] === undefined ? '' : `.${m[2]}`}`);
+  if (!m || (m[1] === '' && m[2] === undefined)) {
+    return grouped === undefined ? null : { value: grouped };
+  }
+  const value = Number(`${m[1] || '0'}${m[2] === undefined ? '' : `.${m[2]}`}`);
+  return grouped === undefined ? { value } : { value, grouped };
 }
 
 /**
- * Parses a typed number with an optional trailing unit.
+ * Parses a typed number with an optional trailing unit. `grouped` is set only when the digits
+ * can also be read as one group of thousands, as `readDigits` explains.
  * @param {string} input
- * @returns {{ value: number, unit: string } | null}
+ * @returns {{ value: number, grouped?: number, unit: string } | null}
  */
 export function parseNumber(input) {
   const s = input.trim().replace(MINUS_RE, '-');
@@ -86,9 +102,14 @@ export function parseNumber(input) {
   if (!m) return null;
   const [, sign, digits, unit = ''] = m;
   if (!/\d$/.test(digits)) return null;
-  const value = readDigits(digits);
-  if (value === null) return null;
-  return { value: sign === '-' ? -value : value, unit: unit.trim() };
+  const read = readDigits(digits);
+  if (read === null) return null;
+  const signed = (/** @type {number} */ v) => (sign === '-' ? -v : v);
+  return {
+    value: signed(read.value),
+    ...(read.grouped === undefined ? {} : { grouped: signed(read.grouped) }),
+    unit: unit.trim(),
+  };
 }
 
 /**
@@ -141,11 +162,13 @@ export function checkAnswer(exercise, response) {
     case 'number': {
       if (isBlank(response)) return result('empty');
       if (typeof response !== 'string' && typeof response !== 'number') return result('invalid');
+      /** @type {ReturnType<typeof parseNumber>} */
       const parsed =
         typeof response === 'number' ? { value: response, unit: '' } : parseNumber(response);
       if (!parsed || !Number.isFinite(parsed.value)) return result('invalid');
       const tol = exercise.tolerance ?? 1e-9 * Math.max(1, Math.abs(exercise.answer));
-      const close = Math.abs(parsed.value - exercise.answer) <= tol;
+      const near = (/** @type {number} */ v) => Math.abs(v - exercise.answer) <= tol;
+      const close = near(parsed.value) || (parsed.grouped !== undefined && near(parsed.grouped));
       if (parsed.unit !== '') {
         if (!exercise.unit) return result('invalid');
         if (normalizeUnit(parsed.unit) !== normalizeUnit(exercise.unit)) {

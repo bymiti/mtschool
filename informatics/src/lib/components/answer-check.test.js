@@ -29,11 +29,29 @@ describe('parseNumber', () => {
     ['3,5', 3.5],
     [',5', 0.5],
     ['-2,25', -2.25],
-    ['1,000', 1],
     ['1000000', 1000000],
     ['0', 0],
+    ['0,667', 0.667],
+    ['0.500', 0.5],
+    ['1234,567', 1234.567],
+    ['1 000', 1000],
+    ['1 000 000', 1000000],
+    ['1\u00a0000\u202f000', 1000000],
+    ['-9 700', -9700],
+    ['1 000,5', 1000.5],
+    ['1,000,000', 1000000],
+    ['1.003.003.000', 1003003000],
   ])('reads %j as %d', (input, value) => {
     expect(parseNumber(input)).toEqual({ value, unit: '' });
+  });
+
+  it.each([
+    ['9.700', 9.7, 9700],
+    ['9,700', 9.7, 9700],
+    ['1,000', 1, 1000],
+    ['−12.345', -12.345, -12345],
+  ])('reads %j as %d, or as %d when grouped', (input, value, grouped) => {
+    expect(parseNumber(input)).toEqual({ value, grouped, unit: '' });
   });
 
   it.each([
@@ -42,6 +60,7 @@ describe('parseNumber', () => {
     ['50%', 50, '%'],
     ['1024 bytes', 1024, 'bytes'],
     ['1,5 ms', 1.5, 'ms'],
+    ['9 700 ô', 9700, 'ô'],
   ])('splits %j into a value and a unit', (input, value, unit) => {
     expect(parseNumber(input)).toEqual({ value, unit });
   });
@@ -49,8 +68,13 @@ describe('parseNumber', () => {
   it.each([
     '',
     'abc',
-    '1,000,000',
-    '1 000 000',
+    '1,000.000',
+    '1000 000',
+    '1 0000',
+    '1  000',
+    '0 500',
+    '0,500,000',
+    '1,000,00',
     '12,345.75',
     '1.2.3',
     '12 34',
@@ -145,7 +169,7 @@ describe('checkAnswer: number', () => {
     expect(reason(sum, '0.3')).toBe('correct');
   });
 
-  it('handles negatives and refuses grouped thousands', () => {
+  it('handles negatives and grouped thousands', () => {
     /** @type {Exercise} */
     const neg = { ...base, type: 'number', answer: -12 };
     /** @type {Exercise} */
@@ -154,8 +178,31 @@ describe('checkAnswer: number', () => {
     expect(reason(neg, '−12')).toBe('correct');
     expect(reason(neg, '12')).toBe('wrong');
     expect(reason(big, '1048576')).toBe('correct');
-    expect(reason(big, '1,048,576')).toBe('invalid');
-    expect(reason(big, '1 048 576')).toBe('invalid');
+    expect(reason(big, '1,048,576')).toBe('correct');
+    expect(reason(big, '1.048.576')).toBe('correct');
+    expect(reason(big, '1 048 576')).toBe('correct');
+    expect(reason(big, '1 048 577')).toBe('wrong');
+    expect(reason(big, '1,048,577')).toBe('wrong');
+    expect(reason(big, '1048 576')).toBe('invalid');
+  });
+
+  it('takes one mark before three digits as a group only when that is the answer', () => {
+    /** @type {Exercise} */
+    const cells = { ...base, type: 'number', answer: 9700, unit: 'ô' };
+    for (const typed of ['9700', '9 700', '9.700', '9,700', '9.700 ô']) {
+      expect(reason(cells, typed), typed).toBe('correct');
+    }
+    expect(reason(cells, '9,7')).toBe('wrong');
+    expect(reason(cells, '9.701')).toBe('wrong');
+    expect(reason(cells, '9.700 bit')).toBe('unit');
+    /** @type {Exercise} */
+    const decimal = { ...base, type: 'number', answer: 9.7 };
+    expect(reason(decimal, '9,700')).toBe('correct');
+    expect(reason(decimal, '9.700')).toBe('correct');
+    expect(reason(decimal, '9 700')).toBe('wrong');
+    /** @type {Exercise} */
+    const whole = { ...base, type: 'number', answer: 500 };
+    expect(reason(whole, '0,500')).toBe('wrong');
   });
 });
 
