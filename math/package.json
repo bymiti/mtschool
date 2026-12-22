@@ -1,6 +1,6 @@
 {
   "name": "mtmath",
-  "version": "0.0.1.0",
+  "version": "0.1.0.0",
   "private": true,
   "type": "module",
   "description": "mtmath — Toán tương tác cho học sinh lớp 1-12. Static site.",
