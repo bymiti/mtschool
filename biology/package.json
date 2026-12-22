@@ -1,6 +1,6 @@
 {
   "name": "mtbiology",
-  "version": "0.0.1.0",
+  "version": "0.1.0.0",
   "private": true,
   "description": "mtbiology — Sinh học tương tác cho học sinh lớp 6-12. Static site.",
   "type": "module",

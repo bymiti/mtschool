@@ -12,7 +12,6 @@ All notable changes to **mtbiology** are documented here. Format: [Keep a Change
 - Trang lớp 6-9 dẫn tới các chương Khoa học tự nhiên nằm ở mtphysics và mtchemistry; chân trang dẫn tới bốn môn còn lại.
 - Trang chương hiện tiến độ từng bài, trang chủ có thẻ "Học tiếp" dẫn về bài mở gần nhất, và mỗi bài có liên kết nhảy tới từng phần.
 - Mọi trang có canonical và thẻ `og:*` để xem trước liên kết. Trang lỗi nói rõ khi mất mạng và có nút tải lại.
-
 - Trang "Thuật ngữ" (`/thuat-ngu/`): thuật ngữ Sinh học của từng lớp xếp theo bảng chữ cái, kèm tên tiếng Anh, định nghĩa ngắn và liên kết tới bài học; tìm kiếm không cần gõ dấu. Liên kết ở thanh đầu trang, trang chủ, trang lớp, và khối "Thuật ngữ trong bài" ở cuối mỗi bài có thuật ngữ. Dữ liệu từng lớp nằm ở `src/lib/glossary/lop-<N>.js` (lớp 6-12).
 
 ### Changed
