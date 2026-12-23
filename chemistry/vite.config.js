@@ -93,9 +93,11 @@ export default defineConfig({
         mode: 'hash',
         directives: {
           'default-src': ['self'],
-          'script-src': ['self'],
+          // The hosts besides 'self' serve the about-me bubble in app.html: its script, profile and avatar.
+          'script-src': ['self', 'https://cdn.jsdelivr.net/npm/@tiennm99/aboutme@1'],
+          'connect-src': ['self', 'https://aboutme.tiennm99.workers.dev'],
           'style-src': ['self', 'unsafe-inline'],
-          'img-src': ['self', 'data:'],
+          'img-src': ['self', 'data:', 'https://avatars.githubusercontent.com'],
           'font-src': ['self'],
           'object-src': ['none'],
           'base-uri': ['self'],
