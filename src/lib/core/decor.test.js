@@ -108,12 +108,13 @@ describe('decoration art', () => {
   });
 
   it.each(folders)(
-    'uses only plain shapes in %s, with a viewBox and no text, links or metadata',
+    'uses only plain shapes in %s, with a square viewBox and no text, links or metadata',
     (folder) => {
-      for (const { name, text } of svgs.filter((s) => s.folder === folder)) {
+      for (const { name, file, text } of svgs.filter((s) => s.folder === folder)) {
         const tags = [...text.matchAll(/<\s*([A-Za-z][\w:-]*)/g)].map((m) => m[1]);
         for (const tag of tags) expect(ALLOWED.has(tag), `${name}: <${tag}>`).toBe(true);
-        expect(text, name).toMatch(/<svg[^>]*\sviewBox="/);
+        const [, size] = /<svg[^>]*\sviewBox="0 0 (\d+) \1"/.exec(text) ?? [];
+        expect(file.startsWith('tile-') ? ['320', '480'] : ['120'], name).toContain(size);
         expect(text.replace('http://www.w3.org/2000/svg', ''), name).not.toMatch(/https?:|href/);
         expect(text, name).not.toMatch(/<!--|<\?|\sid=|\sclass=|\sstyle=/);
         expect(text, `${name}: coordinates use at most one decimal`).not.toMatch(/\d\.\d{2}/);
@@ -134,6 +135,13 @@ describe('theme CSS in app.css', () => {
   it('carries no subject-specific art or colour', () => {
     expect(theme).not.toMatch(/url\(/);
     expect(theme).not.toMatch(/--(tile|spot)-(line|kid)\s*:|--subject-(tint|ink)\s*:/);
+  });
+
+  it('declares every custom property it reads, itself or in decor.css', () => {
+    const used = new Set([...theme.matchAll(/var\((--[a-z-]+)/g)].map((m) => m[1]));
+    expect(used.size).toBeGreaterThan(0);
+    for (const name of used)
+      expect(defines(theme, name) || defines(decorCss, name), name).toBe(true);
   });
 
   it('hides decoration in print and forced colours, and never animates it', () => {
