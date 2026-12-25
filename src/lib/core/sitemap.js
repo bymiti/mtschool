@@ -1,23 +1,53 @@
-import { gradeSlug, grades, lessonPath, strands } from '#lib/curriculum/index.js';
+import {
+  chapterPath,
+  classPath,
+  gradePath,
+  lessonPath,
+  strandPath,
+  subjectPath,
+} from '#lib/curriculum/index.js';
+import { grades, lessonStatus, strands } from '#lib/curriculum/index.server.js';
+import { chapters } from '#lib/dsa/curriculum/index.js';
+import { hubPath, lessonPath as dsaLessonPath, topicPath } from '#lib/dsa/lessons/paths.js';
+import { SUBJECTS } from './subjects.js';
+
+/** @param {string} s subject slug @returns {string[]} the subject's page and every page under it */
+function subjectPaths(s) {
+  return [
+    subjectPath(s),
+    ...grades(s).flatMap((g) => [
+      gradePath(s, g.grade),
+      ...g.chapters.flatMap((c) => [
+        chapterPath(s, g.grade, c.slug),
+        ...c.lessons
+          .filter((l) => lessonStatus(s, g.grade, c.slug, l.slug) === 'live')
+          .map((l) => lessonPath(s, g.grade, c.slug, l.slug)),
+      ]),
+    ]),
+    ...strands(s).map((strand) => strandPath(s, strand.slug)),
+  ];
+}
 
 /**
  * Every page a search engine should index, root-relative with the trailing slash the
- * prerendered directories need. Legacy redirect pages are left out on purpose.
+ * prerendered directories need. Lessons that are not written yet are left out,
+ * because their pages are `noindex`.
  * @returns {string[]}
  */
 export function sitemapPaths() {
+  const classes = [...new Set(SUBJECTS.flatMap((s) => grades(s.slug).map((g) => g.grade)))];
   return [
     '/',
-    '/thuat-ngu/',
     '/tim-bai/',
-    ...grades().flatMap((g) => [
-      `/${gradeSlug(g.grade)}/`,
-      ...g.chapters.flatMap((c) => [
-        `/${gradeSlug(g.grade)}/${c.slug}/`,
-        ...c.lessons.map((l) => lessonPath(g.grade, c.slug, l.slug)),
-      ]),
+    '/thuat-ngu/',
+    ...SUBJECTS.map((s) => `/thuat-ngu/${s.slug}/`),
+    ...classes.map(classPath),
+    ...SUBJECTS.flatMap((s) => subjectPaths(s.slug)),
+    hubPath(),
+    ...chapters.flatMap((topic) => [
+      topicPath(topic.slug),
+      ...topic.lessons.map((l) => dsaLessonPath({ topic: topic.slug, slug: l.slug })),
     ]),
-    ...strands().map((s) => `/${s.slug}/`),
   ];
 }
 

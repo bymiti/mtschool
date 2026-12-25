@@ -1,34 +1,50 @@
+import { lessonPath } from '#lib/curriculum/index.js';
 import { searchFold } from './fold.js';
 
 /**
  * Search on the "Tìm bài" page. The server builds the index and only that page
  * receives it as data; the client derives folded rows from it once. Keep this
- * module free of `#lib/curriculum`, so nothing here pulls the lesson list into a
- * client chunk.
+ * module free of `#lib/curriculum/index.server.js` and `#lib/dsa/`, so nothing
+ * here pulls a lesson list into a client chunk.
+ */
+
+/** @typedef {import('./subjects.js').SubjectSlug} SubjectSlug */
+
+/**
+ * A chapter of a textbook, or a topic of the algorithm lessons.
+ * @typedef {{ slug: string, title: string, lessons: Array<{ slug: string, title: string }> }} ChapterSource
  */
 
 /**
- * What the index needs from the curriculum.
- * @typedef {object} GradeSource
- * @property {number} grade
- * @property {Array<{ slug: string, title: string, lessons: Array<{ slug: string, title: string }> }>} chapters
+ * What the index needs from the curricula: a subject's textbook grades, or the
+ * topics of lessons that belong to no grade, with the path they sit under.
+ * @typedef {{ subject: SubjectSlug, grades: readonly { grade: number, chapters: readonly ChapterSource[] }[] }
+ *   | { subject: SubjectSlug, root: string, topics: readonly ChapterSource[] }} SubjectSource
  */
 
 /**
- * The page's data: lessons nested by grade and chapter, so the parts every
- * lesson of a chapter shares are sent once. A lesson is `[title, slug]`; the
- * title carries its number label ("Bài 24. …") when it has one.
- * @typedef {object} IndexGrade
- * @property {number} grade
- * @property {Array<{ slug: string, title: string, lessons: Array<[string, string]> }>} chapters
+ * A lesson is `[title, slug]`; the title carries its number label ("Bài 24. …")
+ * when it has one.
+ * @typedef {{ slug: string, title: string, lessons: Array<[string, string]> }} IndexChapter
+ */
+
+/** @typedef {{ grade: number, chapters: IndexChapter[] }} IndexGrade */
+
+/**
+ * The page's data: lessons nested by subject, grade and chapter, so the parts
+ * every lesson of a chapter shares are sent once. `root` is the root-relative
+ * path in front of `<topic>/<lesson>/`.
+ * @typedef {{ subject: SubjectSlug, grades: IndexGrade[] }
+ *   | { subject: SubjectSlug, root: string, topics: IndexChapter[] }} IndexSubject
  */
 
 /**
  * @typedef {object} Row
  * @property {string} title
  * @property {number | null} number the N of "Bài N", null for an unnumbered lesson
- * @property {number} grade
- * @property {string} chapter chapter title
+ * @property {SubjectSlug} subject
+ * @property {number | null} grade null for a lesson that belongs to no grade
+ * @property {string} chapter chapter or topic title
  * @property {string} path root-relative lesson path, ready for `resolve()`
  * @property {string} key searchable words of the title, number label included
  * @property {string} name searchable words of the title after the number label
@@ -38,18 +54,31 @@ import { searchFold } from './fold.js';
 /** @typedef {{ lesson: number | null, grade: number | null, text: string }} Query */
 
 /**
- * @param {readonly GradeSource[]} grades
- * @returns {IndexGrade[]}
+ * @param {ChapterSource} c
+ * @returns {IndexChapter}
  */
-export function lessonIndex(grades) {
-  return grades.map((g) => ({
-    grade: g.grade,
-    chapters: g.chapters.map((c) => ({
-      slug: c.slug,
-      title: c.title,
-      lessons: c.lessons.map((l) => [l.title, l.slug]),
-    })),
-  }));
+const indexChapter = (c) => ({
+  slug: c.slug,
+  title: c.title,
+  lessons: c.lessons.map((l) => [l.title, l.slug]),
+});
+
+/**
+ * @param {readonly SubjectSource[]} subjects
+ * @returns {IndexSubject[]}
+ */
+export function lessonIndex(subjects) {
+  return subjects.map((s) =>
+    'topics' in s
+      ? { subject: s.subject, root: s.root, topics: s.topics.map(indexChapter) }
+      : {
+          subject: s.subject,
+          grades: s.grades.map((g) => ({
+            grade: g.grade,
+            chapters: g.chapters.map(indexChapter),
+          })),
+        },
+  );
 }
 
 /**
@@ -63,29 +92,50 @@ function words(text) {
 }
 
 /**
- * One row per lesson, in book order.
- * @param {readonly IndexGrade[]} index
+ * @param {SubjectSlug} subject
+ * @param {number | null} grade
+ * @param {IndexChapter} c
+ * @param {(slug: string) => string} pathOf the path of one of the chapter's lessons
+ * @returns {Row[]}
+ */
+function chapterRows(subject, grade, c, pathOf) {
+  const chapterKey = words(c.title);
+  return c.lessons.map(([title, slug]) => {
+    const key = words(title);
+    // "Bài 12A" and "Bài 12B" are two lessons that share the number 12.
+    const label = /^bai (\d+)[ab]?\b/.exec(key);
+    return {
+      title,
+      number: label ? Number(label[1]) : null,
+      subject,
+      grade,
+      chapter: c.title,
+      path: pathOf(slug),
+      key,
+      name: label ? key.slice(label[0].length).trim() : key,
+      chapterKey,
+    };
+  });
+}
+
+/**
+ * One row per lesson, by subject and then in book order.
+ * @param {readonly IndexSubject[]} index
  * @returns {Row[]}
  */
 export function lessonRows(index) {
-  return index.flatMap((g) =>
-    g.chapters.flatMap((c) => {
-      const chapterKey = words(c.title);
-      return c.lessons.map(([title, slug]) => {
-        const key = words(title);
-        const label = /^bai (\d+)\b/.exec(key);
-        return {
-          title,
-          number: label ? Number(label[1]) : null,
-          grade: g.grade,
-          chapter: c.title,
-          path: `/lop-${g.grade}/${c.slug}/${slug}/`,
-          key,
-          name: label ? key.slice(label[0].length).trim() : key,
-          chapterKey,
-        };
-      });
-    }),
+  return index.flatMap((s) =>
+    'topics' in s
+      ? s.topics.flatMap((c) =>
+          chapterRows(s.subject, null, c, (slug) => `${s.root}${c.slug}/${slug}/`),
+        )
+      : s.grades.flatMap((g) =>
+          g.chapters.flatMap((c) =>
+            chapterRows(s.subject, g.grade, c, (slug) =>
+              lessonPath(s.subject, g.grade, c.slug, slug),
+            ),
+          ),
+        ),
   );
 }
 
@@ -124,13 +174,17 @@ export function isOpenQuery(input) {
 }
 
 /**
- * A query to show as an example, "bài 24 lớp 8", taken from the middle of the
- * site's own lessons so that it always finds one. Null without numbered lessons.
+ * A query to show as an example, "bài 24 lớp 8", taken from the middle of one
+ * subject's lessons so that it always finds one there. Null when the subject has
+ * no numbered lesson.
  * @param {readonly Row[]} rows
+ * @param {SubjectSlug} [subject]
  * @returns {string | null}
  */
-export function exampleQuery(rows) {
-  const numbered = rows.filter((r) => r.number !== null);
+export function exampleQuery(rows, subject = 'toan') {
+  const numbered = rows.filter(
+    (r) => r.subject === subject && r.number !== null && r.grade !== null,
+  );
   const row = numbered[Math.floor(numbered.length / 2)];
   return row ? `bài ${row.number} lớp ${row.grade}` : null;
 }
@@ -157,17 +211,19 @@ function rank(row, text) {
 
 /**
  * The lessons a query asks for, best match first and in book order among equals;
- * none for an empty query.
+ * none for an empty query. A lesson without a grade never matches a "lớp N" query.
  * @param {readonly Row[]} rows
  * @param {string} input
+ * @param {SubjectSlug | null} [subject] only this subject's lessons; null for all
  * @returns {Row[]}
  */
-export function searchLessons(rows, input) {
+export function searchLessons(rows, input, subject = null) {
   if (isOpenQuery(input)) return [];
   const { lesson, grade, text } = parseQuery(input);
   /** @type {Array<{ row: Row, score: number }>} */
   const hits = [];
   for (const row of rows) {
+    if (subject !== null && row.subject !== subject) continue;
     if (grade !== null && row.grade !== grade) continue;
     if (lesson !== null && row.number !== lesson) continue;
     const score = rank(row, text);
