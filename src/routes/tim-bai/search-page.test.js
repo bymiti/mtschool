@@ -1,7 +1,7 @@
 import { render } from 'svelte/server';
 import { describe, expect, it } from 'vitest';
 import { lessonPath } from '#lib/curriculum/index.js';
-import { grades } from '#lib/curriculum/index.server.js';
+import { grades, lessonStatus } from '#lib/curriculum/index.server.js';
 import { lessonRows, searchLessons } from '#lib/core/lesson-search.js';
 import LessonSearchPage from '#lib/core/lesson-search-page.svelte';
 import { SUBJECTS } from '#lib/core/subjects.js';
@@ -55,6 +55,50 @@ describe('lesson search page', () => {
     expect(subjects.size).toBeGreaterThan(1);
     const one = searchLessons(rows, 'bai 24 lop 8', 'khoa-hoc-tu-nhien');
     expect(one.map((r) => [r.subject, r.grade, r.number])).toEqual([['khoa-hoc-tu-nhien', 8, 24]]);
+  });
+
+  it('reads the subject name in the ways a learner types it', () => {
+    /** @type {Array<[string, string, number, number]>} */
+    const cases = [
+      ['bài 24 toán lớp 8', 'toan', 8, 24],
+      ['bài 18 vật lí lớp 10', 'vat-li', 10, 18],
+      ['bài 18 lý 10', 'vat-li', 10, 18],
+      ['hoá 10 bài 21', 'hoa-hoc', 10, 21],
+      ['sinh học 11 bài 5', 'sinh-hoc', 11, 5],
+      ['KHTN 7 bài 3', 'khoa-hoc-tu-nhien', 7, 3],
+      ['tin học lớp 7 bài 14', 'tin-hoc', 7, 14],
+    ];
+    for (const [q, subject, grade, number] of cases) {
+      const found = searchLessons(rows, q);
+      expect(found.length, q).toBeGreaterThan(0);
+      for (const r of found) expect(r, q).toMatchObject({ subject, grade, number });
+    }
+    const maths = searchLessons(rows, 'toán lớp 6');
+    expect(maths).toEqual(rows.filter((r) => r.subject === 'toan' && r.grade === 6));
+    expect(searchLessons(rows, 'an toàn lớp 6').map((r) => r.title)).toContain(
+      'Bài 2. An toàn trong phòng thực hành',
+    );
+  });
+
+  it('knows which lessons are written, and says so on a result that is not', () => {
+    const unwritten = SUBJECTS.flatMap(({ slug: s }) =>
+      grades(s).flatMap((g) =>
+        g.chapters.flatMap((c) =>
+          c.lessons
+            .filter((l) => lessonStatus(s, g.grade, c.slug, l.slug) === 'stub')
+            .map((l) => lessonPath(s, g.grade, c.slug, l.slug)),
+        ),
+      ),
+    );
+    expect(rows.filter((r) => !r.live).map((r) => r.path)).toEqual(unwritten);
+    expect(html({ query: 'tin học lớp 7 bài 14' })).toContain('Sắp ra mắt');
+    expect(html({ query: 'toán lớp 8 bài 24' })).not.toContain('Sắp ra mắt');
+  });
+
+  it('names the part of the book when a chapter title repeats in its grade', () => {
+    expect(html({ query: 'mạng máy tính và internet lớp 12', subject: 'tin-hoc' })).toContain(
+      'Mạng máy tính và Internet · Định hướng Khoa học máy tính',
+    );
   });
 
   it('prerenders the field and the subject list with a hint and no result', () => {

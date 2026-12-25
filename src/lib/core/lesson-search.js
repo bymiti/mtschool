@@ -1,5 +1,6 @@
 import { lessonPath } from '#lib/curriculum/index.js';
 import { searchFold } from './fold.js';
+import { SUBJECTS } from './subjects.js';
 
 /**
  * Search on the "Tìm bài" page. The server builds the index and only that page
@@ -12,7 +13,8 @@ import { searchFold } from './fold.js';
 
 /**
  * A chapter of a textbook, or a topic of the algorithm lessons.
- * @typedef {{ slug: string, title: string, lessons: Array<{ slug: string, title: string }> }} ChapterSource
+ * @typedef {{ slug: string, title: string, lessons: Array<{ slug: string, title: string, live?: boolean }> }} ChapterSource
+ *   a lesson counts as written unless `live` is false
  */
 
 /**
@@ -24,8 +26,8 @@ import { searchFold } from './fold.js';
 
 /**
  * A lesson is `[title, slug]`; the title carries its number label ("Bài 24. …")
- * when it has one.
- * @typedef {{ slug: string, title: string, lessons: Array<[string, string]> }} IndexChapter
+ * when it has one. A third item, 1, marks a lesson that is not written yet.
+ * @typedef {{ slug: string, title: string, lessons: Array<[string, string, 1?]> }} IndexChapter
  */
 
 /** @typedef {{ grade: number, chapters: IndexChapter[] }} IndexGrade */
@@ -45,6 +47,7 @@ import { searchFold } from './fold.js';
  * @property {SubjectSlug} subject
  * @property {number | null} grade null for a lesson that belongs to no grade
  * @property {string} chapter chapter or topic title
+ * @property {boolean} live false for a lesson that is not written yet
  * @property {string} path root-relative lesson path, ready for `resolve()`
  * @property {string} key searchable words of the title, number label included
  * @property {string} name searchable words of the title after the number label
@@ -60,7 +63,7 @@ import { searchFold } from './fold.js';
 const indexChapter = (c) => ({
   slug: c.slug,
   title: c.title,
-  lessons: c.lessons.map((l) => [l.title, l.slug]),
+  lessons: c.lessons.map((l) => (l.live === false ? [l.title, l.slug, 1] : [l.title, l.slug])),
 });
 
 /**
@@ -100,7 +103,7 @@ function words(text) {
  */
 function chapterRows(subject, grade, c, pathOf) {
   const chapterKey = words(c.title);
-  return c.lessons.map(([title, slug]) => {
+  return c.lessons.map(([title, slug, unwritten]) => {
     const key = words(title);
     // "Bài 12A" and "Bài 12B" are two lessons that share the number 12.
     const label = /^bai (\d+)[ab]?\b/.exec(key);
@@ -110,6 +113,7 @@ function chapterRows(subject, grade, c, pathOf) {
       subject,
       grade,
       chapter: c.title,
+      live: !unwritten,
       path: pathOf(slug),
       key,
       name: label ? key.slice(label[0].length).trim() : key,
@@ -163,6 +167,49 @@ export function parseQuery(input) {
   return { lesson, grade, text };
 }
 
+/** Folded names a learner types for a subject, by subject. @type {Record<SubjectSlug, string[]>} */
+const SPOKEN = {
+  toan: ['toan'],
+  'khoa-hoc-tu-nhien': ['khoa hoc tu nhien', 'khtn'],
+  'vat-li': ['vat li', 'li'],
+  'hoa-hoc': ['hoa hoc', 'hoa'],
+  'sinh-hoc': ['sinh hoc', 'sinh'],
+  'tin-hoc': ['tin hoc', 'tin'],
+};
+
+/** One pattern per name, longest first; a number right after the name is the grade. */
+const SUBJECT_NAMES = SUBJECTS.flatMap(({ slug }) => SPOKEN[slug].map((name) => ({ slug, name })))
+  .sort((a, b) => b.name.length - a.name.length)
+  .map(({ slug, name }) => ({
+    slug,
+    pattern: new RegExp(`\\b(?:mon )?${name}(?: ?(1[0-2]|[1-9]))?\\b`),
+  }));
+
+/**
+ * Reads a subject name in a query that also has a lesson number or a grade:
+ * "bài 24 toán lớp 8", "hoá 10 bài 21". Folded names are also parts of common
+ * words ("an toàn", "sinh sản"), so this is one reading of the query, not the
+ * only one; `searchLessons` chooses.
+ * @param {Query} query
+ * @returns {{ subject: SubjectSlug, query: Query } | null}
+ */
+function namedSubject(query) {
+  for (const { slug, pattern } of SUBJECT_NAMES) {
+    const m = pattern.exec(query.text);
+    if (!m) continue;
+    // With a grade already read, a number after the name is part of the text.
+    const bare = query.grade === null && m[1] ? m[1] : '';
+    const name = bare || !m[1] ? m[0] : m[0].slice(0, -m[1].length).trim();
+    const grade = bare ? Number(bare) : query.grade;
+    if (grade === null && query.lesson === null) return null;
+    const text = `${query.text.slice(0, m.index)} ${query.text.slice(m.index + name.length)}`
+      .replace(/ +/g, ' ')
+      .trim();
+    return { subject: slug, query: { lesson: query.lesson, grade, text } };
+  }
+  return null;
+}
+
 /**
  * Whether a query asks for nothing yet: blank, only punctuation, or a "lớp"
  * still waiting for its number.
@@ -210,16 +257,14 @@ function rank(row, text) {
 }
 
 /**
- * The lessons a query asks for, best match first and in book order among equals;
- * none for an empty query. A lesson without a grade never matches a "lớp N" query.
+ * The lessons that match a query as it was read, best match first; among equals
+ * the written ones come first, then book order.
  * @param {readonly Row[]} rows
- * @param {string} input
- * @param {SubjectSlug | null} [subject] only this subject's lessons; null for all
+ * @param {Query} query
+ * @param {SubjectSlug | null} subject
  * @returns {Row[]}
  */
-export function searchLessons(rows, input, subject = null) {
-  if (isOpenQuery(input)) return [];
-  const { lesson, grade, text } = parseQuery(input);
+function matches(rows, { lesson, grade, text }, subject) {
   /** @type {Array<{ row: Row, score: number }>} */
   const hits = [];
   for (const row of rows) {
@@ -229,5 +274,29 @@ export function searchLessons(rows, input, subject = null) {
     const score = rank(row, text);
     if (score !== null) hits.push({ row, score });
   }
-  return hits.sort((a, b) => a.score - b.score).map((h) => h.row);
+  return hits
+    .sort((a, b) => a.score - b.score || Number(b.row.live) - Number(a.row.live))
+    .map((h) => h.row);
+}
+
+/**
+ * The lessons a query asks for, in the order of `matches`; none for an empty
+ * query. A lesson without a grade never matches a "lớp N" query. A subject name
+ * next to a number ("toán lớp 6") narrows the list to that subject. When other
+ * words remain ("an toàn lớp 6"), the plain words are tried first.
+ * @param {readonly Row[]} rows
+ * @param {string} input
+ * @param {SubjectSlug | null} [subject] only this subject's lessons; null for all
+ * @returns {Row[]}
+ */
+export function searchLessons(rows, input, subject = null) {
+  if (isOpenQuery(input)) return [];
+  const query = parseQuery(input);
+  const plain = () => matches(rows, query, subject);
+  const named = namedSubject(query);
+  if (!named || (subject !== null && subject !== named.subject)) return plain();
+  const inSubject = () => matches(rows, named.query, named.subject);
+  const [first, second] = named.query.text ? [plain, inSubject] : [inSubject, plain];
+  const found = first();
+  return found.length ? found : second();
 }

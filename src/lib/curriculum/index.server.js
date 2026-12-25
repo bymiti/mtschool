@@ -214,6 +214,7 @@ export function gradeView(s, key) {
  */
 export function chapterView(s, g, c) {
   const found = chapter(s, g, c);
+  const repeated = grade(s, g)?.chapters.some((x) => x !== found && x.title === found?.title);
   return (
     found && {
       subject: s,
@@ -221,6 +222,7 @@ export function chapterView(s, g, c) {
       slug: found.slug,
       label: found.label,
       title: found.title,
+      ...(repeated ? { volume: found.volume } : {}),
       lessons: found.lessons.map((l) => ({
         slug: l.slug,
         title: l.title,

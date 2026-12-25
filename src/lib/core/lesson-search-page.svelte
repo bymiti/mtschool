@@ -3,6 +3,7 @@
   import { t } from '#lib/i18n/index.js';
   import { subjectFilter } from './copy.vi.js';
   import SiteShell from './site-shell.svelte';
+  import StatusBadge from './status-badge.svelte';
   import { exampleQuery, isOpenQuery, lessonRows, searchLessons } from './lesson-search.js';
   import { SUBJECTS, subjectName } from './subjects.js';
   import { hubCard, pageTitle, textInput } from './ui.js';
@@ -10,7 +11,8 @@
   /**
    * The "Tìm bài" page: a field that filters every lesson of the site by title,
    * chapter, lesson number and grade, and a list that narrows it to one subject.
-   * Lesson numbers repeat across subjects and grades, so each result names both.
+   * Lesson numbers repeat across subjects and grades, so each result names both,
+   * and a lesson that is not written yet says so.
    * An empty field shows a hint instead of the list. The route binds `query` and
    * `subject` to bring them back when the learner returns from a result.
    * @type {{
@@ -98,6 +100,7 @@
               >
               · {r.chapter}</span
             >
+            {#if !r.live}<StatusBadge status="stub" />{/if}
           </a>
         </li>
       {/each}

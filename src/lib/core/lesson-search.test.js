@@ -284,6 +284,70 @@ describe('searchLessons', () => {
     }
   });
 
+  it('takes a subject name next to a number as the subject', () => {
+    for (const q of ['bài 24 toán lớp 8', 'toán 8 bài 24', 'bài 24 môn Toán lớp 8', 'toan8 bai24'])
+      expect(foundIn(q), q).toEqual(['toan 8: Bài 24. Phép nhân phân thức']);
+    for (const q of ['tin học lớp 8 bài 24', 'bài 24 tin 8'])
+      expect(foundIn(q), q).toEqual(['tin-hoc 8: Bài 24. Lập trình']);
+    expect(foundIn('đa thức toán lớp 8')).toEqual(['toan 8: Bài 2. Đa thức']);
+    expect(foundIn('toán lớp 8').every((r) => r.startsWith('toan 8:'))).toBe(true);
+    expect(foundIn('toán lớp 8', 'toan')).toEqual(foundIn('lớp 8', 'toan'));
+    expect(foundIn('toán lớp 8', 'tin-hoc')).toEqual([]);
+  });
+
+  it('keeps a subject name that is part of the words looked for', () => {
+    const safety = lessonRows(
+      lessonIndex([
+        {
+          subject: 'khoa-hoc-tu-nhien',
+          grades: [
+            {
+              grade: 6,
+              chapters: [{ slug: 'a', title: 'Mở đầu', lessons: lessons('Bài 2. An toàn') }],
+            },
+          ],
+        },
+        {
+          subject: 'toan',
+          grades: [
+            { grade: 6, chapters: [{ slug: 'b', title: 'Số', lessons: lessons('Bài 2. Ấn') }] },
+          ],
+        },
+      ]),
+    );
+    const titles = (/** @type {string} */ q) => searchLessons(safety, q).map((r) => r.title);
+    expect(titles('an toàn lớp 6')).toEqual(['Bài 2. An toàn']);
+    expect(titles('toán lớp 6')).toEqual(['Bài 2. Ấn']);
+    expect(titles('toàn')).toEqual(['Bài 2. An toàn']);
+  });
+
+  it('marks unwritten lessons and lists them after equally good written ones', () => {
+    const [stub, live] = ['Bài 7. Sắp xếp để dễ tìm', 'Sắp xếp tô-pô'];
+    const index = lessonIndex([
+      {
+        subject: 'tin-hoc',
+        grades: [
+          {
+            grade: 3,
+            chapters: [
+              { slug: 'a', title: 'Dữ liệu', lessons: [{ title: stub, slug: 's', live: false }] },
+            ],
+          },
+        ],
+      },
+      {
+        subject: 'tin-hoc',
+        root: '/x/',
+        topics: [{ slug: 'g', title: 'Đồ thị', lessons: lessons(live) }],
+      },
+    ]);
+    const hits = searchLessons(lessonRows(index), 'sắp xếp');
+    expect(hits.map((r) => [r.title, r.live])).toEqual([
+      [live, true],
+      [stub, false],
+    ]);
+  });
+
   it('matches from the start of a word only', () => {
     expect(found('hức')).toEqual([]);
     expect(found('thứ')).toHaveLength(3);

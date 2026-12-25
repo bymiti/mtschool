@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { SUBJECTS } from '#lib/core/subjects.js';
 import { findLesson } from '#lib/dsa/curriculum/index.js';
 import {
+  chapterName,
   chapterPath,
   classPath,
   gradeNumber,
@@ -366,6 +367,18 @@ describe('accessors', () => {
       chapters: strand.chapters.map((x) => chapterCard('toan', x.grade.grade, x.chapter.slug)),
     });
     expect(strandView('toan', 'co-hoc')).toBeUndefined();
+  });
+
+  it('tells chapters of one grade with the same title apart', () => {
+    for (const { slug: s } of SUBJECTS) {
+      for (const g of grades(s)) {
+        const names = g.chapters.map((x) => {
+          const view = chapterView(s, g.grade, x.slug);
+          return view && chapterName(view);
+        });
+        expect(new Set(names).size, `${s} lớp ${g.grade}`).toBe(names.length);
+      }
+    }
   });
 
   it('gives chapter and lesson pages only what they show', () => {

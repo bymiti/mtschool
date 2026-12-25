@@ -85,6 +85,7 @@
  * @property {string} slug
  * @property {string} label
  * @property {string} title
+ * @property {string} [volume] only when another chapter of the grade has the same title
  * @property {Array<{ slug: string, title: string, kind: LessonKind, live: boolean, path: string }>} lessons
  */
 
@@ -163,4 +164,13 @@ export function lessonPath(s, g, c, b) {
  */
 export function strandPath(s, slug) {
   return `/${s}/${slug}/`;
+}
+
+/**
+ * The chapter's title, with its part of the book when the title alone would not
+ * tell it from another chapter of the grade.
+ * @param {Pick<ChapterView, 'title' | 'volume'>} c
+ */
+export function chapterName(c) {
+  return c.volume ? `${c.title} · ${c.volume}` : c.title;
 }
