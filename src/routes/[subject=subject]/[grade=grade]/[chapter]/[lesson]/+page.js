@@ -1,34 +1,36 @@
-import { error } from '@sveltejs/kit';
-import { errorPage } from '#lib/core/copy.vi.js';
-import { chapter, grade, lesson, prevNext } from '#lib/curriculum/index.js';
-
 /** @typedef {import('svelte').Component<any>} Component */
 
 /**
- * Lesson widgets, loaded lazily so each lesson's widgets land in their own
- * chunk: `widget.svelte` is the main one, `<name>.widget.svelte` the extras.
+ * The widget map of each subject with written lessons. A map lists every lesson
+ * of its subject, so a page loads only its own. A widget loads lazily in turn,
+ * in its lesson's own chunk.
+ * @type {Record<string, () => Promise<{ default: Record<string, () => Promise<{ default: Component }>> }>>}
  */
-const widgetModules = /** @type {Record<string, () => Promise<{ default: Component }>>} */ (
-  import.meta.glob([
-    '/src/lib/lessons/*/*/*/widget.svelte',
-    '/src/lib/lessons/*/*/*/*.widget.svelte',
-  ])
-);
+const loaders = {
+  toan: () => import('#lib/lessons/toan/widgets.js'),
+  'khoa-hoc-tu-nhien': () => import('#lib/lessons/khoa-hoc-tu-nhien/widgets.js'),
+  'vat-li': () => import('#lib/lessons/vat-li/widgets.js'),
+  'hoa-hoc': () => import('#lib/lessons/hoa-hoc/widgets.js'),
+  'sinh-hoc': () => import('#lib/lessons/sinh-hoc/widgets.js'),
+};
 
 /**
- * Loads the widgets in one lesson folder.
+ * Loads the widgets in one lesson folder: `widget.svelte` is the main one,
+ * `<name>.widget.svelte` the extras.
+ * @param {string} subject
  * @param {string} dir `lop-N/<chuong>/<bai>`
  * @returns {Promise<{ widget: Component | null, widgets: Record<string, Component> }>}
  */
-async function loadWidgets(dir) {
-  const prefix = `/src/lib/lessons/${dir}/`;
+async function loadWidgets(subject, dir) {
   /** @type {Component | null} */
   let widget = null;
   /** @type {Record<string, Component>} */
   const widgets = {};
+  const modules = (await loaders[subject]?.())?.default ?? {};
+  const prefix = `./${dir}/`;
   await Promise.all(
-    Object.entries(widgetModules)
-      .filter(([path]) => path.startsWith(prefix) && !path.slice(prefix.length).includes('/'))
+    Object.entries(modules)
+      .filter(([path]) => path.startsWith(prefix))
       .map(async ([path, importer]) => {
         const file = path.slice(prefix.length);
         const component = (await importer()).default;
@@ -40,24 +42,11 @@ async function loadWidgets(dir) {
 }
 
 /**
- * Curriculum context comes from the bundled curriculum rather than the server
- * data, so `__data.json` carries only the rendered content.
+ * Everything but the components comes from the server load.
  * @type {import('./$types').PageLoad}
  */
 export async function load({ params, data }) {
-  const g = grade(params.grade);
-  const c = chapter(params.grade, params.chapter);
-  const l = lesson(params.grade, params.chapter, params.lesson);
-  if (!g || !c || !l) error(404, errorPage.notFound);
-  const { prev, next } = prevNext(g.grade, c.slug, l.slug);
-  const base = { grade: g, chapter: c, lesson: l, prev, next, terms: data.terms ?? [] };
-  if (!data.content) {
-    return { ...base, content: null, plan: data.plan, widget: null, widgets: {} };
-  }
-  return {
-    ...base,
-    plan: null,
-    content: data.content,
-    ...(await loadWidgets(`${params.grade}/${c.slug}/${l.slug}`)),
-  };
+  if (!data.content) return { ...data, widget: null, widgets: {} };
+  const dir = `${params.grade}/${params.chapter}/${params.lesson}`;
+  return { ...data, ...(await loadWidgets(params.subject, dir)) };
 }

@@ -1,5 +1,4 @@
 <script>
-  import { resolve } from '$app/paths';
   import { page } from '$app/state';
   import { t } from '#lib/i18n/index.js';
 
@@ -12,15 +11,11 @@
    */
   const site = t().site;
 
-  /** Where an old URL redirects; its page names the canonical link itself. */
-  const movedTo = $derived(/** @type {'/' | undefined} */ (page.data.to));
-  const url = $derived(new URL(movedTo ? resolve(movedTo) : page.url.pathname, page.url.href).href);
+  const url = $derived(new URL(page.url.pathname, page.url.href).href);
 </script>
 
 <svelte:head>
-  {#if !movedTo}
-    <link rel="canonical" href={url} />
-  {/if}
+  <link rel="canonical" href={url} />
   <meta property="og:url" content={url} />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content={site.title} />

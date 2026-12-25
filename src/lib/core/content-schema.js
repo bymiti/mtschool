@@ -613,12 +613,14 @@ export function checkMinimums(content, ctx) {
  * What a lesson route hands to `lesson-page.svelte`.
  * @typedef {object} LessonPageProps
  * @property {RenderedLesson} content
- * @property {import('#lib/curriculum/index.js').Grade} grade
- * @property {import('#lib/curriculum/index.js').Chapter} chapter
- * @property {import('#lib/curriculum/index.js').Lesson} lesson
- * @property {import('#lib/curriculum/index.js').LessonRef | null} prev
- * @property {import('#lib/curriculum/index.js').LessonRef | null} next
+ * @property {string} subject Subject slug.
+ * @property {import('#lib/curriculum/index.js').LessonView['grade']} grade
+ * @property {import('#lib/curriculum/index.js').LessonView['chapter']} chapter
+ * @property {import('#lib/curriculum/index.js').LessonView['lesson']} lesson
+ * @property {import('#lib/curriculum/index.js').RefView | null} prev
+ * @property {import('#lib/curriculum/index.js').RefView | null} next
  * @property {import('svelte').Component<any> | null} [widget] The lesson's `widget.svelte`.
  * @property {Record<string, import('svelte').Component<any>>} [widgets] `*.widget.svelte` by name.
  * @property {import('./glossary.js').LessonTerm[]} [terms] Glossary entries this lesson defines.
+ * @property {Array<{ title: string, path: string }>} [related] Algorithm lessons that go deeper.
  */

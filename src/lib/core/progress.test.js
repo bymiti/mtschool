@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  isLessonPath,
   jumpLinks,
   lessonMark,
   loadLastLesson,
@@ -7,6 +8,8 @@ import {
   solvedCounts,
   startedCount,
 } from './progress.js';
+import { saveSolved } from './practice-state.js';
+import { lessonPath } from '#lib/curriculum/index.js';
 
 /** @param {Record<string, string>} [initial] */
 function memoryStorage(initial = {}) {
@@ -28,8 +31,8 @@ const throwing = {
   },
 };
 
-const A = '/mtmath/lop-2/a/bai-1/';
-const B = '/mtmath/lop-2/a/bai-2/';
+const A = '/mtschool/toan/lop-2/a/bai-1/';
+const B = '/mtschool/toan/lop-2/a/bai-2/';
 
 describe('solvedCounts', () => {
   it('counts the solved exercises stored under each lesson path', () => {
@@ -48,6 +51,16 @@ describe('solvedCounts', () => {
       { path: B, count: 5 },
     ];
     expect(solvedCounts(lessons, storage)).toEqual({ [A]: 2, [B]: 0 });
+  });
+
+  it('keeps two subjects with the same chapter and lesson slugs apart', () => {
+    const [physics, chemistry] = ['vat-li', 'hoa-hoc'].map(
+      (subject) => `/mtschool${lessonPath(subject, 10, 'mo-dau', 'bai-1-lam-quen')}`,
+    );
+    const storage = memoryStorage();
+    saveSolved(physics, [0, 2], storage);
+    const lessons = [physics, chemistry].map((path) => ({ path, count: 5 }));
+    expect(solvedCounts(lessons, storage)).toEqual({ [physics]: 2, [chemistry]: 0 });
   });
 
   it('counts nothing when storage throws or is missing', () => {
@@ -78,13 +91,13 @@ describe('lessonMark', () => {
 });
 
 describe('last lesson', () => {
-  const last = { path: '/lop-2/a/bai-1/', title: 'Bài 1. A' };
+  const last = { path: '/toan/lop-2/a/bai-1/', title: 'Bài 1. A' };
 
   it('round-trips and keeps sites on one origin apart', () => {
     const storage = memoryStorage();
-    saveLastLesson('/mtmath/', last, storage);
-    expect(loadLastLesson('/mtmath/', storage)).toEqual(last);
-    expect(loadLastLesson('/mtphysics/', storage)).toBeNull();
+    saveLastLesson('/mtschool/', last, storage);
+    expect(loadLastLesson('/mtschool/', storage)).toEqual(last);
+    expect(loadLastLesson('/other/', storage)).toBeNull();
   });
 
   it('ignores junk', () => {
@@ -98,6 +111,29 @@ describe('last lesson', () => {
     expect(() => saveLastLesson('/s/', last, null)).not.toThrow();
     expect(loadLastLesson('/s/', throwing)).toBeNull();
     expect(loadLastLesson('/s/', null)).toBeNull();
+  });
+});
+
+describe('isLessonPath', () => {
+  it('accepts a lesson of a known subject and grade', () => {
+    expect(isLessonPath('/toan/lop-2/a/bai-1/')).toBe(true);
+    expect(isLessonPath(lessonPath('khoa-hoc-tu-nhien', 9, 'mo-dau', 'bai-1'))).toBe(true);
+  });
+
+  it('refuses every other path', () => {
+    for (const path of [
+      '/',
+      '/lop-2/a/bai-1/',
+      '/am-nhac/lop-2/a/bai-1/',
+      '/toan/lop-13/a/bai-1/',
+      '/toan/lop-2/a/',
+      '/toan/lop-2/a/bai-1',
+      '/toan/lop-2/a/bai-1/b/',
+      '/tin-hoc/chuyen-sau/sorting/bubble-sort/',
+      '//evil.example/toan/lop-2/a/bai-1/',
+    ]) {
+      expect(isLessonPath(path), path).toBe(false);
+    }
   });
 });
 

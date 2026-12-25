@@ -1,11 +1,12 @@
 <script>
   import { resolve } from '$app/paths';
   import { t } from '#lib/i18n/index.js';
-  import { gradeSlug } from '#lib/curriculum/index.js';
+  import { chapterPath } from '#lib/curriculum/index.js';
   import SiteShell from './site-shell.svelte';
   import Breadcrumbs from './breadcrumbs.svelte';
   import StatusBadge from './status-badge.svelte';
   import PrevNext from './prev-next.svelte';
+  import RelatedLessons from './related-lessons.svelte';
   import { crumbs } from './crumbs.js';
   import { hub as copy } from './copy.vi.js';
   import { bandOf } from './band.js';
@@ -14,21 +15,23 @@
   /**
    * Placeholder for a curriculum lesson without content yet: title, kind,
    * "Sắp ra mắt", the planned key ideas and widget, and prev/next. Not indexed.
-   * `plan` comes from the server load, because browser code does not carry it.
+   * `related` lists the algorithm lessons that already cover its topic.
    * @type {{
-   *   grade: import('#lib/curriculum/index.js').Grade;
-   *   chapter: import('#lib/curriculum/index.js').Chapter;
-   *   lesson: import('#lib/curriculum/index.js').Lesson;
-   *   prev: import('#lib/curriculum/index.js').LessonRef | null;
-   *   next: import('#lib/curriculum/index.js').LessonRef | null;
+   *   subject: string;
+   *   grade: import('#lib/curriculum/index.js').LessonView['grade'];
+   *   chapter: import('#lib/curriculum/index.js').LessonView['chapter'];
+   *   lesson: import('#lib/curriculum/index.js').LessonView['lesson'];
+   *   prev: import('#lib/curriculum/index.js').RefView | null;
+   *   next: import('#lib/curriculum/index.js').RefView | null;
    *   plan?: import('#lib/curriculum/index.js').LessonPlan | null;
+   *   related?: Array<{ title: string, path: string }>;
    * }}
    */
-  let { grade, chapter, lesson, prev, next, plan = null } = $props();
+  let { subject, grade, chapter, lesson, prev, next, plan = null, related = [] } = $props();
 
   const site = t();
   const description = $derived([lesson.title, plan?.ideas.join(', ')].filter(Boolean).join('. '));
-  const chapterPath = $derived(`/${gradeSlug(grade.grade)}/${chapter.slug}/`);
+  const back = $derived(chapterPath(subject, grade.grade, chapter.slug));
 </script>
 
 <svelte:head>
@@ -37,8 +40,8 @@
   <meta name="robots" content="noindex" />
 </svelte:head>
 
-<SiteShell grade={grade.grade}>
-  <Breadcrumbs items={crumbs(grade, chapter, lesson)} />
+<SiteShell {subject} grade={grade.grade}>
+  <Breadcrumbs items={crumbs(subject, grade, chapter, lesson)} />
 
   <article class="space-y-6">
     <header>
@@ -73,9 +76,11 @@
       </section>
     {/if}
 
+    <RelatedLessons lessons={related} />
+
     <p>
       <a
-        href={resolve(/** @type {'/'} */ (chapterPath))}
+        href={resolve(/** @type {'/'} */ (back))}
         class="rounded font-semibold text-indigo-600 hover:underline {focusRing}"
         >← {copy.backToChapter}: {chapter.title}</a
       >

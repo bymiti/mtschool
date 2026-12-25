@@ -1,52 +1,49 @@
 import { error } from '@sveltejs/kit';
 import { errorPage } from '#lib/core/copy.vi.js';
-import { gradeSlug, grades, lesson } from '#lib/curriculum/index.js';
 import { termsForLesson } from '#lib/core/glossary.js';
+import { lessonContents } from '#lib/core/lesson-contents.server.js';
 import { renderLesson } from '#lib/core/render-content.server.js';
-
-/** @typedef {import('#lib/core/content-schema.js').LessonContent} LessonContent */
-
-/**
- * Written lesson content, keyed by `lop-N/<chuong>/<bai>`. Eager, but this module
- * only runs on the server at prerender time, so lesson data never ships as code.
- */
-const contents = /** @type {Record<string, LessonContent>} */ (
-  Object.fromEntries(
-    Object.entries(
-      import.meta.glob('/src/lib/lessons/*/*/*/content.vi.js', { eager: true, import: 'default' }),
-    ).map(([path, content]) => [
-      path.replace(/^\/src\/lib\/lessons\//, '').replace(/\/content\.vi\.js$/, ''),
-      content,
-    ]),
-  )
-);
+import { SUBJECTS } from '#lib/core/subjects.js';
+import { relatedDsa } from '#lib/curriculum/dsa-links.server.js';
+import { gradeSlug } from '#lib/curriculum/index.js';
+import { grades, lesson as findLesson, lessonView } from '#lib/curriculum/index.server.js';
 
 /**
  * Every curriculum lesson, written or not: unwritten ones prerender as stubs.
  * @type {import('./$types').EntryGenerator}
  */
 export function entries() {
-  return grades().flatMap((g) =>
-    g.chapters.flatMap((c) =>
-      c.lessons.map((l) => ({ grade: gradeSlug(g.grade), chapter: c.slug, lesson: l.slug })),
+  return SUBJECTS.flatMap(({ slug: subject }) =>
+    grades(subject).flatMap((g) =>
+      g.chapters.flatMap((c) =>
+        c.lessons.map((l) => ({
+          subject,
+          grade: gradeSlug(g.grade),
+          chapter: c.slug,
+          lesson: l.slug,
+        })),
+      ),
     ),
   );
 }
 
 /**
  * Renders the lesson's TeX to HTML here, so the client never loads KaTeX for
- * content, and picks the lesson's glossary entries, so glossary data never
- * ships to the client. A stub returns `content: null` and, as `plan`, the
- * authoring notes that the browser's curriculum leaves out.
+ * content, and picks the lesson's glossary entries and algorithm lessons, so
+ * that data never ships to the client. A stub returns `content: null` and, as
+ * `plan`, the authoring notes that a lesson view leaves out.
  * @type {import('./$types').PageServerLoad}
  */
-export function load({ params }) {
-  const l = lesson(params.grade, params.chapter, params.lesson);
-  if (!l) error(404, errorPage.notFound);
-  const content = contents[`${params.grade}/${params.chapter}/${params.lesson}`];
+export function load({ params: { subject, grade, chapter, lesson } }) {
+  const view = lessonView(subject, grade, chapter, lesson);
+  const notes = findLesson(subject, grade, chapter, lesson);
+  if (!view || !notes) error(404, errorPage.notFound);
+  const content = lessonContents[`${subject}/${grade}/${chapter}/${lesson}`];
   return {
+    ...view,
     content: content ? renderLesson(content) : null,
-    plan: content ? null : { ideas: l.keyIdeas, preview: l.interactiveIdea },
-    terms: termsForLesson(Number(params.grade.slice('lop-'.length)), params.chapter, params.lesson),
+    plan: content ? null : { ideas: notes.keyIdeas, preview: notes.interactiveIdea },
+    terms: termsForLesson(subject, view.grade.grade, chapter, lesson),
+    related: relatedDsa(subject, grade, chapter, lesson),
   };
 }

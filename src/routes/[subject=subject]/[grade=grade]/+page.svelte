@@ -4,4 +4,4 @@
   let { data } = $props();
 </script>
 
-<GradeHub grade={data.grade} />
+<GradeHub view={data.view} hasTerms={data.hasTerms} />

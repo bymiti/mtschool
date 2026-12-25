@@ -7,6 +7,7 @@
 
 import { lesson as lessonCopy } from './copy.vi.js';
 import { defaultStorage, loadSolved } from './practice-state.js';
+import { SUBJECTS } from './subjects.js';
 
 /** @typedef {import('./practice-state.js').SimpleStorage} SimpleStorage */
 
@@ -72,8 +73,8 @@ export function lessonMark(solved, count) {
 const LAST_LESSON = 'last-lesson:';
 
 /**
- * @param {string} site The site's resolved root (`/mtmath/`): the sister sites
- *   share one origin, so each keeps its own key.
+ * @param {string} site The site's resolved root (`/mtschool/`): other sites on
+ *   the same origin keep their own key.
  * @param {LastLesson} last
  * @param {SimpleStorage | null} [storage]
  */
@@ -98,6 +99,19 @@ export function loadLastLesson(site, storage = defaultStorage()) {
   } catch {
     return null;
   }
+}
+
+const LESSON_PATH = /^\/([a-z-]+)\/lop-(?:1[0-2]|[1-9])\/[a-z0-9-]+\/[a-z0-9-]+\/$/;
+
+/**
+ * Whether a stored path has the form of a textbook lesson's. The curriculum is
+ * not in the browser, so a lesson renamed since then still passes, and its link
+ * leads to the "not found" page.
+ * @param {string} path root-relative, without the base
+ */
+export function isLessonPath(path) {
+  const subject = LESSON_PATH.exec(path)?.[1];
+  return SUBJECTS.some((s) => s.slug === subject);
 }
 
 /**

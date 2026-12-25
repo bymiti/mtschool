@@ -1,12 +1,11 @@
 <script>
   import { resolve } from '$app/paths';
-  import { lessonPath, lessonStatus } from '#lib/curriculum/index.js';
-  import { loadLastLesson, resume } from './progress.js';
+  import { isLessonPath, loadLastLesson, resume } from './progress.js';
   import { hubCard } from './ui.js';
 
   /**
    * "Học tiếp": a link to the lesson the viewer opened last. Until storage is
-   * read after mount, and when it names no live lesson, `children` shows
+   * read after mount, and when it names no lesson page, `children` shows
    * instead. The card is as tall as the 6rem home illustration it replaces, so
    * the page below does not move.
    * @type {{ children: import('svelte').Snippet }}
@@ -18,19 +17,8 @@
 
   $effect(() => {
     const saved = loadLastLesson(resolve('/'));
-    last = saved && isLive(saved.path) ? saved : null;
+    last = saved && isLessonPath(saved.path) ? saved : null;
   });
-
-  /**
-   * A lesson may have been renamed since it was stored.
-   * @param {string} path
-   */
-  function isLive(path) {
-    const [, grade, chapter, lesson] = path.split('/');
-    return (
-      path === lessonPath(grade, chapter, lesson) && lessonStatus(grade, chapter, lesson) === 'live'
-    );
-  }
 </script>
 
 {#if last}

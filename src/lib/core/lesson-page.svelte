@@ -11,6 +11,7 @@
   import PrevNext from './prev-next.svelte';
   import KidLessonPage from './kid-lesson-page.svelte';
   import GlossaryTerms from './glossary-terms.svelte';
+  import RelatedLessons from './related-lessons.svelte';
   import { crumbs } from './crumbs.js';
   import { scrollRegions } from '#lib/actions/scroll-focus.js';
   import { KID_MAX_GRADE, bandOf } from './band.js';
@@ -22,10 +23,10 @@
   let props = $props();
 
   const site = t();
-  const { content, grade, chapter, lesson, prev, next } = $derived(props);
+  const { content, subject, grade, chapter, lesson, prev, next } = $derived(props);
   const Widget = $derived(props.widget ?? null);
   const widgets = $derived(props.widgets ?? {});
-  const path = $derived(lessonPath(grade.grade, chapter.slug, lesson.slug));
+  const path = $derived(lessonPath(subject, grade.grade, chapter.slug, lesson.slug));
   const storageKey = $derived(resolve(/** @type {'/'} */ (path)));
   const jumps = $derived(
     jumpLinks({
@@ -45,8 +46,8 @@
 {#if grade.grade <= KID_MAX_GRADE}
   <KidLessonPage {...props} />
 {:else}
-  <SiteShell grade={grade.grade}>
-    <Breadcrumbs items={crumbs(grade, chapter, lesson)} />
+  <SiteShell {subject} grade={grade.grade}>
+    <Breadcrumbs items={crumbs(subject, grade, chapter, lesson)} />
 
     <article class="space-y-8" use:scrollRegions>
       <header>
@@ -157,7 +158,9 @@
         </section>
       {/if}
 
-      <GlossaryTerms terms={props.terms ?? []} />
+      <RelatedLessons lessons={props.related ?? []} />
+
+      <GlossaryTerms terms={props.terms ?? []} {subject} />
     </article>
 
     <PrevNext {prev} {next} />

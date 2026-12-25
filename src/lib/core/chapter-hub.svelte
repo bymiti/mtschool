@@ -2,7 +2,7 @@
   import { onMount } from 'svelte';
   import { resolve } from '$app/paths';
   import { t } from '#lib/i18n/index.js';
-  import { gradeSlug, lessonPath, lessonStatus } from '#lib/curriculum/index.js';
+  import { gradeSlug } from '#lib/curriculum/index.js';
   import SiteShell from './site-shell.svelte';
   import Breadcrumbs from './breadcrumbs.svelte';
   import StatusBadge from './status-badge.svelte';
@@ -11,6 +11,7 @@
   import { crumbs } from './crumbs.js';
   import { hub as copy, practice } from './copy.vi.js';
   import { bandOf } from './band.js';
+  import { subjectName } from './subjects.js';
   import { hubCard, pageTitle } from './ui.js';
 
   /**
@@ -20,23 +21,19 @@
    * lesson the viewer has worked on shows "k/n" or "Xong". That is read from
    * storage after mount, so the first render equals the prerendered page.
    * @type {{
-   *   grade: import('#lib/curriculum/index.js').Grade;
-   *   chapter: import('#lib/curriculum/index.js').Chapter;
+   *   chapter: import('#lib/curriculum/index.js').ChapterView;
    *   practiceCounts?: Record<string, number>;
    * }}
    */
-  let { grade, chapter, practiceCounts = {} } = $props();
+  let { chapter, practiceCounts = {} } = $props();
 
   const site = t();
-  const lessons = $derived(
-    chapter.lessons.map((l) => ({
-      ...l,
-      status: lessonStatus(grade.grade, chapter.slug, l.slug),
-      path: lessonPath(grade.grade, chapter.slug, l.slug),
-    })),
+  const { subject, grade, lessons } = $derived(chapter);
+  const live = $derived(lessons.filter((l) => l.live).length);
+  const band = $derived(bandOf(grade));
+  const book = $derived(
+    site.subjectPage.gradeTitle(subjectName(subject), site.grades[gradeSlug(grade)]),
   );
-  const live = $derived(lessons.filter((l) => l.status === 'live').length);
-  const band = $derived(bandOf(grade.grade));
 
   let mounted = $state(false);
   onMount(() => {
@@ -58,18 +55,18 @@
 </script>
 
 <svelte:head>
-  <title>{chapter.title} — {site.site.title}</title>
+  <title>{chapter.title} · {book} — {site.site.title}</title>
   <meta
     name="description"
-    content={`${chapter.label}: ${chapter.title}. ${copy.lessonCount(live, lessons.length)}.`}
+    content={`${book}, ${chapter.label}: ${chapter.title}. ${copy.lessonCount(live, lessons.length)}.`}
   />
 </svelte:head>
 
-<SiteShell grade={grade.grade} spot={band !== 'thpt'}>
-  <Breadcrumbs items={crumbs(grade, chapter)} />
+<SiteShell {subject} {grade} spot={band !== 'thpt'}>
+  <Breadcrumbs items={crumbs(subject, { grade }, chapter)} />
   <header class="mb-6">
     <p class="text-sm font-semibold uppercase tracking-wide text-slate-500">
-      {site.grades[gradeSlug(grade.grade)]} · {chapter.label}
+      {book} · {chapter.label}
     </p>
     <h1 class="mb-2 mt-1 {pageTitle(band)}">{chapter.title}</h1>
     <p class="text-slate-600">{copy.lessonCount(live, lessons.length)}</p>
@@ -84,8 +81,7 @@
       <li>
         <a
           href={resolve(/** @type {'/'} */ (l.path))}
-          class="flex min-h-12 flex-col gap-1 sm:flex-row sm:items-center sm:justify-between {hubCard} {l.status ===
-          'live'
+          class="flex min-h-12 flex-col gap-1 sm:flex-row sm:items-center sm:justify-between {hubCard} {l.live
             ? ''
             : 'opacity-75'}"
         >
@@ -109,7 +105,7 @@
             </span>
           </span>
           {#if showsAuthoringStatus(live, lessons.length)}
-            <StatusBadge status={l.status} />
+            <StatusBadge status={l.live ? 'live' : 'stub'} />
           {/if}
         </a>
       </li>

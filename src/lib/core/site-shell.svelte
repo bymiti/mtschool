@@ -1,34 +1,38 @@
 <script>
   import { resolve } from '$app/paths';
   import { t } from '#lib/i18n/index.js';
+  import { subjectPath } from '#lib/curriculum/index.js';
   import { bandOf } from './band.js';
   import { nav } from './copy.vi.js';
-  import { sisterHref, sisterSites } from './sister-sites.js';
+  import { SUBJECTS } from './subjects.js';
   import { focusRing } from './ui.js';
 
   /**
    * Header, decoration ribbon, main area and footer shared by every page. The
    * root carries the page's age band (`band.js`), so tokens and decoration
-   * follow the grade. `spot` floats the hub illustration beside the header
-   * block from `sm` up; a hub clears it before its card list.
+   * follow the grade, and the page's subject, whose art and tint
+   * `site/decor.css` sets on that same element. `spot` floats the hub
+   * illustration beside the header block from `sm` up; a hub clears it before
+   * its card list.
    * @type {{
    *   children: import('svelte').Snippet;
    *   width?: 'narrow' | 'wide';
    *   grade?: number;
+   *   subject?: string;
    *   spot?: boolean;
    * }}
    */
-  let { children, width = 'narrow', grade, spot = false } = $props();
+  let { children, width = 'narrow', grade, subject, spot = false } = $props();
 
   const site = t().site;
-  const sisters = sisterSites(site.title);
+  const subjects = $derived(SUBJECTS.filter((s) => s.slug !== subject));
   const inner = $derived(width === 'wide' ? 'max-w-5xl' : 'max-w-3xl');
   const band = $derived(bandOf(grade));
 
   const navLink = `inline-flex min-h-11 items-center whitespace-nowrap rounded px-2 text-sm text-slate-600 hover:underline ${focusRing}`;
 </script>
 
-<div data-band={band} class="contents">
+<div data-band={band} data-subject={subject} class="contents">
   <a
     href="#main"
     class="sr-only rounded bg-white px-3 py-2 text-indigo-700 focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-10 {focusRing}"
@@ -43,7 +47,7 @@
       >
       <nav aria-label={nav.main} class="-mx-2 flex">
         <a href={resolve('/')} class={navLink}>{nav.home}</a>
-        <a href={resolve(/** @type {'/'} */ ('/tim-bai/'))} class={navLink}>Tìm bài</a>
+        <a href={resolve(/** @type {'/'} */ ('/tim-bai/'))} class={navLink}>{nav.search}</a>
         <a href={resolve(/** @type {'/'} */ ('/thuat-ngu/'))} class={navLink}>{nav.glossary}</a>
       </nav>
     </div>
@@ -66,18 +70,17 @@
 
   <footer class="border-t border-slate-200 bg-white">
     <div class="mx-auto {inner} px-4 py-6 text-center text-sm text-slate-500">
-      <!-- eslint-disable svelte/no-navigation-without-resolve -- sister sites and external URLs -->
       <p class="mb-2 flex flex-wrap items-center justify-center">
-        Các môn khác:
-        {#each sisters as s (s.site)}
+        {subject ? nav.otherSubjects : t().home.subjectsTitle}:
+        {#each subjects as s (s.slug)}
           <a
-            href={sisterHref(s.site)}
-            rel="external"
+            href={resolve(/** @type {'/'} */ (subjectPath(s.slug)))}
             class="inline-flex min-h-11 items-center rounded px-2 text-indigo-600 hover:underline {focusRing}"
-            >{s.subject}</a
+            >{s.name}</a
           >
         {/each}
       </p>
+      <!-- eslint-disable svelte/no-navigation-without-resolve -- external URLs -->
       © {new Date().getFullYear()} ·
       <a
         href={site.repo}

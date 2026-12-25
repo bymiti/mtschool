@@ -1,41 +1,48 @@
 <script>
   import { t } from '#lib/i18n/index.js';
-  import { gradeSlug } from '#lib/curriculum/index.js';
+  import { gradeSlug, strandPath } from '#lib/curriculum/index.js';
   import SiteShell from './site-shell.svelte';
   import Breadcrumbs from './breadcrumbs.svelte';
   import ChapterCard from './chapter-card.svelte';
-  import { nav } from './copy.vi.js';
+  import { crumbs } from './crumbs.js';
   import { bandOf } from './band.js';
+  import { subjectName } from './subjects.js';
   import { pageTitle } from './ui.js';
 
   /**
-   * Every chapter of one strand (Số học, Đại số, ...) across grades.
-   * @type {{ strand: import('#lib/curriculum/index.js').Strand }}
+   * Every chapter of one strand of a subject (Số học, Đại số, ...) across grades.
+   * @type {{ strand: import('#lib/curriculum/index.js').StrandView }}
    */
   let { strand } = $props();
 
   const site = t();
-  const info = $derived(site.strands[strand.slug] ?? { title: strand.slug, blurb: '' });
+  const info = $derived(
+    site.strands[strand.subject]?.[strand.slug] ?? { title: strand.slug, blurb: '' },
+  );
   const byGrade = $derived.by(() => {
     /** @type {Array<{ n: number, chapters: typeof strand.chapters }>} */
     const groups = [];
-    for (const entry of strand.chapters) {
-      const n = entry.grade.grade;
-      const group = groups.find((g) => g.n === n);
-      if (group) group.chapters.push(entry);
-      else groups.push({ n, chapters: [entry] });
+    for (const chapter of strand.chapters) {
+      const group = groups.find((g) => g.n === chapter.grade);
+      if (group) group.chapters.push(chapter);
+      else groups.push({ n: chapter.grade, chapters: [chapter] });
     }
     return groups;
   });
 </script>
 
 <svelte:head>
-  <title>{info.title} — {site.site.title}</title>
+  <title>{info.title} · {subjectName(strand.subject)} — {site.site.title}</title>
   <meta name="description" content={info.blurb || info.title} />
 </svelte:head>
 
-<SiteShell width="wide" spot>
-  <Breadcrumbs items={[{ label: nav.home, href: '/' }, { label: info.title }]} />
+<SiteShell width="wide" subject={strand.subject} spot>
+  <Breadcrumbs
+    items={[
+      ...crumbs(strand.subject),
+      { label: info.title, href: strandPath(strand.subject, strand.slug) },
+    ]}
+  />
   <header class="mb-8">
     <h1 class="mb-2 {pageTitle('chung')}">{info.title}</h1>
     {#if info.blurb}<p class="text-lg text-slate-600">{info.blurb}</p>{/if}
@@ -48,8 +55,8 @@
           {site.grades[gradeSlug(group.n)]}
         </h2>
         <ul class="grid gap-[var(--hub-gap)] sm:grid-cols-2 lg:grid-cols-3">
-          {#each group.chapters as entry (entry.chapter.slug)}
-            <li><ChapterCard grade={entry.grade} chapter={entry.chapter} /></li>
+          {#each group.chapters as chapter (chapter.path)}
+            <li><ChapterCard {chapter} /></li>
           {/each}
         </ul>
       </section>

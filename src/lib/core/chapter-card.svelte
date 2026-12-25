@@ -1,8 +1,6 @@
 <script>
   import { onMount } from 'svelte';
   import { resolve } from '$app/paths';
-  import { t } from '#lib/i18n/index.js';
-  import { gradeSlug, lessonPath, lessonStatus } from '#lib/curriculum/index.js';
   import StatusBadge from './status-badge.svelte';
   import { chapterStatus, showsAuthoringStatus } from './chapter-status.js';
   import { progress, startedCount } from './progress.js';
@@ -15,22 +13,13 @@
    * no lesson yet are dimmed but stay clickable. After mount, the count line of
    * a chapter the viewer has worked on says how many of its lessons have a
    * solved exercise instead.
-   * @type {{
-   *   grade: import('#lib/curriculum/index.js').Grade;
-   *   chapter: import('#lib/curriculum/index.js').Chapter;
-   *   showGrade?: boolean;
-   * }}
+   * @type {{ chapter: import('#lib/curriculum/index.js').ChapterCardView }}
    */
-  let { grade, chapter, showGrade = false } = $props();
+  let { chapter } = $props();
 
-  const site = t();
-  const live = $derived(
-    chapter.lessons.filter((l) => lessonStatus(grade.grade, chapter.slug, l.slug) === 'live')
-      .length,
-  );
+  const live = $derived(chapter.live);
   const total = $derived(chapter.lessons.length);
   const status = $derived(chapterStatus(live, total));
-  const path = $derived(`/${gradeSlug(grade.grade)}/${chapter.slug}/`);
 
   // Storage is read only once mounted, so the first render equals the prerendered page.
   let mounted = $state(false);
@@ -38,24 +27,17 @@
     mounted = true;
   });
   const started = $derived(
-    mounted
-      ? startedCount(
-          chapter.lessons.map((l) =>
-            resolve(/** @type {'/'} */ (lessonPath(grade.grade, chapter.slug, l.slug))),
-          ),
-        )
-      : 0,
+    mounted ? startedCount(chapter.lessons.map((path) => resolve(/** @type {'/'} */ (path)))) : 0,
   );
 </script>
 
 <a
-  href={resolve(/** @type {'/'} */ (path))}
+  href={resolve(/** @type {'/'} */ (chapter.path))}
   class="flex h-full flex-col gap-2 {hubCard} {live ? '' : 'opacity-75'}"
 >
   <div class="flex items-start justify-between gap-3">
     <span class="text-xs font-semibold uppercase tracking-wide text-slate-500">
-      {#if showGrade}{site.grades[gradeSlug(grade.grade)]} ·
-      {/if}{chapter.label}
+      {chapter.label}
     </span>
     {#if showsAuthoringStatus(live, total)}
       <StatusBadge {status} {live} {total} />

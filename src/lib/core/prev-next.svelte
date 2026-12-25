@@ -3,9 +3,9 @@
   import { nav } from './copy.vi.js';
   import { focusRing } from './ui.js';
 
-  /** @typedef {import('#lib/curriculum/index.js').LessonRef} LessonRef */
+  /** @typedef {import('#lib/curriculum/index.js').RefView} RefView */
 
-  /** @type {{ prev: LessonRef | null, next: LessonRef | null }} */
+  /** @type {{ prev: RefView | null, next: RefView | null }} */
   let { prev, next } = $props();
 
   const cell = `flex min-h-12 flex-col justify-center rounded-xl border border-slate-200 bg-white px-4 py-3 transition hover:border-indigo-400 ${focusRing}`;

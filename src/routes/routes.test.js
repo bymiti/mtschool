@@ -1,46 +1,65 @@
-import { execFileSync } from 'node:child_process';
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
-import path from 'node:path';
 import { render } from 'svelte/server';
-import { afterAll, describe, it, expect, vi } from 'vitest';
-import { grades, lessonPath, lessonStatus, strands } from '#lib/curriculum/index.js';
-import { legacyRedirects } from '#lib/curriculum/legacy-redirects.js';
-import * as gradeRoute from './[grade=grade]/+page.js';
-import * as chapterRoute from './[grade=grade]/[chapter]/+page.js';
-import * as chapterServer from './[grade=grade]/[chapter]/+page.server.js';
-import * as lessonServer from './[grade=grade]/[chapter]/[lesson]/+page.server.js';
-import * as lessonRoute from './[grade=grade]/[chapter]/[lesson]/+page.js';
-import * as strandRoute from './[strand=strand]/+page.js';
-import * as legacyRoute from './[strand=strand]/[slug]/+page.js';
-import * as glossaryServer from './thuat-ngu/+page.server.js';
-import * as searchServer from './tim-bai/+page.server.js';
-import { site } from '#lib/i18n/site.vi.js';
-import { lessonRows, searchLessons } from '#lib/core/lesson-search.js';
-import LessonSearchPage from '#lib/core/lesson-search-page.svelte';
-import SisterChapters from '#lib/core/sister-chapters.svelte';
+import { describe, it, expect, vi } from 'vitest';
+import {
+  chapterView,
+  grades,
+  gradeView,
+  lessonStatus,
+  lessonView,
+  strands,
+  strandView,
+} from '#lib/curriculum/index.server.js';
+import { gradePath, gradeSlug, lessonPath } from '#lib/curriculum/index.js';
+import { nearestGrade } from '#lib/core/crumbs.js';
+import { SUBJECTS, subjectsOfGrade } from '#lib/core/subjects.js';
+import ChapterHub from '#lib/core/chapter-hub.svelte';
+import ClassPage from '#lib/core/class-page.svelte';
+import GradeHub from '#lib/core/grade-hub.svelte';
+import LessonPage from '#lib/core/lesson-page.svelte';
 import SiteShell from '#lib/core/site-shell.svelte';
-import { SUBJECT_SITES } from '#lib/core/sister-sites.js';
-import ownSisterChapters from '#lib/curriculum/sister-chapters.json';
+import StrandHub from '#lib/core/strand-hub.svelte';
+import SubjectHub from '#lib/core/subject-hub.svelte';
+import HomePage from './+page.svelte';
+import * as classRoute from './[grade=grade]/+page.server.js';
+import * as subjectRoute from './[subject=subject]/+page.server.js';
+import * as strandRoute from './[subject=subject]/[strand=strand]/+page.server.js';
+import * as gradeRoute from './[subject=subject]/[grade=grade]/+page.server.js';
+import * as chapterRoute from './[subject=subject]/[grade=grade]/[chapter]/+page.server.js';
+import * as lessonServer from './[subject=subject]/[grade=grade]/[chapter]/[lesson]/+page.server.js';
+import * as lessonRoute from './[subject=subject]/[grade=grade]/[chapter]/[lesson]/+page.js';
 import { grade as matchGrade } from '../params/grade.js';
 import { strand as matchStrand } from '../params/strand.js';
+import { subject as matchSubject } from '../params/subject.js';
 
 /** A curriculum lesson that can never have a content file. */
 const UNWRITTEN = vi.hoisted(() => ({
+  subject: 'toan',
   grade: 'lop-0',
   chapter: 'chuong-chua-soan',
   lesson: 'bai-chua-soan',
 }));
 
-vi.mock('#lib/curriculum/index.js', async (importOriginal) => {
-  const actual = /** @type {typeof import('#lib/curriculum/index.js')} */ (await importOriginal());
+vi.mock('#lib/curriculum/index.server.js', async (importOriginal) => {
+  const actual = /** @type {typeof import('#lib/curriculum/index.server.js')} */ (
+    await importOriginal()
+  );
+  /** @param {unknown[]} at */
+  const unwritten = (...at) =>
+    [UNWRITTEN.subject, UNWRITTEN.grade, UNWRITTEN.chapter, UNWRITTEN.lesson].every(
+      (part, i) => part === at[i],
+    );
   return {
     ...actual,
     /** @type {typeof actual.lesson} */
-    lesson: (g, c, b) =>
-      g === UNWRITTEN.grade && c === UNWRITTEN.chapter && b === UNWRITTEN.lesson
+    lesson: (s, g, c, b) =>
+      unwritten(s, g, c, b)
         ? /** @type {any} */ ({ slug: b, keyIdeas: ['Ý chính'], interactiveIdea: 'Kéo thử.' })
-        : actual.lesson(g, c, b),
+        : actual.lesson(s, g, c, b),
+    /** @type {typeof actual.lessonView} */
+    lessonView: (s, g, c, b) =>
+      unwritten(s, g, c, b)
+        ? /** @type {any} */ ({ subject: s, grade: { grade: 0 }, lesson: { slug: b } })
+        : actual.lessonView(s, g, c, b),
   };
 });
 
@@ -67,279 +86,285 @@ function statusOf(fn) {
   return undefined;
 }
 
-const allLessons = grades().flatMap((g) =>
-  g.chapters.flatMap((c) => c.lessons.map((l) => ({ g, c, l }))),
+/** @param {string} html @returns {string[]} every link target, in page order */
+const hrefs = (html) => [...html.matchAll(/<a\b[^>]*\shref="([^"]*)"/g)].map((m) => m[1]);
+
+const subjects = SUBJECTS.map((s) => s.slug);
+const allGrades = subjects.flatMap((subject) => grades(subject).map((g) => ({ subject, g })));
+const allLessons = allGrades.flatMap(({ subject, g }) =>
+  g.chapters.flatMap((c) => c.lessons.map((l) => ({ subject, g, c, l }))),
 );
-const chapterCount = grades().reduce((n, g) => n + g.chapters.length, 0);
+
+/** The first written lesson of a subject. @param {string} subject */
+function firstWritten(subject) {
+  const found = allLessons.find(
+    ({ subject: s, g, c, l }) =>
+      s === subject && lessonStatus(s, g.grade, c.slug, l.slug) === 'live',
+  );
+  if (!found) throw new Error(`${subject} has no written lesson`);
+  const { g, c, l } = found;
+  return { subject, grade: gradeSlug(g.grade), chapter: c.slug, lesson: l.slug };
+}
 
 describe('prerender entries', () => {
-  it('generates every grade, chapter, lesson, strand and legacy path', () => {
-    expect(gradeRoute.entries()).toHaveLength(grades().length);
-    expect(chapterRoute.entries()).toHaveLength(chapterCount);
-    expect(lessonServer.entries()).toHaveLength(allLessons.length);
-    expect(strandRoute.entries()).toHaveLength(strands().length);
-    expect(legacyRoute.entries()).toHaveLength(legacyRedirects.length);
+  it('generates every class, subject, grade, chapter, lesson and strand path', () => {
+    expect(classRoute.entries()).toHaveLength(12);
+    expect(subjectRoute.entries()).toHaveLength(6);
+    expect(gradeRoute.entries()).toHaveLength(35);
+    expect(chapterRoute.entries()).toHaveLength(374);
+    expect(lessonServer.entries()).toHaveLength(1661);
+    expect(strandRoute.entries()).toHaveLength(73);
   });
 
   it('produces params the route matchers accept', async () => {
+    for (const e of await classRoute.entries()) expect(matchGrade(e.grade), e.grade).toBe(e.grade);
     for (const e of [...(await gradeRoute.entries()), ...(await chapterRoute.entries())]) {
+      expect(matchSubject(e.subject), e.subject).toBe(e.subject);
       expect(matchGrade(e.grade), e.grade).toBe(e.grade);
     }
-    for (const e of [...(await strandRoute.entries()), ...(await legacyRoute.entries())]) {
+    for (const e of await strandRoute.entries()) {
       expect(matchStrand(e.strand), e.strand).toBe(e.strand);
     }
   });
 
   it('generates each lesson path once', async () => {
     const paths = (await lessonServer.entries()).map((e) =>
-      lessonPath(e.grade, e.chapter, e.lesson),
+      lessonPath(e.subject, e.grade, e.chapter, e.lesson),
     );
     expect(new Set(paths).size).toBe(paths.length);
   });
 });
 
 describe('hub loads', () => {
-  it('resolves a grade and its chapters, and 404s on unknown slugs', () => {
-    const g = grades()[0];
-    const c = g.chapters[0];
-    const slug = `lop-${g.grade}`;
-    expect(run(gradeRoute.load, { grade: slug })).toEqual({ grade: g });
-    expect(run(chapterRoute.load, { grade: slug, chapter: c.slug })).toEqual({
-      grade: g,
-      chapter: c,
-    });
-    expect(statusOf(() => run(chapterRoute.load, { grade: slug, chapter: 'missing' }))).toBe(404);
-  });
-
-  it('counts the exercises of every written lesson for its chapter hub', async () => {
-    const written = allLessons.find(
-      ({ g, c, l }) => lessonStatus(g.grade, c.slug, l.slug) === 'live',
-    );
-    if (!written) return;
-    const params = { grade: `lop-${written.g.grade}`, chapter: written.c.slug };
-    const data = run(chapterServer.load, params);
-    const lesson = run(lessonServer.load, { ...params, lesson: written.l.slug });
-    expect(data.practiceCounts[written.l.slug]).toBe(lesson.content.practice.length);
-    expect(run(chapterRoute.load, params, data)).toEqual({
-      grade: written.g,
-      chapter: written.c,
-      ...data,
-    });
-    expect(statusOf(() => run(chapterServer.load, { ...params, chapter: 'missing' }))).toBe(404);
-  });
-
-  it('resolves every strand', () => {
-    for (const s of strands()) {
-      const out = /** @type {{ strand: { slug: string } }} */ (
-        run(strandRoute.load, { strand: s.slug })
+  it('gives a class every subject taught in it', () => {
+    for (let n = 1; n <= 12; n++) {
+      const out = run(classRoute.load, { grade: `lop-${n}` });
+      expect(out.grade).toBe(n);
+      expect(out.subjects.map((/** @type {any} */ s) => s.subject)).toEqual(
+        subjectsOfGrade(n).map((s) => s.slug),
       );
-      expect(out.strand.slug).toBe(s.slug);
+      expect(out.extension).toBe(n >= 10 ? '/tin-hoc/chuyen-sau/' : null);
     }
+    expect(statusOf(() => run(classRoute.load, { grade: 'lop-13' }))).toBe(404);
+  });
+
+  it.each(subjects)('resolves the subject page of %s', (subject) => {
+    const out = run(subjectRoute.load, { subject });
+    expect(out.grades.map((/** @type {any} */ g) => g.grade)).toEqual(
+      grades(subject).map((g) => g.grade),
+    );
+    for (const g of out.grades) {
+      const lessons = grades(subject)
+        .find((x) => x.grade === g.grade)
+        ?.chapters.flatMap((c) => c.lessons);
+      expect(g.lessons).toBe(lessons?.length);
+      expect(g.live).toBe(subject === 'tin-hoc' ? 0 : g.lessons);
+    }
+    expect(out.strands).toEqual(strands(subject).map((s) => s.slug));
+    expect(out.extension).toBe(subject === 'tin-hoc' ? '/tin-hoc/chuyen-sau/' : null);
+  });
+
+  it.each(subjects)('resolves a grade and its chapters of %s, and 404s on unknown slugs', (s) => {
+    const g = grades(s)[0];
+    const c = g.chapters[0];
+    const params = { subject: s, grade: gradeSlug(g.grade) };
+    expect(run(gradeRoute.load, params)).toEqual({
+      view: gradeView(s, g.grade),
+      hasTerms: s !== 'tin-hoc',
+    });
+    expect(run(chapterRoute.load, { ...params, chapter: c.slug }).chapter).toEqual(
+      chapterView(s, g.grade, c.slug),
+    );
+    expect(statusOf(() => run(chapterRoute.load, { ...params, chapter: 'missing' }))).toBe(404);
+  });
+
+  it('404s on an unknown subject and on a grade the subject does not have', () => {
+    expect(statusOf(() => run(subjectRoute.load, { subject: 'am-nhac' }))).toBe(404);
+    expect(statusOf(() => run(gradeRoute.load, { subject: 'am-nhac', grade: 'lop-6' }))).toBe(404);
+    expect(statusOf(() => run(gradeRoute.load, { subject: 'vat-li', grade: 'lop-6' }))).toBe(404);
+  });
+
+  it('counts the exercises of every written lesson for its chapter hub', () => {
+    for (const subject of subjects.filter((s) => s !== 'tin-hoc')) {
+      const params = firstWritten(subject);
+      const lesson = run(lessonServer.load, params);
+      const { practiceCounts } = run(chapterRoute.load, params);
+      expect(practiceCounts[params.lesson], subject).toBe(lesson.content.practice.length);
+    }
+  });
+
+  it('resolves every strand under its own subject only', () => {
+    for (const subject of subjects) {
+      for (const { slug } of strands(subject)) {
+        const out = run(strandRoute.load, { subject, strand: slug });
+        expect(out.strand).toEqual(strandView(subject, slug));
+      }
+    }
+    expect(statusOf(() => run(strandRoute.load, { subject: 'vat-li', strand: 'so-hoc' }))).toBe(
+      404,
+    );
   });
 });
 
 describe('lesson loads', () => {
-  const { g, c, l } = allLessons[0];
-  const params = { grade: `lop-${g.grade}`, chapter: c.slug, lesson: l.slug };
-
   it('returns null content for an unwritten lesson and 404s outside the curriculum', () => {
-    expect(run(lessonServer.load, UNWRITTEN)).toEqual({
+    expect(run(lessonServer.load, UNWRITTEN)).toMatchObject({
+      subject: 'toan',
       content: null,
       plan: { ideas: ['Ý chính'], preview: 'Kéo thử.' },
       terms: [],
+      related: [],
     });
+    const params = firstWritten('toan');
     expect(statusOf(() => run(lessonServer.load, { ...params, lesson: 'missing' }))).toBe(404);
+    expect(statusOf(() => run(lessonServer.load, { ...params, subject: 'vat-li' }))).toBe(404);
   });
 
-  it('adds curriculum context and prev/next on the client side', async () => {
-    const out = await run(lessonRoute.load, params, { content: null });
-    expect(out).toMatchObject({ grade: g, chapter: c, lesson: l, content: null, widget: null });
+  it('adds curriculum context and prev/next on the server', () => {
+    const [first, second] = allLessons;
+    const params = firstWritten('toan');
+    const out = run(lessonServer.load, params);
+    expect(out).toMatchObject({
+      ...lessonView(params.subject, params.grade, params.chapter, params.lesson),
+    });
+    expect(out.lesson.title).toBe(first.l.title);
     expect(out.prev).toBeNull();
-    expect(out.next?.lesson).toBe(c.lessons[1]);
-  });
-});
-
-describe('glossary page', () => {
-  it('owns /thuat-ngu/: no strand or chapter takes the slug', () => {
-    expect(matchStrand('thuat-ngu')).toBeUndefined();
-    expect(strands().map((s) => s.slug)).not.toContain('thuat-ngu');
-    for (const g of grades()) {
-      expect(g.chapters.map((c) => c.slug)).not.toContain('thuat-ngu');
-    }
+    expect(out.next.lesson.title).toBe(second.l.title);
+    expect(out.plan).toBeNull();
   });
 
-  it('loads one section per curriculum grade', () => {
-    const out = /** @type {{ sections: Array<{ grade: number }> }} */ (
-      run(glossaryServer.load, {})
-    );
-    expect(out.sections.map((s) => s.grade)).toEqual(grades().map((g) => g.grade));
-  });
-});
-
-describe('lesson search page', () => {
-  const out = /** @type {{ index: import('#lib/core/lesson-search.js').IndexGrade[] }} */ (
-    run(searchServer.load, {})
+  it.each(subjects.filter((s) => s !== 'tin-hoc'))(
+    'adds the widgets of the lesson folder in %s',
+    async (subject) => {
+      const params = firstWritten(subject);
+      const data = run(lessonServer.load, params);
+      const out = await run(lessonRoute.load, params, data);
+      expect(out).toMatchObject(data);
+      expect(out.widget !== null || Object.keys(out.widgets).length > 0).toBe(true);
+    },
   );
 
-  it('owns /tim-bai/: no strand takes the slug', () => {
-    expect(matchStrand('tim-bai')).toBeUndefined();
-    expect(strands().map((s) => s.slug)).not.toContain('tim-bai');
-  });
-
-  it('indexes every lesson under its own path', () => {
-    expect(lessonRows(out.index).map((r) => r.path)).toEqual(
-      allLessons.map(({ g, c, l }) => lessonPath(g.grade, c.slug, l.slug)),
-    );
-  });
-
-  it('prerenders the field with a hint and no result', () => {
-    const { body } = render(LessonSearchPage, { props: { index: out.index } });
-    expect(body).toContain('type="search"');
-    const rows = lessonRows(out.index);
-    const example = /ví dụ (?:"|&quot;)(.+?)(?:"|&quot;)/.exec(body)?.[1] ?? '';
-    expect(searchLessons(rows, example)).not.toEqual([]);
-    for (const { l } of allLessons.slice(0, 5)) expect(body).not.toContain(l.slug);
-  });
-});
-
-describe('links to the sister sites', () => {
-  /** @param {string} html @returns {string[]} the hrefs of the `rel="external"` links */
-  const external = (html) =>
-    [...html.matchAll(/<a\b[^>]*>/g)]
-      .map(([tag]) => tag)
-      .filter((tag) => tag.includes('rel="external"'))
-      .map((tag) => /href="([^"]*)"/.exec(tag)?.[1] ?? '');
-
-  it('puts the other four subjects in the footer, outside the base path', () => {
-    const { body } = render(SiteShell, { props: { children: /** @type {any} */ (() => {}) } });
-    const others = SUBJECT_SITES.filter((s) => s.site !== site.title);
-    expect(others).toHaveLength(4);
-    expect(external(body)).toEqual(others.map((s) => `/${s.site}/`));
-    for (const s of others) expect(body).toContain(s.subject);
-  });
-
-  it('lists the chapters of the shared book with their lesson ranges', () => {
-    const data = {
-      7: [
-        {
-          site: 'mtbiology',
-          chapters: [{ title: 'Cảm ứng', lessons: 'Bài 33-35', path: '/lop-7/cam-ung/' }],
-        },
-      ],
-    };
-    const { body } = render(SisterChapters, { props: { grade: 7, data } });
-    expect(body).toContain('Các chương khác của sách Khoa học tự nhiên 7');
-    expect(body).toContain('Sinh học');
-    expect(body).toContain('Cảm ứng');
-    expect(body).toContain('Bài 33-35');
-    expect(external(body)).toEqual(['/mtbiology/lop-7/cam-ung/']);
-  });
-
-  it('renders nothing for a grade without an entry', () => {
-    const { body } = render(SisterChapters, { props: { grade: 7, data: {} } });
-    expect(body.replace(/<!--.*?-->/g, '').trim()).toBe('');
-  });
-
-  it("never points this site's own data at itself or at an unknown site", () => {
-    const names = SUBJECT_SITES.map((s) => s.site).filter((name) => name !== site.title);
-    const groups = /** @type {Array<{ site: string, chapters: Array<{ path: string }> }>} */ (
-      Object.values(ownSisterChapters).flat()
-    );
-    for (const g of groups) {
-      expect(names).toContain(g.site);
-      for (const c of g.chapters) expect(c.path).toMatch(/^\/lop-\d+\/[a-z0-9-]+\/$/);
-    }
-  });
-});
-
-describe('build-sister-chapters script', () => {
-  const root = mkdtempSync(path.join(tmpdir(), 'sister-chapters-'));
-  afterAll(() => rmSync(root, { recursive: true, force: true }));
-
-  /** @param {string} slug @param {number} from @param {number} [to] */
-  const chapter = (slug, from, to = from) => ({
-    slug,
-    title: `Chương ${slug}`,
-    lessons: Array.from({ length: to - from + 1 }, (_, i) => ({ title: `Bài ${from + i}. X` })),
-  });
-  /** @type {Record<string, ReturnType<typeof chapter>[]>} */
-  const grade7 = {
-    mtphysics: [chapter('mo-dau', 1), chapter('toc-do', 8, 11)],
-    mtchemistry: [chapter('bai-mo-dau', 1), chapter('nguyen-tu', 2, 7)],
-    mtbiology: [chapter('cam-ung', 33, 35)],
-  };
-  const repos = Object.keys(grade7).map((name) => path.join(root, name));
-  /** @param {string} name */
-  const outFile = (name) => path.join(root, name, 'src/lib/curriculum/sister-chapters.json');
-  for (const [name, chapters] of Object.entries(grade7)) {
-    const dir = path.join(root, name, 'src/lib/curriculum');
-    mkdirSync(dir, { recursive: true });
-    writeFileSync(path.join(root, name, 'package.json'), JSON.stringify({ name }));
-    for (const g of [6, 7, 8, 9]) {
-      const body = { grade: g, chapters: g === 7 ? chapters : [] };
-      writeFileSync(path.join(dir, `lop-${g}.json`), JSON.stringify(body));
-    }
-  }
-
-  /** @param {string[]} args */
-  const generate = (...args) => {
-    try {
-      const script = path.resolve('scripts/build-sister-chapters.js');
-      execFileSync(process.execPath, [script, ...args], { stdio: 'pipe' });
-      return { status: 0, stderr: '' };
-    } catch (e) {
-      const { status, stderr } = /** @type {{ status: number, stderr: Buffer }} */ (e);
-      return { status, stderr: String(stderr) };
-    }
-  };
-  /** @param {string} name */
-  const written = (name) => JSON.parse(readFileSync(outFile(name), 'utf8'));
-
-  it('lists what the site lacks, and a chapter held by both sister sites once', () => {
-    expect(generate(...repos)).toEqual({ status: 0, stderr: '' });
-    expect(written('mtphysics')).toEqual({
-      7: [
-        {
-          site: 'mtchemistry',
-          chapters: [{ title: 'Chương nguyen-tu', lessons: 'Bài 2-7', path: '/lop-7/nguyen-tu/' }],
-        },
-        {
-          site: 'mtbiology',
-          chapters: [{ title: 'Chương cam-ung', lessons: 'Bài 33-35', path: '/lop-7/cam-ung/' }],
-        },
-      ],
+  it('loads no widget for a stub', async () => {
+    const data = { content: null };
+    const params = { subject: 'tin-hoc', grade: 'lop-7', chapter: 'a', lesson: 'b' };
+    expect(await run(lessonRoute.load, params, data)).toEqual({
+      content: null,
+      widget: null,
+      widgets: {},
     });
-    expect(
-      written('mtbiology')[7].flatMap((/** @type {any} */ s) =>
-        s.chapters.map((/** @type {any} */ c) => `${s.site}: ${c.lessons}`),
-      ),
-    ).toEqual(['mtphysics: Bài 1', 'mtphysics: Bài 8-11', 'mtchemistry: Bài 2-7']);
   });
 
-  it('fails when a link names a chapter its site does not have', () => {
-    expect(generate('--check', ...repos).status).toBe(0);
-    const data = written('mtphysics');
-    data[7][1].chapters[0].path = '/lop-7/doi-ten/';
-    writeFileSync(outFile('mtphysics'), JSON.stringify(data));
-    const out = generate('--check', ...repos);
-    expect(out.status).toBe(1);
-    expect(out.stderr).toContain('mtphysics links to /mtbiology/lop-7/doi-ten/');
-  });
-
-  it('needs all three science sites', () => {
-    expect(generate(repos[0], repos[1]).status).toBe(2);
-    expect(generate(repos[0], repos[1], repos[1]).status).toBe(2);
+  it('links a Tin học lesson to the algorithm lessons that go deeper', () => {
+    const { c, l } =
+      allLessons.find(
+        (x) => x.subject === 'tin-hoc' && x.g.grade === 7 && x.l.title.startsWith('Bài 14.'),
+      ) ?? allLessons[0];
+    const params = { subject: 'tin-hoc', grade: 'lop-7', chapter: c.slug, lesson: l.slug };
+    const { related } = run(lessonServer.load, params);
+    expect(related.length).toBeGreaterThan(0);
+    for (const r of related) expect(r.path).toMatch(/^\/tin-hoc\/chuyen-sau\/[a-z0-9-]+\/[^/]+\/$/);
   });
 });
 
-describe('legacy redirects', () => {
-  it('sends every old lesson URL to its new path, without client script', () => {
-    expect(legacyRoute.csr).toBe(false);
-    for (const r of legacyRedirects) {
-      expect(run(legacyRoute.load, { strand: r.strand, slug: r.slug })).toEqual({ to: r.to });
+describe('fixed routes', () => {
+  it('take no slug that a subject or a strand uses', () => {
+    for (const slug of ['tim-bai', 'thuat-ngu', 'chuyen-sau']) {
+      expect(matchSubject(slug), slug).toBeUndefined();
+      expect(matchStrand(slug), slug).toBeUndefined();
     }
-    expect(
-      statusOf(() => run(legacyRoute.load, { strand: strands()[0].slug, slug: 'missing' })),
-    ).toBe(404);
+  });
+});
+
+describe('textbook pages', () => {
+  const children = /** @type {any} */ (() => {});
+
+  it('puts the subject next to the band and links the other subjects in the footer', () => {
+    const { body } = render(SiteShell, { props: { children, subject: 'vat-li', grade: 10 } });
+    expect(body).toContain('data-band="thpt" data-subject="vat-li"');
+    const footer = hrefs(body.slice(body.indexOf('<footer')));
+    for (const s of subjects) expect(footer.includes(`/base/${s}/`), s).toBe(s !== 'vat-li');
+    expect(body).not.toContain('rel="external"');
+  });
+
+  it('links every subject in the footer of a page without one', () => {
+    const { body } = render(SiteShell, { props: { children } });
+    const footer = hrefs(body.slice(body.indexOf('<footer')));
+    for (const s of subjects) expect(footer).toContain(`/base/${s}/`);
+    expect(body).not.toContain('data-subject');
+  });
+
+  it('offers every class and subject, the search and the glossary on the home page', () => {
+    const links = hrefs(render(HomePage).body);
+    for (let n = 1; n <= 12; n++) expect(links).toContain(`/base/lop-${n}/`);
+    for (const s of subjects) expect(links).toContain(`/base/${s}/`);
+    expect(links).toEqual(expect.arrayContaining(['/base/tim-bai/', '/base/thuat-ngu/']));
+  });
+
+  it('links a class to its subjects', () => {
+    const { body } = render(ClassPage, { props: run(classRoute.load, { grade: 'lop-11' }) });
+    const links = hrefs(body);
+    for (const s of subjectsOfGrade(11)) expect(links).toContain(`/base${gradePath(s.slug, 11)}`);
+    expect(links).toContain('/base/tin-hoc/chuyen-sau/');
+    expect(links).not.toContain('/base/khoa-hoc-tu-nhien/lop-11/');
+  });
+
+  it.each(subjects)('links the grades, strands and glossary of %s', (subject) => {
+    const { body } = render(SubjectHub, { props: run(subjectRoute.load, { subject }) });
+    const links = hrefs(body);
+    for (const g of grades(subject)) expect(links).toContain(`/base${gradePath(subject, g.grade)}`);
+    for (const s of strands(subject)) expect(links).toContain(`/base/${subject}/${s.slug}/`);
+    expect(links).toContain(`/base/thuat-ngu/${subject}/`);
+    expect(links.includes('/base/tin-hoc/chuyen-sau/')).toBe(subject === 'tin-hoc');
+  });
+
+  it('links the glossary section of a grade only when it has entries', () => {
+    const view = gradeView('vat-li', 10);
+    if (!view) throw new Error('vat-li has no lớp 10');
+    const anchor = '/base/thuat-ngu/vat-li/#lop-10';
+    expect(hrefs(render(GradeHub, { props: { view, hasTerms: true } }).body)).toContain(anchor);
+    expect(hrefs(render(GradeHub, { props: { view } }).body)).not.toContain(anchor);
+  });
+
+  it('names subject and grade in the trail of a chapter and a strand', () => {
+    const params = firstWritten('hoa-hoc');
+    const hub = hrefs(render(ChapterHub, { props: run(chapterRoute.load, params) }).body);
+    expect(hub).toEqual(
+      expect.arrayContaining([
+        '/base/hoa-hoc/',
+        `/base/hoa-hoc/${params.grade}/`,
+        `/base${lessonPath('hoa-hoc', params.grade, params.chapter, params.lesson)}`,
+      ]),
+    );
+    const { strand } = run(strandRoute.load, { subject: 'toan', strand: 'so-hoc' });
+    const { head, body } = render(StrandHub, { props: { strand } });
+    expect(head).toContain('Số học · Toán');
+    for (const c of strand.chapters) expect(hrefs(body)).toContain(`/base${c.path}`);
+  });
+
+  it.each(['toan', 'khoa-hoc-tu-nhien', 'vat-li'])('renders a lesson of %s', async (subject) => {
+    const params = firstWritten(subject);
+    const data = await run(lessonRoute.load, params, run(lessonServer.load, params));
+    const { head, body } = render(LessonPage, { props: data });
+    expect(head).toContain(data.lesson.title);
+    expect(body).toContain(`data-subject="${subject}"`);
+    expect(hrefs(body)).toContain(`/base/${subject}/${params.grade}/${params.chapter}/`);
+  });
+});
+
+describe('nearest grade of a missing page', () => {
+  it('is the grade of its subject, else the class, else nothing', () => {
+    const cases = {
+      '/mtschool/toan/lop-6/khong-co/': '/toan/lop-6/',
+      '/mtschool/toan/lop-12': '/toan/lop-12/',
+      '/toan/lop-6/khong-co/x/': '/toan/lop-6/',
+      '/mtschool/lop-6/khong-co/': '/lop-6/',
+      '/lop-6/': '/lop-6/',
+      '/mtschool/vat-li/lop-6/x/': '/lop-6/',
+      '/mtschool/toan/lop-13/': undefined,
+      '/mtschool/khong-co/': undefined,
+    };
+    for (const [pathname, path] of Object.entries(cases)) {
+      expect(nearestGrade(pathname)?.path, pathname).toBe(path);
+    }
   });
 });

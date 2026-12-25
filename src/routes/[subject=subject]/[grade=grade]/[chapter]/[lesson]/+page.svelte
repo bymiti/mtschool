@@ -7,7 +7,9 @@
 
   let { data } = $props();
 
-  const path = $derived(lessonPath(data.grade.grade, data.chapter.slug, data.lesson.slug));
+  const path = $derived(
+    lessonPath(data.subject, data.grade.grade, data.chapter.slug, data.lesson.slug),
+  );
 
   // Remembered for the "Học tiếp" card on the home page. An effect, not onMount:
   // going to the next lesson keeps this component.
@@ -23,6 +25,7 @@
   {#key path}
     <LessonPage
       content={data.content}
+      subject={data.subject}
       grade={data.grade}
       chapter={data.chapter}
       lesson={data.lesson}
@@ -31,15 +34,18 @@
       widget={data.widget}
       widgets={data.widgets}
       terms={data.terms}
+      related={data.related}
     />
   {/key}
 {:else}
   <StubPage
+    subject={data.subject}
     grade={data.grade}
     chapter={data.chapter}
     lesson={data.lesson}
     prev={data.prev}
     next={data.next}
     plan={data.plan}
+    related={data.related}
   />
 {/if}

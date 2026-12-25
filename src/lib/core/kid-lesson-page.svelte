@@ -11,6 +11,7 @@
   import PrevNext from './prev-next.svelte';
   import KidCard from './kid/kid-card.svelte';
   import GlossaryTerms from './glossary-terms.svelte';
+  import RelatedLessons from './related-lessons.svelte';
   import { crumbs } from './crumbs.js';
   import { jumpLinks } from './kid/kid-copy.vi.js';
   import { button } from './ui.js';
@@ -26,10 +27,10 @@
   let props = $props();
 
   const site = t();
-  const { content, grade, chapter, lesson, prev, next } = $derived(props);
+  const { content, subject, grade, chapter, lesson, prev, next } = $derived(props);
   const Widget = $derived(props.widget ?? null);
   const widgets = $derived(props.widgets ?? {});
-  const path = $derived(lessonPath(grade.grade, chapter.slug, lesson.slug));
+  const path = $derived(lessonPath(subject, grade.grade, chapter.slug, lesson.slug));
   const storageKey = $derived(resolve(/** @type {'/'} */ (path)));
 
   /** Blocks a card reads aloud; widgets, display TeX and tables are not spoken. */
@@ -49,9 +50,9 @@
   }
 </script>
 
-<SiteShell grade={grade.grade}>
+<SiteShell {subject} grade={grade.grade}>
   <div class="kid space-y-6 text-[20px] leading-relaxed" use:scrollRegions>
-    <Breadcrumbs items={crumbs(grade, chapter, lesson)} />
+    <Breadcrumbs items={crumbs(subject, grade, chapter, lesson)} />
 
     <KidCard what={lesson.title} labelledby="lesson-title">
       <p class="text-base font-semibold text-slate-500">
@@ -149,7 +150,9 @@
       </KidCard>
     {/if}
 
-    <GlossaryTerms terms={props.terms ?? []} kid />
+    <RelatedLessons lessons={props.related ?? []} kid />
+
+    <GlossaryTerms terms={props.terms ?? []} {subject} kid />
 
     <PrevNext {prev} {next} />
   </div>
