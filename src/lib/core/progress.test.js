@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import {
-  isLessonPath,
   jumpLinks,
   lessonMark,
+  lessonPlace,
   loadLastLesson,
   saveLastLesson,
   solvedCounts,
@@ -114,10 +114,13 @@ describe('last lesson', () => {
   });
 });
 
-describe('isLessonPath', () => {
-  it('accepts a lesson of a known subject and grade', () => {
-    expect(isLessonPath('/toan/lop-2/a/bai-1/')).toBe(true);
-    expect(isLessonPath(lessonPath('khoa-hoc-tu-nhien', 9, 'mo-dau', 'bai-1'))).toBe(true);
+describe('lessonPlace', () => {
+  it('names the subject and grade of a lesson', () => {
+    expect(lessonPlace('/toan/lop-2/a/bai-1/')).toEqual({ subject: 'toan', grade: 'lop-2' });
+    expect(lessonPlace(lessonPath('khoa-hoc-tu-nhien', 9, 'mo-dau', 'bai-1'))).toEqual({
+      subject: 'khoa-hoc-tu-nhien',
+      grade: 'lop-9',
+    });
   });
 
   it('refuses every other path', () => {
@@ -132,7 +135,7 @@ describe('isLessonPath', () => {
       '/tin-hoc/chuyen-sau/sorting/bubble-sort/',
       '//evil.example/toan/lop-2/a/bai-1/',
     ]) {
-      expect(isLessonPath(path), path).toBe(false);
+      expect(lessonPlace(path), path).toBeNull();
     }
   });
 });

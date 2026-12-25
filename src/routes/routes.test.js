@@ -10,8 +10,9 @@ import {
   strandView,
 } from '#lib/curriculum/index.server.js';
 import { gradePath, gradeSlug, lessonPath } from '#lib/curriculum/index.js';
+import { t } from '#lib/i18n/index.js';
 import { nearestGrade } from '#lib/core/crumbs.js';
-import { SUBJECTS, subjectsOfGrade } from '#lib/core/subjects.js';
+import { SUBJECTS, subjectName, subjectsOfGrade } from '#lib/core/subjects.js';
 import ChapterHub from '#lib/core/chapter-hub.svelte';
 import ClassPage from '#lib/core/class-page.svelte';
 import GradeHub from '#lib/core/grade-hub.svelte';
@@ -345,7 +346,8 @@ describe('textbook pages', () => {
     const params = firstWritten(subject);
     const data = await run(lessonRoute.load, params, run(lessonServer.load, params));
     const { head, body } = render(LessonPage, { props: data });
-    expect(head).toContain(data.lesson.title);
+    const book = t().subjectPage.gradeTitle(subjectName(subject), t().grades[params.grade]);
+    expect(head).toContain(`<title>${data.lesson.title} · ${book} — mtschool</title>`);
     expect(body).toContain(`data-subject="${subject}"`);
     expect(hrefs(body)).toContain(`/base/${subject}/${params.grade}/${params.chapter}/`);
   });

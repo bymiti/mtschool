@@ -1,7 +1,7 @@
 <script>
   import { resolve } from '$app/paths';
   import { t } from '#lib/i18n/index.js';
-  import { chapterPath } from '#lib/curriculum/index.js';
+  import { chapterPath, gradeSlug } from '#lib/curriculum/index.js';
   import SiteShell from './site-shell.svelte';
   import Breadcrumbs from './breadcrumbs.svelte';
   import StatusBadge from './status-badge.svelte';
@@ -10,6 +10,7 @@
   import { crumbs } from './crumbs.js';
   import { hub as copy } from './copy.vi.js';
   import { bandOf } from './band.js';
+  import { subjectName } from './subjects.js';
   import { card, focusRing, pageTitle } from './ui.js';
 
   /**
@@ -30,12 +31,15 @@
   let { subject, grade, chapter, lesson, prev, next, plan = null, related = [] } = $props();
 
   const site = t();
+  const book = $derived(
+    site.subjectPage.gradeTitle(subjectName(subject), site.grades[gradeSlug(grade.grade)]),
+  );
   const description = $derived([lesson.title, plan?.ideas.join(', ')].filter(Boolean).join('. '));
   const back = $derived(chapterPath(subject, grade.grade, chapter.slug));
 </script>
 
 <svelte:head>
-  <title>{lesson.title} — {site.site.title}</title>
+  <title>{lesson.title} · {book} — {site.site.title}</title>
   <meta name="description" content={`${description}.`} />
   <meta name="robots" content="noindex" />
 </svelte:head>

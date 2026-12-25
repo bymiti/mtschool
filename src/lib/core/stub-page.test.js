@@ -27,6 +27,7 @@ describe('stub page', () => {
     expect(body).toContain(plan.preview);
     expect(head).toContain('content="Bài 99. Bài chưa soạn. Ý chính thứ nhất, Ý chính thứ hai."');
     expect(head).toContain('noindex');
+    expect(head).toContain('<title>Bài 99. Bài chưa soạn · Vật lí lớp 10 — mtschool</title>');
   });
 
   it('still renders without a plan', () => {

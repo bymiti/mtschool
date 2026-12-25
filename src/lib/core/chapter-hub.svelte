@@ -2,7 +2,7 @@
   import { onMount } from 'svelte';
   import { resolve } from '$app/paths';
   import { t } from '#lib/i18n/index.js';
-  import { gradeSlug } from '#lib/curriculum/index.js';
+  import { chapterName, gradeSlug } from '#lib/curriculum/index.js';
   import SiteShell from './site-shell.svelte';
   import Breadcrumbs from './breadcrumbs.svelte';
   import StatusBadge from './status-badge.svelte';
@@ -55,7 +55,7 @@
 </script>
 
 <svelte:head>
-  <title>{chapter.title} · {book} — {site.site.title}</title>
+  <title>{chapterName(chapter)} · {book} — {site.site.title}</title>
   <meta
     name="description"
     content={`${book}, ${chapter.label}: ${chapter.title}. ${copy.lessonCount(live, lessons.length)}.`}

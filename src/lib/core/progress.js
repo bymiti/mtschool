@@ -101,17 +101,19 @@ export function loadLastLesson(site, storage = defaultStorage()) {
   }
 }
 
-const LESSON_PATH = /^\/([a-z-]+)\/lop-(?:1[0-2]|[1-9])\/[a-z0-9-]+\/[a-z0-9-]+\/$/;
+const LESSON_PATH = /^\/([a-z-]+)\/(lop-(?:1[0-2]|[1-9]))\/[a-z0-9-]+\/[a-z0-9-]+\/$/;
 
 /**
- * Whether a stored path has the form of a textbook lesson's. The curriculum is
+ * The subject and grade a stored path names, or null when it does not have the
+ * form of a textbook lesson's. The curriculum is
  * not in the browser, so a lesson renamed since then still passes, and its link
  * leads to the "not found" page.
  * @param {string} path root-relative, without the base
+ * @returns {{ subject: string, grade: string } | null} slugs, `toan` and `lop-6`
  */
-export function isLessonPath(path) {
-  const subject = LESSON_PATH.exec(path)?.[1];
-  return SUBJECTS.some((s) => s.slug === subject);
+export function lessonPlace(path) {
+  const [, subject, grade] = LESSON_PATH.exec(path) ?? [];
+  return SUBJECTS.some((s) => s.slug === subject) ? { subject, grade } : null;
 }
 
 /**

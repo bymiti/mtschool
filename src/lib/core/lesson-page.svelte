@@ -1,7 +1,7 @@
 <script>
   import { resolve } from '$app/paths';
   import { t } from '#lib/i18n/index.js';
-  import { lessonPath } from '#lib/curriculum/index.js';
+  import { gradeSlug, lessonPath } from '#lib/curriculum/index.js';
   import SiteShell from './site-shell.svelte';
   import Breadcrumbs from './breadcrumbs.svelte';
   import RichText from './rich-text.svelte';
@@ -17,6 +17,7 @@
   import { KID_MAX_GRADE, bandOf } from './band.js';
   import { jumpLinks, lessonNav } from './progress.js';
   import { lesson as copy } from './copy.vi.js';
+  import { subjectName } from './subjects.js';
   import { card, focusRing, pageTitle } from './ui.js';
 
   /** @type {import('./content-schema.js').LessonPageProps} */
@@ -24,6 +25,9 @@
 
   const site = t();
   const { content, subject, grade, chapter, lesson, prev, next } = $derived(props);
+  const book = $derived(
+    site.subjectPage.gradeTitle(subjectName(subject), site.grades[gradeSlug(grade.grade)]),
+  );
   const Widget = $derived(props.widget ?? null);
   const widgets = $derived(props.widgets ?? {});
   const path = $derived(lessonPath(subject, grade.grade, chapter.slug, lesson.slug));
@@ -39,7 +43,7 @@
 </script>
 
 <svelte:head>
-  <title>{lesson.title} — {site.site.title}</title>
+  <title>{lesson.title} · {book} — {site.site.title}</title>
   <meta name="description" content={content.summary} />
 </svelte:head>
 
