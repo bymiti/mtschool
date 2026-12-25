@@ -5,7 +5,7 @@
  * explains a wrong look-up base by base, and gives each codon's tRNA
  * anticodon. The genetic code itself comes from the domain codon table.
  */
-import { clean, translate } from '#lib/domain/codons.js';
+import { clean, translate } from '#lib/domain/biology/codons.js';
 
 /** mRNA strands (5' → 3') offered as examples. */
 export const PRESETS = [

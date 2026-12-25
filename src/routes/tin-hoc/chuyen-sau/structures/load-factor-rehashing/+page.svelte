@@ -1,22 +1,22 @@
 <script>
-  import BarChart from '$lib/components/bar-chart.svelte';
-  import ChipList from '$lib/components/chip-list.svelte';
-  import CodePanel from '$lib/components/code-panel.svelte';
-  import LessonLayout from '$lib/components/lesson-layout.svelte';
-  import PracticeBlock from '$lib/components/practice-block.svelte';
-  import SegmentedControl from '$lib/components/segmented-control.svelte';
-  import StepControls from '$lib/components/step-controls.svelte';
-  import { formatNumber } from '$lib/components/number-format.js';
+  import BarChart from '#lib/dsa/components/bar-chart.svelte';
+  import ChipList from '#lib/dsa/components/chip-list.svelte';
+  import CodePanel from '#lib/dsa/components/code-panel.svelte';
+  import LessonLayout from '#lib/dsa/components/lesson-layout.svelte';
+  import PracticeBlock from '#lib/dsa/components/practice-block.svelte';
+  import SegmentedControl from '#lib/dsa/components/segmented-control.svelte';
+  import StepControls from '#lib/dsa/components/step-controls.svelte';
+  import { formatNumber } from '#lib/dsa/components/number-format.js';
   import {
     MAX_INSERTS,
     loadPseudocode,
     loadTrace,
-  } from '$lib/algo-engine/load-factor-rehashing.js';
-  import { vi as m } from '$lib/lessons/load-factor-rehashing/copy.vi.js';
-  import { createPlayer } from '$lib/player/player.svelte.js';
+  } from '#lib/dsa/algo-engine/load-factor-rehashing.js';
+  import { vi as m } from '#lib/dsa/lessons/load-factor-rehashing/copy.vi.js';
+  import { createPlayer } from '#lib/dsa/player/player.svelte.js';
 
-  /** @typedef {import('$lib/algo-engine/load-factor-rehashing.js').Growth} Growth */
-  /** @typedef {import('$lib/algo-engine/load-factor-rehashing.js').Threshold} Threshold */
+  /** @typedef {import('#lib/dsa/algo-engine/load-factor-rehashing.js').Growth} Growth */
+  /** @typedef {import('#lib/dsa/algo-engine/load-factor-rehashing.js').Threshold} Threshold */
   /** @typedef {'0.5'|'0.75'|'1'|'never'} ThresholdKey */
   /** @typedef {'active'|'frontier'|''} ChipState */
 

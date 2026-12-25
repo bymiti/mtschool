@@ -1,5 +1,5 @@
 import { describe as group, expect, it } from 'vitest';
-import { validateDiagram } from '#lib/domain/diagrams.js';
+import { validateDiagram } from '#lib/domain/biology/diagrams.js';
 import {
   ATP_FULL,
   BULK_MODES,

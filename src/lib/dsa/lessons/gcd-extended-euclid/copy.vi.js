@@ -1,4 +1,4 @@
-/** @typedef {import('$lib/algo-engine/gcd-extended-euclid.js').GcdFrame} GcdFrame */
+/** @typedef {import('#lib/dsa/algo-engine/gcd-extended-euclid.js').GcdFrame} GcdFrame */
 
 /** A signed term for an equation, so 240·(−9) reads with a typographic minus. */
 /** @param {number} v */
@@ -137,7 +137,7 @@ export const vi = {
     ['Bộ nhớ', 'O(1)', 'Chỉ cần giữ hai hàng. Trang này giữ hết các hàng để em đọc lại.'],
   ],
   practiceTitle: 'Tự kiểm tra',
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'number',

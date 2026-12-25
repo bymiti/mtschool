@@ -1,5 +1,5 @@
-/** @typedef {import('$lib/algo-engine/counting-radix-sort.js').CountingFrame} CountingFrame */
-/** @typedef {import('$lib/algo-engine/counting-radix-sort.js').RadixFrame} RadixFrame */
+/** @typedef {import('#lib/dsa/algo-engine/counting-radix-sort.js').CountingFrame} CountingFrame */
+/** @typedef {import('#lib/dsa/algo-engine/counting-radix-sort.js').RadixFrame} RadixFrame */
 
 /** @param {number} place */
 const placeName = (place) =>
@@ -133,7 +133,7 @@ export const vi = {
     ['Radix sort, bộ nhớ', 'O(n + b)', 'Các ngăn giữ mỗi phần tử một lần trong mỗi lượt.'],
   ],
   practiceTitle: 'Tự kiểm tra',
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'number',

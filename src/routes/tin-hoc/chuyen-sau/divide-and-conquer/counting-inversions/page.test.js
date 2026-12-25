@@ -2,9 +2,9 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { flushSync, mount, unmount } from 'svelte';
 import Page from './+page.svelte';
-import { exerciseProblems } from '$lib/components/answer-check.js';
-import { inversionTrace } from '$lib/algo-engine/counting-inversions.js';
-import { vi as m } from '$lib/lessons/counting-inversions/copy.vi.js';
+import { exerciseProblems } from '#lib/dsa/components/answer-check.js';
+import { inversionTrace } from '#lib/dsa/algo-engine/counting-inversions.js';
+import { vi as m } from '#lib/dsa/lessons/counting-inversions/copy.vi.js';
 
 /** @type {Record<string, any> | null} */
 let app = null;

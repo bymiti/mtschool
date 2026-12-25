@@ -1,14 +1,14 @@
 <script>
-  import ArrayStrip from '$lib/components/array-strip.svelte';
-  import ChipList from '$lib/components/chip-list.svelte';
-  import CodePanel from '$lib/components/code-panel.svelte';
-  import LessonLayout from '$lib/components/lesson-layout.svelte';
-  import { enterField, wholeInRange } from '$lib/components/numeric-field.js';
-  import PracticeBlock from '$lib/components/practice-block.svelte';
-  import ScrollFrame from '$lib/components/scroll-frame.svelte';
-  import SegmentedControl from '$lib/components/segmented-control.svelte';
-  import StepControls from '$lib/components/step-controls.svelte';
-  import { STATE_BG } from '$lib/components/visual-state.js';
+  import ArrayStrip from '#lib/dsa/components/array-strip.svelte';
+  import ChipList from '#lib/dsa/components/chip-list.svelte';
+  import CodePanel from '#lib/dsa/components/code-panel.svelte';
+  import LessonLayout from '#lib/dsa/components/lesson-layout.svelte';
+  import { enterField, wholeInRange } from '#lib/dsa/components/numeric-field.js';
+  import PracticeBlock from '#lib/dsa/components/practice-block.svelte';
+  import ScrollFrame from '#lib/dsa/components/scroll-frame.svelte';
+  import SegmentedControl from '#lib/dsa/components/segmented-control.svelte';
+  import StepControls from '#lib/dsa/components/step-controls.svelte';
+  import { STATE_BG } from '#lib/dsa/components/visual-state.js';
   import {
     MATRIX_PRESETS,
     MAX_EXACT_N,
@@ -18,11 +18,11 @@
     RECURRENCES,
     matrixPowPseudocode,
     matrixPowTrace,
-  } from '$lib/algo-engine/matrix-exponentiation.js';
-  import { vi as m } from '$lib/lessons/matrix-exponentiation/copy.vi.js';
-  import { createPlayer } from '$lib/player/player.svelte.js';
+  } from '#lib/dsa/algo-engine/matrix-exponentiation.js';
+  import { vi as m } from '#lib/dsa/lessons/matrix-exponentiation/copy.vi.js';
+  import { createPlayer } from '#lib/dsa/player/player.svelte.js';
 
-  /** @typedef {import('$lib/components/visual-state.js').VisualState} VisualState */
+  /** @typedef {import('#lib/dsa/components/visual-state.js').VisualState} VisualState */
   /** @typedef {keyof typeof MATRIX_PRESETS} Preset */
   /** @typedef {keyof typeof RECURRENCES} RecName */
   /** @typedef {keyof typeof m.bitStates} BitRole */

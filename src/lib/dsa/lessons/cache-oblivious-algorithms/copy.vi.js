@@ -1,7 +1,7 @@
-/** @typedef {import('$lib/algo-engine/cache-oblivious-algorithms.js').TransposeFrame} TransposeFrame */
-/** @typedef {import('$lib/algo-engine/cache-oblivious-algorithms.js').TransposeSetup} TransposeSetup */
+/** @typedef {import('#lib/dsa/algo-engine/cache-oblivious-algorithms.js').TransposeFrame} TransposeFrame */
+/** @typedef {import('#lib/dsa/algo-engine/cache-oblivious-algorithms.js').TransposeSetup} TransposeSetup */
 
-import { formatNumber } from '$lib/components/number-format.js';
+import { formatNumber } from '#lib/dsa/components/number-format.js';
 
 /** 'A', 'A và B', 'A, B và C'. @param {string[]} items */
 const list = (items) =>
@@ -121,7 +121,7 @@ export const vi = {
     ['Bộ nhớ', 'Hai ma trận N × N', 'Cache chỉ sao chép các khối; nó không thêm chỗ lưu trữ mới.'],
   ],
   practiceTitle: 'Tự kiểm tra',
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'number',

@@ -4,7 +4,7 @@
  * a real random run that scatters around the N₀/2^(t/T) curve.
  */
 import { rng } from '#lib/core/drill.js';
-import { ELEMENTS } from '#lib/domain/elements.js';
+import { ELEMENTS } from '#lib/domain/chemistry/elements.js';
 
 /**
  * The count expected to be left after time t, for half-life T.

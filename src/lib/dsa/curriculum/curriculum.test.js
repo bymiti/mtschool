@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { t } from '$lib/i18n/index.js';
-import { lessons } from '$lib/lessons/registry.js';
+import { t } from '#lib/dsa/i18n/index.js';
+import { lessons } from '#lib/dsa/lessons/registry.js';
 import { chapters, findLesson, lessonOrder, levels, topicOrder, topics } from './index.js';
 
 const allLessons = chapters.flatMap((c) => c.lessons);

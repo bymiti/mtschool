@@ -1,6 +1,6 @@
-/** @typedef {import('$lib/algo-engine/binary-heaps.js').BinaryHeapFrame} BinaryHeapFrame */
-/** @typedef {import('$lib/algo-engine/binary-heaps.js').HeapOp} HeapOp */
-/** @typedef {import('$lib/algo-engine/binary-heaps.js').HeapKind} HeapKind */
+/** @typedef {import('#lib/dsa/algo-engine/binary-heaps.js').BinaryHeapFrame} BinaryHeapFrame */
+/** @typedef {import('#lib/dsa/algo-engine/binary-heaps.js').HeapOp} HeapOp */
+/** @typedef {import('#lib/dsa/algo-engine/binary-heaps.js').HeapKind} HeapKind */
 
 /** @param {HeapKind} h */
 const word = (h) => (h === 'min' ? 'nhỏ nhất' : 'lớn nhất');
@@ -150,7 +150,7 @@ export const vi = {
     ['Bộ nhớ', 'O(n)', 'Chính mảng đó; không cần con trỏ, vì vị trí đã mã hoá cây.'],
   ],
   practiceTitle: 'Tự kiểm tra',
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'number',

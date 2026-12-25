@@ -1,6 +1,6 @@
 <script>
   import SegmentedControl from '#lib/core/segmented-control.svelte';
-  import DiagramHotspots from '#lib/domain/diagram-hotspots.svelte';
+  import DiagramHotspots from '#lib/domain/biology/diagram-hotspots.svelte';
   import { BREAD_MOULD, MUSHROOM } from './engine.js';
 
   let which = $state('nam-mu');

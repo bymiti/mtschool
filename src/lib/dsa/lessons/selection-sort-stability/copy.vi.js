@@ -1,7 +1,7 @@
-import { equalKeyOrder } from '$lib/algo-engine/selection-sort-stability.js';
+import { equalKeyOrder } from '#lib/dsa/algo-engine/selection-sort-stability.js';
 
-/** @typedef {import('$lib/algo-engine/selection-sort-stability.js').SelectionFrame} SelectionFrame */
-/** @typedef {import('$lib/algo-engine/selection-sort-stability.js').Card} Card */
+/** @typedef {import('#lib/dsa/algo-engine/selection-sort-stability.js').SelectionFrame} SelectionFrame */
+/** @typedef {import('#lib/dsa/algo-engine/selection-sort-stability.js').Card} Card */
 
 const TAGS = 'abcdefghij';
 
@@ -129,7 +129,7 @@ export const vi = {
     ['Bộ nhớ thêm', 'O(1)', 'Tại chỗ: chỉ cần i, j, min và một lá đang cầm.'],
   ],
   practiceTitle: 'Tự kiểm tra',
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'number',

@@ -1,6 +1,6 @@
-/** @typedef {import('$lib/algo-engine/practice-range-queries.js').StructureId} StructureId */
-/** @typedef {import('$lib/algo-engine/practice-range-queries.js').WorkloadFrame} WorkloadFrame */
-/** @typedef {import('$lib/algo-engine/practice-range-queries.js').WorkloadOp} WorkloadOp */
+/** @typedef {import('#lib/dsa/algo-engine/practice-range-queries.js').StructureId} StructureId */
+/** @typedef {import('#lib/dsa/algo-engine/practice-range-queries.js').WorkloadFrame} WorkloadFrame */
+/** @typedef {import('#lib/dsa/algo-engine/practice-range-queries.js').WorkloadOp} WorkloadOp */
 
 /** @type {Record<StructureId, string>} */
 const NAMES = {
@@ -188,7 +188,7 @@ export const vi = {
   nextTeaser:
     'Bài tiếp theo: Trie, cây lưu các xâu theo từng kí tự để tìm theo tiền tố thật nhanh.',
   practiceTitle: 'Bài luyện tập',
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'number',

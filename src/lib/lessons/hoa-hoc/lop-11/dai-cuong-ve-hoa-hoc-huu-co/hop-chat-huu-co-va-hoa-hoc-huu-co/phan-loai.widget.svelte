@@ -1,7 +1,7 @@
 <script>
   import CardSorter from '#lib/core/card-sorter.svelte';
   import { shuffled } from '#lib/core/card-sorter.js';
-  import { prettyFormula } from '#lib/domain/formula.js';
+  import { prettyFormula } from '#lib/domain/chemistry/formula.js';
 
   const BINS = [
     { id: 'hydrocarbon', label: 'Hydrocarbon' },

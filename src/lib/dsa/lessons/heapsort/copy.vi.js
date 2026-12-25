@@ -1,4 +1,4 @@
-/** @typedef {import('$lib/algo-engine/heapsort.js').HeapFrame} HeapFrame */
+/** @typedef {import('#lib/dsa/algo-engine/heapsort.js').HeapFrame} HeapFrame */
 
 export const vi = {
   slug: 'heapsort',
@@ -109,7 +109,7 @@ export const vi = {
     ['Bộ nhớ thêm', 'O(1)', 'Heap nằm ngay trong mảng; phần đuôi đã xếp lớn dần phía sau nó.'],
   ],
   practiceTitle: 'Tự kiểm tra',
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'text',

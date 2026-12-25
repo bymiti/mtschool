@@ -1,6 +1,6 @@
-/** @typedef {import('$lib/algo-engine/practice-algebraic-randomised.js').RecurrenceFrame} RecurrenceFrame */
-/** @typedef {import('$lib/algo-engine/practice-algebraic-randomised.js').BigFrame} BigFrame */
-/** @typedef {import('$lib/algo-engine/practice-algebraic-randomised.js').Recurrence} Recurrence */
+/** @typedef {import('#lib/dsa/algo-engine/practice-algebraic-randomised.js').RecurrenceFrame} RecurrenceFrame */
+/** @typedef {import('#lib/dsa/algo-engine/practice-algebraic-randomised.js').BigFrame} BigFrame */
+/** @typedef {import('#lib/dsa/algo-engine/practice-algebraic-randomised.js').Recurrence} Recurrence */
 
 const SUB = '₀₁₂₃₄₅₆₇₈₉';
 /** Subscript digits. @param {number} n */
@@ -196,7 +196,7 @@ export const vi = {
     ['Bộ nhớ', 'O(k²) hoặc O(len(x) + len(y))', 'Hai hoặc ba ma trận, hoặc các tổng cột.'],
   ],
   practiceTitle: 'Bài luyện tập',
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'number',

@@ -1,5 +1,5 @@
-/** @typedef {import('$lib/algo-engine/practice-advanced-heaps.js').RaceFrame} RaceFrame */
-/** @typedef {import('$lib/algo-engine/practice-advanced-heaps.js').Costs} Costs */
+/** @typedef {import('#lib/dsa/algo-engine/practice-advanced-heaps.js').RaceFrame} RaceFrame */
+/** @typedef {import('#lib/dsa/algo-engine/practice-advanced-heaps.js').Costs} Costs */
 
 const NAMES = { binary: 'heap nhị phân', fibonacci: 'heap Fibonacci', veb: 'cây vEB' };
 
@@ -155,7 +155,7 @@ export const vi = {
     ],
   ],
   practiceTitle: 'Luyện tập',
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'number',

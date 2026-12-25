@@ -1,6 +1,6 @@
-/** @typedef {import('$lib/algo-engine/universal-perfect-hashing.js').PerfectFrame} PerfectFrame */
+/** @typedef {import('#lib/dsa/algo-engine/universal-perfect-hashing.js').PerfectFrame} PerfectFrame */
 
-import { formatRounded } from '$lib/components/number-format.js';
+import { formatRounded } from '#lib/dsa/components/number-format.js';
 
 /** Two decimal places, without trailing zeros. @param {number} x */
 const twoDp = (x) => formatRounded(x);
@@ -162,7 +162,7 @@ export const vi = {
     ['Bộ nhớ, bảng hoàn hảo', 'O(n)', 'n bucket cộng Σ nⱼ² < 4n ô ở tầng hai.'],
   ],
   practiceTitle: 'Tự kiểm tra',
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'number',

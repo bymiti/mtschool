@@ -1,6 +1,6 @@
 /**
  * Shapes the linked list lessons hand to `pointer-diagram.svelte`.
- * @typedef {import('$lib/components/visual-state.js').VisualState} VisualState
+ * @typedef {import('#lib/dsa/components/visual-state.js').VisualState} VisualState
  */
 
 /**

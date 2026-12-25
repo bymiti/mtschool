@@ -2,8 +2,8 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { flushSync, mount, unmount } from 'svelte';
 import Page from './+page.svelte';
-import { mergeSortTrace, quickSortTrace } from '$lib/algo-engine/merge-quick-sort.js';
-import { makeArray, toItems } from '$lib/algo-engine/sorting.js';
+import { mergeSortTrace, quickSortTrace } from '#lib/dsa/algo-engine/merge-quick-sort.js';
+import { makeArray, toItems } from '#lib/dsa/algo-engine/sorting.js';
 
 const INITIAL = [42, 17, 88, 5, 63, 29, 71, 12, 95, 36, 54, 24];
 

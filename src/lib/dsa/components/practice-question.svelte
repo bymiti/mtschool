@@ -1,6 +1,6 @@
 <script>
   import { tick } from 'svelte';
-  import { t } from '$lib/i18n/index.js';
+  import { t } from '#lib/dsa/i18n/index.js';
   import { checkAnswer } from './answer-check.js';
 
   /** @typedef {import('./answer-check.js').Exercise} Exercise */

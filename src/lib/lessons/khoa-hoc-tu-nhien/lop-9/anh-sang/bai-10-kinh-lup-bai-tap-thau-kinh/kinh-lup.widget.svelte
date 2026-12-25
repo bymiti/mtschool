@@ -2,8 +2,8 @@
   import SegmentedControl from '#lib/core/segmented-control.svelte';
   import FeedbackNote from '#lib/core/feedback-note.svelte';
   import { formatNumber } from '#lib/core/number-format.js';
-  import RayOpticsBench from '#lib/domain/ray-optics-bench.svelte';
-  import { thinLensImage } from '#lib/domain/optics.js';
+  import RayOpticsBench from '#lib/domain/physics/ray-optics-bench.svelte';
+  import { thinLensImage } from '#lib/domain/physics/optics.js';
   import { focalOfPower } from './engine.js';
 
   const POWERS = [2.5, 5, 10];

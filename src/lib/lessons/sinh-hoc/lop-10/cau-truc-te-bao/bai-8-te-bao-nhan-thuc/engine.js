@@ -4,7 +4,7 @@
  * steps a secreted protein takes through the endomembrane system.
  */
 
-import { shuffled } from '#lib/domain/diagrams.js';
+import { shuffled } from '#lib/domain/biology/diagrams.js';
 
 /** @typedef {'dong-vat' | 'thuc-vat'} CellType */
 /** @typedef {{ x: number, y: number, z: number }} Spot */

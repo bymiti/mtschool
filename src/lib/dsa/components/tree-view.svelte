@@ -1,5 +1,5 @@
 <script>
-  import { t } from '$lib/i18n/index.js';
+  import { t } from '#lib/dsa/i18n/index.js';
   import ScrollFrame from './scroll-frame.svelte';
   import { layoutForest, stableOrder, treeNeighbor } from './tree-layout.js';
   import { STATE_FILL, STATE_TEXT, stateStroke } from './visual-state.js';

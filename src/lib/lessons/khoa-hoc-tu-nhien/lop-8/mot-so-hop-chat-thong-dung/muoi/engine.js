@@ -4,8 +4,8 @@
  * precipitate. The table uses the book's marks: T tan, I ít tan, K không
  * tan, "–" không tồn tại hoặc bị nước phân huỷ.
  */
-import { balance, formatEquation, parseEquation } from '#lib/domain/equation.js';
-import { prettyFormula } from '#lib/domain/formula.js';
+import { balance, formatEquation, parseEquation } from '#lib/domain/chemistry/equation.js';
+import { prettyFormula } from '#lib/domain/chemistry/formula.js';
 import { gcd } from '#lib/numtheory-engine/index.js';
 
 /** @typedef {'T' | 'I' | 'K' | '–'} Solubility */

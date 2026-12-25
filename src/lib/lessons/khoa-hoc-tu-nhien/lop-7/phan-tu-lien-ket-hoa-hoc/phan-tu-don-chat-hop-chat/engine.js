@@ -4,8 +4,8 @@
  * substance into đơn chất or hợp chất and adds up the molecular mass in amu
  * with the book's rounded atomic masses.
  */
-import { MOLECULES } from '#lib/domain/molecule.js';
-import { bookMass } from '#lib/domain/book-mass.js';
+import { MOLECULES } from '#lib/domain/chemistry/molecule.js';
+import { bookMass } from '#lib/domain/chemistry/book-mass.js';
 
 /** Elements in the kit, in the order the palette shows them. */
 export const KIT = ['H', 'C', 'N', 'O', 'S', 'Cl'];
@@ -69,7 +69,7 @@ export function massBreakdown(counts) {
 }
 
 /** Ozone is not in the domain list; drawn bent, one double and one single bond. */
-const OZONE = /** @type {import('#lib/domain/molecule.js').Molecule} */ ({
+const OZONE = /** @type {import('#lib/domain/chemistry/molecule.js').Molecule} */ ({
   id: 'o3',
   name: 'Ozone',
   formula: 'O3',
@@ -85,7 +85,7 @@ const OZONE = /** @type {import('#lib/domain/molecule.js').Molecule} */ ({
 });
 
 /** Hydrogen sulfide, bent like water. */
-const H2S = /** @type {import('#lib/domain/molecule.js').Molecule} */ ({
+const H2S = /** @type {import('#lib/domain/chemistry/molecule.js').Molecule} */ ({
   id: 'h2s',
   name: 'Hydrogen sulfide',
   formula: 'H2S',

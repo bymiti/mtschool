@@ -3,7 +3,7 @@
   import SegmentedControl from '#lib/core/segmented-control.svelte';
   import { button } from '#lib/core/ui.js';
   import Tex from '#lib/components/tex.svelte';
-  import ChemFormula from '#lib/domain/chem-formula.svelte';
+  import ChemFormula from '#lib/domain/chemistry/chem-formula.svelte';
   import {
     HARDNESS_NAMES,
     ION_FORMULA,

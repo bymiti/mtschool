@@ -2,7 +2,7 @@
   import FeedbackNote from '#lib/core/feedback-note.svelte';
   import { formatFixed, formatNumber } from '#lib/core/number-format.js';
   import { button } from '#lib/core/ui.js';
-  import TraceChart from '#lib/domain/trace-chart.svelte';
+  import TraceChart from '#lib/domain/biology/trace-chart.svelte';
   import {
     HARVEST,
     PH_HIGH,

@@ -3,8 +3,8 @@
   import SegmentedControl from '#lib/core/segmented-control.svelte';
   import { MINUS } from '#lib/core/number-format.js';
   import { button } from '#lib/core/ui.js';
-  import ChemFormula from '#lib/domain/chem-formula.svelte';
-  import { prettyFormula } from '#lib/domain/formula.js';
+  import ChemFormula from '#lib/domain/chemistry/chem-formula.svelte';
+  import { prettyFormula } from '#lib/domain/chemistry/formula.js';
   import { SERIES, judgeOutlier, tempText } from './engine.js';
 
   const W = 340;

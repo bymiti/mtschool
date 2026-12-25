@@ -2,7 +2,7 @@
   import FeedbackNote from '#lib/core/feedback-note.svelte';
   import { formatNumber, intText, numTex } from '#lib/core/number-format.js';
   import { button, card } from '#lib/core/ui.js';
-  import Thermometer from '#lib/domain/thermometer.svelte';
+  import Thermometer from '#lib/domain/physics/thermometer.svelte';
   import { TARGETS, toCelsius, toKelvin } from './engine.js';
 
   const MARKS = [

@@ -3,9 +3,9 @@
   import { formatNumber, numTex } from '#lib/core/number-format.js';
   import SliderField from '#lib/core/slider-field.svelte';
   import { card } from '#lib/core/ui.js';
-  import ForceArrow from '#lib/domain/force-arrow.svelte';
-  import { ticksUpTo } from '#lib/domain/ticks.js';
-  import XyPlot from '#lib/domain/xy-plot.svelte';
+  import ForceArrow from '#lib/domain/physics/force-arrow.svelte';
+  import { ticksUpTo } from '#lib/domain/physics/ticks.js';
+  import XyPlot from '#lib/domain/physics/xy-plot.svelte';
   import { currentCurve, solve } from './engine.js';
 
   /** Effective voltage of the generator, V. */

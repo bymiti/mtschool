@@ -1,4 +1,4 @@
-/** @typedef {import('$lib/algo-engine/build-heap.js').BuildHeapFrame} BuildHeapFrame */
+/** @typedef {import('#lib/dsa/algo-engine/build-heap.js').BuildHeapFrame} BuildHeapFrame */
 
 export const vi = {
   slug: 'build-heap',
@@ -131,7 +131,7 @@ export const vi = {
     ['Bộ nhớ thêm', 'O(1)', 'Cả hai cách đều làm ngay trong mảng.'],
   ],
   practiceTitle: 'Tự kiểm tra',
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'number',

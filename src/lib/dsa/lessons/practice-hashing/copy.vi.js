@@ -1,4 +1,4 @@
-/** @typedef {import('$lib/algo-engine/practice-hashing.js').HashPracticeFrame} HashPracticeFrame */
+/** @typedef {import('#lib/dsa/algo-engine/practice-hashing.js').HashPracticeFrame} HashPracticeFrame */
 
 /** @param {string} w */
 const q = (w) => `“${w}”`;
@@ -157,7 +157,7 @@ export const vi = {
   },
 
   practiceTitle: 'Luyện tập với trình chạy',
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'number',

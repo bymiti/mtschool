@@ -1,5 +1,5 @@
-/** @typedef {import('$lib/algo-engine/mst-cut-property.js').CutFrame} CutFrame */
-/** @typedef {import('$lib/algo-engine/mst-cut-property.js').CycleFrame} CycleFrame */
+/** @typedef {import('#lib/dsa/algo-engine/mst-cut-property.js').CutFrame} CutFrame */
+/** @typedef {import('#lib/dsa/algo-engine/mst-cut-property.js').CycleFrame} CycleFrame */
 /** @typedef {{u: number, v: number, w: number}} EdgeInfo */
 
 /** @param {EdgeInfo | undefined} e @param {string[]} names */
@@ -181,7 +181,7 @@ export const vi = {
     ['Bộ nhớ', 'O(V + E)', 'Các danh sách kề, cùng các mảng phía, đã tới và queue (hàng đợi).'],
   ],
   practiceTitle: 'Tự kiểm tra',
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'number',

@@ -17,7 +17,7 @@ import {
   pascalTrace,
   treeOfSequence,
 } from './combinatorics.js';
-import { isPrime } from '$lib/algo-engine/number-theory.js';
+import { isPrime } from '#lib/dsa/algo-engine/number-theory.js';
 
 /** Deterministic LCG so random inputs are reproducible. */
 function seeded(seed = 1) {

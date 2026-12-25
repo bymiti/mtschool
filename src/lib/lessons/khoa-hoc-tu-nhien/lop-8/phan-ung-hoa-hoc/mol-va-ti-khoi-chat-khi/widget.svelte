@@ -5,8 +5,8 @@
   import { focusRing, textInput } from '#lib/core/ui.js';
   import { formatNumber } from '#lib/core/number-format.js';
   import { readNumber } from '#lib/core/decimal.js';
-  import ChemFormula from '#lib/domain/chem-formula.svelte';
-  import { prettyFormula } from '#lib/domain/formula.js';
+  import ChemFormula from '#lib/domain/chemistry/chem-formula.svelte';
+  import { prettyFormula } from '#lib/domain/chemistry/formula.js';
   import { MOLAR_VOLUME, sciText } from '../_shared/molar.js';
   import { MAX_DOTS, MOL_PER_DOT, SUBSTANCES, convert, dotCount, substance } from './engine.js';
 

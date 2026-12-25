@@ -3,7 +3,7 @@
  * mass change, but the mass of each cubic centimetre, D = m/V, does not.
  * Lengths are in cm, volumes in cm³, masses in g, densities in kg/m³.
  */
-import { material, toGPerCm3 } from '#lib/domain/materials.js';
+import { material, toGPerCm3 } from '#lib/domain/physics/materials.js';
 import { tidy } from '#lib/core/number-format.js';
 
 /** Materials offered for the blocks, lightest first. */

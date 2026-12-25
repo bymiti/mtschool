@@ -1,9 +1,9 @@
 <script>
-  import { t } from '$lib/i18n/index.js';
+  import { t } from '#lib/dsa/i18n/index.js';
   import { resolve } from '$app/paths';
-  import { levels } from '$lib/curriculum/index.js';
-  import { lessonPath, topicPath } from '$lib/lessons/paths.js';
-  import ProgressMark from '$lib/components/progress-mark.svelte';
+  import { levels } from '#lib/dsa/curriculum/index.js';
+  import { lessonPath, topicPath } from '#lib/dsa/lessons/paths.js';
+  import ProgressMark from '#lib/dsa/components/progress-mark.svelte';
 
   let { data } = $props();
 

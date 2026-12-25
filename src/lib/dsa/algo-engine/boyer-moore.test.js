@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { vi as m } from '$lib/lessons/boyer-moore/copy.vi.js';
+import { vi as m } from '#lib/dsa/lessons/boyer-moore/copy.vi.js';
 import {
   BOYER_MOORE_PRESETS,
   MAX_PATTERN,
@@ -8,7 +8,7 @@ import {
   boyerMooreTrace,
   lastOccurrence,
 } from './boyer-moore.js';
-import { naiveComparisons } from '$lib/algo-engine/text-match.js';
+import { naiveComparisons } from '#lib/dsa/algo-engine/text-match.js';
 
 /** Deterministic LCG so random texts are reproducible. */
 function seeded(seed = 1) {

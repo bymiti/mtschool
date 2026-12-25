@@ -2,7 +2,7 @@
   import SegmentedControl from '#lib/core/segmented-control.svelte';
   import FeedbackNote from '#lib/core/feedback-note.svelte';
   import { button } from '#lib/core/ui.js';
-  import { atomColor } from '#lib/domain/molecule.js';
+  import { atomColor } from '#lib/domain/chemistry/molecule.js';
   import ChemText from '../_shared/chem-text.svelte';
   import { chemUnicode } from '../_shared/chem-text.js';
   import {

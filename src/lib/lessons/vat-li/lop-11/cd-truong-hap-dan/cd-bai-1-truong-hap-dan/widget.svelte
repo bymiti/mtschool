@@ -5,8 +5,8 @@
   import SegmentedControl from '#lib/core/segmented-control.svelte';
   import { button, card } from '#lib/core/ui.js';
   import { clamp } from '#lib/core/visuals/svg-math.js';
-  import { arrowHead } from '#lib/domain/arrow.js';
-  import ForceArrow from '#lib/domain/force-arrow.svelte';
+  import { arrowHead } from '#lib/domain/physics/arrow.js';
+  import ForceArrow from '#lib/domain/physics/force-arrow.svelte';
   import {
     arrowPx,
     directionWords,

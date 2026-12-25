@@ -1,4 +1,4 @@
-/** @typedef {import('$lib/algo-engine/sieve-factorisation.js').SieveFrame} SieveFrame */
+/** @typedef {import('#lib/dsa/algo-engine/sieve-factorisation.js').SieveFrame} SieveFrame */
 
 export const vi = {
   slug: 'sieve-factorisation',
@@ -115,7 +115,7 @@ export const vi = {
     ['Bộ nhớ', 'O(n)', 'Mỗi số đến n một ô trong bảng.'],
   ],
   practiceTitle: 'Tự kiểm tra',
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'number',

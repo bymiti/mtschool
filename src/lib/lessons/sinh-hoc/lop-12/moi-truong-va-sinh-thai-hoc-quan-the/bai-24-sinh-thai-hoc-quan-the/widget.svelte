@@ -1,5 +1,5 @@
 <script>
-  import PopulationChart from '#lib/domain/population-chart.svelte';
+  import PopulationChart from '#lib/domain/biology/population-chart.svelte';
 </script>
 
 <PopulationChart

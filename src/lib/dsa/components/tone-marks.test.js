@@ -42,13 +42,13 @@ describe('oldToneMarks', () => {
   });
 });
 
-/** Every source that can hold copy: lessons, curriculum, site text, components and engines. */
+/** Every source of the extension that can hold copy: lessons, curriculum, site text, components and engines. */
 const sources = /** @type {Record<string, string>} */ (
   import.meta.glob(
     [
-      '/src/lib/**/*.{js,svelte,json}',
-      '/src/routes/**/*.{js,svelte}',
-      '!/src/lib/components/tone-marks*.js',
+      '/src/lib/dsa/**/*.{js,svelte,json}',
+      '/src/routes/tin-hoc/chuyen-sau/**/*.{js,svelte}',
+      '!/src/lib/dsa/components/tone-marks*.js',
     ],
     { eager: true, query: '?raw', import: 'default' },
   )

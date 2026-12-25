@@ -1,4 +1,4 @@
-/** @typedef {import('$lib/algo-engine/heavy-light-decomposition.js').HldFrame} HldFrame */
+/** @typedef {import('#lib/dsa/algo-engine/heavy-light-decomposition.js').HldFrame} HldFrame */
 
 export const vi = {
   slug: 'heavy-light-decomposition',
@@ -149,7 +149,7 @@ export const vi = {
     ],
   ],
   practiceTitle: 'Tự kiểm tra',
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'number',

@@ -53,7 +53,7 @@
 
   /** @param {string} path */
   function storageKey(path) {
-    return resolve(/** @type {import('$app/types').Path} */ (path));
+    return resolve(/** @type {'/'} */ (path));
   }
 </script>
 
@@ -83,7 +83,7 @@
       {@const mark = lessonMark(done, count)}
       <li>
         <a
-          href={resolve(/** @type {import('$app/types').Path} */ (l.path))}
+          href={resolve(/** @type {'/'} */ (l.path))}
           class="flex min-h-12 flex-col gap-1 sm:flex-row sm:items-center sm:justify-between {hubCard} {l.status ===
           'live'
             ? ''

@@ -2,9 +2,9 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { flushSync, mount, unmount } from 'svelte';
 import Page from './+page.svelte';
-import { exerciseProblems } from '$lib/components/answer-check.js';
-import { floorLog2, foldRange, sparseTrace } from '$lib/algo-engine/sparse-table.js';
-import { vi as m } from '$lib/lessons/sparse-table/copy.vi.js';
+import { exerciseProblems } from '#lib/dsa/components/answer-check.js';
+import { floorLog2, foldRange, sparseTrace } from '#lib/dsa/algo-engine/sparse-table.js';
+import { vi as m } from '#lib/dsa/lessons/sparse-table/copy.vi.js';
 
 /** @type {Record<string, any> | null} */
 let app = null;

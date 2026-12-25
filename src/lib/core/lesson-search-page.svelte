@@ -66,7 +66,7 @@
       {#each results.slice(0, LIMIT) as r (r.path)}
         <li>
           <a
-            href={resolve(/** @type {import('$app/types').Path} */ (r.path))}
+            href={resolve(/** @type {'/'} */ (r.path))}
             class="flex min-h-11 flex-col gap-1 {hubCard}"
           >
             <span class="font-bold leading-snug text-slate-900">{r.title}</span>

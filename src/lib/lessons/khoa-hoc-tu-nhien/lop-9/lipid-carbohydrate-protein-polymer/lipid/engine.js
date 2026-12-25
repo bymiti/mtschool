@@ -4,7 +4,7 @@
  * ester bond: the fatty-acid part leaves as a sodium salt (soap) and the
  * glycerol keeps an –OH in its place.
  */
-import { moleculeMassAmu } from '#lib/domain/book-mass.js';
+import { moleculeMassAmu } from '#lib/domain/chemistry/book-mass.js';
 
 /**
  * A fatty acid R–COOH, by its R group.

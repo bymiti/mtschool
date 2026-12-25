@@ -1,6 +1,6 @@
 /**
  * The colour an object shows under coloured light. The prism itself (ray
- * tracing and the spectrum) is `#lib/domain/prism.js`.
+ * tracing and the spectrum) is `#lib/domain/physics/prism.js`.
  */
 
 /** Coloured lights and objects of the colour-of-objects widget. */

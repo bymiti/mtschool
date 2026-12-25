@@ -89,7 +89,7 @@ export function hypothesisHolds(h, data) {
  * The `motion.js` description of the hypothesis, for the x-t plot: s = k·t is
  * uniform motion at speed k, s = k·t² starts from rest with acceleration 2k.
  * @param {Hypothesis} h @param {number} k @param {number} tMax
- * @returns {import('#lib/domain/motion.js').Motion}
+ * @returns {import('#lib/domain/physics/motion.js').Motion}
  */
 export function hypothesisMotion(h, k, tMax) {
   return h === 'linear'

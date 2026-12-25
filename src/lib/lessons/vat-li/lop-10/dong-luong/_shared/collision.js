@@ -3,7 +3,7 @@
  * one axis, which is all the chapter's lessons need.
  */
 import { tidy } from '#lib/core/number-format.js';
-import { kinetic } from '#lib/domain/energy.js';
+import { kinetic } from '#lib/domain/physics/energy.js';
 
 /** @typedef {'dan-hoi' | 'mem'} CollisionKind */
 

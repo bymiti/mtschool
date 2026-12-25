@@ -1,4 +1,4 @@
-/** @typedef {import('$lib/algo-engine/kmp.js').KmpFrame} KmpFrame */
+/** @typedef {import('#lib/dsa/algo-engine/kmp.js').KmpFrame} KmpFrame */
 
 export const vi = {
   slug: 'kmp',
@@ -124,7 +124,7 @@ export const vi = {
     ],
   ],
   practiceTitle: 'Tự kiểm tra',
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'number',

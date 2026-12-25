@@ -2,8 +2,8 @@
  * The electron transfer between metal and non-metal atoms, one electron at a
  * time, and the ions of a rock-salt lattice in a turning view.
  */
-import { chargeLabel } from '#lib/domain/atom.js';
-import { outerElectrons, element } from '#lib/domain/elements.js';
+import { chargeLabel } from '#lib/domain/chemistry/atom.js';
+import { outerElectrons, element } from '#lib/domain/chemistry/elements.js';
 
 /**
  * @typedef {object} IonPair

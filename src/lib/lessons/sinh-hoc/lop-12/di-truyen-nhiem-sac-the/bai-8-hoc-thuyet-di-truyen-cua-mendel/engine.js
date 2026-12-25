@@ -5,7 +5,7 @@
  * phenotypes and counts them.
  */
 import { tidy } from '#lib/core/number-format.js';
-import { cross, formatGenotype, ratio } from '#lib/domain/genetics.js';
+import { cross, formatGenotype, ratio } from '#lib/domain/biology/genetics.js';
 
 /**
  * @typedef {{

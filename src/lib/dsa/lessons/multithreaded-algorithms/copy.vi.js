@@ -1,9 +1,9 @@
-/** @typedef {import('$lib/algo-engine/multithreaded-algorithms.js').ScheduleFrame} ScheduleFrame */
-/** @typedef {import('$lib/algo-engine/multithreaded-algorithms.js').Strand} Strand */
-/** @typedef {import('$lib/algo-engine/multithreaded-algorithms.js').Dag} Dag */
-/** @typedef {import('$lib/algo-engine/multithreaded-algorithms.js').StrandState} StrandState */
+/** @typedef {import('#lib/dsa/algo-engine/multithreaded-algorithms.js').ScheduleFrame} ScheduleFrame */
+/** @typedef {import('#lib/dsa/algo-engine/multithreaded-algorithms.js').Strand} Strand */
+/** @typedef {import('#lib/dsa/algo-engine/multithreaded-algorithms.js').Dag} Dag */
+/** @typedef {import('#lib/dsa/algo-engine/multithreaded-algorithms.js').StrandState} StrandState */
 
-import { formatRounded } from '$lib/components/number-format.js';
+import { formatRounded } from '#lib/dsa/components/number-format.js';
 
 /** At most two decimals, with no trailing zeros. @param {number} v */
 const num = (v) => formatRounded(v);
@@ -162,7 +162,7 @@ export const vi = {
     ],
   ],
   practiceTitle: 'Tự kiểm tra',
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'number',

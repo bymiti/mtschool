@@ -1,13 +1,13 @@
 <script>
-  import ArrayStrip from '$lib/components/array-strip.svelte';
-  import CodePanel from '$lib/components/code-panel.svelte';
-  import LessonLayout from '$lib/components/lesson-layout.svelte';
-  import { enterField, wholeInRange } from '$lib/components/numeric-field.js';
-  import PracticeBlock from '$lib/components/practice-block.svelte';
-  import ScrollFrame from '$lib/components/scroll-frame.svelte';
-  import SegmentedControl from '$lib/components/segmented-control.svelte';
-  import StepControls from '$lib/components/step-controls.svelte';
-  import { STATE_BG } from '$lib/components/visual-state.js';
+  import ArrayStrip from '#lib/dsa/components/array-strip.svelte';
+  import CodePanel from '#lib/dsa/components/code-panel.svelte';
+  import LessonLayout from '#lib/dsa/components/lesson-layout.svelte';
+  import { enterField, wholeInRange } from '#lib/dsa/components/numeric-field.js';
+  import PracticeBlock from '#lib/dsa/components/practice-block.svelte';
+  import ScrollFrame from '#lib/dsa/components/scroll-frame.svelte';
+  import SegmentedControl from '#lib/dsa/components/segmented-control.svelte';
+  import StepControls from '#lib/dsa/components/step-controls.svelte';
+  import { STATE_BG } from '#lib/dsa/components/visual-state.js';
   import {
     KEY_DIGITS,
     MAX_PRIME,
@@ -20,17 +20,17 @@
     smallestExponent,
     trialYearsExponent,
     validExponent,
-  } from '$lib/algo-engine/rsa-cryptography.js';
-  import { vi as m } from '$lib/lessons/rsa-cryptography/copy.vi.js';
-  import { createPlayer } from '$lib/player/player.svelte.js';
-  import { isPrime } from '$lib/algo-engine/number-theory.js';
+  } from '#lib/dsa/algo-engine/rsa-cryptography.js';
+  import { vi as m } from '#lib/dsa/lessons/rsa-cryptography/copy.vi.js';
+  import { createPlayer } from '#lib/dsa/player/player.svelte.js';
+  import { isPrime } from '#lib/dsa/algo-engine/number-theory.js';
 
-  /** @typedef {import('$lib/components/visual-state.js').VisualState} VisualState */
+  /** @typedef {import('#lib/dsa/components/visual-state.js').VisualState} VisualState */
   /** @typedef {keyof typeof m.modes} Mode */
   /** @typedef {keyof typeof RSA_PRESETS} Preset */
   /** @typedef {keyof typeof m.bitStates} BitRole */
   /** @typedef {keyof typeof m.labels} ValueName */
-  /** @typedef {import('$lib/algo-engine/rsa-cryptography.js').RsaFrame} RsaFrame */
+  /** @typedef {import('#lib/dsa/algo-engine/rsa-cryptography.js').RsaFrame} RsaFrame */
 
   const MODE_OPTIONS = /** @type {Mode[]} */ (Object.keys(m.modes)).map((value) => ({
     value,

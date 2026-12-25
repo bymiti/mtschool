@@ -1,10 +1,10 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { flushSync, mount, unmount } from 'svelte';
-import { exerciseProblems } from '$lib/components/answer-check.js';
-import { orient } from '$lib/algo-engine/plane-geometry.js';
-import { hullTrace } from '$lib/algo-engine/convex-hull.js';
-import { vi as m } from '$lib/lessons/convex-hull/copy.vi.js';
+import { exerciseProblems } from '#lib/dsa/components/answer-check.js';
+import { orient } from '#lib/dsa/algo-engine/plane-geometry.js';
+import { hullTrace } from '#lib/dsa/algo-engine/convex-hull.js';
+import { vi as m } from '#lib/dsa/lessons/convex-hull/copy.vi.js';
 import Page from './+page.svelte';
 
 /** @type {Record<string, any> | null} */

@@ -1,11 +1,11 @@
 /**
  * The alkane naming bench of this lesson: how long the drawn chain may be and
  * a random bench for the "Đề mới" button. The naming itself is
- * `#lib/domain/alkane-name.js`.
+ * `#lib/domain/chemistry/alkane-name.js`.
  */
-import { branchKey } from '#lib/domain/alkane-name.js';
+import { branchKey } from '#lib/domain/chemistry/alkane-name.js';
 
-/** @typedef {import('#lib/domain/alkane-name.js').Branches} Branches */
+/** @typedef {import('#lib/domain/chemistry/alkane-name.js').Branches} Branches */
 
 export const MIN_LENGTH = 3;
 export const MAX_LENGTH = 7;

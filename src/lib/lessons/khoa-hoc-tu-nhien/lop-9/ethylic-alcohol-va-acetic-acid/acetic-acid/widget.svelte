@@ -1,7 +1,7 @@
 <script>
   import FeedbackNote from '#lib/core/feedback-note.svelte';
   import SliderField from '#lib/core/slider-field.svelte';
-  import EquationLine from '#lib/domain/equation-line.svelte';
+  import EquationLine from '#lib/domain/chemistry/equation-line.svelte';
   import { button } from '#lib/core/ui.js';
   import { formatNumber } from '#lib/core/number-format.js';
   import { MOLAR_MASS, esterYield, esterify } from './engine.js';

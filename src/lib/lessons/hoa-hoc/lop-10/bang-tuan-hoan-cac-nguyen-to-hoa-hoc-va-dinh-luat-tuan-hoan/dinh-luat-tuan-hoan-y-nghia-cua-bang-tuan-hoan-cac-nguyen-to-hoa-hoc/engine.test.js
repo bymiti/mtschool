@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { element, groupLabel, outerElectrons } from '#lib/domain/elements.js';
-import { COMPOUNDS, roman } from '#lib/domain/compounds.js';
+import { element, groupLabel, outerElectrons } from '#lib/domain/chemistry/elements.js';
+import { COMPOUNDS, roman } from '#lib/domain/chemistry/compounds.js';
 import { DECK, card, outerText, score } from './engine.js';
 
 describe('outer configuration', () => {
@@ -19,7 +19,7 @@ describe('cards', () => {
     const bad = [];
     for (const z of DECK) {
       const c = card(z);
-      const el = /** @type {import('#lib/domain/elements.js').Element} */ (element(z));
+      const el = /** @type {import('#lib/domain/chemistry/elements.js').Element} */ (element(z));
       if (c.period !== el.period || `${roman(c.group)}A` !== groupLabel(el)) {
         bad.push(`${z} position`);
       }

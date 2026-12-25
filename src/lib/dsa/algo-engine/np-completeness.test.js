@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { vi as m } from '$lib/lessons/np-completeness/copy.vi.js';
+import { vi as m } from '#lib/dsa/lessons/np-completeness/copy.vi.js';
 import {
   GADGET_PRESETS,
   MAP_PROBLEMS,

@@ -2,8 +2,8 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { flushSync, mount, unmount } from 'svelte';
 import Page from './+page.svelte';
-import { exerciseProblems } from '$lib/components/answer-check.js';
-import { vi as m } from '$lib/lessons/practice-shortest-paths/copy.vi.js';
+import { exerciseProblems } from '#lib/dsa/components/answer-check.js';
+import { vi as m } from '#lib/dsa/lessons/practice-shortest-paths/copy.vi.js';
 
 /** @type {Record<string, any> | null} */
 let app = null;

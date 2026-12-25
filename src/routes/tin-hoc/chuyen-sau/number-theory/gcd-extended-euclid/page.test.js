@@ -1,9 +1,14 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it } from 'vitest';
 import { flushSync, mount, unmount } from 'svelte';
-import { exerciseProblems } from '$lib/components/answer-check.js';
-import { GCD_PRESETS, MAX_C, MAX_VALUE, gcdTrace } from '$lib/algo-engine/gcd-extended-euclid.js';
-import { vi as m } from '$lib/lessons/gcd-extended-euclid/copy.vi.js';
+import { exerciseProblems } from '#lib/dsa/components/answer-check.js';
+import {
+  GCD_PRESETS,
+  MAX_C,
+  MAX_VALUE,
+  gcdTrace,
+} from '#lib/dsa/algo-engine/gcd-extended-euclid.js';
+import { vi as m } from '#lib/dsa/lessons/gcd-extended-euclid/copy.vi.js';
 import Page from './+page.svelte';
 
 /** @type {Record<string, any> | null} */
@@ -177,7 +182,7 @@ describe('GCD and extended Euclid lesson', () => {
 
   it('stores practice answers the engine agrees with', () => {
     const end = /** @param {number} a @param {number} b @param {number} c */ (a, b, c) =>
-      /** @type {import('$lib/algo-engine/gcd-extended-euclid.js').GcdFrame} */ (
+      /** @type {import('#lib/dsa/algo-engine/gcd-extended-euclid.js').GcdFrame} */ (
         gcdTrace(a, b, c).at(-1)
       );
     const answers = m.practice.map((ex) => /** @type {any} */ (ex).answer);

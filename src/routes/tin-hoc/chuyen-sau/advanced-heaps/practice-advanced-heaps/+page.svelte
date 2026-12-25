@@ -1,10 +1,10 @@
 <script>
-  import CodePanel from '$lib/components/code-panel.svelte';
-  import LessonLayout from '$lib/components/lesson-layout.svelte';
-  import PracticeBlock from '$lib/components/practice-block.svelte';
-  import SegmentedControl from '$lib/components/segmented-control.svelte';
-  import StepControls from '$lib/components/step-controls.svelte';
-  import { STATE_BG } from '$lib/components/visual-state.js';
+  import CodePanel from '#lib/dsa/components/code-panel.svelte';
+  import LessonLayout from '#lib/dsa/components/lesson-layout.svelte';
+  import PracticeBlock from '#lib/dsa/components/practice-block.svelte';
+  import SegmentedControl from '#lib/dsa/components/segmented-control.svelte';
+  import StepControls from '#lib/dsa/components/step-controls.svelte';
+  import { STATE_BG } from '#lib/dsa/components/visual-state.js';
   import {
     MAX_BATCH,
     MAX_SIZE_BITS,
@@ -20,13 +20,13 @@
     mixRace,
     opCost,
     racePseudocode,
-  } from '$lib/algo-engine/practice-advanced-heaps.js';
-  import { vi as m } from '$lib/lessons/practice-advanced-heaps/copy.vi.js';
-  import { createPlayer } from '$lib/player/player.svelte.js';
+  } from '#lib/dsa/algo-engine/practice-advanced-heaps.js';
+  import { vi as m } from '#lib/dsa/lessons/practice-advanced-heaps/copy.vi.js';
+  import { createPlayer } from '#lib/dsa/player/player.svelte.js';
 
-  /** @typedef {import('$lib/algo-engine/practice-advanced-heaps.js').RaceMode} RaceMode */
-  /** @typedef {import('$lib/algo-engine/practice-advanced-heaps.js').Costs} Costs */
-  /** @typedef {import('$lib/algo-engine/practice-advanced-heaps.js').QueueOpType} QueueOpType */
+  /** @typedef {import('#lib/dsa/algo-engine/practice-advanced-heaps.js').RaceMode} RaceMode */
+  /** @typedef {import('#lib/dsa/algo-engine/practice-advanced-heaps.js').Costs} Costs */
+  /** @typedef {import('#lib/dsa/algo-engine/practice-advanced-heaps.js').QueueOpType} QueueOpType */
 
   // Fixed defaults keep the prerendered HTML and the hydrated page identical.
   const DEFAULTS = {

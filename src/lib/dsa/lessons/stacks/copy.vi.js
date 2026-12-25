@@ -1,5 +1,5 @@
-/** @typedef {import('$lib/algo-engine/stacks.js').StackFrame} StackFrame */
-/** @typedef {import('$lib/algo-engine/stacks.js').StackOp} StackOp */
+/** @typedef {import('#lib/dsa/algo-engine/stacks.js').StackFrame} StackFrame */
+/** @typedef {import('#lib/dsa/algo-engine/stacks.js').StackOp} StackOp */
 
 /** @param {StackFrame} f */
 const topValue = (f) => f.items[f.items.length - 1];
@@ -131,7 +131,7 @@ export const vi = {
     ['Bộ nhớ, linked list', 'O(n)', 'Mỗi phần tử một nút, kèm một con trỏ tới nút kế tiếp.'],
   ],
   practiceTitle: 'Tự kiểm tra',
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'number',

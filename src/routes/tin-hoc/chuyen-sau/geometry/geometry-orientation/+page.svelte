@@ -1,21 +1,21 @@
 <script>
-  import CodePanel from '$lib/components/code-panel.svelte';
-  import LessonLayout from '$lib/components/lesson-layout.svelte';
-  import PracticeBlock from '$lib/components/practice-block.svelte';
-  import StepControls from '$lib/components/step-controls.svelte';
-  import { turnOf } from '$lib/algo-engine/plane-geometry.js';
+  import CodePanel from '#lib/dsa/components/code-panel.svelte';
+  import LessonLayout from '#lib/dsa/components/lesson-layout.svelte';
+  import PracticeBlock from '#lib/dsa/components/practice-block.svelte';
+  import StepControls from '#lib/dsa/components/step-controls.svelte';
+  import { turnOf } from '#lib/dsa/algo-engine/plane-geometry.js';
   import {
     GRID,
     ORIENTATION_PRESETS,
     orientationPseudocode,
     orientationTrace,
-  } from '$lib/algo-engine/geometry-orientation.js';
-  import { vi as m } from '$lib/lessons/geometry-orientation/copy.vi.js';
-  import PointPlane from '$lib/components/point-plane.svelte';
-  import { formatNumber } from '$lib/components/number-format.js';
-  import { createPlayer } from '$lib/player/player.svelte.js';
+  } from '#lib/dsa/algo-engine/geometry-orientation.js';
+  import { vi as m } from '#lib/dsa/lessons/geometry-orientation/copy.vi.js';
+  import PointPlane from '#lib/dsa/components/point-plane.svelte';
+  import { formatNumber } from '#lib/dsa/components/number-format.js';
+  import { createPlayer } from '#lib/dsa/player/player.svelte.js';
 
-  /** @typedef {import('$lib/algo-engine/geometry-orientation.js').Point} Point */
+  /** @typedef {import('#lib/dsa/algo-engine/geometry-orientation.js').Point} Point */
   /** @typedef {keyof typeof ORIENTATION_PRESETS} Preset */
 
   const PRESET_KEYS = /** @type {Preset[]} */ (Object.keys(ORIENTATION_PRESETS));
@@ -53,13 +53,13 @@
       y: p.y,
       label: NAMES[id],
       note: `(${p.x}, ${p.y})`,
-      state: /** @type {import('$lib/components/visual-state.js').VisualState} */ (
+      state: /** @type {import('#lib/dsa/components/visual-state.js').VisualState} */ (
         id === 0 ? 'active' : ''
       ),
     })),
   );
   const segments = $derived.by(() => {
-    /** @type {import('$lib/components/plane-types.js').PlaneSegment[]} */
+    /** @type {import('#lib/dsa/components/plane-types.js').PlaneSegment[]} */
     const out = [];
     const { a, b, c } = frame;
     if (frame.u)
@@ -90,7 +90,7 @@
   });
   const polygons = $derived.by(() => {
     if (frame.cross === null) return [];
-    const state = /** @type {import('$lib/components/visual-state.js').VisualState} */ (
+    const state = /** @type {import('#lib/dsa/components/visual-state.js').VisualState} */ (
       frame.cross > 0 ? 'sorted' : 'swap'
     );
     return frame.cross === 0 ? [] : [{ key: 'tri', pts: [frame.a, frame.b, frame.c], state }];

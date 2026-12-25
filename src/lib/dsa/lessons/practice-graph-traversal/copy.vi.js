@@ -1,4 +1,4 @@
-/** @typedef {import('$lib/algo-engine/practice-graph-traversal.js').TraversalFrame} TraversalFrame */
+/** @typedef {import('#lib/dsa/algo-engine/practice-graph-traversal.js').TraversalFrame} TraversalFrame */
 
 /** @param {number} cell @param {number} cols */
 const coord = (cell, cols) => `(${Math.floor(cell / cols)},${cell % cols})`;
@@ -146,7 +146,7 @@ export const vi = {
     ],
   ],
   practiceTitle: 'Luyện tập',
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'number',

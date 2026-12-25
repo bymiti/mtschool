@@ -1,7 +1,7 @@
-/** @typedef {import('$lib/algo-engine/analysing-loops-recursion.js').RecursionFrame} RecursionFrame */
-/** @typedef {import('$lib/algo-engine/analysing-loops-recursion.js').Recurrence} Recurrence */
+/** @typedef {import('#lib/dsa/algo-engine/analysing-loops-recursion.js').RecursionFrame} RecursionFrame */
+/** @typedef {import('#lib/dsa/algo-engine/analysing-loops-recursion.js').Recurrence} Recurrence */
 
-import { formatNumber } from '$lib/components/number-format.js';
+import { formatNumber } from '#lib/dsa/components/number-format.js';
 
 const SUB = /** @type {Record<string, string>} */ ({ 2: '₂', 3: '₃', 4: '₄' });
 
@@ -55,7 +55,7 @@ export const vi = {
   nLine: (r) => `n = ${r.b}^${r.k} = ${r.b ** r.k}`,
   treeLabel: 'Cây đệ quy; mỗi nút ghi kích thước bài toán con của nó',
   emptyTree: 'Chưa có cây.',
-  /** @param {import('$lib/components/tree-layout.js').TreeNode} node @param {number} depth */
+  /** @param {import('#lib/dsa/components/tree-layout.js').TreeNode} node @param {number} depth */
   nodeLabel: (node, depth) =>
     `Lời gọi kích thước ${node.label} ở tầng ${depth}${node.state ? `, ${vi.states[node.state] ?? node.state}` : ''}`,
   states: /** @type {Record<string, string>} */ ({
@@ -131,7 +131,7 @@ export const vi = {
       'Mỗi tầng của cây thêm một khung vào call stack (ngăn xếp lời gọi).',
     ],
   ],
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'number',

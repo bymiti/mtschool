@@ -2,9 +2,9 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { flushSync, mount, unmount } from 'svelte';
 import Page from './+page.svelte';
-import { buildHeapTrace } from '$lib/algo-engine/build-heap.js';
-import { exerciseProblems } from '$lib/components/answer-check.js';
-import { vi as m } from '$lib/lessons/build-heap/copy.vi.js';
+import { buildHeapTrace } from '#lib/dsa/algo-engine/build-heap.js';
+import { exerciseProblems } from '#lib/dsa/components/answer-check.js';
+import { vi as m } from '#lib/dsa/lessons/build-heap/copy.vi.js';
 
 const INITIAL = [53, 21, 87, 9, 64, 38, 75, 12, 46, 95, 30, 68, 5, 81, 17];
 

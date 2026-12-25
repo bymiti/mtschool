@@ -1,13 +1,13 @@
 <script>
-  import ArrayStrip from '$lib/components/array-strip.svelte';
-  import ChipList from '$lib/components/chip-list.svelte';
-  import CodePanel from '$lib/components/code-panel.svelte';
-  import DpTable from '$lib/components/dp-table.svelte';
-  import LessonLayout from '$lib/components/lesson-layout.svelte';
-  import PracticeBlock from '$lib/components/practice-block.svelte';
-  import SegmentedControl from '$lib/components/segmented-control.svelte';
-  import StepControls from '$lib/components/step-controls.svelte';
-  import { STATE_BG } from '$lib/components/visual-state.js';
+  import ArrayStrip from '#lib/dsa/components/array-strip.svelte';
+  import ChipList from '#lib/dsa/components/chip-list.svelte';
+  import CodePanel from '#lib/dsa/components/code-panel.svelte';
+  import DpTable from '#lib/dsa/components/dp-table.svelte';
+  import LessonLayout from '#lib/dsa/components/lesson-layout.svelte';
+  import PracticeBlock from '#lib/dsa/components/practice-block.svelte';
+  import SegmentedControl from '#lib/dsa/components/segmented-control.svelte';
+  import StepControls from '#lib/dsa/components/step-controls.svelte';
+  import { STATE_BG } from '#lib/dsa/components/visual-state.js';
   import {
     INTERVAL_PRESETS,
     MAX_DIM,
@@ -19,12 +19,12 @@
     orderCount,
     parseInput,
     worstOrderCost,
-  } from '$lib/algo-engine/interval-dp.js';
-  import { vi as m } from '$lib/lessons/interval-dp/copy.vi.js';
-  import { createPlayer } from '$lib/player/player.svelte.js';
+  } from '#lib/dsa/algo-engine/interval-dp.js';
+  import { vi as m } from '#lib/dsa/lessons/interval-dp/copy.vi.js';
+  import { createPlayer } from '#lib/dsa/player/player.svelte.js';
 
-  /** @typedef {import('$lib/algo-engine/interval-dp.js').IntervalProblem} IntervalProblem */
-  /** @typedef {import('$lib/components/visual-state.js').VisualState} VisualState */
+  /** @typedef {import('#lib/dsa/algo-engine/interval-dp.js').IntervalProblem} IntervalProblem */
+  /** @typedef {import('#lib/dsa/components/visual-state.js').VisualState} VisualState */
   /** @typedef {'current'|'frontier'|'read'|'kept'|'path'|'answer'|''} Role */
 
   const PROBLEMS = /** @type {IntervalProblem[]} */ (['matrix', 'rod']);

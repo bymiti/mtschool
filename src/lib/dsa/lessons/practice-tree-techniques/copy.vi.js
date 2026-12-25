@@ -1,5 +1,5 @@
-/** @typedef {import('$lib/algo-engine/practice-tree-techniques.js').TreeOpFrame} TreeOpFrame */
-/** @typedef {import('$lib/algo-engine/practice-tree-techniques.js').TreeOp} TreeOp */
+/** @typedef {import('#lib/dsa/algo-engine/practice-tree-techniques.js').TreeOpFrame} TreeOpFrame */
+/** @typedef {import('#lib/dsa/algo-engine/practice-tree-techniques.js').TreeOp} TreeOp */
 
 export const vi = {
   slug: 'practice-tree-techniques',
@@ -119,7 +119,7 @@ export const vi = {
     ['Chuẩn bị', 'không cần', 'O(n): hai lượt duyệt và dựng segment tree'],
   ],
   practiceTitle: 'Bài tập',
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'number',

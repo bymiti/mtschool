@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { ELEMENTS } from '#lib/domain/elements.js';
+import { ELEMENTS } from '#lib/domain/chemistry/elements.js';
 import { CHALLENGES, HIGHLIGHTS, checkPick, explainPlace, placeOf } from './engine.js';
 
 describe('placeOf', () => {

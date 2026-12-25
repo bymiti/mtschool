@@ -5,7 +5,7 @@
   import SegmentedControl from '#lib/core/segmented-control.svelte';
   import SliderField from '#lib/core/slider-field.svelte';
   import { button, card } from '#lib/core/ui.js';
-  import { arrowHead, shaftEnd } from '#lib/domain/arrow.js';
+  import { arrowHead, shaftEnd } from '#lib/domain/physics/arrow.js';
   import { SURFACES, cartAt, playbackRate, roadMarks, stopDistance, stopTime } from './engine.js';
 
   const W = 360;

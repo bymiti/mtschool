@@ -1,24 +1,24 @@
 <script>
-  import CodePanel from '$lib/components/code-panel.svelte';
-  import DpTable from '$lib/components/dp-table.svelte';
-  import LessonLayout from '$lib/components/lesson-layout.svelte';
-  import { enterField, wholeInRange } from '$lib/components/numeric-field.js';
-  import PracticeBlock from '$lib/components/practice-block.svelte';
-  import ScrollFrame from '$lib/components/scroll-frame.svelte';
-  import StepControls from '$lib/components/step-controls.svelte';
-  import { STATE_BG, STATE_FILL, STATE_TEXT } from '$lib/components/visual-state.js';
+  import CodePanel from '#lib/dsa/components/code-panel.svelte';
+  import DpTable from '#lib/dsa/components/dp-table.svelte';
+  import LessonLayout from '#lib/dsa/components/lesson-layout.svelte';
+  import { enterField, wholeInRange } from '#lib/dsa/components/numeric-field.js';
+  import PracticeBlock from '#lib/dsa/components/practice-block.svelte';
+  import ScrollFrame from '#lib/dsa/components/scroll-frame.svelte';
+  import StepControls from '#lib/dsa/components/step-controls.svelte';
+  import { STATE_BG, STATE_FILL, STATE_TEXT } from '#lib/dsa/components/visual-state.js';
   import {
     GCD_PRESETS,
     MAX_C,
     MAX_VALUE,
     gcdPseudocode,
     gcdTrace,
-  } from '$lib/algo-engine/gcd-extended-euclid.js';
-  import { vi as m } from '$lib/lessons/gcd-extended-euclid/copy.vi.js';
-  import { createPlayer } from '$lib/player/player.svelte.js';
+  } from '#lib/dsa/algo-engine/gcd-extended-euclid.js';
+  import { vi as m } from '#lib/dsa/lessons/gcd-extended-euclid/copy.vi.js';
+  import { createPlayer } from '#lib/dsa/player/player.svelte.js';
 
-  /** @typedef {import('$lib/components/visual-state.js').VisualState} VisualState */
-  /** @typedef {import('$lib/algo-engine/gcd-extended-euclid.js').GcdSquare} GcdSquare */
+  /** @typedef {import('#lib/dsa/components/visual-state.js').VisualState} VisualState */
+  /** @typedef {import('#lib/dsa/algo-engine/gcd-extended-euclid.js').GcdSquare} GcdSquare */
   /** @typedef {keyof typeof GCD_PRESETS} Preset */
   /** @typedef {'fresh'|'earlier'|'final'} SquareRole */
   /** @typedef {keyof typeof m.cellStates} CellRole */

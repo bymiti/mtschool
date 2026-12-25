@@ -8,7 +8,7 @@ const SKIN = { fill: '#fde7d7', stroke: '#c2410c', width: 2 };
 const GLAND = { fill: '#a78bfa', stroke: '#5b21b6', width: 1.5 };
 const ORGAN = { fill: '#fecaca', stroke: '#b91c1c', width: 1.5, opacity: 0.8 };
 
-/** @type {import('#lib/domain/diagrams.js').Diagram} */
+/** @type {import('#lib/domain/biology/diagrams.js').Diagram} */
 export const ENDOCRINE_MAP = {
   id: 'tuyen-noi-tiet',
   title: 'Các tuyến nội tiết chính ở người',

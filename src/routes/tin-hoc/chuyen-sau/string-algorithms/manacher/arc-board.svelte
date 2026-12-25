@@ -1,9 +1,9 @@
 <script>
-  import ScrollFrame from '$lib/components/scroll-frame.svelte';
-  import { STATE_FILL, STATE_TEXT, stateStroke } from '$lib/components/visual-state.js';
+  import ScrollFrame from '#lib/dsa/components/scroll-frame.svelte';
+  import { STATE_FILL, STATE_TEXT, stateStroke } from '#lib/dsa/components/visual-state.js';
 
-  /** @typedef {import('$lib/algo-engine/manacher.js').ManacherFrame} ManacherFrame */
-  /** @typedef {import('$lib/components/visual-state.js').VisualState} VisualState */
+  /** @typedef {import('#lib/dsa/algo-engine/manacher.js').ManacherFrame} ManacherFrame */
+  /** @typedef {import('#lib/dsa/components/visual-state.js').VisualState} VisualState */
 
   /**
    * The separated string as a row of cells with one arc per palindrome over it: thin for a

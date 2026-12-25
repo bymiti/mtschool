@@ -4,7 +4,7 @@
  * d = 2f, f < d < 2f, d = f and d < f; a diverging lens always gives a
  * virtual, upright, smaller image.
  */
-import { thinLensImage } from '#lib/domain/optics.js';
+import { thinLensImage } from '#lib/domain/physics/optics.js';
 
 /**
  * The zone of the object distance `d` for a lens of focal length `f`

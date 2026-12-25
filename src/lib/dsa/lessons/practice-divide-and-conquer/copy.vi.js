@@ -1,6 +1,6 @@
-/** @typedef {import('$lib/algo-engine/practice-divide-and-conquer.js').DcFrame} DcFrame */
-/** @typedef {import('$lib/algo-engine/practice-divide-and-conquer.js').Problem} Problem */
-/** @typedef {import('$lib/algo-engine/practice-divide-and-conquer.js').Part} Part */
+/** @typedef {import('#lib/dsa/algo-engine/practice-divide-and-conquer.js').DcFrame} DcFrame */
+/** @typedef {import('#lib/dsa/algo-engine/practice-divide-and-conquer.js').Problem} Problem */
+/** @typedef {import('#lib/dsa/algo-engine/practice-divide-and-conquer.js').Part} Part */
 
 /** A value with a real minus sign. @param {number} v */
 const num = (v) => (v < 0 ? `−${-v}` : String(v));
@@ -161,7 +161,7 @@ export const vi = {
   /** @param {string} id */
   stackChip: (id) => `[${id.replace('-', ', ')}]`,
   practiceTitle: 'Câu hỏi về bước kết hợp',
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'number',

@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { exerciseProblems } from '$lib/components/answer-check.js';
-import { findLesson, lessonOrder } from '$lib/curriculum/index.js';
+import { exerciseProblems } from '#lib/dsa/components/answer-check.js';
+import { findLesson, lessonOrder } from '#lib/dsa/curriculum/index.js';
 import { lessonPath, lessons } from './registry.js';
 
 // Page sources, read as text, show which shared building blocks a lesson page uses.
 const pageSources = /** @type {Record<string, string>} */ (
-  import.meta.glob('/src/routes/*/*/+page.svelte', {
+  import.meta.glob('/src/routes/tin-hoc/chuyen-sau/*/*/+page.svelte', {
     query: '?raw',
     import: 'default',
     eager: true,
@@ -19,7 +19,7 @@ function sourceOf(lesson) {
 
 /**
  * The fewest questions and exercise types a lesson's practice block may have, by kind.
- * @type {Record<import('$lib/curriculum/index.js').LessonKind, { questions: number, types: number }>}
+ * @type {Record<import('#lib/dsa/curriculum/index.js').LessonKind, { questions: number, types: number }>}
  */
 const minimums = {
   theory: { questions: 3, types: 1 },
@@ -83,12 +83,12 @@ describe.each(lessons.map((l) => [l.slug, l]))('lesson %s', (_, lesson) => {
   });
 
   it('renders through the shared lesson layout', () => {
-    expect(source).toContain('$lib/components/lesson-layout.svelte');
+    expect(source).toContain('#lib/dsa/components/lesson-layout.svelte');
   });
 
   if (kind === 'theory') {
     it('steps through the algorithm with the shared player controls', () => {
-      expect(source).toContain('$lib/components/step-controls.svelte');
+      expect(source).toContain('#lib/dsa/components/step-controls.svelte');
     });
   }
 
@@ -100,7 +100,7 @@ describe.each(lessons.map((l) => [l.slug, l]))('lesson %s', (_, lesson) => {
       expect(new Set(practice.map((ex) => ex.type)).size).toBeGreaterThanOrEqual(min.types);
       for (const [i, ex] of practice.entries())
         expect(exerciseProblems(ex), `question ${i + 1}`).toEqual([]);
-      expect(source).toContain('$lib/components/practice-block.svelte');
+      expect(source).toContain('#lib/dsa/components/practice-block.svelte');
       expect(source).toMatch(/exercises=\{\w+\.practice\}/);
     });
   }

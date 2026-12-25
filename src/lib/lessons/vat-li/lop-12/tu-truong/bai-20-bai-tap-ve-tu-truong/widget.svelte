@@ -2,7 +2,7 @@
   import { draggable } from '#lib/actions/draggable.svelte.js';
   import FeedbackNote from '#lib/core/feedback-note.svelte';
   import { button, card } from '#lib/core/ui.js';
-  import ForceArrow from '#lib/domain/force-arrow.svelte';
+  import ForceArrow from '#lib/domain/physics/force-arrow.svelte';
   import { TASKS, answerOf, dirWords, isRight, wrap } from './engine.js';
 
   const W = 340;

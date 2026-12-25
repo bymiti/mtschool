@@ -1,4 +1,4 @@
-/** @typedef {import('$lib/algo-engine/sprague-grundy.js').GrundyFrame} GrundyFrame */
+/** @typedef {import('#lib/dsa/algo-engine/sprague-grundy.js').GrundyFrame} GrundyFrame */
 
 /** A set of whole numbers in braces. @param {number[]} values */
 const braces = (values) => `{${values.length ? ` ${values.join(', ')} ` : ' '}}`;
@@ -148,7 +148,7 @@ export const vi = {
     ['Bộ nhớ', 'O(N)', 'Bảng các giá trị g.'],
   ],
   practiceTitle: 'Tự kiểm tra',
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'number',

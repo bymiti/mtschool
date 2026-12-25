@@ -1,8 +1,8 @@
 <script>
-  import { notePlace } from '$lib/components/graph-editor.js';
-  import { STATE_FILL, STATE_TEXT, stateStroke } from '$lib/components/visual-state.js';
+  import { notePlace } from '#lib/dsa/components/graph-editor.js';
+  import { STATE_FILL, STATE_TEXT, stateStroke } from '#lib/dsa/components/visual-state.js';
 
-  /** @typedef {import('$lib/components/visual-state.js').VisualState} VisualState */
+  /** @typedef {import('#lib/dsa/components/visual-state.js').VisualState} VisualState */
 
   /** @typedef {import('./board-types.js').BoardArc} BoardArc */
 

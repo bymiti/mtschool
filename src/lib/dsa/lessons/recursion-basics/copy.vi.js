@@ -1,6 +1,6 @@
-/** @typedef {import('$lib/algo-engine/recursion-basics.js').BasicsFrame} BasicsFrame */
-/** @typedef {import('$lib/algo-engine/recursion-basics.js').RecursionFn} RecursionFn */
-/** @typedef {import('$lib/algo-engine/recursion-basics.js').StackRecord} StackRecord */
+/** @typedef {import('#lib/dsa/algo-engine/recursion-basics.js').BasicsFrame} BasicsFrame */
+/** @typedef {import('#lib/dsa/algo-engine/recursion-basics.js').RecursionFn} RecursionFn */
+/** @typedef {import('#lib/dsa/algo-engine/recursion-basics.js').StackRecord} StackRecord */
 
 /** @param {RecursionFn} fn @param {number|string} n */
 const callName = (fn, n) => `${fn}(${n})`;
@@ -145,7 +145,7 @@ export const vi = {
     ],
   ],
   practiceTitle: 'Tự kiểm tra',
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'number',

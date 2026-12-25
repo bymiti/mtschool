@@ -6,8 +6,8 @@
   import SegmentedControl from '#lib/core/segmented-control.svelte';
   import SliderField from '#lib/core/slider-field.svelte';
   import { button, card } from '#lib/core/ui.js';
-  import { arrowHead, shaftEnd } from '#lib/domain/arrow.js';
-  import { components, describeDirection, resultant } from '#lib/domain/force-diagram.js';
+  import { arrowHead, shaftEnd } from '#lib/domain/physics/arrow.js';
+  import { components, describeDirection, resultant } from '#lib/domain/physics/force-diagram.js';
   import { angleBetween, forceFromTip, isBalancedOnBoard, resolve, snapForce } from './engine.js';
 
   const SIZE = 360;

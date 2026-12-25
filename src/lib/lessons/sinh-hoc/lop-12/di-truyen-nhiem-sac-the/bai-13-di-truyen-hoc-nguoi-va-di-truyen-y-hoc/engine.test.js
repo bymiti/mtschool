@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { consistentModes, validate } from '#lib/domain/pedigree.js';
+import { consistentModes, validate } from '#lib/domain/biology/pedigree.js';
 import { FAMILIES, clues, judge, labeller, quarterText, risk } from './engine.js';
 
 /** @param {string} id */

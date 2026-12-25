@@ -2,8 +2,8 @@
   import FeedbackNote from '#lib/core/feedback-note.svelte';
   import { formatFixed, formatNumber } from '#lib/core/number-format.js';
   import SliderField from '#lib/core/slider-field.svelte';
-  import ChemFormula from '#lib/domain/chem-formula.svelte';
-  import EquationLine from '#lib/domain/equation-line.svelte';
+  import ChemFormula from '#lib/domain/chemistry/chem-formula.svelte';
+  import EquationLine from '#lib/domain/chemistry/equation-line.svelte';
   import { K_ESTER, equilibrium } from './engine.js';
 
   const ACID = 1;

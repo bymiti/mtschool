@@ -1,9 +1,9 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it } from 'vitest';
 import { flushSync, mount, unmount } from 'svelte';
-import { exerciseProblems } from '$lib/components/answer-check.js';
-import { cross, dot, orient, sub } from '$lib/algo-engine/plane-geometry.js';
-import { vi as m } from '$lib/lessons/geometry-orientation/copy.vi.js';
+import { exerciseProblems } from '#lib/dsa/components/answer-check.js';
+import { cross, dot, orient, sub } from '#lib/dsa/algo-engine/plane-geometry.js';
+import { vi as m } from '#lib/dsa/lessons/geometry-orientation/copy.vi.js';
 import Page from './+page.svelte';
 
 /** @type {Record<string, any> | null} */

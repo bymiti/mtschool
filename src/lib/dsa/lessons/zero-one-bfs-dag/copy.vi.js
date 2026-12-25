@@ -1,5 +1,5 @@
-/** @typedef {import('$lib/algo-engine/zero-one-bfs-dag.js').ZeroOneFrame} ZeroOneFrame */
-/** @typedef {import('$lib/algo-engine/zero-one-bfs-dag.js').DagFrame} DagFrame */
+/** @typedef {import('#lib/dsa/algo-engine/zero-one-bfs-dag.js').ZeroOneFrame} ZeroOneFrame */
+/** @typedef {import('#lib/dsa/algo-engine/zero-one-bfs-dag.js').DagFrame} DagFrame */
 
 /** @param {number} d */
 const show = (d) => (d === Infinity ? '∞' : d === -Infinity ? '−∞' : String(d).replace('-', '−'));
@@ -160,7 +160,7 @@ export const vi = {
     ],
   ],
   practiceTitle: 'Tự kiểm tra',
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'number',

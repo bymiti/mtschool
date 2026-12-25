@@ -6,7 +6,7 @@
   import { button } from '#lib/core/ui.js';
   import { formatNumber } from '#lib/core/number-format.js';
   import { frameLoop, reducedMotion } from '#lib/core/motion.js';
-  import ChemFormula from '#lib/domain/chem-formula.svelte';
+  import ChemFormula from '#lib/domain/chemistry/chem-formula.svelte';
   import {
     DURATION,
     REACTIONS,

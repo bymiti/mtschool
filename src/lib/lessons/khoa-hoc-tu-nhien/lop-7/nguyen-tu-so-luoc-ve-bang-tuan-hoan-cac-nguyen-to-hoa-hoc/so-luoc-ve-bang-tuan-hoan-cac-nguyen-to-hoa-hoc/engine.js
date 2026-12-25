@@ -5,10 +5,10 @@
  * the element is a metal, a non-metal or a noble gas. Also the highlights
  * and the find-the-element challenges of the lesson widget.
  */
-import { atomShells } from '#lib/domain/atom.js';
-import { element, groupLabel, metalKind } from '#lib/domain/elements.js';
+import { atomShells } from '#lib/domain/chemistry/atom.js';
+import { element, groupLabel, metalKind } from '#lib/domain/chemistry/elements.js';
 
-/** @typedef {import('#lib/domain/elements.js').Element} Element */
+/** @typedef {import('#lib/domain/chemistry/elements.js').Element} Element */
 
 /** Vietnamese names of the three kinds of element in the lesson. */
 export const KIND_LABELS = {

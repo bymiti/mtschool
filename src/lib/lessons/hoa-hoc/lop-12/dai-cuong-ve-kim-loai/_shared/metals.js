@@ -6,7 +6,7 @@
  * such as "Zn + CuSO4 → ZnSO4 + Cu".
  */
 import { formatFixed, texNumber } from '#lib/core/number-format.js';
-import { electrodeCouple } from '#lib/domain/electrode-potentials.js';
+import { electrodeCouple } from '#lib/domain/chemistry/electrode-potentials.js';
 
 /**
  * @typedef {object} Metal

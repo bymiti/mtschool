@@ -1,10 +1,10 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it } from 'vitest';
 import { flushSync, mount, unmount } from 'svelte';
-import { exerciseProblems } from '$lib/components/answer-check.js';
-import { fvalue } from '$lib/algo-engine/rational.js';
-import { LUP_PRESETS, MAX_ENTRY, lupTrace } from '$lib/algo-engine/lup-decomposition.js';
-import { vi as m } from '$lib/lessons/lup-decomposition/copy.vi.js';
+import { exerciseProblems } from '#lib/dsa/components/answer-check.js';
+import { fvalue } from '#lib/dsa/algo-engine/rational.js';
+import { LUP_PRESETS, MAX_ENTRY, lupTrace } from '#lib/dsa/algo-engine/lup-decomposition.js';
+import { vi as m } from '#lib/dsa/lessons/lup-decomposition/copy.vi.js';
 import Page from './+page.svelte';
 
 /** @type {Record<string, any> | null} */
@@ -178,10 +178,10 @@ describe('LUP decomposition lesson', () => {
 
   it('stores practice answers the engine agrees with', () => {
     const end = /** @param {keyof typeof LUP_PRESETS} p */ (p) =>
-      /** @type {import('$lib/algo-engine/lup-decomposition.js').LupFrame} */ (
+      /** @type {import('#lib/dsa/algo-engine/lup-decomposition.js').LupFrame} */ (
         lupTrace(LUP_PRESETS[p].a, LUP_PRESETS[p].b, true).at(-1)
       );
-    const x0 = /** @type {import('$lib/algo-engine/rational.js').Frac} */ (end('clrs').x[0]);
+    const x0 = /** @type {import('#lib/dsa/algo-engine/rational.js').Frac} */ (end('clrs').x[0]);
     expect(fvalue(x0)).toBeCloseTo(/** @type {any} */ (m.practice[0]).answer, 9);
     expect(/** @type {any} */ (m.practice[1]).answer).toBe(end('zeroPivot').swaps);
   });

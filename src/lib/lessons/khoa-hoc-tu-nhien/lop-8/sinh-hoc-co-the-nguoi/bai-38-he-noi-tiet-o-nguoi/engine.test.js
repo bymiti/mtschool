@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { validateDiagram } from '#lib/domain/diagrams.js';
+import { validateDiagram } from '#lib/domain/biology/diagrams.js';
 import { ENDOCRINE_MAP, GLAND_BINS, GLAND_CARDS } from './engine.js';
 
 describe('endocrine map', () => {

@@ -4,7 +4,7 @@
  * the edge of the board into each ball.
  */
 import { tidy } from '#lib/core/number-format.js';
-import { fieldAt, traceFieldLine } from '#lib/domain/vector-field.js';
+import { fieldAt, traceFieldLine } from '#lib/domain/physics/vector-field.js';
 import { G } from '../_shared/gravity.js';
 
 /** One tonne, kg. */

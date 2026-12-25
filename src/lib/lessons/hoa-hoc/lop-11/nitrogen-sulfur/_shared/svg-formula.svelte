@@ -1,5 +1,5 @@
 <script>
-  import { formulaParts, prettyFormula } from '#lib/domain/formula.js';
+  import { formulaParts, prettyFormula } from '#lib/domain/chemistry/formula.js';
 
   /**
    * A chemical formula drawn as SVG text, with real subscripts and

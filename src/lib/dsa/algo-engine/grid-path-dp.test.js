@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { vi as copy } from '$lib/lessons/grid-path-dp/copy.vi.js';
+import { vi as copy } from '#lib/dsa/lessons/grid-path-dp/copy.vi.js';
 import {
   GRID_PRESETS,
   MAX_COST,

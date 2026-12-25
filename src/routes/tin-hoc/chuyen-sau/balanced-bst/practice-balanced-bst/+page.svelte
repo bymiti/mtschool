@@ -1,13 +1,13 @@
 <script>
-  import ChipList from '$lib/components/chip-list.svelte';
-  import CodePanel from '$lib/components/code-panel.svelte';
-  import LessonLayout from '$lib/components/lesson-layout.svelte';
-  import PracticeBlock from '$lib/components/practice-block.svelte';
-  import SegmentedControl from '$lib/components/segmented-control.svelte';
-  import StepControls from '$lib/components/step-controls.svelte';
-  import TreeView from '$lib/components/tree-view.svelte';
-  import { STATE_BG } from '$lib/components/visual-state.js';
-  import { lcg } from '$lib/algo-engine/seeded-random.js';
+  import ChipList from '#lib/dsa/components/chip-list.svelte';
+  import CodePanel from '#lib/dsa/components/code-panel.svelte';
+  import LessonLayout from '#lib/dsa/components/lesson-layout.svelte';
+  import PracticeBlock from '#lib/dsa/components/practice-block.svelte';
+  import SegmentedControl from '#lib/dsa/components/segmented-control.svelte';
+  import StepControls from '#lib/dsa/components/step-controls.svelte';
+  import TreeView from '#lib/dsa/components/tree-view.svelte';
+  import { STATE_BG } from '#lib/dsa/components/visual-state.js';
+  import { lcg } from '#lib/dsa/algo-engine/seeded-random.js';
   import {
     DEFAULT_SEED,
     MAX_OPS,
@@ -17,16 +17,16 @@
     parseOps,
     runnerPseudocode,
     runnerTrace,
-  } from '$lib/algo-engine/practice-balanced-bst.js';
-  import { vi as m } from '$lib/lessons/practice-balanced-bst/copy.vi.js';
-  import { createPlayer } from '$lib/player/player.svelte.js';
+  } from '#lib/dsa/algo-engine/practice-balanced-bst.js';
+  import { vi as m } from '#lib/dsa/lessons/practice-balanced-bst/copy.vi.js';
+  import { createPlayer } from '#lib/dsa/player/player.svelte.js';
 
-  /** @typedef {import('$lib/algo-engine/practice-balanced-bst.js').RunnerOp} RunnerOp */
-  /** @typedef {import('$lib/algo-engine/practice-balanced-bst.js').TreeShape} TreeShape */
-  /** @typedef {import('$lib/components/tree-layout.js').TreeNode} TreeNode */
+  /** @typedef {import('#lib/dsa/algo-engine/practice-balanced-bst.js').RunnerOp} RunnerOp */
+  /** @typedef {import('#lib/dsa/algo-engine/practice-balanced-bst.js').TreeShape} TreeShape */
+  /** @typedef {import('#lib/dsa/components/tree-layout.js').TreeNode} TreeNode */
   /** @typedef {'compare'|'added'|'hit'} Role */
 
-  /** @type {Record<Role, import('$lib/components/visual-state.js').VisualState>} */
+  /** @type {Record<Role, import('#lib/dsa/components/visual-state.js').VisualState>} */
   const ROLE_STATE = { compare: 'compare', added: 'active', hit: 'sorted' };
   const LEGEND = /** @type {Role[]} */ (['compare', 'added', 'hit']);
   const IDS = /** @type {const} */ (['bst', 'avl', 'skip']);

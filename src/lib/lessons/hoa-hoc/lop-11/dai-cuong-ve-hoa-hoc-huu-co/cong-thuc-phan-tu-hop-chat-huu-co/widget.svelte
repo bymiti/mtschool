@@ -4,7 +4,7 @@
   import { formatNumber } from '#lib/core/number-format.js';
   import SegmentedControl from '#lib/core/segmented-control.svelte';
   import { button, textInput } from '#lib/core/ui.js';
-  import ChemFormula from '#lib/domain/chem-formula.svelte';
+  import ChemFormula from '#lib/domain/chemistry/chem-formula.svelte';
   import {
     SAMPLES,
     formulaText,

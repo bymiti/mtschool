@@ -1,7 +1,7 @@
 <script>
   import { button, focusRing } from '#lib/core/ui.js';
-  import AtomModel from '#lib/domain/atom-model.svelte';
-  import { PARTICLES, identify } from '#lib/domain/atom.js';
+  import AtomModel from '#lib/domain/chemistry/atom-model.svelte';
+  import { PARTICLES, identify } from '#lib/domain/chemistry/atom.js';
   import { formatNumber } from '#lib/units-engine/format.js';
   import { TARGETS, matchesTarget, targetHint } from './engine.js';
 

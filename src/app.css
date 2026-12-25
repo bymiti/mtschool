@@ -1,7 +1,18 @@
-@import 'tailwindcss';
+/* Class names are looked up in src/ only, not in plans/ or docs/. */
+@import 'tailwindcss' source('.');
 
-/* Keeps the `pair` tick palette and the Be Vietnam Pro sans stack. */
-@config '../tailwind.config.js';
+@theme {
+  --font-sans: 'Be Vietnam Pro', system-ui, sans-serif;
+
+  /* Semantic state palette shared by every algorithm visualizer. */
+  --color-state-compare: #d97706;
+  --color-state-swap: #e11d48;
+  --color-state-sorted: #047857;
+  --color-state-active: #4f46e5;
+  --color-state-frontier: #38bdf8;
+  --color-state-visited: #a5b4fc;
+  --color-state-path: #fbbf24;
+}
 
 @layer base {
   *,
@@ -75,6 +86,79 @@
     > :is(circle, ellipse, rect, path, polygon, line):not([fill='transparent'], .drag-hit) {
     stroke: #0f172a;
     stroke-width: 4;
+  }
+}
+
+/* Shared control tiers of the algorithm extension (`/tin-hoc/chuyen-sau/`), so all its
+   lessons look and focus the same way. No textbook page uses these class names. */
+@utility focus-ring {
+  &:focus-visible {
+    outline: 2px solid var(--color-teal-700);
+    outline-offset: 2px;
+  }
+}
+
+@utility btn {
+  @apply focus-ring inline-flex items-center gap-2 rounded-[var(--btn-radius,0.5rem)] px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-40 aria-disabled:cursor-not-allowed aria-disabled:opacity-40;
+}
+
+@utility btn-primary {
+  @apply btn bg-teal-700 text-white hover:bg-teal-800;
+}
+
+@utility btn-secondary {
+  @apply btn bg-slate-700 text-white hover:bg-slate-800;
+}
+
+@utility btn-outline {
+  @apply btn border border-slate-300 bg-white text-slate-800 hover:bg-slate-100;
+}
+
+@utility btn-icon {
+  @apply focus-ring inline-flex size-11 items-center justify-center rounded-[var(--btn-radius,0.5rem)] border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-40 aria-disabled:cursor-not-allowed aria-disabled:opacity-40 sm:size-10;
+}
+
+@utility field {
+  @apply focus-ring rounded-md border border-slate-300 bg-white px-2 py-1.5 text-sm text-slate-900;
+}
+
+/*
+ * Diagonal hatch for costly terrain; a background-image, so it layers over any bg-* state color.
+ * The stripe is light and wide so digits stay readable across it; the shape cue that survives on
+ * every fill is the inset ring that lessons add to mud cells without another ring.
+ */
+@utility terrain-mud {
+  background-image: repeating-linear-gradient(
+    135deg,
+    rgb(120 53 15 / 0.45) 0 3px,
+    transparent 3px 8px
+  );
+}
+
+/* The algorithm extension keeps its own fonts and focus ring; its layout root
+   carries `data-dsa`. `--font-mono` is set here and not in @theme because textbook
+   pages use `font-mono` with the system font. Tailwind resolves
+   `--default-mono-font-family` on :root, so it is set again here. */
+[data-dsa] {
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --default-mono-font-family: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+/* Scroll boxes the lesson gives a tab stop (scroll-regions.js), and boxes an author
+   marks as scroll frames. No box-shadow: the base layer's indigo ring stays off. */
+[data-dsa] :is([data-scroll-region], [data-scroll-frame]):focus-visible {
+  outline: 2px solid var(--color-teal-700);
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-dsa] *,
+  [data-dsa] *::before,
+  [data-dsa] *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
   }
 }
 

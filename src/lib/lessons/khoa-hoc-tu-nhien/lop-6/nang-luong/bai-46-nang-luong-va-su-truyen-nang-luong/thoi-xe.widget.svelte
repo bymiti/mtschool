@@ -2,7 +2,7 @@
   import { untrack } from 'svelte';
   import SegmentedControl from '#lib/core/segmented-control.svelte';
   import { button, card } from '#lib/core/ui.js';
-  import { arrowHead, shaftEnd } from '#lib/domain/arrow.js';
+  import { arrowHead, shaftEnd } from '#lib/domain/physics/arrow.js';
   import { blow } from './engine.js';
 
   const W = 400;

@@ -15,9 +15,9 @@ function T(a, b, d, n) {
   return n === 1 ? 1 : a * T(a, b, d, n / b) + n ** d;
 }
 
-/** @param {import('$lib/components/tree-layout.js').TreeNode[]} roots */
+/** @param {import('#lib/dsa/components/tree-layout.js').TreeNode[]} roots */
 function countNodes(roots) {
-  /** @param {import('$lib/components/tree-layout.js').TreeNode | null} t @returns {number} */
+  /** @param {import('#lib/dsa/components/tree-layout.js').TreeNode | null} t @returns {number} */
   const go = (t) => (t ? 1 + (t.children ?? []).reduce((s, c) => s + go(c), 0) : 0);
   return roots.reduce((s, r) => s + go(r), 0);
 }

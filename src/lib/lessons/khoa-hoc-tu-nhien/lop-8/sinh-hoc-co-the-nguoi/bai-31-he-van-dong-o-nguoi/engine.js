@@ -121,7 +121,7 @@ export function bulge(length, rest) {
   return Math.round(Math.max(6, Math.min(26, 14 * (rest / length) ** 3)) * 10) / 10;
 }
 
-/** @type {import('#lib/domain/diagrams.js').Diagram} */
+/** @type {import('#lib/domain/biology/diagrams.js').Diagram} */
 export const SKELETON = {
   id: 'bo-xuong-nguoi',
   title: 'Bộ xương người (nhìn từ phía trước)',

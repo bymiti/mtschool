@@ -4,8 +4,8 @@
  * index n₁ and cladding n₂. Past the critical angle the ray bounces with no
  * loss; below it, part of the light leaks out into the cladding at each hit.
  */
-import { criticalAngle, refractionAngle } from '#lib/domain/optics.js';
-import { reflectance } from '#lib/domain/light.js';
+import { criticalAngle, refractionAngle } from '#lib/domain/physics/optics.js';
+import { reflectance } from '#lib/domain/physics/light.js';
 
 const RAD = Math.PI / 180;
 

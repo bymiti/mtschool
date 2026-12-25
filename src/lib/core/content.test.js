@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from 'vitest';
-import { lesson } from '#lib/curriculum/index.js';
+import { lesson } from '#lib/curriculum/index.server.js';
 import { checkMinimums, validateLesson } from './content-schema.js';
 import { renderLesson } from './render-content.server.js';
 import { matchOrder } from './practice-state.js';
@@ -10,11 +10,11 @@ import { looseRounding, optionsNamedByPlace, unnamedPi } from './content-guards.
  * minimums. One eager glob keeps this a single fast Node test.
  */
 const contents = /** @type {Record<string, unknown>} */ (
-  import.meta.glob('/src/lib/lessons/*/*/*/content.vi.js', { eager: true, import: 'default' })
+  import.meta.glob('/src/lib/lessons/*/*/*/*/content.vi.js', { eager: true, import: 'default' })
 );
 
 /** Keys only: the widget modules are never loaded here. */
-const svelteFiles = Object.keys(import.meta.glob('/src/lib/lessons/*/*/*/*.svelte')).filter(
+const svelteFiles = Object.keys(import.meta.glob('/src/lib/lessons/*/*/*/*/*.svelte')).filter(
   (path) => !path.split('/').includes('_shared'),
 );
 
@@ -23,32 +23,31 @@ const PREFIX = '/src/lib/lessons/';
 /**
  * Exercises whose hints or solution rightly say "thứ nhất", "đầu" or "cuối":
  * the words point at something with a fixed order, never at a shuffled option.
- * Keyed by lesson folder and 0-based practice index.
+ * Keyed by lesson folder, subject first, and 0-based practice index.
  * @type {Record<string, string>}
  */
 const PLACE_IS_FIXED = {
-  'lop-1/on-tap-hoc-ki-1/bai-19-on-tap-hinh-hoc#10': 'the second sentence of the prompt',
-  'lop-8/tu-giac/luyen-tap-chung-trang-56#10': 'the second worked example of the lesson',
-  'lop-10/chuyen-de-he-phuong-trinh-bac-nhat-ba-an/cd-bai-1-he-phuong-trinh-bac-nhat-ba-an#6':
+  'toan/lop-1/on-tap-hoc-ki-1/bai-19-on-tap-hinh-hoc#10': 'the second sentence of the prompt',
+  'toan/lop-8/tu-giac/luyen-tap-chung-trang-56#10': 'the second worked example of the lesson',
+  'toan/lop-10/chuyen-de-he-phuong-trinh-bac-nhat-ba-an/cd-bai-1-he-phuong-trinh-bac-nhat-ba-an#6':
     'equations of the system in the prompt',
-  'lop-10/chuyen-de-he-phuong-trinh-bac-nhat-ba-an/cd-bai-1-he-phuong-trinh-bac-nhat-ba-an#7':
+  'toan/lop-10/chuyen-de-he-phuong-trinh-bac-nhat-ba-an/cd-bai-1-he-phuong-trinh-bac-nhat-ba-an#7':
     'equations of the system in the prompt',
-  'lop-10/chuyen-de-he-phuong-trinh-bac-nhat-ba-an/cd-bai-tap-cuoi-chuyen-de-1#10':
+  'toan/lop-10/chuyen-de-he-phuong-trinh-bac-nhat-ba-an/cd-bai-tap-cuoi-chuyen-de-1#10':
     'equations of the system in the prompt',
-  'lop-9/phuong-trinh-va-he-hai-phuong-trinh-bac-nhat-hai-an/bai-2-giai-he-hai-phuong-trinh-bac-nhat-hai-an#2':
+  'toan/lop-9/phuong-trinh-va-he-hai-phuong-trinh-bac-nhat-hai-an/bai-2-giai-he-hai-phuong-trinh-bac-nhat-hai-an#2':
     'equations of the system in the prompt',
-  'lop-9/phuong-trinh-va-he-hai-phuong-trinh-bac-nhat-hai-an/bai-tap-cuoi-chuong-1#3':
+  'toan/lop-9/phuong-trinh-va-he-hai-phuong-trinh-bac-nhat-hai-an/bai-tap-cuoi-chuong-1#3':
     'equations of the system in the prompt',
-  'lop-9/phuong-trinh-va-he-hai-phuong-trinh-bac-nhat-hai-an/luyen-tap-chung-trang-19#2':
+  'toan/lop-9/phuong-trinh-va-he-hai-phuong-trinh-bac-nhat-hai-an/luyen-tap-chung-trang-19#2':
     'equations of the system in the prompt',
-  'lop-9/phuong-trinh-va-he-hai-phuong-trinh-bac-nhat-hai-an/luyen-tap-chung-trang-19#3':
+  'toan/lop-9/phuong-trinh-va-he-hai-phuong-trinh-bac-nhat-hai-an/luyen-tap-chung-trang-19#3':
     'equations of the system in the prompt',
-  'lop-9/phuong-trinh-va-he-hai-phuong-trinh-bac-nhat-hai-an/luyen-tap-chung-trang-19#11':
+  'toan/lop-9/phuong-trinh-va-he-hai-phuong-trinh-bac-nhat-hai-an/luyen-tap-chung-trang-19#11':
     'equations of the system in the prompt',
-  // Lessons of the chemistry site, which runs this same test.
-  'lop-12/so-luoc-ve-day-kim-loai-chuyen-tiep-thu-nhat-va-phuc-chat/dai-cuong-ve-kim-loai-chuyen-tiep-day-thu-nhat#0':
+  'hoa-hoc/lop-12/so-luoc-ve-day-kim-loai-chuyen-tiep-thu-nhat-va-phuc-chat/dai-cuong-ve-kim-loai-chuyen-tiep-day-thu-nhat#0':
     'the first transition series is the name of the series',
-  'lop-12/so-luoc-ve-day-kim-loai-chuyen-tiep-thu-nhat-va-phuc-chat/on-tap-chuong-8#2':
+  'hoa-hoc/lop-12/so-luoc-ve-day-kim-loai-chuyen-tiep-thu-nhat-va-phuc-chat/on-tap-chuong-8#2':
     'the first transition series is the name of the series',
 };
 
@@ -57,12 +56,12 @@ const lessonDir = (path) => path.slice(PREFIX.length, path.lastIndexOf('/'));
 
 const entries = Object.entries(contents).map(([path, content]) => {
   const dir = lessonDir(path);
-  const [g, c, b] = dir.split('/');
+  const [subject, g, c, b] = dir.split('/');
   const files = svelteFiles.filter((f) => lessonDir(f) === dir).map((f) => f.split('/').pop());
   return {
     dir,
     content,
-    meta: lesson(g, c, b),
+    meta: lesson(subject, g, c, b),
     grade: Number(g.replace(/^lop-/, '')),
     hasWidget: files.includes('widget.svelte'),
     extraWidgets: files.flatMap((f) => {
@@ -73,6 +72,10 @@ const entries = Object.entries(contents).map(([path, content]) => {
 });
 
 describe('lesson content', () => {
+  it('finds every written lesson', () => {
+    expect(entries.length).toBeGreaterThanOrEqual(1326);
+  });
+
   it('maps every lesson folder with files to a curriculum lesson', () => {
     const orphans = entries.filter((e) => !e.meta).map((e) => e.dir);
     expect(orphans, 'content.vi.js outside the curriculum').toEqual([]);

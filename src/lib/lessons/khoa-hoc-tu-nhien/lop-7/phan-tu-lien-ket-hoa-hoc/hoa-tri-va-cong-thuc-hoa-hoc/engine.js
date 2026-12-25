@@ -4,7 +4,7 @@
  * subscripts and check the valence rule a·x = b·y of the formula AxBy.
  * Valences follow the KNTT table of common elements and groups.
  */
-import { percentComposition, moleculeMassAmu } from '#lib/domain/book-mass.js';
+import { percentComposition, moleculeMassAmu } from '#lib/domain/chemistry/book-mass.js';
 import { gcd } from '#lib/numtheory-engine/index.js';
 
 /** Roman numerals the book writes valences with. */

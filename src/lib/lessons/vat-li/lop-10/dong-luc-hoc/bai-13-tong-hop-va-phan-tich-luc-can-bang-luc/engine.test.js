@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { parallelogram, resultant } from '#lib/domain/force-diagram.js';
+import { parallelogram, resultant } from '#lib/domain/physics/force-diagram.js';
 import {
   angleBetween,
   forceFromTip,

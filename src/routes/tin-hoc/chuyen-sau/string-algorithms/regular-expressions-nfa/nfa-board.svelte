@@ -1,9 +1,9 @@
 <script>
-  import ScrollFrame from '$lib/components/scroll-frame.svelte';
-  import { STATE_FILL, STATE_TEXT, stateStroke } from '$lib/components/visual-state.js';
+  import ScrollFrame from '#lib/dsa/components/scroll-frame.svelte';
+  import { STATE_FILL, STATE_TEXT, stateStroke } from '#lib/dsa/components/visual-state.js';
 
-  /** @typedef {import('$lib/algo-engine/regular-expressions-nfa.js').Nfa} Nfa */
-  /** @typedef {import('$lib/components/visual-state.js').VisualState} VisualState */
+  /** @typedef {import('#lib/dsa/algo-engine/regular-expressions-nfa.js').Nfa} Nfa */
+  /** @typedef {import('#lib/dsa/components/visual-state.js').VisualState} VisualState */
 
   /**
    * An NFA on the grid its construction chose: edges carry their letter or ε, loops and skips

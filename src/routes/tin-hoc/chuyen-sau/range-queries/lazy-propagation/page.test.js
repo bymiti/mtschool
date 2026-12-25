@@ -2,9 +2,9 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { flushSync, mount, unmount } from 'svelte';
 import Page from './+page.svelte';
-import { exerciseProblems } from '$lib/components/answer-check.js';
-import { lazyTrace } from '$lib/algo-engine/lazy-propagation.js';
-import { vi as m } from '$lib/lessons/lazy-propagation/copy.vi.js';
+import { exerciseProblems } from '#lib/dsa/components/answer-check.js';
+import { lazyTrace } from '#lib/dsa/algo-engine/lazy-propagation.js';
+import { vi as m } from '#lib/dsa/lessons/lazy-propagation/copy.vi.js';
 
 /** @type {Record<string, any> | null} */
 let app = null;
@@ -257,7 +257,7 @@ describe('lazy propagation practice answers', () => {
       { type: 'query', l: 5, r: 5 },
     ]);
     const of = (/** @type {number} */ index) =>
-      /** @type {import('$lib/algo-engine/lazy-propagation.js').LazyFrame} */ (
+      /** @type {import('#lib/dsa/algo-engine/lazy-propagation.js').LazyFrame} */ (
         frames.filter((f) => f.opIndex === index).at(-1)
       );
     expect(answers[0]).toBe(of(0).writes);

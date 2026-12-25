@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { answerText, readNumber } from '#lib/core/decimal.js';
 import { readAnswer, rng, withUnit } from '#lib/core/drill.js';
-import { formulaParts } from '#lib/domain/formula.js';
-import { isBalancedText, terms } from '#lib/domain/reaction.js';
+import { formulaParts } from '#lib/domain/chemistry/formula.js';
+import { isBalancedText, terms } from '#lib/domain/chemistry/reaction.js';
 import {
   BLANKS,
   MAPS,

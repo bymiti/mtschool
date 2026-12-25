@@ -1,5 +1,5 @@
-/** @typedef {import('$lib/algo-engine/algorithms-ram-model.js').RamFrame} RamFrame */
-/** @typedef {import('$lib/algo-engine/algorithms-ram-model.js').RamProgram} RamProgram */
+/** @typedef {import('#lib/dsa/algo-engine/algorithms-ram-model.js').RamFrame} RamFrame */
+/** @typedef {import('#lib/dsa/algo-engine/algorithms-ram-model.js').RamProgram} RamProgram */
 
 export const vi = {
   slug: 'algorithms-ram-model',
@@ -91,7 +91,7 @@ export const vi = {
     ['Công thức, thời gian', 'O(1)', 'Năm bước, dù n bằng bao nhiêu.'],
     ['Cả hai, bộ nhớ', 'O(1)', 'Một số cố định các từ máy: n, s và i.'],
   ],
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'number',

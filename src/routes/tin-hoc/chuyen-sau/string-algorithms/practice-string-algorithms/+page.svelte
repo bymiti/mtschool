@@ -1,15 +1,15 @@
 <script>
-  import ChipList from '$lib/components/chip-list.svelte';
-  import CodePanel from '$lib/components/code-panel.svelte';
-  import DpTable from '$lib/components/dp-table.svelte';
-  import LessonLayout from '$lib/components/lesson-layout.svelte';
-  import { enterField } from '$lib/components/numeric-field.js';
-  import PracticeBlock from '$lib/components/practice-block.svelte';
-  import ScrollFrame from '$lib/components/scroll-frame.svelte';
-  import SegmentedControl from '$lib/components/segmented-control.svelte';
-  import StepControls from '$lib/components/step-controls.svelte';
-  import { STATE_BG } from '$lib/components/visual-state.js';
-  import { groupDigits } from '$lib/components/number-format.js';
+  import ChipList from '#lib/dsa/components/chip-list.svelte';
+  import CodePanel from '#lib/dsa/components/code-panel.svelte';
+  import DpTable from '#lib/dsa/components/dp-table.svelte';
+  import LessonLayout from '#lib/dsa/components/lesson-layout.svelte';
+  import { enterField } from '#lib/dsa/components/numeric-field.js';
+  import PracticeBlock from '#lib/dsa/components/practice-block.svelte';
+  import ScrollFrame from '#lib/dsa/components/scroll-frame.svelte';
+  import SegmentedControl from '#lib/dsa/components/segmented-control.svelte';
+  import StepControls from '#lib/dsa/components/step-controls.svelte';
+  import { STATE_BG } from '#lib/dsa/components/visual-state.js';
+  import { groupDigits } from '#lib/dsa/components/number-format.js';
   import {
     MATCHER_IDS,
     MAX_PATTERN,
@@ -20,12 +20,12 @@
     searchTrace,
     structurePseudocode,
     structureTrace,
-  } from '$lib/algo-engine/practice-string-algorithms.js';
-  import { vi as m } from '$lib/lessons/practice-string-algorithms/copy.vi.js';
-  import { createPlayer } from '$lib/player/player.svelte.js';
+  } from '#lib/dsa/algo-engine/practice-string-algorithms.js';
+  import { vi as m } from '#lib/dsa/lessons/practice-string-algorithms/copy.vi.js';
+  import { createPlayer } from '#lib/dsa/player/player.svelte.js';
 
-  /** @typedef {import('$lib/algo-engine/practice-string-algorithms.js').MatcherId} MatcherId */
-  /** @typedef {import('$lib/components/visual-state.js').VisualState} VisualState */
+  /** @typedef {import('#lib/dsa/algo-engine/practice-string-algorithms.js').MatcherId} MatcherId */
+  /** @typedef {import('#lib/dsa/components/visual-state.js').VisualState} VisualState */
   /** @typedef {keyof typeof STRING_PRESETS} Preset */
   /** @typedef {keyof typeof m.searchRoles} SearchRole */
   /** @typedef {keyof typeof m.structureRoles} StructureRole */

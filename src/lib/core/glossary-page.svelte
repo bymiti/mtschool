@@ -137,9 +137,7 @@
                 {/if}
                 <dd class="in">
                   <span>{copy.learnedIn}</span>
-                  <a href={resolve(/** @type {import('$app/types').Path} */ (e.lesson.path))}
-                    >{e.lesson.title}</a
-                  >
+                  <a href={resolve(/** @type {'/'} */ (e.lesson.path))}>{e.lesson.title}</a>
                 </dd>
                 {#if e.see.length}
                   <dd class="see">

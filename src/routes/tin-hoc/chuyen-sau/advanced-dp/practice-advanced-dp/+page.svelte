@@ -1,11 +1,11 @@
 <script>
-  import ArrayStrip from '$lib/components/array-strip.svelte';
-  import ChipList from '$lib/components/chip-list.svelte';
-  import CodePanel from '$lib/components/code-panel.svelte';
-  import LessonLayout from '$lib/components/lesson-layout.svelte';
-  import PracticeBlock from '$lib/components/practice-block.svelte';
-  import SegmentedControl from '$lib/components/segmented-control.svelte';
-  import { createFieldGuard, enterField, wholeInRange } from '$lib/components/numeric-field.js';
+  import ArrayStrip from '#lib/dsa/components/array-strip.svelte';
+  import ChipList from '#lib/dsa/components/chip-list.svelte';
+  import CodePanel from '#lib/dsa/components/code-panel.svelte';
+  import LessonLayout from '#lib/dsa/components/lesson-layout.svelte';
+  import PracticeBlock from '#lib/dsa/components/practice-block.svelte';
+  import SegmentedControl from '#lib/dsa/components/segmented-control.svelte';
+  import { createFieldGuard, enterField, wholeInRange } from '#lib/dsa/components/numeric-field.js';
   import {
     DEFAULTS,
     MAX_SEED,
@@ -17,10 +17,10 @@
     racePseudocode,
     solveFast,
     solveNaive,
-  } from '$lib/algo-engine/practice-advanced-dp.js';
-  import { vi as m } from '$lib/lessons/practice-advanced-dp/copy.vi.js';
+  } from '#lib/dsa/algo-engine/practice-advanced-dp.js';
+  import { vi as m } from '#lib/dsa/lessons/practice-advanced-dp/copy.vi.js';
 
-  /** @typedef {import('$lib/algo-engine/practice-advanced-dp.js').RaceProblem} RaceProblem */
+  /** @typedef {import('#lib/dsa/algo-engine/practice-advanced-dp.js').RaceProblem} RaceProblem */
   /** @typedef {{n: number, naiveOps: number, fastOps: number, naiveMs: number, fastMs: number}} GrowthRow */
 
   const PREVIEW = 12;

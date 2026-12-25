@@ -6,9 +6,9 @@
  * learner sees the ball start, speed up, slow down, stop or change direction,
  * and a soft ball squashed while the hand presses on it.
  */
-import { add, clean, fromPolar, toPolar } from '#lib/domain/vector.js';
+import { add, clean, fromPolar, toPolar } from '#lib/domain/physics/vector.js';
 
-/** @typedef {import('#lib/domain/vector.js').Vec} Vec */
+/** @typedef {import('#lib/domain/physics/vector.js').Vec} Vec */
 /** @typedef {'bong' | 'bi'} BallId */
 /** @typedef {'dung-yen' | 'dang-lan'} StartId */
 

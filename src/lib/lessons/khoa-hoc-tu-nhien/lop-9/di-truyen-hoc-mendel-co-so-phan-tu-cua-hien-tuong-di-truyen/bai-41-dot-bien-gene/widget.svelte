@@ -4,7 +4,7 @@
   import SegmentedControl from '#lib/core/segmented-control.svelte';
   import { fmt } from '#lib/core/number-format.js';
   import { focusRing } from '#lib/core/ui.js';
-  import DnaCodonTranslator from '#lib/domain/dna-codon-translator.svelte';
+  import DnaCodonTranslator from '#lib/domain/biology/dna-codon-translator.svelte';
   import { GENES, MISSIONS, changeText, geneStats, missionMet } from './engine.js';
 
   let geneId = $state(GENES[0].id);

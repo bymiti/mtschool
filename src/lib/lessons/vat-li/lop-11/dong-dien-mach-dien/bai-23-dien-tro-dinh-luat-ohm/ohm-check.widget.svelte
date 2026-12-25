@@ -1,6 +1,6 @@
 <script>
-  import CircuitBoard from '#lib/domain/circuit-board.svelte';
-  import { flatNetwork, equivalentResistance } from '#lib/domain/circuit.js';
+  import CircuitBoard from '#lib/domain/physics/circuit-board.svelte';
+  import { flatNetwork, equivalentResistance } from '#lib/domain/physics/circuit.js';
   import FeedbackNote from '#lib/core/feedback-note.svelte';
   import { numTex } from '#lib/core/number-format.js';
 

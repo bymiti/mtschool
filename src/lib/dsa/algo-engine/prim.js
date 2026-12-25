@@ -17,7 +17,7 @@
  * component is spanned; other vertices are reported unreachable.
  */
 
-import { makeHeap } from '$lib/components/item-heap.js';
+import { makeHeap } from '#lib/dsa/components/item-heap.js';
 import { indexEdges } from './weighted-edges.js';
 
 /** Largest graph the lesson draws. */

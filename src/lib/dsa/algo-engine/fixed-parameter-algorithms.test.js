@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { indexPairs } from './plain-edges.js';
-import { vi as m } from '$lib/lessons/fixed-parameter-algorithms/copy.vi.js';
+import { vi as m } from '#lib/dsa/lessons/fixed-parameter-algorithms/copy.vi.js';
 import {
   FPT_PRESETS,
   MAX_K,

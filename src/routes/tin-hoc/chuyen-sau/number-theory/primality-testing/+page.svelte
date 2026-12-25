@@ -1,14 +1,14 @@
 <script>
-  import ChipList from '$lib/components/chip-list.svelte';
-  import CodePanel from '$lib/components/code-panel.svelte';
-  import LessonLayout from '$lib/components/lesson-layout.svelte';
-  import { enterField, wholeInRange } from '$lib/components/numeric-field.js';
-  import PracticeBlock from '$lib/components/practice-block.svelte';
-  import ScrollFrame from '$lib/components/scroll-frame.svelte';
-  import SegmentedControl from '$lib/components/segmented-control.svelte';
-  import StepControls from '$lib/components/step-controls.svelte';
-  import { STATE_BG } from '$lib/components/visual-state.js';
-  import { parseValueList } from '$lib/algo-engine/parse-values.js';
+  import ChipList from '#lib/dsa/components/chip-list.svelte';
+  import CodePanel from '#lib/dsa/components/code-panel.svelte';
+  import LessonLayout from '#lib/dsa/components/lesson-layout.svelte';
+  import { enterField, wholeInRange } from '#lib/dsa/components/numeric-field.js';
+  import PracticeBlock from '#lib/dsa/components/practice-block.svelte';
+  import ScrollFrame from '#lib/dsa/components/scroll-frame.svelte';
+  import SegmentedControl from '#lib/dsa/components/segmented-control.svelte';
+  import StepControls from '#lib/dsa/components/step-controls.svelte';
+  import { STATE_BG } from '#lib/dsa/components/visual-state.js';
+  import { parseValueList } from '#lib/dsa/algo-engine/parse-values.js';
   import {
     MAX_BASE,
     MAX_BASES,
@@ -19,12 +19,12 @@
     millerPseudocode,
     primalityTrace,
     trialPseudocode,
-  } from '$lib/algo-engine/primality-testing.js';
-  import { vi as m } from '$lib/lessons/primality-testing/copy.vi.js';
-  import { createPlayer } from '$lib/player/player.svelte.js';
+  } from '#lib/dsa/algo-engine/primality-testing.js';
+  import { vi as m } from '#lib/dsa/lessons/primality-testing/copy.vi.js';
+  import { createPlayer } from '#lib/dsa/player/player.svelte.js';
 
-  /** @typedef {import('$lib/components/visual-state.js').VisualState} VisualState */
-  /** @typedef {import('$lib/algo-engine/primality-testing.js').PrimalityMethod} Method */
+  /** @typedef {import('#lib/dsa/components/visual-state.js').VisualState} VisualState */
+  /** @typedef {import('#lib/dsa/algo-engine/primality-testing.js').PrimalityMethod} Method */
   /** @typedef {keyof typeof PRIMALITY_PRESETS} Preset */
 
   const PRESET_KEYS = /** @type {Preset[]} */ (Object.keys(PRIMALITY_PRESETS));

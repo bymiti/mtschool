@@ -1,5 +1,5 @@
-/** @typedef {import('$lib/algo-engine/space-complexity.js').SpaceFrame} SpaceFrame */
-/** @typedef {import('$lib/algo-engine/space-complexity.js').SpaceAlgo} SpaceAlgo */
+/** @typedef {import('#lib/dsa/algo-engine/space-complexity.js').SpaceFrame} SpaceFrame */
+/** @typedef {import('#lib/dsa/algo-engine/space-complexity.js').SpaceAlgo} SpaceAlgo */
 
 /** @type {Record<SpaceAlgo, string>} */
 const CLASS = {
@@ -131,7 +131,7 @@ export const vi = {
     ['reversedCopy(A)', 'Θ(n)', 'Một mảng mới B gồm n từ máy.'],
     ['reverseInPlace(A)', 'Θ(1)', 'Đổi chỗ ngay trong A với i, j và t.'],
   ],
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'number',

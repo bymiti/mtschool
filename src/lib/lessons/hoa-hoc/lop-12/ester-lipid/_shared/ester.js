@@ -251,4 +251,4 @@ export const FATS = [
 ];
 
 /** A condensed formula as TeX, `\mathrm{CH_{2}{=}CHCOONa}`. */
-export { formulaTex as texFormula } from '#lib/domain/formula.js';
+export { formulaTex as texFormula } from '#lib/domain/chemistry/formula.js';

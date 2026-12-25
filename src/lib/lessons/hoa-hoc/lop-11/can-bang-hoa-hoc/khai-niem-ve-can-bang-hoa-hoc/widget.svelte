@@ -6,8 +6,8 @@
   import { frameLoop, reducedMotion } from '#lib/core/motion.js';
   import { rng } from '#lib/core/drill.js';
   import { button } from '#lib/core/ui.js';
-  import ChemFormula from '#lib/domain/chem-formula.svelte';
-  import CurvePlot from '#lib/domain/curve-plot.svelte';
+  import ChemFormula from '#lib/domain/chemistry/chem-formula.svelte';
+  import CurvePlot from '#lib/domain/chemistry/curve-plot.svelte';
   import {
     ACTION_NOTES,
     ACTION_SHIFT,

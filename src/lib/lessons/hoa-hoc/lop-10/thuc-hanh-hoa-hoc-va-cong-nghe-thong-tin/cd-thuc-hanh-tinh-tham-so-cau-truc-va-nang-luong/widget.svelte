@@ -3,7 +3,7 @@
   import { MINUS, formatFixed } from '#lib/core/number-format.js';
   import SegmentedControl from '#lib/core/segmented-control.svelte';
   import { focusRing } from '#lib/core/ui.js';
-  import ChemFormula from '#lib/domain/chem-formula.svelte';
+  import ChemFormula from '#lib/domain/chemistry/chem-formula.svelte';
   import { PARAMS, PARAM_KINDS, relativeError, worstRow } from './engine.js';
 
   const KIND_OPTIONS = Object.entries(PARAM_KINDS).map(([value, k]) => ({

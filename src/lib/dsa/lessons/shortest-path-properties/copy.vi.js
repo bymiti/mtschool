@@ -1,4 +1,4 @@
-/** @typedef {import('$lib/algo-engine/shortest-path-properties.js').RelaxFrame} RelaxFrame */
+/** @typedef {import('#lib/dsa/algo-engine/shortest-path-properties.js').RelaxFrame} RelaxFrame */
 
 /** @param {number} d */
 const show = (d) => (d === Infinity ? '∞' : String(d));
@@ -140,7 +140,7 @@ export const vi = {
     ['Bộ nhớ', 'O(V)', 'Mỗi đỉnh một nhãn khoảng cách và một cha.'],
   ],
   practiceTitle: 'Tự kiểm tra',
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'number',

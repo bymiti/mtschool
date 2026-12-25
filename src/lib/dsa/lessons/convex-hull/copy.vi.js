@@ -1,5 +1,5 @@
-/** @typedef {import('$lib/algo-engine/convex-hull.js').HullFrame} HullFrame */
-/** @typedef {import('$lib/algo-engine/convex-hull.js').HullPoint} HullPoint */
+/** @typedef {import('#lib/dsa/algo-engine/convex-hull.js').HullFrame} HullFrame */
+/** @typedef {import('#lib/dsa/algo-engine/convex-hull.js').HullPoint} HullPoint */
 
 /** @param {number} v */
 const num = (v) => String(v).replace('-', '−');
@@ -137,7 +137,7 @@ export const vi = {
   nextTeaser:
     'Bài sau giới thiệu thuật toán đường quét: trượt một đường thẳng qua mặt phẳng để tìm các đoạn giao nhau mà không phải xét mọi cặp.',
   practiceTitle: 'Tự kiểm tra',
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'number',

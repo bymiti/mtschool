@@ -4,7 +4,7 @@
   import FeedbackNote from '#lib/core/feedback-note.svelte';
   import SegmentedControl from '#lib/core/segmented-control.svelte';
   import { button, focusRing } from '#lib/core/ui.js';
-  import EquationLine from '#lib/domain/equation-line.svelte';
+  import EquationLine from '#lib/domain/chemistry/equation-line.svelte';
   import { viewPoint } from '#lib/geom-engine/solid.js';
   import {
     CC_SINGLE,

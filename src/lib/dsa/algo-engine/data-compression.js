@@ -6,7 +6,7 @@
  * per letter of a short text fit in 512. Huffman ties go to the older tree.
  */
 
-import { makeHeap } from '$lib/components/item-heap.js';
+import { makeHeap } from '#lib/dsa/components/item-heap.js';
 
 export const MAX_LEN = 24;
 export const RAW_BITS = 8;

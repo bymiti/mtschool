@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { validateDiagram } from '#lib/domain/diagrams.js';
+import { validateDiagram } from '#lib/domain/biology/diagrams.js';
 import { BACTERIUM, nearMembraneShare, ratioAdvantage, sizeClass, sphere } from './engine.js';
 
 describe('surface and volume of a spherical cell', () => {

@@ -1,10 +1,10 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it } from 'vitest';
 import { flushSync, mount, unmount } from 'svelte';
-import { exerciseProblems } from '$lib/components/answer-check.js';
-import { MAX_LEN } from '$lib/algo-engine/z-function.js';
-import { vi as m } from '$lib/lessons/z-function/copy.vi.js';
-import { Z_PRESETS, naiveZComparisons, zTrace } from '$lib/algo-engine/z-function.js';
+import { exerciseProblems } from '#lib/dsa/components/answer-check.js';
+import { MAX_LEN } from '#lib/dsa/algo-engine/z-function.js';
+import { vi as m } from '#lib/dsa/lessons/z-function/copy.vi.js';
+import { Z_PRESETS, naiveZComparisons, zTrace } from '#lib/dsa/algo-engine/z-function.js';
 import Page from './+page.svelte';
 
 /** @type {Record<string, any> | null} */
@@ -60,7 +60,7 @@ function stepUntil(kindText) {
   throw new Error(`never narrated ${kindText}`);
 }
 
-const classicEnd = /** @type {import('$lib/algo-engine/z-function.js').ZFrame} */ (
+const classicEnd = /** @type {import('#lib/dsa/algo-engine/z-function.js').ZFrame} */ (
   zTrace(Z_PRESETS.classic.text).at(-1)
 );
 

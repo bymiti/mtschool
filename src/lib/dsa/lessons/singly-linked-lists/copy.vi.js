@@ -1,5 +1,5 @@
-/** @typedef {import('$lib/algo-engine/singly-linked-lists.js').SinglyFrame} SinglyFrame */
-/** @typedef {import('$lib/algo-engine/singly-linked-lists.js').SinglyOp} SinglyOp */
+/** @typedef {import('#lib/dsa/algo-engine/singly-linked-lists.js').SinglyFrame} SinglyFrame */
+/** @typedef {import('#lib/dsa/algo-engine/singly-linked-lists.js').SinglyOp} SinglyOp */
 
 /** @param {SinglyFrame} f @param {number} slot */
 const valueAt = (f, slot) => f.nodes[slot]?.value;
@@ -144,7 +144,7 @@ export const vi = {
     ['Bộ nhớ', 'O(n)', 'Mỗi giá trị một nút, cộng thêm một con trỏ cho mỗi nút.'],
   ],
   practiceTitle: 'Tự kiểm tra',
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'number',

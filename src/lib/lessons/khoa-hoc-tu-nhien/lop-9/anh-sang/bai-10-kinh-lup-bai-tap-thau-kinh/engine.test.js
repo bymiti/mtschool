@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { thinLensImage } from '#lib/domain/optics.js';
+import { thinLensImage } from '#lib/domain/physics/optics.js';
 import { PRESETS, closeEnough, focalOfPower, magnifyingPower, solveLens } from './engine.js';
 
 describe('magnifying glass', () => {

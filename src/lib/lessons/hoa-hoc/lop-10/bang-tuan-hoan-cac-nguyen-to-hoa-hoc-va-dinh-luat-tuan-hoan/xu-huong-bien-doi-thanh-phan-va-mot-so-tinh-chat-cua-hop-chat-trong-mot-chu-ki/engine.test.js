@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { isBalancedText } from '#lib/domain/reaction.js';
-import { formulaParts } from '#lib/domain/formula.js';
-import { COMPOUNDS, oxideFormula } from '#lib/domain/compounds.js';
+import { isBalancedText } from '#lib/domain/chemistry/reaction.js';
+import { formulaParts } from '#lib/domain/chemistry/formula.js';
+import { COMPOUNDS, oxideFormula } from '#lib/domain/chemistry/compounds.js';
 import { PERIOD3, judgeNature, periodSentence } from './engine.js';
 
 describe('highest compounds', () => {

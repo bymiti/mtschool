@@ -1,5 +1,5 @@
-/** @typedef {import('$lib/algo-engine/lazy-propagation.js').LazyFrame} LazyFrame */
-/** @typedef {import('$lib/algo-engine/lazy-propagation.js').LazyOp} LazyOp */
+/** @typedef {import('#lib/dsa/algo-engine/lazy-propagation.js').LazyFrame} LazyFrame */
+/** @typedef {import('#lib/dsa/algo-engine/lazy-propagation.js').LazyOp} LazyOp */
 
 /** A signed number with a Unicode minus. @param {number} x */
 const show = (x) => (x < 0 ? `−${-x}` : String(x));
@@ -165,7 +165,7 @@ export const vi = {
     ['Đẩy xuống', 'O(1)', 'Hai con thay đổi, mỗi con cần một phép nhân và một phép cộng.'],
     ['Bộ nhớ', 'O(n)', 'Mỗi nút một tổng và một nhãn.'],
   ],
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'number',

@@ -1,4 +1,4 @@
-/** @typedef {import('$lib/algo-engine/min-cost-flow.js').HungarianFrame} HungarianFrame */
+/** @typedef {import('#lib/dsa/algo-engine/min-cost-flow.js').HungarianFrame} HungarianFrame */
 
 /** Name of row i (a worker). @param {number} i */
 const rowName = (i) => String.fromCharCode(65 + i);
@@ -134,7 +134,7 @@ export const vi = {
     ['Bộ nhớ', 'O(n²)', 'Ma trận chi phí, cộng thêm O(n) cho thế năng, độ dư và liên kết.'],
   ],
   practiceTitle: 'Tự kiểm tra',
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'number',

@@ -1,9 +1,9 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { flushSync, mount, unmount } from 'svelte';
-import { exerciseProblems } from '$lib/components/answer-check.js';
-import { RANGE_PRESETS, rangeTreeTrace } from '$lib/algo-engine/range-trees.js';
-import { vi as m } from '$lib/lessons/range-trees/copy.vi.js';
+import { exerciseProblems } from '#lib/dsa/components/answer-check.js';
+import { RANGE_PRESETS, rangeTreeTrace } from '#lib/dsa/algo-engine/range-trees.js';
+import { vi as m } from '#lib/dsa/lessons/range-trees/copy.vi.js';
 import Page from './+page.svelte';
 
 /** @type {Record<string, any> | null} */

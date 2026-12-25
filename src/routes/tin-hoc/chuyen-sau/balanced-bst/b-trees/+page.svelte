@@ -1,13 +1,18 @@
 <script>
-  import { createFieldGuard, enterField } from '$lib/components/numeric-field.js';
-  import ChipList from '$lib/components/chip-list.svelte';
-  import CodePanel from '$lib/components/code-panel.svelte';
-  import LessonLayout from '$lib/components/lesson-layout.svelte';
-  import PracticeBlock from '$lib/components/practice-block.svelte';
-  import ScrollFrame from '$lib/components/scroll-frame.svelte';
-  import SegmentedControl from '$lib/components/segmented-control.svelte';
-  import StepControls from '$lib/components/step-controls.svelte';
-  import { STATE_BG, STATE_FILL, STATE_TEXT, stateStroke } from '$lib/components/visual-state.js';
+  import { createFieldGuard, enterField } from '#lib/dsa/components/numeric-field.js';
+  import ChipList from '#lib/dsa/components/chip-list.svelte';
+  import CodePanel from '#lib/dsa/components/code-panel.svelte';
+  import LessonLayout from '#lib/dsa/components/lesson-layout.svelte';
+  import PracticeBlock from '#lib/dsa/components/practice-block.svelte';
+  import ScrollFrame from '#lib/dsa/components/scroll-frame.svelte';
+  import SegmentedControl from '#lib/dsa/components/segmented-control.svelte';
+  import StepControls from '#lib/dsa/components/step-controls.svelte';
+  import {
+    STATE_BG,
+    STATE_FILL,
+    STATE_TEXT,
+    stateStroke,
+  } from '#lib/dsa/components/visual-state.js';
   import {
     MAX_KEY,
     MAX_KEYS,
@@ -19,12 +24,12 @@
     inorderKeys,
     layoutBTree,
     makeOps,
-  } from '$lib/algo-engine/b-trees.js';
-  import { vi as m } from '$lib/lessons/b-trees/copy.vi.js';
-  import { createPlayer } from '$lib/player/player.svelte.js';
+  } from '#lib/dsa/algo-engine/b-trees.js';
+  import { vi as m } from '#lib/dsa/lessons/b-trees/copy.vi.js';
+  import { createPlayer } from '#lib/dsa/player/player.svelte.js';
 
-  /** @typedef {import('$lib/algo-engine/b-trees.js').BOp} BOp */
-  /** @typedef {import('$lib/components/visual-state.js').VisualState} VisualState */
+  /** @typedef {import('#lib/dsa/algo-engine/b-trees.js').BOp} BOp */
+  /** @typedef {import('#lib/dsa/components/visual-state.js').VisualState} VisualState */
   /** @typedef {'read'|'changed'|'found'|'broken'|'partner'|'path'} Role */
 
   const PRESETS = /** @type {const} */ (['grow', 'mixed', 'merge', 'random']);

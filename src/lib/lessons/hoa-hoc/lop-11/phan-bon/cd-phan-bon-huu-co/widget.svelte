@@ -3,7 +3,7 @@
   import { formatNumber } from '#lib/core/number-format.js';
   import SegmentedControl from '#lib/core/segmented-control.svelte';
   import SliderField from '#lib/core/slider-field.svelte';
-  import CurvePlot from '#lib/domain/curve-plot.svelte';
+  import CurvePlot from '#lib/domain/chemistry/curve-plot.svelte';
   import {
     BROWN,
     DAYS,

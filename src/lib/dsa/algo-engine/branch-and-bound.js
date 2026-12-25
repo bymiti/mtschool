@@ -1,4 +1,4 @@
-import { makeHeap } from '$lib/components/item-heap.js';
+import { makeHeap } from '#lib/dsa/components/item-heap.js';
 
 /**
  * Branch and bound for the 0/1 knapsack problem. Items are sorted by value per unit of weight,

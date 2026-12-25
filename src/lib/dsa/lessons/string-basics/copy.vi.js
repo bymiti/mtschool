@@ -1,5 +1,5 @@
-/** @typedef {import('$lib/algo-engine/string-basics.js').StringFrame} StringFrame */
-/** @typedef {import('$lib/algo-engine/string-basics.js').JoinMode} JoinMode */
+/** @typedef {import('#lib/dsa/algo-engine/string-basics.js').StringFrame} StringFrame */
+/** @typedef {import('#lib/dsa/algo-engine/string-basics.js').JoinMode} JoinMode */
 
 /** Characters of a string, so lengths count code points. @param {string} s */
 const len = (s) => Array.from(s).length;
@@ -149,7 +149,7 @@ export const vi = {
     ],
     ['Bộ nhớ của bộ dựng xâu', 'O(n)', 'Vùng đệm có nhiều nhất khoảng 2n ô, cộng xâu kết quả.'],
   ],
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'number',

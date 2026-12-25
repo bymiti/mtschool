@@ -61,7 +61,9 @@ const DATA = /** @type {Record<number, [number, number]>} */ ({
 
 /** @type {MainGroupAtom[]} */
 export const MAIN_GROUP = Object.entries(DATA).map(([key, [radius, ionization]]) => {
-  const el = /** @type {import('#lib/domain/elements.js').Element} */ (element(Number(key)));
+  const el = /** @type {import('#lib/domain/chemistry/elements.js').Element} */ (
+    element(Number(key))
+  );
   const column = /** @type {number} */ (el.group);
   return {
     z: el.z,

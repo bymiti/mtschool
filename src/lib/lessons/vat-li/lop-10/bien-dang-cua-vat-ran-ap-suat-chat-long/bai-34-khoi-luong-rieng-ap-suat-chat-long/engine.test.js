@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { material } from '#lib/domain/materials.js';
+import { material } from '#lib/domain/physics/materials.js';
 import {
   G,
   GOAL,

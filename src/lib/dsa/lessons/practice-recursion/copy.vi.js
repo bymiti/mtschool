@@ -1,7 +1,7 @@
-/** @typedef {import('$lib/algo-engine/practice-recursion.js').HanoiFrame} HanoiFrame */
-/** @typedef {import('$lib/algo-engine/practice-recursion.js').HanoiCall} HanoiCall */
-/** @typedef {import('$lib/algo-engine/practice-recursion.js').SubsetFrame} SubsetFrame */
-/** @typedef {import('$lib/algo-engine/practice-recursion.js').CallStatus} CallStatus */
+/** @typedef {import('#lib/dsa/algo-engine/practice-recursion.js').HanoiFrame} HanoiFrame */
+/** @typedef {import('#lib/dsa/algo-engine/practice-recursion.js').HanoiCall} HanoiCall */
+/** @typedef {import('#lib/dsa/algo-engine/practice-recursion.js').SubsetFrame} SubsetFrame */
+/** @typedef {import('#lib/dsa/algo-engine/practice-recursion.js').CallStatus} CallStatus */
 
 const PEGS = ['A', 'B', 'C'];
 
@@ -171,7 +171,7 @@ export const vi = {
     ],
   ],
   practiceTitle: 'Luyện tập',
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'number',

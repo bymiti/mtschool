@@ -4,8 +4,8 @@
   import { MINUS } from '#lib/core/number-format.js';
   import SegmentedControl from '#lib/core/segmented-control.svelte';
   import { button } from '#lib/core/ui.js';
-  import ChemFormula from '#lib/domain/chem-formula.svelte';
-  import EquationLine from '#lib/domain/equation-line.svelte';
+  import ChemFormula from '#lib/domain/chemistry/chem-formula.svelte';
+  import EquationLine from '#lib/domain/chemistry/equation-line.svelte';
   import { REDUCTIONS, SULFUR_STEPS } from './engine.js';
 
   const SALTS = REDUCTIONS.map((r) => ({ value: r.salt, label: r.salt }));

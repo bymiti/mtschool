@@ -5,8 +5,8 @@
  */
 import { pick, shuffle } from '#lib/core/drill.js';
 import { numTex } from '#lib/core/number-format.js';
-import { outerElectrons } from '#lib/domain/elements.js';
-import { molecule } from '#lib/domain/molecule.js';
+import { outerElectrons } from '#lib/domain/chemistry/elements.js';
+import { molecule } from '#lib/domain/chemistry/molecule.js';
 import { BOND_LABELS, bondType, chi, deltaChi, sigmaPi } from './bonds.js';
 
 /** @type {Array<{ tex: string, z: number, charge: number }>} */
@@ -149,7 +149,7 @@ export const sigmaPiSkill = {
   label: 'Bài 12. Liên kết σ và π',
   make(rand) {
     const { id, tex } = pick(rand, COUNTED);
-    const mol = /** @type {import('#lib/domain/molecule.js').Molecule} */ (molecule(id));
+    const mol = /** @type {import('#lib/domain/chemistry/molecule.js').Molecule} */ (molecule(id));
     const { sigma, pi } = sigmaPi(mol);
     const wantSigma = rand() < 0.5;
     return {

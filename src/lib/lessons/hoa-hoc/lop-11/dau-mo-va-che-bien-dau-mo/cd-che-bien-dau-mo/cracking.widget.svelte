@@ -1,8 +1,8 @@
 <script>
   import FeedbackNote from '#lib/core/feedback-note.svelte';
   import SliderField from '#lib/core/slider-field.svelte';
-  import EquationLine from '#lib/domain/equation-line.svelte';
-  import { prettyFormula } from '#lib/domain/formula.js';
+  import EquationLine from '#lib/domain/chemistry/equation-line.svelte';
+  import { prettyFormula } from '#lib/domain/chemistry/formula.js';
   import { MAX_CARBON, alkane, crack, crackText } from './engine.js';
 
   const STEP = 11;

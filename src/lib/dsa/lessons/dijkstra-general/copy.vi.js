@@ -1,5 +1,5 @@
-/** @typedef {import('$lib/algo-engine/dijkstra-general.js').DijkstraFrame} DijkstraFrame */
-/** @typedef {import('$lib/algo-engine/dijkstra-general.js').HeapEntry} HeapEntry */
+/** @typedef {import('#lib/dsa/algo-engine/dijkstra-general.js').DijkstraFrame} DijkstraFrame */
+/** @typedef {import('#lib/dsa/algo-engine/dijkstra-general.js').HeapEntry} HeapEntry */
 
 /** @param {number} d */
 const show = (d) => (d === Infinity ? '∞' : String(d));
@@ -118,7 +118,7 @@ export const vi = {
     ['Bộ nhớ', 'O(V + E)', 'Nhãn và cha, cộng với tối đa một mục heap cho mỗi lần nới lỏng.'],
   ],
   practiceTitle: 'Tự kiểm tra',
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'number',

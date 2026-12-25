@@ -1,6 +1,6 @@
-/** @typedef {import('$lib/algo-engine/fibonacci-heaps.js').FibFrame} FibFrame */
-/** @typedef {import('$lib/algo-engine/fibonacci-heaps.js').FibOp} FibOp */
-/** @typedef {import('$lib/algo-engine/fibonacci-heaps.js').HeapVariant} HeapVariant */
+/** @typedef {import('#lib/dsa/algo-engine/fibonacci-heaps.js').FibFrame} FibFrame */
+/** @typedef {import('#lib/dsa/algo-engine/fibonacci-heaps.js').FibOp} FibOp */
+/** @typedef {import('#lib/dsa/algo-engine/fibonacci-heaps.js').HeapVariant} HeapVariant */
 
 export const vi = {
   slug: 'fibonacci-heaps',
@@ -194,7 +194,7 @@ export const vi = {
     ],
   ],
   practiceTitle: 'Tự kiểm tra',
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'number',

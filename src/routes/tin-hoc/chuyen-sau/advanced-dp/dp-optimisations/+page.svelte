@@ -1,12 +1,12 @@
 <script>
-  import ChipList from '$lib/components/chip-list.svelte';
-  import CodePanel from '$lib/components/code-panel.svelte';
-  import DpTable from '$lib/components/dp-table.svelte';
-  import LessonLayout from '$lib/components/lesson-layout.svelte';
-  import PointPlane from '$lib/components/point-plane.svelte';
-  import PracticeBlock from '$lib/components/practice-block.svelte';
-  import StepControls from '$lib/components/step-controls.svelte';
-  import { STATE_BG } from '$lib/components/visual-state.js';
+  import ChipList from '#lib/dsa/components/chip-list.svelte';
+  import CodePanel from '#lib/dsa/components/code-panel.svelte';
+  import DpTable from '#lib/dsa/components/dp-table.svelte';
+  import LessonLayout from '#lib/dsa/components/lesson-layout.svelte';
+  import PointPlane from '#lib/dsa/components/point-plane.svelte';
+  import PracticeBlock from '#lib/dsa/components/practice-block.svelte';
+  import StepControls from '#lib/dsa/components/step-controls.svelte';
+  import { STATE_BG } from '#lib/dsa/components/visual-state.js';
   import {
     HULL_PRESETS,
     INTERCEPT_MAX,
@@ -21,14 +21,14 @@
     hullTrace,
     parseLines,
     parseQueries,
-  } from '$lib/algo-engine/dp-optimisations.js';
-  import { vi as m } from '$lib/lessons/dp-optimisations/copy.vi.js';
-  import { createPlayer } from '$lib/player/player.svelte.js';
+  } from '#lib/dsa/algo-engine/dp-optimisations.js';
+  import { vi as m } from '#lib/dsa/lessons/dp-optimisations/copy.vi.js';
+  import { createPlayer } from '#lib/dsa/player/player.svelte.js';
 
-  /** @typedef {import('$lib/algo-engine/dp-optimisations.js').Line} Line */
-  /** @typedef {import('$lib/components/visual-state.js').VisualState} VisualState */
-  /** @typedef {import('$lib/components/plane-types.js').PlaneSegment} PlaneSegment */
-  /** @typedef {import('$lib/components/plane-types.js').PlaneMark} PlaneMark */
+  /** @typedef {import('#lib/dsa/algo-engine/dp-optimisations.js').Line} Line */
+  /** @typedef {import('#lib/dsa/components/visual-state.js').VisualState} VisualState */
+  /** @typedef {import('#lib/dsa/components/plane-types.js').PlaneSegment} PlaneSegment */
+  /** @typedef {import('#lib/dsa/components/plane-types.js').PlaneMark} PlaneMark */
 
   const FIRST = HULL_PRESETS[0];
   const errors = m.errors(

@@ -1,5 +1,5 @@
 <script>
-  import SampleBench from '#lib/domain/sample-bench.svelte';
+  import SampleBench from '#lib/domain/chemistry/sample-bench.svelte';
   import { REAGENTS, SAMPLES, dealSamples, observe } from './engine.js';
 </script>
 

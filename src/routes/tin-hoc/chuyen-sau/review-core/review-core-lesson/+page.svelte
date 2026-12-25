@@ -1,7 +1,7 @@
 <script>
-  import LessonLayout from '$lib/components/lesson-layout.svelte';
-  import PracticeBlock from '$lib/components/practice-block.svelte';
-  import { vi as m } from '$lib/lessons/review-core-lesson/copy.vi.js';
+  import LessonLayout from '#lib/dsa/components/lesson-layout.svelte';
+  import PracticeBlock from '#lib/dsa/components/practice-block.svelte';
+  import { vi as m } from '#lib/dsa/lessons/review-core-lesson/copy.vi.js';
 </script>
 
 <LessonLayout lesson={m}>

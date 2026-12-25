@@ -13,7 +13,7 @@
   const site = t().site;
 
   /** Where an old URL redirects; its page names the canonical link itself. */
-  const movedTo = $derived(/** @type {import('$app/types').Path | undefined} */ (page.data.to));
+  const movedTo = $derived(/** @type {'/' | undefined} */ (page.data.to));
   const url = $derived(new URL(movedTo ? resolve(movedTo) : page.url.pathname, page.url.href).href);
 </script>
 

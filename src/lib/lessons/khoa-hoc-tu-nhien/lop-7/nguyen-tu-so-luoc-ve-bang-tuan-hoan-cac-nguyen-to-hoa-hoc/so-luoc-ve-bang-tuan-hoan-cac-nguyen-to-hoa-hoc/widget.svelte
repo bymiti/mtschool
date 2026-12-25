@@ -1,9 +1,9 @@
 <script>
   import SegmentedControl from '#lib/core/segmented-control.svelte';
   import { button, focusRing } from '#lib/core/ui.js';
-  import PeriodicTable from '#lib/domain/periodic-table.svelte';
-  import { cellColor } from '#lib/domain/periodic-table.js';
-  import { formatMass } from '#lib/domain/elements.js';
+  import PeriodicTable from '#lib/domain/chemistry/periodic-table.svelte';
+  import { cellColor } from '#lib/domain/chemistry/periodic-table.js';
+  import { formatMass } from '#lib/domain/chemistry/elements.js';
   import {
     CHALLENGES,
     HIGHLIGHTS,

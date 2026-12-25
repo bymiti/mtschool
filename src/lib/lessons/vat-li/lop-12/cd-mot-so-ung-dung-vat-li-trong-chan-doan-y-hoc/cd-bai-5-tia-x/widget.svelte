@@ -4,7 +4,7 @@
   import SegmentedControl from '#lib/core/segmented-control.svelte';
   import SliderField from '#lib/core/slider-field.svelte';
   import { card } from '#lib/core/ui.js';
-  import XyPlot from '#lib/domain/xy-plot.svelte';
+  import XyPlot from '#lib/domain/physics/xy-plot.svelte';
   import { sciTex } from '../_shared/science.js';
   import { beamPower, electronEnergy, lambdaMin, transmitted, wavelengthCurve } from './engine.js';
 

@@ -52,7 +52,7 @@ export const glossary = {
 };
 
 export const stub = {
-  /** @type {Record<import('$lib/curriculum/index.js').LessonKind, string>} */
+  /** @type {Record<import('#lib/dsa/curriculum/index.js').LessonKind, string>} */
   kinds: { theory: 'Lý thuyết', practice: 'Luyện tập', review: 'Ôn tập' },
   /** @param {string} title */
   metaDescription: (title) => `${title} là bài học mtinformatics đã lên kế hoạch nhưng chưa viết.`,
@@ -143,7 +143,7 @@ export const practice = {
   /** @param {string} item @param {number} at @param {number} n */
   moved: (item, at, n) => `“${item}” giờ ở vị trí ${at}/${n}.`,
   pickAll: 'Chọn mọi phương án đúng.',
-  /** @type {Record<import('$lib/components/answer-check.js').CheckReason, string>} */
+  /** @type {Record<import('#lib/dsa/components/answer-check.js').CheckReason, string>} */
   feedback: {
     correct: 'Đúng rồi!',
     empty: 'Em hãy trả lời trước khi kiểm tra.',

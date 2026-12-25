@@ -4,7 +4,7 @@
   import { frameLoop } from '#lib/core/motion.js';
   import { fmt, formatFixed, formatNumber } from '#lib/core/number-format.js';
   import { button, card } from '#lib/core/ui.js';
-  import Thermometer from '#lib/domain/thermometer.svelte';
+  import Thermometer from '#lib/domain/physics/thermometer.svelte';
   import {
     POWER,
     ROOM,

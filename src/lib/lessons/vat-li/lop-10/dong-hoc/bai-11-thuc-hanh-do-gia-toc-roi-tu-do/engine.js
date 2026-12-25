@@ -3,7 +3,7 @@
  * one photogate placed `s` metres below the release point. Measured times carry
  * a small seeded scatter, so the same draw number always gives the same reading.
  */
-import { scatter } from '#lib/domain/scatter.js';
+import { scatter } from '#lib/domain/physics/scatter.js';
 import { tidy } from '#lib/core/number-format.js';
 
 export const LOCAL_G = 9.78; // the true value the rig falls with, m/s²

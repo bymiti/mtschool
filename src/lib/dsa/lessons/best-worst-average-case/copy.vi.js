@@ -1,7 +1,7 @@
-/** @typedef {import('$lib/algo-engine/best-worst-average-case.js').LinearFrame} LinearFrame */
-/** @typedef {import('$lib/algo-engine/best-worst-average-case.js').CaseKind} CaseKind */
+/** @typedef {import('#lib/dsa/algo-engine/best-worst-average-case.js').LinearFrame} LinearFrame */
+/** @typedef {import('#lib/dsa/algo-engine/best-worst-average-case.js').CaseKind} CaseKind */
 
-import { decimalComma } from '$lib/components/number-format.js';
+import { decimalComma } from '#lib/dsa/components/number-format.js';
 
 /** @param {number} x */
 const num = (x) =>
@@ -99,7 +99,7 @@ export const vi = {
     ],
     ['Bộ nhớ', 'O(1)', 'Chỉ có chỉ số i, dù ở trường hợp nào.'],
   ],
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'number',

@@ -1,10 +1,10 @@
 <script>
   import FeedbackNote from '#lib/core/feedback-note.svelte';
-  import ChemFormula from '#lib/domain/chem-formula.svelte';
-  import EquationLine from '#lib/domain/equation-line.svelte';
+  import ChemFormula from '#lib/domain/chemistry/chem-formula.svelte';
+  import EquationLine from '#lib/domain/chemistry/equation-line.svelte';
   import { button, focusRing } from '#lib/core/ui.js';
   import { fmt } from '#lib/core/number-format.js';
-  import { prettyFormula } from '#lib/domain/formula.js';
+  import { prettyFormula } from '#lib/domain/chemistry/formula.js';
   import {
     FATTY_ACIDS,
     acidFormula,

@@ -4,7 +4,7 @@
   import SegmentedControl from '#lib/core/segmented-control.svelte';
   import { formatNumber, numTex } from '#lib/core/number-format.js';
   import { button, card, focusRing } from '#lib/core/ui.js';
-  import { arrowHead, shaftEnd } from '#lib/domain/arrow.js';
+  import { arrowHead, shaftEnd } from '#lib/domain/physics/arrow.js';
   import { clientToSvg } from '#lib/utils/svg.js';
   import {
     MAP,

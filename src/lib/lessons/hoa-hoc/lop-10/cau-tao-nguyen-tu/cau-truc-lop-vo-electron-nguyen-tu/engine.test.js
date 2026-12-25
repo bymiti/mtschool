@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { electronConfiguration, formatConfiguration } from '#lib/domain/elements.js';
+import { electronConfiguration, formatConfiguration } from '#lib/domain/chemistry/elements.js';
 import {
   MAX_Z,
   breaks,

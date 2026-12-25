@@ -1,5 +1,5 @@
 <script>
-  import DiagramHotspots from '#lib/domain/diagram-hotspots.svelte';
+  import DiagramHotspots from '#lib/domain/biology/diagram-hotspots.svelte';
   import SegmentedControl from '#lib/core/segmented-control.svelte';
   import { ENVELOPED_DIAGRAM, PHAGE_DIAGRAM } from './engine.js';
 

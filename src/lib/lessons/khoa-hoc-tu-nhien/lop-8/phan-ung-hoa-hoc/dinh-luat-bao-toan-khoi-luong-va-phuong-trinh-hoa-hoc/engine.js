@@ -9,7 +9,7 @@
  * Also the equation-balancing game: a list of equations to balance with the
  * lowest whole-number coefficients.
  */
-import { balance, isBalanced, parseEquation } from '#lib/domain/equation.js';
+import { balance, isBalanced, parseEquation } from '#lib/domain/chemistry/equation.js';
 import { tidy } from '#lib/core/number-format.js';
 import { gcd } from '#lib/numtheory-engine/index.js';
 

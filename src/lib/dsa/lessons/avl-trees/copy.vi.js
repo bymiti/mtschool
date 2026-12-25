@@ -1,7 +1,7 @@
-import { balanceOf } from '$lib/algo-engine/avl-trees.js';
+import { balanceOf } from '#lib/dsa/algo-engine/avl-trees.js';
 
-/** @typedef {import('$lib/algo-engine/avl-trees.js').AvlFrame} AvlFrame */
-/** @typedef {import('$lib/algo-engine/avl-trees.js').AvlOp} AvlOp */
+/** @typedef {import('#lib/dsa/algo-engine/avl-trees.js').AvlFrame} AvlFrame */
+/** @typedef {import('#lib/dsa/algo-engine/avl-trees.js').AvlOp} AvlOp */
 
 /** Vietnamese names of the two rotation directions. */
 const SIDE = /** @type {const} */ ({ left: 'trái', right: 'phải' });
@@ -183,7 +183,7 @@ export const vi = {
   nextTeaser:
     'Bài sau gặp cây đỏ đen: thay vì lưu chiều cao, mỗi nút chỉ mang một màu, và vài quy tắc tô màu đủ giữ cây thấp.',
   practiceTitle: 'Tự kiểm tra',
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'number',

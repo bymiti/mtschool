@@ -6,16 +6,16 @@
  * uses (ligands in alphabetical order, "-ido" anions, "-ate" anionic
  * complexes, oxidation number in Roman numerals).
  */
-import { roman } from '#lib/domain/compounds.js';
+import { roman } from '#lib/domain/chemistry/compounds.js';
 import {
   CENTRE_BASE,
   LIGAND_BASE,
   chargeSup,
   complexCharge as chargeOf,
-} from '#lib/domain/complex.js';
+} from '#lib/domain/chemistry/complex.js';
 
 export { chargeSup, roman };
-export { formulaTex } from '#lib/domain/formula.js';
+export { formulaTex } from '#lib/domain/chemistry/formula.js';
 
 /**
  * @typedef {object} Ligand
@@ -94,7 +94,7 @@ export function centre(id) {
   return c;
 }
 
-/** @typedef {import('#lib/domain/complex.js').Part} Part */
+/** @typedef {import('#lib/domain/chemistry/complex.js').Part} Part */
 
 /** A signed charge the book's way: "+3", "−2", "0". @param {number} q */
 export const chargeText = (q) => (q === 0 ? '0' : q > 0 ? `+${q}` : `−${-q}`);

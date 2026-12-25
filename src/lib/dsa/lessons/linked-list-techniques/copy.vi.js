@@ -1,4 +1,4 @@
-/** @typedef {import('$lib/algo-engine/linked-list-techniques.js').TechFrame} TechFrame */
+/** @typedef {import('#lib/dsa/algo-engine/linked-list-techniques.js').TechFrame} TechFrame */
 
 /** A node's value for narration, or null. */
 /** @param {TechFrame} f @param {number} slot */
@@ -124,7 +124,7 @@ export const vi = {
     ['Hash table lưu các nút đã thăm', 'Bộ nhớ O(n)', 'Cách đơn giản thay cho Floyd.'],
   ],
   practiceTitle: 'Tự kiểm tra',
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'number',

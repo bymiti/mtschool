@@ -1,5 +1,5 @@
 <script>
-  import { rovingStep } from '$lib/components/visual-state.js';
+  import { rovingStep } from '#lib/dsa/components/visual-state.js';
 
   /**
    * A row of cells where a range is chosen by dragging across it. The cells stretch to fit the

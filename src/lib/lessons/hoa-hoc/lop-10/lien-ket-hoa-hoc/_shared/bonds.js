@@ -3,7 +3,7 @@
  * for the three kinds of bond, and counting σ and π bonds in a drawn molecule.
  */
 import { tidy } from '#lib/core/number-format.js';
-import { element } from '#lib/domain/elements.js';
+import { element } from '#lib/domain/chemistry/elements.js';
 
 /** @typedef {'nonpolar' | 'polar' | 'ion'} BondType */
 
@@ -47,7 +47,7 @@ export function bondType(delta) {
 /**
  * σ and π bonds of a drawn molecule: every bond has one σ bond, each further
  * shared pair is a π bond.
- * @param {import('#lib/domain/molecule.js').Molecule} mol
+ * @param {import('#lib/domain/chemistry/molecule.js').Molecule} mol
  */
 export function sigmaPi(mol) {
   return {

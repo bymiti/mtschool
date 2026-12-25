@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { gridCopy } from '$lib/lessons/grid-copy.vi.js';
+import { gridCopy } from '#lib/dsa/lessons/grid-copy.vi.js';
 import { createGridEditor } from './grid-editor.svelte.js';
 
 const ROWS = 4;

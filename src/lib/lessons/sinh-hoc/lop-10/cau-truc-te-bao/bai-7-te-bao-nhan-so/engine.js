@@ -51,7 +51,7 @@ export function ratioAdvantage(a, b) {
   return Math.max(a, b) / Math.min(a, b);
 }
 
-/** @type {import('#lib/domain/diagrams.js').Shape[]} */
+/** @type {import('#lib/domain/biology/diagrams.js').Shape[]} */
 const PILI = [105, 140, 175, 210, 245, 280].map((x, i) => ({
   kind: 'line',
   x1: x,
@@ -62,7 +62,7 @@ const PILI = [105, 140, 175, 210, 245, 280].map((x, i) => ({
   width: 2,
 }));
 
-/** @type {import('#lib/domain/diagrams.js').Shape[]} */
+/** @type {import('#lib/domain/biology/diagrams.js').Shape[]} */
 const RIBOSOMES = [
   [59, 158],
   [75, 176],
@@ -81,7 +81,7 @@ const RIBOSOMES = [
  * the layer so that the three close layers of the envelope stay apart.
  * @param {number} x
  * @param {number} y
- * @returns {import('#lib/domain/diagrams.js').Shape[]}
+ * @returns {import('#lib/domain/biology/diagrams.js').Shape[]}
  */
 const leader = (x, y) => [
   { kind: 'line', x1: x, y1: 250, x2: x, y2: y, stroke: '#0f172a', width: 1.5 },
@@ -90,7 +90,7 @@ const leader = (x, y) => [
 
 /**
  * A rod-shaped Gram-negative bacterium, which shows every part in the book's list.
- * @type {import('#lib/domain/diagrams.js').Diagram}
+ * @type {import('#lib/domain/biology/diagrams.js').Diagram}
  */
 export const BACTERIUM = {
   id: 'te-bao-vi-khuan',

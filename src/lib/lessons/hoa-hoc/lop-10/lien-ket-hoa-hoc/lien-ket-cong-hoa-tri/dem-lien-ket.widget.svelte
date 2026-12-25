@@ -3,9 +3,9 @@
   import SegmentedControl from '#lib/core/segmented-control.svelte';
   import Stepper from '#lib/core/stepper.svelte';
   import { button } from '#lib/core/ui.js';
-  import { prettyFormula } from '#lib/domain/formula.js';
-  import MoleculeViewer from '#lib/domain/molecule-viewer.svelte';
-  import { molecule } from '#lib/domain/molecule.js';
+  import { prettyFormula } from '#lib/domain/chemistry/formula.js';
+  import MoleculeViewer from '#lib/domain/chemistry/molecule-viewer.svelte';
+  import { molecule } from '#lib/domain/chemistry/molecule.js';
   import { sigmaPi } from '../_shared/bonds.js';
   import { COUNT_MOLECULES } from './engine.js';
 
@@ -15,12 +15,14 @@
   /** @type {{ ok: boolean, text: string } | null} */
   let verdict = $state(null);
 
-  const mol = $derived(/** @type {import('#lib/domain/molecule.js').Molecule} */ (molecule(id)));
+  const mol = $derived(
+    /** @type {import('#lib/domain/chemistry/molecule.js').Molecule} */ (molecule(id)),
+  );
   const answer = $derived(sigmaPi(mol));
   const options = COUNT_MOLECULES.map((m) => ({
     value: m,
     label: prettyFormula(
-      /** @type {import('#lib/domain/molecule.js').Molecule} */ (molecule(m)).formula,
+      /** @type {import('#lib/domain/chemistry/molecule.js').Molecule} */ (molecule(m)).formula,
     ),
   }));
 

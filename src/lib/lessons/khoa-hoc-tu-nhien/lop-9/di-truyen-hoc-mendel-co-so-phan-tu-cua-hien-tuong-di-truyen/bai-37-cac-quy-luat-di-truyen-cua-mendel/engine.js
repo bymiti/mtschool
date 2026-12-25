@@ -12,7 +12,7 @@ import {
   gametes,
   parseGenotype,
   phenotype,
-} from '#lib/domain/genetics.js';
+} from '#lib/domain/biology/genetics.js';
 
 export const ONE_GENE = ['AA', 'Aa', 'aa'];
 export const TWO_GENES = ['AABB', 'AABb', 'AAbb', 'AaBB', 'AaBb', 'Aabb', 'aaBB', 'aaBb', 'aabb'];

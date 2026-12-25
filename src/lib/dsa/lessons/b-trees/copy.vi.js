@@ -1,5 +1,5 @@
-/** @typedef {import('$lib/algo-engine/b-trees.js').BFrame} BFrame */
-/** @typedef {import('$lib/algo-engine/b-trees.js').BOp} BOp */
+/** @typedef {import('#lib/dsa/algo-engine/b-trees.js').BFrame} BFrame */
+/** @typedef {import('#lib/dsa/algo-engine/b-trees.js').BOp} BOp */
 
 export const vi = {
   slug: 'b-trees',
@@ -147,7 +147,7 @@ export const vi = {
   nextTeaser:
     'Bài sau là treap và skip list: hai cấu trúc dùng sự ngẫu nhiên thay cho quy tắc cân bằng chặt chẽ mà vẫn đạt thời gian lôgarit kì vọng.',
   practiceTitle: 'Tự kiểm tra',
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'number',

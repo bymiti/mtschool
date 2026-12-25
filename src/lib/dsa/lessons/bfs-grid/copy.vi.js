@@ -1,4 +1,4 @@
-/** @typedef {import('$lib/algo-engine/graph.js').BfsFrame} BfsFrame */
+/** @typedef {import('#lib/dsa/algo-engine/graph.js').BfsFrame} BfsFrame */
 import { gridCopy } from '../grid-copy.vi.js';
 
 export const vi = {

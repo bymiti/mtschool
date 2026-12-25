@@ -1,11 +1,11 @@
 <script>
-  import ChipList from '$lib/components/chip-list.svelte';
-  import CodePanel from '$lib/components/code-panel.svelte';
-  import LessonLayout from '$lib/components/lesson-layout.svelte';
-  import PracticeBlock from '$lib/components/practice-block.svelte';
-  import SegmentedControl from '$lib/components/segmented-control.svelte';
-  import StepControls from '$lib/components/step-controls.svelte';
-  import { STATE_BG, STATE_FILL, STATE_TEXT } from '$lib/components/visual-state.js';
+  import ChipList from '#lib/dsa/components/chip-list.svelte';
+  import CodePanel from '#lib/dsa/components/code-panel.svelte';
+  import LessonLayout from '#lib/dsa/components/lesson-layout.svelte';
+  import PracticeBlock from '#lib/dsa/components/practice-block.svelte';
+  import SegmentedControl from '#lib/dsa/components/segmented-control.svelte';
+  import StepControls from '#lib/dsa/components/step-controls.svelte';
+  import { STATE_BG, STATE_FILL, STATE_TEXT } from '#lib/dsa/components/visual-state.js';
   import {
     BLOCK_SIZES,
     MAX_CACHE,
@@ -16,14 +16,14 @@
     transposePseudocode,
     transposeTrace,
     visitOrder,
-  } from '$lib/algo-engine/cache-oblivious-algorithms.js';
-  import { vi as m } from '$lib/lessons/cache-oblivious-algorithms/copy.vi.js';
-  import { createPlayer } from '$lib/player/player.svelte.js';
+  } from '#lib/dsa/algo-engine/cache-oblivious-algorithms.js';
+  import { vi as m } from '#lib/dsa/lessons/cache-oblivious-algorithms/copy.vi.js';
+  import { createPlayer } from '#lib/dsa/player/player.svelte.js';
 
-  /** @typedef {import('$lib/algo-engine/cache-oblivious-algorithms.js').Traversal} Traversal */
-  /** @typedef {import('$lib/algo-engine/cache-oblivious-algorithms.js').Layout} Layout */
-  /** @typedef {import('$lib/algo-engine/cache-oblivious-algorithms.js').TransposeSetup} TransposeSetup */
-  /** @typedef {import('$lib/components/visual-state.js').VisualState} VisualState */
+  /** @typedef {import('#lib/dsa/algo-engine/cache-oblivious-algorithms.js').Traversal} Traversal */
+  /** @typedef {import('#lib/dsa/algo-engine/cache-oblivious-algorithms.js').Layout} Layout */
+  /** @typedef {import('#lib/dsa/algo-engine/cache-oblivious-algorithms.js').TransposeSetup} TransposeSetup */
+  /** @typedef {import('#lib/dsa/components/visual-state.js').VisualState} VisualState */
 
   // Fixed defaults keep the prerendered HTML and the hydrated page identical.
   /** @type {TransposeSetup} */

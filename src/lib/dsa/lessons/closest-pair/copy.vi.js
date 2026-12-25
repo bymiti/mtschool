@@ -1,7 +1,7 @@
-/** @typedef {import('$lib/algo-engine/closest-pair.js').ClosestFrame} ClosestFrame */
+/** @typedef {import('#lib/dsa/algo-engine/closest-pair.js').ClosestFrame} ClosestFrame */
 
-import { letter } from '$lib/components/graph-editor.js';
-import { formatNumber } from '$lib/components/number-format.js';
+import { letter } from '#lib/dsa/components/graph-editor.js';
+import { formatNumber } from '#lib/dsa/components/number-format.js';
 
 /** A squared distance as a plain distance. @param {number} d2 */
 const fmt = (d2) => (d2 === Infinity ? '∞' : formatNumber(Math.sqrt(d2), 2));
@@ -157,7 +157,7 @@ export const vi = {
       'Bản sao đã sắp xếp theo x, dải, và call stack (ngăn xếp lời gọi) sâu log₂ n.',
     ],
   ],
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'number',

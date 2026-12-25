@@ -1,6 +1,6 @@
-/** @typedef {import('$lib/algo-engine/practice-geometry.js').GeoFrame} GeoFrame */
+/** @typedef {import('#lib/dsa/algo-engine/practice-geometry.js').GeoFrame} GeoFrame */
 
-import { formatNumber } from '$lib/components/number-format.js';
+import { formatNumber } from '#lib/dsa/components/number-format.js';
 
 /** @param {number} v */
 const num = (v) => String(v).replace('-', '−');
@@ -211,7 +211,7 @@ export const vi = {
   nextTeaser:
     'Bài sau chuyển sang đồ thị: mạng luồng và thuật toán Ford-Fulkerson, tìm lượng hàng lớn nhất có thể chuyển qua một mạng lưới.',
   practiceTitle: 'Giải bằng sa bàn',
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'number',

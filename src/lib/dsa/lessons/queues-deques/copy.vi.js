@@ -1,5 +1,5 @@
-/** @typedef {import('$lib/algo-engine/queues-deques.js').DequeFrame} DequeFrame */
-/** @typedef {import('$lib/algo-engine/queues-deques.js').DequeOp} DequeOp */
+/** @typedef {import('#lib/dsa/algo-engine/queues-deques.js').DequeFrame} DequeFrame */
+/** @typedef {import('#lib/dsa/algo-engine/queues-deques.js').DequeOp} DequeOp */
 
 /** @param {DequeOp} op */
 const opName = (op) =>
@@ -141,7 +141,7 @@ export const vi = {
     ],
   ],
   practiceTitle: 'Tự kiểm tra',
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'number',

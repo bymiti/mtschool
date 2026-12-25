@@ -1,7 +1,7 @@
-/** @typedef {import('$lib/algo-engine/srtbot-framework.js').SrtbotFrame} SrtbotFrame */
-/** @typedef {import('$lib/algo-engine/srtbot-framework.js').SrtbotProblem} SrtbotProblem */
-/** @typedef {import('$lib/algo-engine/srtbot-framework.js').SrtbotOption} SrtbotOption */
-/** @typedef {import('$lib/algo-engine/srtbot-framework.js').SrtbotStep} SrtbotStep */
+/** @typedef {import('#lib/dsa/algo-engine/srtbot-framework.js').SrtbotFrame} SrtbotFrame */
+/** @typedef {import('#lib/dsa/algo-engine/srtbot-framework.js').SrtbotProblem} SrtbotProblem */
+/** @typedef {import('#lib/dsa/algo-engine/srtbot-framework.js').SrtbotOption} SrtbotOption */
+/** @typedef {import('#lib/dsa/algo-engine/srtbot-framework.js').SrtbotStep} SrtbotStep */
 
 /** @param {number} n */
 const num = (n) => String(n).replace('-', '−');
@@ -214,7 +214,7 @@ export const vi = {
     ],
   ],
   practiceTitle: 'Tự kiểm tra',
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'order',

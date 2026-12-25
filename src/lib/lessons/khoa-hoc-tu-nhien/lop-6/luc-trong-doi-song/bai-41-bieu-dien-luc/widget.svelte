@@ -3,7 +3,7 @@
   import SegmentedControl from '#lib/core/segmented-control.svelte';
   import { button, card } from '#lib/core/ui.js';
   import { formatNumber } from '#lib/core/number-format.js';
-  import { arrowHead, shaftEnd } from '#lib/domain/arrow.js';
+  import { arrowHead, shaftEnd } from '#lib/domain/physics/arrow.js';
   import { COLS, ROWS, TASKS, answerTip, checkArrow, clampNode } from './engine.js';
 
   const CELL = 24;

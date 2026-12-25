@@ -239,7 +239,7 @@ export const turnFinished = (step) => step === CYCLE_STEPS.length - 1;
 const P_X = [212, 262, 312];
 const BOND_MID = [237, 287];
 
-/** @type {import('#lib/domain/diagrams.js').Diagram} */
+/** @type {import('#lib/domain/biology/diagrams.js').Diagram} */
 export const ATP_DIAGRAM = {
   id: 'phan-tu-atp',
   title: 'Cấu tạo của phân tử ATP',
@@ -250,7 +250,7 @@ export const ATP_DIAGRAM = {
     { kind: 'line', x1: 150, y1: 130, x2: 212, y2: 130, stroke: '#475569', width: 4 },
     ...BOND_MID.map(
       (x) =>
-        /** @type {import('#lib/domain/diagrams.js').Shape} */ ({
+        /** @type {import('#lib/domain/biology/diagrams.js').Shape} */ ({
           kind: 'path',
           d: `M ${x - 8} 130 q 4 -7 8 0 t 8 0`,
           fill: 'none',
@@ -280,7 +280,7 @@ export const ATP_DIAGRAM = {
     { kind: 'text', x: 130, y: 134, text: 'Ribose', size: 12, fill: '#14532d' },
     ...P_X.flatMap(
       (x) =>
-        /** @type {import('#lib/domain/diagrams.js').Shape[]} */ ([
+        /** @type {import('#lib/domain/biology/diagrams.js').Shape[]} */ ([
           { kind: 'circle', cx: x, cy: 130, r: 17, fill: '#fde68a', stroke: '#b45309', width: 2 },
           { kind: 'text', x, y: 135, text: 'P', size: 15, fill: '#78350f' },
         ]),

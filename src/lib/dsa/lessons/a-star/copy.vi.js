@@ -1,5 +1,5 @@
-/** @typedef {import('$lib/algo-engine/a-star.js').AStarFrame} AStarFrame */
-/** @typedef {import('$lib/algo-engine/a-star.js').Heuristic} Heuristic */
+/** @typedef {import('#lib/dsa/algo-engine/a-star.js').AStarFrame} AStarFrame */
+/** @typedef {import('#lib/dsa/algo-engine/a-star.js').Heuristic} Heuristic */
 import { gridCopy } from '../grid-copy.vi.js';
 
 export const vi = {
@@ -103,7 +103,7 @@ export const vi = {
     ['Bộ nhớ', 'O(V)', 'Mỗi ô một g, một cha và một cờ đã đóng, cộng với tập mở.'],
   ],
   practiceTitle: 'Tự kiểm tra',
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'number',

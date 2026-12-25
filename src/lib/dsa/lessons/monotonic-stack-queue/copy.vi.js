@@ -1,4 +1,4 @@
-/** @typedef {import('$lib/algo-engine/monotonic-stack-queue.js').MonoFrame} MonoFrame */
+/** @typedef {import('#lib/dsa/algo-engine/monotonic-stack-queue.js').MonoFrame} MonoFrame */
 
 /** @param {MonoFrame} f @param {number} j */
 const val = (f, j) => f.items[j];
@@ -143,7 +143,7 @@ export const vi = {
     ['Bộ nhớ thêm', 'O(n)', 'Stack có thể chứa cả n giá trị; deque nhiều nhất k.'],
   ],
   practiceTitle: 'Tự kiểm tra',
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'number',

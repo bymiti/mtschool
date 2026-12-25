@@ -1,4 +1,4 @@
-/** @typedef {import('$lib/algo-engine/johnson-algorithm.js').JohnsonFrame} JohnsonFrame */
+/** @typedef {import('#lib/dsa/algo-engine/johnson-algorithm.js').JohnsonFrame} JohnsonFrame */
 
 /** @param {number | null} d */
 const show = (d) => (d === null ? '—' : d === Infinity ? '∞' : String(d).replace('-', '−'));
@@ -172,7 +172,7 @@ export const vi = {
     ['Bộ nhớ', 'O(V²)', 'Ma trận kết quả; bản thân thuật toán chỉ cần O(V + E).'],
   ],
   practiceTitle: 'Tự kiểm tra',
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'number',

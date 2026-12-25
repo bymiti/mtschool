@@ -6,7 +6,7 @@
 
 import { gcd } from '#lib/numtheory-engine/index.js';
 
-/** @typedef {import('#lib/domain/molecule.js').Molecule} Molecule */
+/** @typedef {import('#lib/domain/chemistry/molecule.js').Molecule} Molecule */
 /** @typedef {[number, number, number, number]} Coefficients alkane, O2, CO2, H2O */
 
 export const ALKANES = [

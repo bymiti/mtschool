@@ -3,7 +3,7 @@ import svelte from 'eslint-plugin-svelte';
 import globals from 'globals';
 
 export default [
-  { ignores: ['build/', '.svelte-kit/', 'node_modules/'] },
+  { ignores: ['build/', '.svelte-kit/', 'node_modules/', '.tmp/'] },
   js.configs.recommended,
   ...svelte.configs.recommended,
   {

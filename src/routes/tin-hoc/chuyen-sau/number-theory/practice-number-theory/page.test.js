@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it } from 'vitest';
 import { flushSync, mount, unmount } from 'svelte';
-import { exerciseProblems } from '$lib/components/answer-check.js';
+import { exerciseProblems } from '#lib/dsa/components/answer-check.js';
 import {
   MAX_DIVISOR_N,
   MAX_MODULUS,
@@ -14,8 +14,8 @@ import {
   pairsTrace,
   rangeSumTrace,
   subarraysTrace,
-} from '$lib/algo-engine/practice-number-theory.js';
-import { vi as m } from '$lib/lessons/practice-number-theory/copy.vi.js';
+} from '#lib/dsa/algo-engine/practice-number-theory.js';
+import { vi as m } from '#lib/dsa/lessons/practice-number-theory/copy.vi.js';
 import Page from './+page.svelte';
 
 /** @type {Record<string, any> | null} */
@@ -271,9 +271,11 @@ describe('number theory practice', () => {
 
   it('stores answers the engine agrees with', () => {
     const answers = m.practice.map((ex) => /** @type {any} */ (ex).answer);
-    /** @param {import('$lib/algo-engine/practice-number-theory.js').PracticeFrame[]} f */
+    /** @param {import('#lib/dsa/algo-engine/practice-number-theory.js').PracticeFrame[]} f */
     const end = (f) =>
-      /** @type {import('$lib/algo-engine/practice-number-theory.js').PracticeFrame} */ (f.at(-1));
+      /** @type {import('#lib/dsa/algo-engine/practice-number-theory.js').PracticeFrame} */ (
+        f.at(-1)
+      );
     expect(answers[0]).toBe(end(divisorsTrace(360)).total);
     expect(answers[1]).toBe(end(divisorsTrace(360)).tau);
     expect([36, 49, 50, 360].map((n) => end(divisorsTrace(n)).tau % 2)).toEqual([1, 1, 0, 0]);

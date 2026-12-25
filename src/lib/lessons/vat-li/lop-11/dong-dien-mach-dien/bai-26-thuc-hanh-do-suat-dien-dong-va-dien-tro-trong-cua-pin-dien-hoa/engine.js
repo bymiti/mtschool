@@ -6,7 +6,7 @@
  */
 import { rng } from '#lib/core/drill.js';
 import { tidy } from '#lib/core/number-format.js';
-import { scatter } from '#lib/domain/scatter.js';
+import { scatter } from '#lib/domain/physics/scatter.js';
 
 /** Protective resistor, Ω. */
 export const R0 = 20;

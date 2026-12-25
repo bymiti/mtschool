@@ -1,13 +1,13 @@
 <script>
   import FeedbackNote from '#lib/core/feedback-note.svelte';
   import { button, focusRing } from '#lib/core/ui.js';
-  import ChemFormula from '#lib/domain/chem-formula.svelte';
-  import EquationLine from '#lib/domain/equation-line.svelte';
+  import ChemFormula from '#lib/domain/chemistry/chem-formula.svelte';
+  import EquationLine from '#lib/domain/chemistry/equation-line.svelte';
   import LiveRichText from '#lib/components/live-rich-text.svelte';
-  import { OXIDE_NATURE, roman } from '#lib/domain/compounds.js';
+  import { OXIDE_NATURE, roman } from '#lib/domain/chemistry/compounds.js';
   import { NATURE_CHOICES, PERIOD3, judgeNature, periodSentence } from './engine.js';
 
-  /** @typedef {import('#lib/domain/compounds.js').Nature} Nature */
+  /** @typedef {import('#lib/domain/chemistry/compounds.js').Nature} Nature */
 
   let index = $state(0);
   /** @type {Record<number, Nature>} guesses by atomic number */

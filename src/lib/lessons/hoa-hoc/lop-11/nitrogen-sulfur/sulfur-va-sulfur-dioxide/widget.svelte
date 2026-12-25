@@ -6,8 +6,8 @@
   import { frameLoop, reducedMotion } from '#lib/core/motion.js';
   import { formatNumber } from '#lib/core/number-format.js';
   import { button } from '#lib/core/ui.js';
-  import EquationLine from '#lib/domain/equation-line.svelte';
-  import TestTube from '#lib/domain/test-tube.svelte';
+  import EquationLine from '#lib/domain/chemistry/equation-line.svelte';
+  import TestTube from '#lib/domain/chemistry/test-tube.svelte';
   import { TUBES, gasMmol, outcome, tubeColor, turned } from './engine.js';
 
   /** @typedef {import('./engine.js').Fuel} Fuel */

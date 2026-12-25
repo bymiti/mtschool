@@ -5,7 +5,7 @@
  * A clinical thermometer has a narrow neck above the bulb, so its column only
  * rises: it keeps the highest reading until it is shaken down.
  */
-import { convert } from '#lib/domain/temperature.js';
+import { convert } from '#lib/domain/physics/temperature.js';
 import { tidy } from '#lib/core/number-format.js';
 
 /**

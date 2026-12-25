@@ -1,7 +1,7 @@
-/** @typedef {import('$lib/algo-engine/sqrt-decomposition.js').BlockFrame} BlockFrame */
-/** @typedef {import('$lib/algo-engine/sqrt-decomposition.js').BlockOp} BlockOp */
-/** @typedef {import('$lib/algo-engine/sqrt-decomposition.js').MoFrame} MoFrame */
-/** @typedef {import('$lib/algo-engine/sqrt-decomposition.js').MoQuery} MoQuery */
+/** @typedef {import('#lib/dsa/algo-engine/sqrt-decomposition.js').BlockFrame} BlockFrame */
+/** @typedef {import('#lib/dsa/algo-engine/sqrt-decomposition.js').BlockOp} BlockOp */
+/** @typedef {import('#lib/dsa/algo-engine/sqrt-decomposition.js').MoFrame} MoFrame */
+/** @typedef {import('#lib/dsa/algo-engine/sqrt-decomposition.js').MoQuery} MoQuery */
 
 /** A signed number with a Unicode minus. @param {number} x */
 const show = (x) => (x < 0 ? `−${-x}` : String(x));
@@ -191,7 +191,7 @@ export const vi = {
     ],
     ['Bộ nhớ', 'O(n)', 'Mảng và √n tổng khối, hoặc mảng và bảng đếm giá trị với thuật toán Mo.'],
   ],
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'number',

@@ -1,5 +1,5 @@
 <script>
-  import { t } from '$lib/i18n/index.js';
+  import { t } from '#lib/dsa/i18n/index.js';
   import ArrayStrip from './array-strip.svelte';
   import TreeView from './tree-view.svelte';
   import { heapForest } from './tree-layout.js';

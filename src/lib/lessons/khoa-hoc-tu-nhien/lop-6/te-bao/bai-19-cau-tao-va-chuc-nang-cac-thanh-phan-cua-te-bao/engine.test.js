@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { validateDiagram } from '#lib/domain/diagrams.js';
+import { validateDiagram } from '#lib/domain/biology/diagrams.js';
 import { CELL_DIAGRAMS, CELL_TYPES, FEATURES, cellKey, scoreTable } from './engine.js';
 
 describe('grade-6 cell diagrams', () => {

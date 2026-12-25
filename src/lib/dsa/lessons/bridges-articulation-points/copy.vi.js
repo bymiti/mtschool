@@ -1,4 +1,4 @@
-/** @typedef {import('$lib/algo-engine/bridges-articulation-points.js').CutFrame} CutFrame */
+/** @typedef {import('#lib/dsa/algo-engine/bridges-articulation-points.js').CutFrame} CutFrame */
 
 /** @param {string[]} names @param {number} i */
 const nm = (names, i) => names[i] ?? String(i);
@@ -129,7 +129,7 @@ export const vi = {
     ],
   ],
   practiceTitle: 'Tự kiểm tra',
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'number',

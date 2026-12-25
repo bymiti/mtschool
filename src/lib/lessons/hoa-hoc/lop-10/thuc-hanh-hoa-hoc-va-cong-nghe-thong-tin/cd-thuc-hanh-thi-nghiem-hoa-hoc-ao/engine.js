@@ -5,7 +5,7 @@
  * to each one, because a simulation only ever shows what its model holds.
  */
 import { tidy } from '#lib/core/number-format.js';
-import { phenolphthalein, strongAcidPh, strongBasePh } from '#lib/domain/ph.js';
+import { phenolphthalein, strongAcidPh, strongBasePh } from '#lib/domain/chemistry/ph.js';
 
 /** @typedef {'stand' | 'bench'} SlotId */
 /** @typedef {Record<string, SlotId>} Bench item id → where it was put */

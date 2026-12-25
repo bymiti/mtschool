@@ -1,5 +1,5 @@
-/** @typedef {import('$lib/algo-engine/practice-balanced-bst.js').RunnerFrame} RunnerFrame */
-/** @typedef {import('$lib/algo-engine/practice-balanced-bst.js').RunnerOp} RunnerOp */
+/** @typedef {import('#lib/dsa/algo-engine/practice-balanced-bst.js').RunnerFrame} RunnerFrame */
+/** @typedef {import('#lib/dsa/algo-engine/practice-balanced-bst.js').RunnerOp} RunnerOp */
 
 const NAMES = { bst: 'BST thường', avl: 'cây AVL', skip: 'skip list' };
 const IDS = /** @type {const} */ (['bst', 'avl', 'skip']);
@@ -155,7 +155,7 @@ export const vi = {
   nextTeaser:
     'Tiếp theo là ôn tập: thuật toán cốt lõi, nơi em gom lại những gì đã học ở cả phần này qua một loạt câu hỏi.',
   practiceTitle: 'Bài luyện tập',
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'number',

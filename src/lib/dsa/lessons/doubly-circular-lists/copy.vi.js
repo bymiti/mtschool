@@ -1,5 +1,5 @@
-/** @typedef {import('$lib/algo-engine/doubly-circular-lists.js').DoublyFrame} DoublyFrame */
-/** @typedef {import('$lib/algo-engine/doubly-circular-lists.js').DoublyOp} DoublyOp */
+/** @typedef {import('#lib/dsa/algo-engine/doubly-circular-lists.js').DoublyFrame} DoublyFrame */
+/** @typedef {import('#lib/dsa/algo-engine/doubly-circular-lists.js').DoublyOp} DoublyOp */
 
 /** How a node id reads in narration: S for the sentinel, null, or the node's value. */
 /** @param {DoublyFrame} f @param {number} id */
@@ -160,7 +160,7 @@ export const vi = {
     ['Bộ nhớ', 'O(n)', 'Hai con trỏ cho mỗi nút, cộng một nút cầm canh.'],
   ],
   practiceTitle: 'Tự kiểm tra',
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'number',

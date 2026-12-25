@@ -4,7 +4,7 @@
   import SegmentedControl from '#lib/core/segmented-control.svelte';
   import SliderField from '#lib/core/slider-field.svelte';
   import { button, card } from '#lib/core/ui.js';
-  import OscGraph from '#lib/domain/osc-graph.svelte';
+  import OscGraph from '#lib/domain/physics/osc-graph.svelte';
   import Diode from '../_shared/diode-symbol.svelte';
   import { BRIDGE, bridgeStatus, conductingFor, outputStats, simulate } from './engine.js';
 

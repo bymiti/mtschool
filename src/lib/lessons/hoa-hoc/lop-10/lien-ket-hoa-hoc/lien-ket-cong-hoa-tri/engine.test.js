@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { molecule } from '#lib/domain/molecule.js';
+import { molecule } from '#lib/domain/chemistry/molecule.js';
 import { bondType, deltaChi, sigmaPi } from '../_shared/bonds.js';
 import {
   BAR_MAX,

@@ -12,7 +12,7 @@ import {
   groupLabel,
   shellCounts,
   subshellName,
-} from '#lib/domain/elements.js';
+} from '#lib/domain/chemistry/elements.js';
 
 /** Highest atomic number the step-by-step reading covers (end of period 4). */
 export const LAST_Z = 36;

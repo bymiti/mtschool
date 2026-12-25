@@ -1,5 +1,5 @@
-/** @typedef {import('$lib/algo-engine/data-compression.js').CompressionFrame} CompressionFrame */
-import { lettersOf } from '$lib/algo-engine/data-compression.js';
+/** @typedef {import('#lib/dsa/algo-engine/data-compression.js').CompressionFrame} CompressionFrame */
+import { lettersOf } from '#lib/dsa/algo-engine/data-compression.js';
 
 export const vi = {
   slug: 'data-compression',
@@ -46,9 +46,9 @@ export const vi = {
   runNote: 'Mỗi loạt tốn một chữ cái và một số đếm: 8 + 8 bit.',
   runChips: 'Các loạt đã ghi, dạng chữ cái × số lần',
   runEmpty: 'chưa có',
-  /** @param {import('$lib/algo-engine/data-compression.js').LetterRun} r */
+  /** @param {import('#lib/dsa/algo-engine/data-compression.js').LetterRun} r */
   runChip: (r) => `${r.letter} × ${r.count}`,
-  /** @param {import('$lib/algo-engine/data-compression.js').LetterRun | null} r */
+  /** @param {import('#lib/dsa/algo-engine/data-compression.js').LetterRun | null} r */
   openRun: (r) => (r ? `Loạt đang mở: ${r.letter} × ${r.count}` : 'Không có loạt đang mở'),
   huffTitle: 'Mã Huffman',
   huffNote:
@@ -73,11 +73,11 @@ export const vi = {
   lzwCurrent: (w) => (w ? `Xâu w đang lớn dần: ${w}` : 'Xâu w đang rỗng'),
   lzwOutput: 'Các mã đã ghi',
   lzwOutputEmpty: 'chưa có',
-  /** @param {import('$lib/algo-engine/data-compression.js').LzwEntry} e */
+  /** @param {import('#lib/dsa/algo-engine/data-compression.js').LzwEntry} e */
   lzwChip: (e) => `${e.code} (${e.text})`,
   lzwDict: 'Các mục đã thêm vào từ điển',
   lzwDictEmpty: 'chưa có',
-  /** @param {import('$lib/algo-engine/data-compression.js').LzwEntry} e */
+  /** @param {import('#lib/dsa/algo-engine/data-compression.js').LzwEntry} e */
   dictChip: (e) => `${e.code} = ${e.text}`,
   /** @param {CompressionFrame} f */
   describe(f) {
@@ -138,7 +138,7 @@ export const vi = {
     ['Bộ nhớ', 'O(k) hoặc O(n)', 'Một bảng k chữ cái cho Huffman; tối đa n mục cho LZW.'],
   ],
   practiceTitle: 'Tự kiểm tra',
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'number',

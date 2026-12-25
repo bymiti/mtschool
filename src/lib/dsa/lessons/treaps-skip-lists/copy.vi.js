@@ -1,10 +1,10 @@
-import { MAX_TOWER } from '$lib/algo-engine/treaps-skip-lists.js';
-import { formatNumber } from '$lib/components/number-format.js';
+import { MAX_TOWER } from '#lib/dsa/algo-engine/treaps-skip-lists.js';
+import { formatNumber } from '#lib/dsa/components/number-format.js';
 
-/** @typedef {import('$lib/algo-engine/treaps-skip-lists.js').SkipFrame} SkipFrame */
-/** @typedef {import('$lib/algo-engine/treaps-skip-lists.js').SkipOp} SkipOp */
-/** @typedef {import('$lib/algo-engine/treaps-skip-lists.js').TreapFrame} TreapFrame */
-/** @typedef {import('$lib/algo-engine/treaps-skip-lists.js').TreapOp} TreapOp */
+/** @typedef {import('#lib/dsa/algo-engine/treaps-skip-lists.js').SkipFrame} SkipFrame */
+/** @typedef {import('#lib/dsa/algo-engine/treaps-skip-lists.js').SkipOp} SkipOp */
+/** @typedef {import('#lib/dsa/algo-engine/treaps-skip-lists.js').TreapFrame} TreapFrame */
+/** @typedef {import('#lib/dsa/algo-engine/treaps-skip-lists.js').TreapOp} TreapOp */
 
 /** Vietnamese names of the two rotation directions. */
 const SIDE = /** @type {const} */ ({ left: 'trái', right: 'phải' });
@@ -249,7 +249,7 @@ export const vi = {
   nextTeaser:
     'Bài sau bàn về ánh xạ có thứ tự và cây tăng cường: lưu thêm kích thước cây con ở mỗi nút để trả lời truy vấn thứ hạng và phần tử nhỏ thứ k.',
   practiceTitle: 'Tự kiểm tra',
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'number',

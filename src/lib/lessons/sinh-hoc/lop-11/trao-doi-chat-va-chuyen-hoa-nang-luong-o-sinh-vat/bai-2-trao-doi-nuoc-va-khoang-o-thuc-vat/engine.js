@@ -165,10 +165,10 @@ const WALL = '#a3a3a3';
 /**
  * Rows of cells between the root hair and the xylem, so the two routes show:
  * through the walls (blue) and through the cytoplasm (green).
- * @returns {import('#lib/domain/diagrams.js').Shape[]}
+ * @returns {import('#lib/domain/biology/diagrams.js').Shape[]}
  */
 function rootShapes() {
-  /** @type {import('#lib/domain/diagrams.js').Shape[]} */
+  /** @type {import('#lib/domain/biology/diagrams.js').Shape[]} */
   const shapes = [{ kind: 'rect', x: 0, y: 0, w: 360, h: 220, fill: SOIL, opacity: 0.25 }];
   for (let col = 0; col < 3; col++) {
     for (let row = 0; row < 3; row++) {
@@ -231,7 +231,7 @@ function rootShapes() {
   return shapes;
 }
 
-/** @type {import('#lib/domain/diagrams.js').Diagram} */
+/** @type {import('#lib/domain/biology/diagrams.js').Diagram} */
 export const ROOT_DIAGRAM = {
   id: 'duong-di-trong-re',
   title: 'Đường đi của nước và khoáng từ lông hút vào mạch gỗ',

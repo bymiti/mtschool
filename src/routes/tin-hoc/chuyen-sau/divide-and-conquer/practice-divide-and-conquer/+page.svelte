@@ -1,13 +1,13 @@
 <script>
-  import ArrayStrip from '$lib/components/array-strip.svelte';
-  import ChipList from '$lib/components/chip-list.svelte';
-  import CodePanel from '$lib/components/code-panel.svelte';
-  import LessonLayout from '$lib/components/lesson-layout.svelte';
-  import PracticeBlock from '$lib/components/practice-block.svelte';
-  import SegmentedControl from '$lib/components/segmented-control.svelte';
-  import StepControls from '$lib/components/step-controls.svelte';
-  import TreeView from '$lib/components/tree-view.svelte';
-  import { STATE_BG } from '$lib/components/visual-state.js';
+  import ArrayStrip from '#lib/dsa/components/array-strip.svelte';
+  import ChipList from '#lib/dsa/components/chip-list.svelte';
+  import CodePanel from '#lib/dsa/components/code-panel.svelte';
+  import LessonLayout from '#lib/dsa/components/lesson-layout.svelte';
+  import PracticeBlock from '#lib/dsa/components/practice-block.svelte';
+  import SegmentedControl from '#lib/dsa/components/segmented-control.svelte';
+  import StepControls from '#lib/dsa/components/step-controls.svelte';
+  import TreeView from '#lib/dsa/components/tree-view.svelte';
+  import { STATE_BG } from '#lib/dsa/components/visual-state.js';
   import {
     PARTS,
     PROBLEMS,
@@ -19,15 +19,15 @@
     randomValues,
     runCombine,
     solveTrace,
-  } from '$lib/algo-engine/practice-divide-and-conquer.js';
-  import { vi as m } from '$lib/lessons/practice-divide-and-conquer/copy.vi.js';
-  import { createPlayer } from '$lib/player/player.svelte.js';
+  } from '#lib/dsa/algo-engine/practice-divide-and-conquer.js';
+  import { vi as m } from '#lib/dsa/lessons/practice-divide-and-conquer/copy.vi.js';
+  import { createPlayer } from '#lib/dsa/player/player.svelte.js';
 
-  /** @typedef {import('$lib/algo-engine/practice-divide-and-conquer.js').Problem} Problem */
-  /** @typedef {import('$lib/algo-engine/practice-divide-and-conquer.js').Part} Part */
-  /** @typedef {import('$lib/algo-engine/practice-divide-and-conquer.js').CallStatus} CallStatus */
-  /** @typedef {import('$lib/components/visual-state.js').VisualState} VisualState */
-  /** @typedef {import('$lib/components/tree-layout.js').TreeNode} TreeNode */
+  /** @typedef {import('#lib/dsa/algo-engine/practice-divide-and-conquer.js').Problem} Problem */
+  /** @typedef {import('#lib/dsa/algo-engine/practice-divide-and-conquer.js').Part} Part */
+  /** @typedef {import('#lib/dsa/algo-engine/practice-divide-and-conquer.js').CallStatus} CallStatus */
+  /** @typedef {import('#lib/dsa/components/visual-state.js').VisualState} VisualState */
+  /** @typedef {import('#lib/dsa/components/tree-layout.js').TreeNode} TreeNode */
 
   // Both combines start without the step that makes them correct, so the first run shows a bug.
   /** @type {Record<Problem, Part[]>} */
@@ -141,7 +141,7 @@
 
   const roots = $derived.by(() => {
     const shape = callTree(values.length);
-    /** @param {import('$lib/algo-engine/practice-divide-and-conquer.js').CallRange} t @returns {TreeNode} */
+    /** @param {import('#lib/dsa/algo-engine/practice-divide-and-conquer.js').CallRange} t @returns {TreeNode} */
     const build = (t) => {
       const state = callState(t.id);
       return {

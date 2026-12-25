@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { electrodeCouple } from '#lib/domain/electrode-potentials.js';
-import { isBalancedText } from '#lib/domain/reaction.js';
+import { electrodeCouple } from '#lib/domain/chemistry/electrode-potentials.js';
+import { isBalancedText } from '#lib/domain/chemistry/reaction.js';
 import {
   ANIONS,
   METALS,

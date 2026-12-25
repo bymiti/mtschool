@@ -1,6 +1,6 @@
-/** @typedef {import('$lib/algo-engine/linear-programming.js').LpFrame} LpFrame */
-/** @typedef {import('$lib/algo-engine/linear-programming.js').Constraint} Constraint */
-/** @typedef {import('$lib/algo-engine/rational.js').Frac} Frac */
+/** @typedef {import('#lib/dsa/algo-engine/linear-programming.js').LpFrame} LpFrame */
+/** @typedef {import('#lib/dsa/algo-engine/linear-programming.js').Constraint} Constraint */
+/** @typedef {import('#lib/dsa/algo-engine/rational.js').Frac} Frac */
 
 const SUB = ['₀', '₁', '₂', '₃', '₄', '₅', '₆', '₇', '₈', '₉'];
 
@@ -172,7 +172,7 @@ export const vi = {
     ['Bộ nhớ', 'O(m·(n + m))', 'Bảng đơn hình, mỗi ràng buộc thêm một cột biến bù.'],
   ],
   practiceTitle: 'Tự kiểm tra',
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'number',

@@ -2,7 +2,7 @@
   import FeedbackNote from '#lib/core/feedback-note.svelte';
   import SegmentedControl from '#lib/core/segmented-control.svelte';
   import { intText } from '#lib/core/number-format.js';
-  import DnaCodonTranslator from '#lib/domain/dna-codon-translator.svelte';
+  import DnaCodonTranslator from '#lib/domain/biology/dna-codon-translator.svelte';
   import { GENES, TASKS, changeOf, geneStats, oneChange } from './engine.js';
 
   let geneId = $state(GENES[0].id);

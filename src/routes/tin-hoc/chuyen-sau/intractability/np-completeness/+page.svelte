@@ -1,10 +1,10 @@
 <script>
-  import CodePanel from '$lib/components/code-panel.svelte';
-  import GraphCanvas from '$lib/components/graph-canvas.svelte';
-  import LessonLayout from '$lib/components/lesson-layout.svelte';
-  import PracticeBlock from '$lib/components/practice-block.svelte';
-  import ScrollFrame from '$lib/components/scroll-frame.svelte';
-  import StepControls from '$lib/components/step-controls.svelte';
+  import CodePanel from '#lib/dsa/components/code-panel.svelte';
+  import GraphCanvas from '#lib/dsa/components/graph-canvas.svelte';
+  import LessonLayout from '#lib/dsa/components/lesson-layout.svelte';
+  import PracticeBlock from '#lib/dsa/components/practice-block.svelte';
+  import ScrollFrame from '#lib/dsa/components/scroll-frame.svelte';
+  import StepControls from '#lib/dsa/components/step-controls.svelte';
   import {
     GADGET_PRESETS,
     MAP_PROBLEMS,
@@ -16,14 +16,14 @@
     gadgetTrace,
     literalText,
     parseFormula,
-  } from '$lib/algo-engine/np-completeness.js';
-  import { vi as m } from '$lib/lessons/np-completeness/copy.vi.js';
-  import { createPlayer } from '$lib/player/player.svelte.js';
+  } from '#lib/dsa/algo-engine/np-completeness.js';
+  import { vi as m } from '#lib/dsa/lessons/np-completeness/copy.vi.js';
+  import { createPlayer } from '#lib/dsa/player/player.svelte.js';
 
-  /** @typedef {import('$lib/algo-engine/np-completeness.js').Formula} Formula */
-  /** @typedef {import('$lib/components/graph-editor.js').GraphNode} GraphNode */
-  /** @typedef {import('$lib/components/graph-editor.js').GraphEdge} GraphEdge */
-  /** @typedef {import('$lib/components/visual-state.js').VisualState} VisualState */
+  /** @typedef {import('#lib/dsa/algo-engine/np-completeness.js').Formula} Formula */
+  /** @typedef {import('#lib/dsa/components/graph-editor.js').GraphNode} GraphNode */
+  /** @typedef {import('#lib/dsa/components/graph-editor.js').GraphEdge} GraphEdge */
+  /** @typedef {import('#lib/dsa/components/visual-state.js').VisualState} VisualState */
 
   const W = 560;
   const H = 320;

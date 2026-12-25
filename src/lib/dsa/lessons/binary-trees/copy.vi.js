@@ -1,4 +1,4 @@
-/** @typedef {import('$lib/algo-engine/binary-trees.js').BinaryTreeFrame} BinaryTreeFrame */
+/** @typedef {import('#lib/dsa/algo-engine/binary-trees.js').BinaryTreeFrame} BinaryTreeFrame */
 
 export const vi = {
   slug: 'binary-trees',
@@ -141,7 +141,7 @@ export const vi = {
     ],
   ],
   practiceTitle: 'Tự kiểm tra',
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'number',

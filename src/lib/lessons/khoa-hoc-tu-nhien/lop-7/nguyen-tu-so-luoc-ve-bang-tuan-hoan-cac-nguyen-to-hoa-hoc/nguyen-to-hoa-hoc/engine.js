@@ -5,11 +5,11 @@
  * neutrons).
  */
 import { shuffled } from '#lib/core/card-sorter.js';
-import { element } from '#lib/domain/elements.js';
+import { element } from '#lib/domain/chemistry/elements.js';
 
 /** The first 20 elements, the ones the book asks to know by name and symbol. */
 export const FIRST_20 = Array.from({ length: 20 }, (_, i) => {
-  const el = /** @type {import('#lib/domain/elements.js').Element} */ (element(i + 1));
+  const el = /** @type {import('#lib/domain/chemistry/elements.js').Element} */ (element(i + 1));
   return { z: el.z, symbol: el.symbol, name: el.name, viName: el.viName };
 });
 

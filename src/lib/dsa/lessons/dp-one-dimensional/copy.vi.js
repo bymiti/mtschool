@@ -1,6 +1,6 @@
-/** @typedef {import('$lib/algo-engine/dp-one-dimensional.js').OneDimFrame} OneDimFrame */
-/** @typedef {import('$lib/algo-engine/dp-one-dimensional.js').OneDimProblem} OneDimProblem */
-/** @typedef {import('$lib/algo-engine/dp-one-dimensional.js').OneDimCandidate} OneDimCandidate */
+/** @typedef {import('#lib/dsa/algo-engine/dp-one-dimensional.js').OneDimFrame} OneDimFrame */
+/** @typedef {import('#lib/dsa/algo-engine/dp-one-dimensional.js').OneDimProblem} OneDimProblem */
+/** @typedef {import('#lib/dsa/algo-engine/dp-one-dimensional.js').OneDimCandidate} OneDimCandidate */
 
 /** @param {number|null} v */
 const show = (v) => (v === null ? '' : v === Infinity ? '∞' : String(v));
@@ -163,7 +163,7 @@ export const vi = {
     ],
   ],
   practiceTitle: 'Tự kiểm tra',
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'number',

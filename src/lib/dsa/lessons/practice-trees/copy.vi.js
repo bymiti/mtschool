@@ -1,6 +1,6 @@
-/** @typedef {import('$lib/algo-engine/practice-trees.js').ValidateFrame} ValidateFrame */
-/** @typedef {import('$lib/algo-engine/practice-trees.js').LcaFrame} LcaFrame */
-/** @typedef {import('$lib/algo-engine/practice-trees.js').KeySlots} KeySlots */
+/** @typedef {import('#lib/dsa/algo-engine/practice-trees.js').ValidateFrame} ValidateFrame */
+/** @typedef {import('#lib/dsa/algo-engine/practice-trees.js').LcaFrame} LcaFrame */
+/** @typedef {import('#lib/dsa/algo-engine/practice-trees.js').KeySlots} KeySlots */
 
 /** @param {number} x */
 const num = (x) => (x === -Infinity ? '−∞' : x === Infinity ? '+∞' : String(x));
@@ -179,7 +179,7 @@ export const vi = {
     ['LCA trong BST, bộ nhớ', 'O(1)', 'Đường đi là một vòng lặp với một con trỏ.'],
   ],
   practiceTitle: 'Luyện tập',
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'choice',

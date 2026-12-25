@@ -3,8 +3,8 @@
   import { formatFixed, formatNumber } from '#lib/core/number-format.js';
   import SegmentedControl from '#lib/core/segmented-control.svelte';
   import SliderField from '#lib/core/slider-field.svelte';
-  import ChemFormula from '#lib/domain/chem-formula.svelte';
-  import EquationLine from '#lib/domain/equation-line.svelte';
+  import ChemFormula from '#lib/domain/chemistry/chem-formula.svelte';
+  import EquationLine from '#lib/domain/chemistry/equation-line.svelte';
   import { ACID_PARTS, ALCOHOL_PARTS, ester } from '../_shared/ester.js';
   import { hydrolysis } from './engine.js';
 

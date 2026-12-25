@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { flushSync, mount, unmount } from 'svelte';
-import { vi as m } from '$lib/lessons/bst/copy.vi.js';
+import { vi as m } from '#lib/dsa/lessons/bst/copy.vi.js';
 import Page from './+page.svelte';
 
 /** @type {Record<string, any> | null} */

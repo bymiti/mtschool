@@ -1,5 +1,5 @@
-/** @typedef {import('$lib/algo-engine/interval-dp.js').IntervalFrame} IntervalFrame */
-/** @typedef {import('$lib/algo-engine/interval-dp.js').IntervalProblem} IntervalProblem */
+/** @typedef {import('#lib/dsa/algo-engine/interval-dp.js').IntervalFrame} IntervalFrame */
+/** @typedef {import('#lib/dsa/algo-engine/interval-dp.js').IntervalProblem} IntervalProblem */
 
 /** @param {number} i @param {number} j */
 const chain = (i, j) => (i === j ? `A${i}` : `A${i}..A${j}`);
@@ -194,7 +194,7 @@ export const vi = {
     ['Vét cạn', 'Θ(4ⁿ / n^1,5)', 'Số Catalan các cách đặt ngoặc; một thanh có 2^(n − 1) cách cắt.'],
   ],
   practiceTitle: 'Tự kiểm tra',
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'number',

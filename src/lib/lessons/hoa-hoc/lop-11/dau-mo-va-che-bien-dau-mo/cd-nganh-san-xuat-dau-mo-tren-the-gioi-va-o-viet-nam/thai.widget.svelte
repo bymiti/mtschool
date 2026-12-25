@@ -5,7 +5,7 @@
   import SliderField from '#lib/core/slider-field.svelte';
   import { focusRing } from '#lib/core/ui.js';
   import { scrollFocus } from '#lib/actions/scroll-focus.js';
-  import ChemFormula from '#lib/domain/chem-formula.svelte';
+  import ChemFormula from '#lib/domain/chemistry/chem-formula.svelte';
   import { FUELS, co2For } from './engine.js';
 
   let heat = $state(5000);

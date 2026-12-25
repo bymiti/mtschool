@@ -5,7 +5,7 @@
   import { formatFixed, formatNumber } from '#lib/core/number-format.js';
   import SliderField from '#lib/core/slider-field.svelte';
   import { button, card } from '#lib/core/ui.js';
-  import OscGraph from '#lib/domain/osc-graph.svelte';
+  import OscGraph from '#lib/domain/physics/osc-graph.svelte';
   import CoilTopView from '../_shared/coil-top-view.svelte';
   import { wrapDeg } from '../_shared/loop.js';
   import { AREA, emfAt, outputOf } from './engine.js';

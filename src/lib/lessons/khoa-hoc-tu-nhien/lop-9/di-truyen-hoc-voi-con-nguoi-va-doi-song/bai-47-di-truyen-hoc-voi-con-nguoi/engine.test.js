@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { consistentModes, possibleGenotypes, validate } from '#lib/domain/pedigree.js';
+import { consistentModes, possibleGenotypes, validate } from '#lib/domain/biology/pedigree.js';
 import {
   SCENARIOS,
   check,

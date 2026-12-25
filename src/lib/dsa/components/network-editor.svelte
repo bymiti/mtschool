@@ -1,9 +1,9 @@
 <script>
-  import GraphCanvas from '$lib/components/graph-canvas.svelte';
+  import GraphCanvas from '#lib/dsa/components/graph-canvas.svelte';
 
-  /** @typedef {import('$lib/components/graph-editor.js').GraphNode} GraphNode */
-  /** @typedef {import('$lib/components/graph-editor.js').GraphEdge} GraphEdge */
-  /** @typedef {import('$lib/components/graph-editor.js').Graph} Graph */
+  /** @typedef {import('#lib/dsa/components/graph-editor.js').GraphNode} GraphNode */
+  /** @typedef {import('#lib/dsa/components/graph-editor.js').GraphEdge} GraphEdge */
+  /** @typedef {import('#lib/dsa/components/graph-editor.js').Graph} Graph */
 
   /**
    * The input side of a flow lesson: the shared graph editor (capacities are the edge weights)

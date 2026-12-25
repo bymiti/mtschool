@@ -2,8 +2,8 @@
   import SegmentedControl from '#lib/core/segmented-control.svelte';
   import FeedbackNote from '#lib/core/feedback-note.svelte';
   import { focusRing } from '#lib/core/ui.js';
-  import { prettyFormula } from '#lib/domain/formula.js';
-  import EquationLine from '#lib/domain/equation-line.svelte';
+  import { prettyFormula } from '#lib/domain/chemistry/formula.js';
+  import EquationLine from '#lib/domain/chemistry/equation-line.svelte';
   import { KINDS, OXIDES, REAGENTS, mixText, oxide } from './engine.js';
 
   let formula = $state('CaO');

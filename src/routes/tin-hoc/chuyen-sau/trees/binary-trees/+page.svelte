@@ -1,12 +1,12 @@
 <script>
-  import ArrayStrip from '$lib/components/array-strip.svelte';
-  import ChipList from '$lib/components/chip-list.svelte';
-  import CodePanel from '$lib/components/code-panel.svelte';
-  import LessonLayout from '$lib/components/lesson-layout.svelte';
-  import PracticeBlock from '$lib/components/practice-block.svelte';
-  import StepControls from '$lib/components/step-controls.svelte';
-  import TreeView from '$lib/components/tree-view.svelte';
-  import { STATE_BG } from '$lib/components/visual-state.js';
+  import ArrayStrip from '#lib/dsa/components/array-strip.svelte';
+  import ChipList from '#lib/dsa/components/chip-list.svelte';
+  import CodePanel from '#lib/dsa/components/code-panel.svelte';
+  import LessonLayout from '#lib/dsa/components/lesson-layout.svelte';
+  import PracticeBlock from '#lib/dsa/components/practice-block.svelte';
+  import StepControls from '#lib/dsa/components/step-controls.svelte';
+  import TreeView from '#lib/dsa/components/tree-view.svelte';
+  import { STATE_BG } from '#lib/dsa/components/visual-state.js';
   import {
     MAX_DEPTH,
     PRESETS,
@@ -16,15 +16,15 @@
     binaryTreeTrace,
     makeTree,
     removeSubtree,
-  } from '$lib/algo-engine/binary-trees.js';
-  import { filled, leftOf, parentOf, rightOf } from '$lib/components/slot-tree.js';
-  import { vi as m } from '$lib/lessons/binary-trees/copy.vi.js';
-  import { createPlayer } from '$lib/player/player.svelte.js';
+  } from '#lib/dsa/algo-engine/binary-trees.js';
+  import { filled, leftOf, parentOf, rightOf } from '#lib/dsa/components/slot-tree.js';
+  import { vi as m } from '#lib/dsa/lessons/binary-trees/copy.vi.js';
+  import { createPlayer } from '#lib/dsa/player/player.svelte.js';
 
-  /** @typedef {import('$lib/algo-engine/binary-trees.js').Slots} Slots */
-  /** @typedef {import('$lib/algo-engine/binary-trees.js').BinaryTreePreset} BinaryTreePreset */
-  /** @typedef {import('$lib/components/tree-layout.js').TreeNode} TreeNode */
-  /** @typedef {import('$lib/components/visual-state.js').VisualState} VisualState */
+  /** @typedef {import('#lib/dsa/algo-engine/binary-trees.js').Slots} Slots */
+  /** @typedef {import('#lib/dsa/algo-engine/binary-trees.js').BinaryTreePreset} BinaryTreePreset */
+  /** @typedef {import('#lib/dsa/components/tree-layout.js').TreeNode} TreeNode */
+  /** @typedef {import('#lib/dsa/components/visual-state.js').VisualState} VisualState */
 
   // A fixed first tree keeps the prerendered HTML and the hydrated page identical.
   const INITIAL = makeTree('complete');

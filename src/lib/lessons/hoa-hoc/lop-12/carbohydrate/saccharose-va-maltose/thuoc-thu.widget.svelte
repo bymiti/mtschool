@@ -1,5 +1,5 @@
 <script>
-  import ReagentLab from '#lib/domain/reagent-lab.svelte';
+  import ReagentLab from '#lib/domain/chemistry/reagent-lab.svelte';
   import { REAGENTS, benchSugar, observe } from '../_shared/sugars.js';
 </script>
 

@@ -10,11 +10,11 @@ import {
   consistentModes,
   layoutPedigree,
   possibleGenotypes,
-} from '#lib/domain/pedigree.js';
+} from '#lib/domain/biology/pedigree.js';
 
-/** @typedef {import('#lib/domain/pedigree.js').Pedigree} Pedigree */
-/** @typedef {import('#lib/domain/pedigree.js').Person} Person */
-/** @typedef {import('#lib/domain/pedigree.js').Mode} Mode */
+/** @typedef {import('#lib/domain/biology/pedigree.js').Pedigree} Pedigree */
+/** @typedef {import('#lib/domain/biology/pedigree.js').Person} Person */
+/** @typedef {import('#lib/domain/biology/pedigree.js').Mode} Mode */
 
 /**
  * @typedef {{

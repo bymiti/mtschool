@@ -1,5 +1,5 @@
-/** @typedef {import('$lib/algo-engine/polygon-area.js').PolygonFrame} PolygonFrame */
-/** @typedef {import('$lib/algo-engine/polygon-area.js').Point} Point */
+/** @typedef {import('#lib/dsa/algo-engine/polygon-area.js').PolygonFrame} PolygonFrame */
+/** @typedef {import('#lib/dsa/algo-engine/polygon-area.js').Point} Point */
 
 /** @param {number} v */
 const num = (v) => String(v).replace('-', '−');
@@ -76,7 +76,7 @@ export const vi = {
   rowEmpty: 'Chưa đọc cạnh nào.',
   /** @param {number} i @param {number} j */
   edgeName: (i, j) => `${i} → ${j}`,
-  /** @param {import('$lib/algo-engine/polygon-area.js').EdgeRow} r */
+  /** @param {import('#lib/dsa/algo-engine/polygon-area.js').EdgeRow} r */
   rowValue: (r) => {
     if (r.result === 'term') return signed(r.value);
     if (r.result === 'boundary') return 'Trên cạnh';
@@ -188,7 +188,7 @@ export const vi = {
   nextTeaser:
     'Bài sau tìm bao lồi: đa giác lồi nhỏ nhất bao quanh một tập điểm, dựng bằng chính phép kiểm tra hướng quay.',
   practiceTitle: 'Tự kiểm tra',
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'number',

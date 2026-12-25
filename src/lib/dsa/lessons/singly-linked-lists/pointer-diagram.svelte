@@ -1,8 +1,13 @@
 <script>
-  import ScrollFrame from '$lib/components/scroll-frame.svelte';
-  import { STATE_FILL, STATE_TEXT, rovingStep, stateStroke } from '$lib/components/visual-state.js';
+  import ScrollFrame from '#lib/dsa/components/scroll-frame.svelte';
+  import {
+    STATE_FILL,
+    STATE_TEXT,
+    rovingStep,
+    stateStroke,
+  } from '#lib/dsa/components/visual-state.js';
 
-  /** @typedef {import('$lib/components/visual-state.js').VisualState} VisualState */
+  /** @typedef {import('#lib/dsa/components/visual-state.js').VisualState} VisualState */
 
   /** @typedef {import('./diagram-types.js').DiagramNode} DiagramNode */
   /** @typedef {import('./diagram-types.js').DiagramPointer} DiagramPointer */

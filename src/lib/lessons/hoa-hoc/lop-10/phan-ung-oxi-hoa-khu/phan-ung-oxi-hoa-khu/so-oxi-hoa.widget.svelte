@@ -4,7 +4,7 @@
   import { MINUS } from '#lib/core/number-format.js';
   import Stepper from '#lib/core/stepper.svelte';
   import { button } from '#lib/core/ui.js';
-  import ChemFormula from '#lib/domain/chem-formula.svelte';
+  import ChemFormula from '#lib/domain/chemistry/chem-formula.svelte';
   import { OX_CASES, onText, oxParts, oxSum, oxSumTex, solveOx } from '../_shared/redox.js';
 
   let at = $state(0);

@@ -1,4 +1,4 @@
-/** @typedef {import('$lib/algo-engine/rabin-karp.js').RabinKarpFrame} RabinKarpFrame */
+/** @typedef {import('#lib/dsa/algo-engine/rabin-karp.js').RabinKarpFrame} RabinKarpFrame */
 
 export const vi = {
   slug: 'rabin-karp',
@@ -137,7 +137,7 @@ export const vi = {
     ['Bộ nhớ', 'O(1)', 'Chỉ hai giá trị hash và b^(m − 1), ngoài chính các xâu.'],
   ],
   practiceTitle: 'Tự kiểm tra',
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'number',

@@ -5,7 +5,7 @@
  * by codon with the tRNA anticodons. The genetic code comes from the domain
  * codon module.
  */
-import { translate } from '#lib/domain/codons.js';
+import { translate } from '#lib/domain/biology/codons.js';
 import { anticodon } from '../_shared/bases.js';
 
 /**

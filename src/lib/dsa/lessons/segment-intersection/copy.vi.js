@@ -1,7 +1,7 @@
-/** @typedef {import('$lib/algo-engine/segment-intersection.js').SegmentFrame} SegmentFrame */
-/** @typedef {import('$lib/algo-engine/segment-intersection.js').Point} Point */
+/** @typedef {import('#lib/dsa/algo-engine/segment-intersection.js').SegmentFrame} SegmentFrame */
+/** @typedef {import('#lib/dsa/algo-engine/segment-intersection.js').Point} Point */
 
-import { formatNumber, joinNumbers } from '$lib/components/number-format.js';
+import { formatNumber, joinNumbers } from '#lib/dsa/components/number-format.js';
 
 /** @param {number} v */
 const num = (v) => formatNumber(v).replace('-', '−');
@@ -159,7 +159,7 @@ export const vi = {
   nextTeaser:
     'Bài sau đi một vòng quanh các cạnh để tính diện tích đa giác và điểm trong đa giác chỉ bằng tích có hướng.',
   practiceTitle: 'Tự kiểm tra',
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'number',

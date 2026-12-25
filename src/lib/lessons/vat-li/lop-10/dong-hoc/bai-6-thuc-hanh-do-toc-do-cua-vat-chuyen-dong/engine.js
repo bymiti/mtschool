@@ -4,7 +4,7 @@
  * the release point. Measured times carry a small seeded scatter, so the same
  * draw number always gives the same reading.
  */
-import { scatter } from '#lib/domain/scatter.js';
+import { scatter } from '#lib/domain/physics/scatter.js';
 import { tidy } from '#lib/core/number-format.js';
 
 /** @typedef {'AB' | 'A' | 'B'} Mode */

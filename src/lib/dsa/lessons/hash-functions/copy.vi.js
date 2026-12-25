@@ -1,7 +1,7 @@
-/** @typedef {import('$lib/algo-engine/hash-functions.js').HashFnFrame} HashFnFrame */
-/** @typedef {import('$lib/algo-engine/hash-functions.js').FixedHash} FixedHash */
+/** @typedef {import('#lib/dsa/algo-engine/hash-functions.js').HashFnFrame} HashFnFrame */
+/** @typedef {import('#lib/dsa/algo-engine/hash-functions.js').FixedHash} FixedHash */
 
-import { formatNumber } from '$lib/components/number-format.js';
+import { formatNumber } from '#lib/dsa/components/number-format.js';
 
 /** @type {Record<FixedHash, string>} */
 const FIXED_NAMES = { mod: 'k mod 16', multiply: 'phương pháp nhân' };
@@ -100,7 +100,7 @@ export const vi = {
   },
 
   practiceTitle: 'Tự kiểm tra',
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'number',

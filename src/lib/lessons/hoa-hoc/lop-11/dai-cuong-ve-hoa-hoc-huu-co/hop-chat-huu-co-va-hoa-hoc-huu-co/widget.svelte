@@ -3,7 +3,7 @@
   import SegmentedControl from '#lib/core/segmented-control.svelte';
   import { fmt } from '#lib/core/number-format.js';
   import { button, focusRing } from '#lib/core/ui.js';
-  import ChemFormula from '#lib/domain/chem-formula.svelte';
+  import ChemFormula from '#lib/domain/chemistry/chem-formula.svelte';
   import { BANDS, CLASS_NAMES, SAMPLES, judge, transmittance } from './engine.js';
 
   const BOX = { left: 38, right: 352, top: 34, bottom: 180 };

@@ -2,11 +2,11 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { flushSync, mount, unmount } from 'svelte';
 import Page from './+page.svelte';
-import { checkAnswer, exerciseProblems } from '$lib/components/answer-check.js';
-import { hullOf } from '$lib/algo-engine/plane-geometry.js';
-import { vi as m } from '$lib/lessons/review-advanced-lesson/copy.vi.js';
+import { checkAnswer, exerciseProblems } from '#lib/dsa/components/answer-check.js';
+import { hullOf } from '#lib/dsa/algo-engine/plane-geometry.js';
+import { vi as m } from '#lib/dsa/lessons/review-advanced-lesson/copy.vi.js';
 
-/** @typedef {import('$lib/components/answer-check.js').Exercise} Exercise */
+/** @typedef {import('#lib/dsa/components/answer-check.js').Exercise} Exercise */
 
 /** @type {Record<string, any> | null} */
 let app = null;

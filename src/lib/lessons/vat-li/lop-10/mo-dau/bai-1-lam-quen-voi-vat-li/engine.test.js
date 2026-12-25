@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { stateAt } from '#lib/domain/motion.js';
+import { stateAt } from '#lib/domain/physics/motion.js';
 import {
   TRUE_K,
   bestK,

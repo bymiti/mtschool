@@ -1,9 +1,14 @@
 <script>
-  import { createFieldGuard, enterField } from '$lib/components/numeric-field.js';
-  import ChipList from '$lib/components/chip-list.svelte';
-  import CodePanel from '$lib/components/code-panel.svelte';
-  import ScrollFrame from '$lib/components/scroll-frame.svelte';
-  import { STATE_BG, STATE_FILL, STATE_TEXT, stateStroke } from '$lib/components/visual-state.js';
+  import { createFieldGuard, enterField } from '#lib/dsa/components/numeric-field.js';
+  import ChipList from '#lib/dsa/components/chip-list.svelte';
+  import CodePanel from '#lib/dsa/components/code-panel.svelte';
+  import ScrollFrame from '#lib/dsa/components/scroll-frame.svelte';
+  import {
+    STATE_BG,
+    STATE_FILL,
+    STATE_TEXT,
+    stateStroke,
+  } from '#lib/dsa/components/visual-state.js';
   import {
     MAX_KEY,
     MAX_OPS,
@@ -14,19 +19,19 @@
     rollHeight,
     skipListPseudocode,
     skipListTrace,
-  } from '$lib/algo-engine/treaps-skip-lists.js';
-  import { vi as m } from '$lib/lessons/treaps-skip-lists/copy.vi.js';
+  } from '#lib/dsa/algo-engine/treaps-skip-lists.js';
+  import { vi as m } from '#lib/dsa/lessons/treaps-skip-lists/copy.vi.js';
 
-  /** @typedef {import('$lib/algo-engine/treaps-skip-lists.js').SkipOp} SkipOp */
-  /** @typedef {import('$lib/algo-engine/treaps-skip-lists.js').SkipFrame} SkipFrame */
-  /** @typedef {import('$lib/components/visual-state.js').VisualState} VisualState */
+  /** @typedef {import('#lib/dsa/algo-engine/treaps-skip-lists.js').SkipOp} SkipOp */
+  /** @typedef {import('#lib/dsa/algo-engine/treaps-skip-lists.js').SkipFrame} SkipFrame */
+  /** @typedef {import('#lib/dsa/components/visual-state.js').VisualState} VisualState */
   /** @typedef {'active'|'path'|'compare'|'found'} Role */
 
   /**
    * The skip list half of the lesson. The page owns the player, the log and the preset so they survive a
    * switch to the treap and back.
    * @type {{
-   *   player: ReturnType<typeof import('$lib/player/player.svelte.js').createPlayer<SkipFrame>>,
+   *   player: ReturnType<typeof import('#lib/dsa/player/player.svelte.js').createPlayer<SkipFrame>>,
    *   ops: SkipOp[],
    *   preset: string,
    *   controls: import('svelte').Snippet,

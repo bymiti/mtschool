@@ -2,7 +2,7 @@
   import FeedbackNote from '#lib/core/feedback-note.svelte';
   import { focusRing } from '#lib/core/ui.js';
   import { formatNumber } from '#lib/core/number-format.js';
-  import { prettyFormula } from '#lib/domain/formula.js';
+  import { prettyFormula } from '#lib/domain/chemistry/formula.js';
   import { GASES, balloonIn, gasMass, relativeDensity } from './engine.js';
 
   let a = $state('CO2');

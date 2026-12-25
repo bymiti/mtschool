@@ -1,11 +1,13 @@
 /**
  * Strings for the shared lesson and hub components. Subject-specific chrome
- * (site name, grade, strand and kind labels) lives in `#lib/i18n/site.vi.js`.
+ * (site name, page titles, grade, strand and kind labels) lives in `#lib/i18n/`.
  */
 
 export const nav = {
   home: 'Trang chủ',
+  search: 'Tìm bài',
   glossary: 'Thuật ngữ',
+  otherSubjects: 'Các môn khác',
   skip: 'Bỏ qua đến nội dung',
   breadcrumbs: 'Đường dẫn',
   main: 'Điều hướng chính',
@@ -165,6 +167,14 @@ export const hub = {
   preview: 'Phần tương tác dự kiến',
   stubNote: 'Bài này đang được soạn. Em có thể xem các bài khác trong chương.',
   backToChapter: 'Về chương',
+  /** Heading of the algorithm lessons that go deeper into a Tin học lesson. */
+  related: 'Học sâu hơn',
+};
+
+/** The subject filter of the search and glossary pages. */
+export const subjectFilter = {
+  label: 'Môn học',
+  all: 'Tất cả các môn',
 };
 
 /** The "Thuật ngữ" page and the links to it. */
@@ -173,6 +183,9 @@ export const glossary = {
   lead: 'Giải thích ngắn gọn các thuật ngữ em gặp trong bài học.',
   /** The home page card under the title. */
   blurb: 'Tra nhanh nghĩa của các thuật ngữ trong từng lớp.',
+  /** The page of one subject. @param {string} subject */
+  ofSubject: (subject) => `Thuật ngữ ${subject}`,
+  subjects: 'Chọn môn',
   empty: 'Thuật ngữ đang được cập nhật.',
   jump: 'Chọn lớp',
   search: 'Tìm thuật ngữ',
@@ -198,10 +211,6 @@ export const errorPage = {
   failed: 'Đã có lỗi xảy ra',
   failedBody: 'Trang chưa hiện được. Em tải lại trang hoặc quay về trang chủ nhé.',
   home: 'Về trang chủ',
-};
-
-export const moved = {
-  title: 'Bài học đã chuyển',
-  body: 'Bài này nay nằm trong chương trình theo lớp. Nếu trang không tự chuyển, hãy bấm vào liên kết dưới đây.',
-  link: 'Đến bài học',
+  /** @param {string} grade the grade's label, "Lớp N" */
+  toGrade: (grade) => `Về ${grade.toLowerCase()}`,
 };

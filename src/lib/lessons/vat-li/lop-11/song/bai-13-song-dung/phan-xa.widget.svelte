@@ -1,6 +1,6 @@
 <script>
   import SegmentedControl from '#lib/core/segmented-control.svelte';
-  import WavePlot from '#lib/domain/wave-plot.svelte';
+  import WavePlot from '#lib/domain/physics/wave-plot.svelte';
 
   const ENDS = [
     { value: 'co-dinh', label: 'Phản xạ ở đầu cố định' },

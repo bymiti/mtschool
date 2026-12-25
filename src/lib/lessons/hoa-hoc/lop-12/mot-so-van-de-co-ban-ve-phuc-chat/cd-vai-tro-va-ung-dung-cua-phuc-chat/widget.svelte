@@ -3,7 +3,7 @@
   import SegmentedControl from '#lib/core/segmented-control.svelte';
   import LiveRichText from '#lib/components/live-rich-text.svelte';
   import { button } from '#lib/core/ui.js';
-  import ChemFormula from '#lib/domain/chem-formula.svelte';
+  import ChemFormula from '#lib/domain/chemistry/chem-formula.svelte';
   import { AREAS, CARDS, METALS, cardsOf, judgeMetal } from './engine.js';
 
   /** @typedef {import('./engine.js').Area} Area */

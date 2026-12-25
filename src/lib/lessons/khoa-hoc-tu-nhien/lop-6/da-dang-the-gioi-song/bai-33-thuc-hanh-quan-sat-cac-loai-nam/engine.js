@@ -4,8 +4,8 @@
  * mould covers a slice of bread kept moist or dry, warm or in the fridge.
  */
 
-/** @typedef {import('#lib/domain/diagrams.js').Diagram} Diagram */
-/** @typedef {import('#lib/domain/diagrams.js').Shape} Shape */
+/** @typedef {import('#lib/domain/biology/diagrams.js').Diagram} Diagram */
+/** @typedef {import('#lib/domain/biology/diagrams.js').Shape} Shape */
 
 /** @param {number} cx @param {number} cy @param {number} r @param {string} fill @returns {Shape} */
 const dot = (cx, cy, r, fill) => ({ kind: 'circle', cx, cy, r, fill });

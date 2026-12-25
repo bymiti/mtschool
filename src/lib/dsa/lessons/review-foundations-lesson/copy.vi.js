@@ -72,7 +72,7 @@ export const vi = {
   ],
   nextTeaser:
     'Bài sau mở đầu phần thuật toán cốt lõi với đồ thị có trọng số và tính chất của đường đi ngắn nhất: khi mỗi cạnh có một chi phí riêng, đường ít cạnh nhất không còn chắc là đường rẻ nhất.',
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'number',

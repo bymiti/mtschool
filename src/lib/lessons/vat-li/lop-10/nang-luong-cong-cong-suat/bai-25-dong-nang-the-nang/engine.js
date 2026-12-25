@@ -4,7 +4,7 @@
  * constant force along a straight road.
  */
 import { tidy } from '#lib/core/number-format.js';
-import { kinetic } from '#lib/domain/energy.js';
+import { kinetic } from '#lib/domain/physics/energy.js';
 
 export { kinetic };
 

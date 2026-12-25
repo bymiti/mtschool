@@ -4,7 +4,7 @@
   import FeedbackNote from '#lib/core/feedback-note.svelte';
   import { button } from '#lib/core/ui.js';
   import { intText } from '#lib/core/number-format.js';
-  import MoleculeViewer from '#lib/domain/molecule-viewer.svelte';
+  import MoleculeViewer from '#lib/domain/chemistry/molecule-viewer.svelte';
   import ChemText from '../_shared/chem-text.svelte';
   import { chemUnicode } from '../_shared/chem-text.js';
   import {

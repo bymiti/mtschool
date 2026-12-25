@@ -85,7 +85,7 @@ export function skinResponse(air, exercising = false) {
 
 const LAYER = { stroke: '#92400e', width: 1.5 };
 
-/** @type {import('#lib/domain/diagrams.js').Diagram} */
+/** @type {import('#lib/domain/biology/diagrams.js').Diagram} */
 export const SKIN_SECTION = {
   id: 'cau-tao-da',
   title: 'Lát cắt da người',

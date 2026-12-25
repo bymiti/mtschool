@@ -2,10 +2,10 @@
   import FeedbackNote from '#lib/core/feedback-note.svelte';
   import SegmentedControl from '#lib/core/segmented-control.svelte';
   import { button } from '#lib/core/ui.js';
-  import AtomModel from '#lib/domain/atom-model.svelte';
-  import { atomShells } from '#lib/domain/atom.js';
-  import ChemFormula from '#lib/domain/chem-formula.svelte';
-  import { prettyFormula } from '#lib/domain/formula.js';
+  import AtomModel from '#lib/domain/chemistry/atom-model.svelte';
+  import { atomShells } from '#lib/domain/chemistry/atom.js';
+  import ChemFormula from '#lib/domain/chemistry/chem-formula.svelte';
+  import { prettyFormula } from '#lib/domain/chemistry/formula.js';
   import {
     PAIRS,
     atomsAfter,

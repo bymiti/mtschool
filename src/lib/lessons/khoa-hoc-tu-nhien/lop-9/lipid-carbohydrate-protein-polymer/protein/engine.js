@@ -4,7 +4,7 @@
  * acids has n − 1 peptide bonds, and hydrolysis takes the same n − 1 waters
  * back. Also the coagulation of egg white by heat, acid or alcohol.
  */
-import { moleculeMassAmu } from '#lib/domain/book-mass.js';
+import { moleculeMassAmu } from '#lib/domain/chemistry/book-mass.js';
 
 /**
  * @typedef {{ id: string, name: string, short: string, formula: string, condensed: string, color: string }} AminoAcid

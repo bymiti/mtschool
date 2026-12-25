@@ -1,6 +1,6 @@
-/** @typedef {import('$lib/algo-engine/practice-advanced-dp.js').RaceProblem} RaceProblem */
+/** @typedef {import('#lib/dsa/algo-engine/practice-advanced-dp.js').RaceProblem} RaceProblem */
 
-import { formatNumber } from '$lib/components/number-format.js';
+import { formatNumber } from '#lib/dsa/components/number-format.js';
 
 /** Whole numbers in programming notation, so a typed copy of the visual is a valid answer. @param {number} n */
 const big = (n) => String(n);
@@ -120,7 +120,7 @@ export const vi = {
     ],
   ],
   practiceTitle: 'Luyện tập',
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'number',

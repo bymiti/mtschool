@@ -1,12 +1,12 @@
 <script>
-  import CodePanel from '$lib/components/code-panel.svelte';
-  import DpTable from '$lib/components/dp-table.svelte';
-  import LessonLayout from '$lib/components/lesson-layout.svelte';
-  import { enterField, wholeInRange } from '$lib/components/numeric-field.js';
-  import PracticeBlock from '$lib/components/practice-block.svelte';
-  import SegmentedControl from '$lib/components/segmented-control.svelte';
-  import StepControls from '$lib/components/step-controls.svelte';
-  import { STATE_BG, STATE_FILL } from '$lib/components/visual-state.js';
+  import CodePanel from '#lib/dsa/components/code-panel.svelte';
+  import DpTable from '#lib/dsa/components/dp-table.svelte';
+  import LessonLayout from '#lib/dsa/components/lesson-layout.svelte';
+  import { enterField, wholeInRange } from '#lib/dsa/components/numeric-field.js';
+  import PracticeBlock from '#lib/dsa/components/practice-block.svelte';
+  import SegmentedControl from '#lib/dsa/components/segmented-control.svelte';
+  import StepControls from '#lib/dsa/components/step-controls.svelte';
+  import { STATE_BG, STATE_FILL } from '#lib/dsa/components/visual-state.js';
   import {
     CRT_PRESETS,
     INVERSE_PRESETS,
@@ -23,14 +23,14 @@
     fermatPseudocode,
     formatSystem,
     parseSystem,
-  } from '$lib/algo-engine/modular-inverse-crt.js';
-  import { vi as m } from '$lib/lessons/modular-inverse-crt/copy.vi.js';
-  import { createPlayer } from '$lib/player/player.svelte.js';
-  import { isPrime } from '$lib/algo-engine/number-theory.js';
+  } from '#lib/dsa/algo-engine/modular-inverse-crt.js';
+  import { vi as m } from '#lib/dsa/lessons/modular-inverse-crt/copy.vi.js';
+  import { createPlayer } from '#lib/dsa/player/player.svelte.js';
+  import { isPrime } from '#lib/dsa/algo-engine/number-theory.js';
 
-  /** @typedef {import('$lib/components/visual-state.js').VisualState} VisualState */
-  /** @typedef {import('$lib/algo-engine/modular-inverse-crt.js').ModClock} ModClock */
-  /** @typedef {import('$lib/algo-engine/modular-inverse-crt.js').Congruence} Congruence */
+  /** @typedef {import('#lib/dsa/components/visual-state.js').VisualState} VisualState */
+  /** @typedef {import('#lib/dsa/algo-engine/modular-inverse-crt.js').ModClock} ModClock */
+  /** @typedef {import('#lib/dsa/algo-engine/modular-inverse-crt.js').Congruence} Congruence */
   /** @typedef {'crt'|'inverse'} Task */
   /** @typedef {'euclid'|'fermat'} Method */
   /** @typedef {keyof typeof m.cellStates} CellRole */

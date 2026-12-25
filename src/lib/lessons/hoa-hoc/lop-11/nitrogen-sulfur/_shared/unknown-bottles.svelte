@@ -1,9 +1,9 @@
 <script>
   import FeedbackNote from '#lib/core/feedback-note.svelte';
   import { button } from '#lib/core/ui.js';
-  import TestTube from '#lib/domain/test-tube.svelte';
-  import EquationLine from '#lib/domain/equation-line.svelte';
-  import ChemFormula from '#lib/domain/chem-formula.svelte';
+  import TestTube from '#lib/domain/chemistry/test-tube.svelte';
+  import EquationLine from '#lib/domain/chemistry/equation-line.svelte';
+  import ChemFormula from '#lib/domain/chemistry/chem-formula.svelte';
 
   /**
    * @typedef {{ liquid: string, precipitate?: string | null, amount?: number,

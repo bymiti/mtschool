@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { stateAt } from '#lib/domain/oscillation.js';
+import { stateAt } from '#lib/domain/physics/oscillation.js';
 import { GOALS, axisFor, extremes, motionKind, reached } from './engine.js';
 
 describe('extremes', () => {

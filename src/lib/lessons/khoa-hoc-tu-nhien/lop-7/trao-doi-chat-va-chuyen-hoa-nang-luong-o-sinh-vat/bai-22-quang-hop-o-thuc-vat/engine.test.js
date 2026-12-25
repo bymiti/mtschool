@@ -39,7 +39,7 @@ describe('leaf model', () => {
 
 describe('leaf diagram', () => {
   it('is a valid hotspot diagram', async () => {
-    const { validateDiagram } = await import('#lib/domain/diagrams.js');
+    const { validateDiagram } = await import('#lib/domain/biology/diagrams.js');
     const { LEAF_DIAGRAM } = await import('./engine.js');
     expect(validateDiagram(LEAF_DIAGRAM)).toEqual([]);
   });

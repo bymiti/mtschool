@@ -43,14 +43,15 @@ describe('oldToneMarks', () => {
 });
 
 /**
- * Lesson copy, curriculum titles and subject data of this site, read as text.
+ * Lesson copy, curriculum titles, glossaries and subject data of this site, read as text.
  * Slugs and ids are unaccented, so only copy can hold a tone mark.
  */
 const sources = /** @type {Record<string, string>} */ (
   import.meta.glob(
     [
       '/src/lib/lessons/**/*.{js,svelte}',
-      '/src/lib/curriculum/*.json',
+      '/src/lib/curriculum/**/*.json',
+      '/src/lib/glossary/**/*.js',
       '/src/lib/domain/**/*.{js,svelte}',
       '/src/lib/i18n/*.js',
       '/src/lib/core/**/*.{js,svelte}',

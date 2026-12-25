@@ -1,6 +1,6 @@
-/** @typedef {import('$lib/algo-engine/practice-shortest-paths.js').SpFrame} SpFrame */
-/** @typedef {import('$lib/algo-engine/practice-shortest-paths.js').Algo} Algo */
-/** @typedef {import('$lib/algo-engine/practice-shortest-paths.js').Verdict} Verdict */
+/** @typedef {import('#lib/dsa/algo-engine/practice-shortest-paths.js').SpFrame} SpFrame */
+/** @typedef {import('#lib/dsa/algo-engine/practice-shortest-paths.js').Algo} Algo */
+/** @typedef {import('#lib/dsa/algo-engine/practice-shortest-paths.js').Verdict} Verdict */
 
 /** @param {number} d */
 const show = (d) => (d === Infinity ? '∞' : String(d).replace('-', '−'));
@@ -185,7 +185,7 @@ export const vi = {
     ['Johnson', 'O(V·E log V)', 'Mọi cặp đỉnh trên đồ thị thưa có cạnh âm.'],
   ],
   practiceTitle: 'Luyện tập',
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'number',

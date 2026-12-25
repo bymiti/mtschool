@@ -13,11 +13,11 @@ import {
   groupLabel,
   shellCounts,
   electronConfiguration,
-} from '#lib/domain/elements.js';
-import { COMPOUNDS, formulaTex, oxideFormula, roman } from '#lib/domain/compounds.js';
+} from '#lib/domain/chemistry/elements.js';
+import { COMPOUNDS, formulaTex, oxideFormula, roman } from '#lib/domain/chemistry/compounds.js';
 
 /** @param {number} z */
-const el = (z) => /** @type {import('#lib/domain/elements.js').Element} */ (element(z));
+const el = (z) => /** @type {import('#lib/domain/chemistry/elements.js').Element} */ (element(z));
 
 /** Elements used for "which period" questions: periods 1-4. */
 const PERIOD_POOL = [1, 3, 5, 8, 11, 13, 15, 17, 19, 20, 24, 26, 29, 31, 35];
@@ -50,7 +50,7 @@ export const positionSkill = {
     const period = int(rand, 2, 4);
     const group = int(rand, 1, 7);
     const label = `${roman(group)}A`;
-    const found = /** @type {import('#lib/domain/elements.js').Element} */ (
+    const found = /** @type {import('#lib/domain/chemistry/elements.js').Element} */ (
       ELEMENTS.find((e) => e.period === period && e.group !== null && groupLabel(e) === label)
     );
     const outer = group <= 2 ? `${period}s^${group}` : `${period}s^2${period}p^${group - 2}`;
@@ -110,7 +110,7 @@ export const oxideMassSkill = {
   label: 'Bài 7. Tìm nguyên tố từ oxide cao nhất',
   make(rand) {
     const [z, mass] = pick(rand, MASS_POOL);
-    const c = /** @type {import('#lib/domain/compounds.js').HighestCompounds} */ (
+    const c = /** @type {import('#lib/domain/chemistry/compounds.js').HighestCompounds} */ (
       COMPOUNDS.find((x) => x.z === z)
     );
     const v = c.valence;

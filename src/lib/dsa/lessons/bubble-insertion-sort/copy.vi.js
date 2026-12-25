@@ -1,4 +1,4 @@
-/** @typedef {import('$lib/algo-engine/sorting.js').SortFrame} SortFrame */
+/** @typedef {import('#lib/dsa/algo-engine/sorting.js').SortFrame} SortFrame */
 
 export const vi = {
   slug: 'bubble-insertion-sort',

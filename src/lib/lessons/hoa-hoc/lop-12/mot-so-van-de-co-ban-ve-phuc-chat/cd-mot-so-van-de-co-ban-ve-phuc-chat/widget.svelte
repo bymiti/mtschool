@@ -4,7 +4,7 @@
   import Stepper from '#lib/core/stepper.svelte';
   import LiveRichText from '#lib/components/live-rich-text.svelte';
   import { button } from '#lib/core/ui.js';
-  import ChemFormula from '#lib/domain/chem-formula.svelte';
+  import ChemFormula from '#lib/domain/chemistry/chem-formula.svelte';
   import { CENTRES, LIGANDS } from '../_shared/complex-data.js';
   import { MAX_CN, TARGETS, describe, judge, targetName } from './engine.js';
 

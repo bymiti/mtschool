@@ -5,8 +5,8 @@
   import SegmentedControl from '#lib/core/segmented-control.svelte';
   import SliderField from '#lib/core/slider-field.svelte';
   import { button, card, textInput } from '#lib/core/ui.js';
-  import OscGraph from '#lib/domain/osc-graph.svelte';
-  import { piText } from '#lib/domain/oscillation.js';
+  import OscGraph from '#lib/domain/physics/osc-graph.svelte';
+  import { piText } from '#lib/domain/physics/oscillation.js';
   import { acAt } from '../_shared/ac.js';
   import {
     DPHI_OPTIONS,

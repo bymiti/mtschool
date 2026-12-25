@@ -1,4 +1,4 @@
-/** @typedef {import('$lib/algo-engine/merge-quick-sort.js').DivideFrame} DivideFrame */
+/** @typedef {import('#lib/dsa/algo-engine/merge-quick-sort.js').DivideFrame} DivideFrame */
 
 /**
  * Whether equal values kept their input order. Equal values end up adjacent, so the first

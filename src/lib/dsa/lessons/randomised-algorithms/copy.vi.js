@@ -1,6 +1,6 @@
-/** @typedef {import('$lib/algo-engine/randomised-algorithms.js').QuickFrame} QuickFrame */
+/** @typedef {import('#lib/dsa/algo-engine/randomised-algorithms.js').QuickFrame} QuickFrame */
 
-import { formatNumber } from '$lib/components/number-format.js';
+import { formatNumber } from '#lib/dsa/components/number-format.js';
 
 /** One decimal place. @param {number} x */
 const oneDp = (x) => formatNumber(Math.round(x * 10) / 10, 1);
@@ -130,7 +130,7 @@ export const vi = {
     ['Bộ nhớ', 'O(log n) kì vọng', 'Độ sâu đệ quy, cũng là một đại lượng ngẫu nhiên.'],
   ],
   practiceTitle: 'Tự kiểm tra',
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'choice',

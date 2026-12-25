@@ -92,7 +92,7 @@ export const vi = {
   ],
   nextTeaser:
     'Đây là bài cuối cùng của chương trình: em đã đi hết phần chủ đề nâng cao. Hãy quay lại bất kì chương nào cần ôn thêm.',
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'choice',

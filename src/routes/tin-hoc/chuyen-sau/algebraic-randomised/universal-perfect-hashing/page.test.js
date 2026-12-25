@@ -1,8 +1,8 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it } from 'vitest';
 import { flushSync, mount, unmount } from 'svelte';
-import { exerciseProblems } from '$lib/components/answer-check.js';
-import { lcg } from '$lib/algo-engine/seeded-random.js';
+import { exerciseProblems } from '#lib/dsa/components/answer-check.js';
+import { lcg } from '#lib/dsa/algo-engine/seeded-random.js';
 import {
   HASH_PRESETS,
   MAX_KEY,
@@ -14,8 +14,8 @@ import {
   fixedPairs,
   hashOf,
   perfectHashTrace,
-} from '$lib/algo-engine/universal-perfect-hashing.js';
-import { vi as m } from '$lib/lessons/universal-perfect-hashing/copy.vi.js';
+} from '#lib/dsa/algo-engine/universal-perfect-hashing.js';
+import { vi as m } from '#lib/dsa/lessons/universal-perfect-hashing/copy.vi.js';
 import Page from './+page.svelte';
 
 /** @type {Record<string, any> | null} */
@@ -83,7 +83,7 @@ describe('universal and perfect hashing lesson', () => {
     render();
     const trace = perfectHashTrace(HASH_PRESETS.textbook, lcg(7));
     const done =
-      /** @type {import('$lib/algo-engine/universal-perfect-hashing.js').PerfectFrame} */ (
+      /** @type {import('#lib/dsa/algo-engine/universal-perfect-hashing.js').PerfectFrame} */ (
         trace.at(-1)
       );
     expect(narration()).toContain('Dựng hash table hoàn hảo cho 9 khoá');

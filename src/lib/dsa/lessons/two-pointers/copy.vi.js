@@ -1,5 +1,5 @@
-/** @typedef {import('$lib/algo-engine/two-pointers.js').PointerFrame} PointerFrame */
-/** @typedef {import('$lib/algo-engine/two-pointers.js').PointerMode} PointerMode */
+/** @typedef {import('#lib/dsa/algo-engine/two-pointers.js').PointerFrame} PointerFrame */
+/** @typedef {import('#lib/dsa/algo-engine/two-pointers.js').PointerMode} PointerMode */
 
 export const vi = {
   slug: 'two-pointers',
@@ -129,7 +129,7 @@ export const vi = {
     ],
     ['Bộ nhớ thêm', 'O(1)', 'Hai chỉ số; mảng được sửa ngay tại chỗ.'],
   ],
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'number',

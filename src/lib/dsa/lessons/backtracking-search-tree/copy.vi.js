@@ -1,5 +1,5 @@
-/** @typedef {import('$lib/algo-engine/backtracking-search-tree.js').SearchFrame} SearchFrame */
-/** @typedef {import('$lib/algo-engine/backtracking-search-tree.js').SearchNode} SearchNode */
+/** @typedef {import('#lib/dsa/algo-engine/backtracking-search-tree.js').SearchFrame} SearchFrame */
+/** @typedef {import('#lib/dsa/algo-engine/backtracking-search-tree.js').SearchNode} SearchNode */
 
 export const vi = {
   slug: 'backtracking-search-tree',
@@ -124,7 +124,7 @@ export const vi = {
     ],
   ],
   practiceTitle: 'Tự kiểm tra',
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'number',

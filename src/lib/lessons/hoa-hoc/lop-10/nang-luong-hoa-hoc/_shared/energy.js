@@ -3,9 +3,9 @@
  * enthalpies of formation, average bond energies, the reactions the lessons
  * calculate with, and how to write them the book's way.
  */
-import { BOND_ENERGY } from '#lib/domain/bond-energy.js';
+import { BOND_ENERGY } from '#lib/domain/chemistry/bond-energy.js';
 import { GROUP, formatNumber, numTex, tidy } from '#lib/core/number-format.js';
-import { prettyFormula } from '#lib/domain/formula.js';
+import { prettyFormula } from '#lib/domain/chemistry/formula.js';
 
 /**
  * Standard enthalpy of formation at 298 K, in kJ/mol. A stable element is 0.

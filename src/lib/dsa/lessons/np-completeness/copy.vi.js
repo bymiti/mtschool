@@ -1,5 +1,5 @@
-/** @typedef {import('$lib/algo-engine/np-completeness.js').GadgetFrame} GadgetFrame */
-/** @typedef {import('$lib/algo-engine/np-completeness.js').Formula} Formula */
+/** @typedef {import('#lib/dsa/algo-engine/np-completeness.js').GadgetFrame} GadgetFrame */
+/** @typedef {import('#lib/dsa/algo-engine/np-completeness.js').Formula} Formula */
 
 /** True and false as the Vietnamese logic letters Đ (đúng) and S (sai). @param {boolean} b */
 const tf = (b) => (b ? 'Đ' : 'S');
@@ -187,7 +187,7 @@ export const vi = {
     ['Thử mọi phép gán', 'O(2ⁿ · m)', 'Điều trang này làm để biết φ có thoả được hay không.'],
   ],
   practiceTitle: 'Tự kiểm tra',
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'number',

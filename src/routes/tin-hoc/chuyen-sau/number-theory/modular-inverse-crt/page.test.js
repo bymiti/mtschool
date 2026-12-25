@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it } from 'vitest';
 import { flushSync, mount, unmount } from 'svelte';
-import { exerciseProblems } from '$lib/components/answer-check.js';
+import { exerciseProblems } from '#lib/dsa/components/answer-check.js';
 import {
   MAX_CONGRUENCES,
   MAX_CRT_MODULUS,
@@ -11,8 +11,8 @@ import {
   crtTrace,
   euclidInverseTrace,
   fermatInverseTrace,
-} from '$lib/algo-engine/modular-inverse-crt.js';
-import { vi as m } from '$lib/lessons/modular-inverse-crt/copy.vi.js';
+} from '#lib/dsa/algo-engine/modular-inverse-crt.js';
+import { vi as m } from '#lib/dsa/lessons/modular-inverse-crt/copy.vi.js';
 import Page from './+page.svelte';
 
 /** @type {Record<string, any> | null} */
@@ -223,9 +223,9 @@ describe('modular inverse and CRT lesson', () => {
   });
 
   it('stores practice answers the engine agrees with', () => {
-    /** @param {import('$lib/algo-engine/modular-inverse-crt.js').ModFrame[]} t */
+    /** @param {import('#lib/dsa/algo-engine/modular-inverse-crt.js').ModFrame[]} t */
     const end = (t) =>
-      /** @type {import('$lib/algo-engine/modular-inverse-crt.js').ModFrame} */ (t.at(-1));
+      /** @type {import('#lib/dsa/algo-engine/modular-inverse-crt.js').ModFrame} */ (t.at(-1));
     const answers = m.practice.map((ex) => /** @type {any} */ (ex));
     expect(answers[0].answer).toBe(end(euclidInverseTrace(3, 7)).inverse);
     const invertible = [5, 6, 7, 9].flatMap((v, i) =>

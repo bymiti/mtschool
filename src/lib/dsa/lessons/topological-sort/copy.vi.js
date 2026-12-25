@@ -1,4 +1,4 @@
-/** @typedef {import('$lib/algo-engine/topological-sort.js').TopoFrame} TopoFrame */
+/** @typedef {import('#lib/dsa/algo-engine/topological-sort.js').TopoFrame} TopoFrame */
 
 /** @param {string[]} names @param {number} i */
 const nm = (names, i) => names[i] ?? String(i);
@@ -136,7 +136,7 @@ export const vi = {
     ],
   ],
   practiceTitle: 'Tự kiểm tra',
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'text',

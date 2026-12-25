@@ -1,14 +1,14 @@
 <script>
-  import ArrayStrip from '$lib/components/array-strip.svelte';
-  import ChipList from '$lib/components/chip-list.svelte';
-  import CodePanel from '$lib/components/code-panel.svelte';
-  import LessonLayout from '$lib/components/lesson-layout.svelte';
-  import PracticeBlock from '$lib/components/practice-block.svelte';
-  import StepControls from '$lib/components/step-controls.svelte';
-  import TreeView from '$lib/components/tree-view.svelte';
-  import { STATE_BG } from '$lib/components/visual-state.js';
-  import { decompose } from '$lib/algo-engine/heavy-light-core.js';
-  import { childrenOf } from '$lib/algo-engine/rooted-tree.js';
+  import ArrayStrip from '#lib/dsa/components/array-strip.svelte';
+  import ChipList from '#lib/dsa/components/chip-list.svelte';
+  import CodePanel from '#lib/dsa/components/code-panel.svelte';
+  import LessonLayout from '#lib/dsa/components/lesson-layout.svelte';
+  import PracticeBlock from '#lib/dsa/components/practice-block.svelte';
+  import StepControls from '#lib/dsa/components/step-controls.svelte';
+  import TreeView from '#lib/dsa/components/tree-view.svelte';
+  import { STATE_BG } from '#lib/dsa/components/visual-state.js';
+  import { decompose } from '#lib/dsa/algo-engine/heavy-light-core.js';
+  import { childrenOf } from '#lib/dsa/algo-engine/rooted-tree.js';
   import {
     PRACTICE_PRESETS,
     formatOp,
@@ -17,15 +17,15 @@
     parseOps,
     practicePseudocode,
     practiceTrace,
-  } from '$lib/algo-engine/practice-tree-techniques.js';
-  import { vi as m } from '$lib/lessons/practice-tree-techniques/copy.vi.js';
-  import { createPlayer } from '$lib/player/player.svelte.js';
+  } from '#lib/dsa/algo-engine/practice-tree-techniques.js';
+  import { vi as m } from '#lib/dsa/lessons/practice-tree-techniques/copy.vi.js';
+  import { createPlayer } from '#lib/dsa/player/player.svelte.js';
 
-  /** @typedef {import('$lib/algo-engine/heavy-light-decomposition.js').ValuedTree} ValuedTree */
-  /** @typedef {import('$lib/algo-engine/practice-tree-techniques.js').TreeOp} TreeOp */
-  /** @typedef {import('$lib/algo-engine/practice-tree-techniques.js').PracticePreset} PracticePreset */
-  /** @typedef {import('$lib/components/tree-layout.js').TreeNode} TreeNode */
-  /** @typedef {import('$lib/components/visual-state.js').VisualState} VisualState */
+  /** @typedef {import('#lib/dsa/algo-engine/heavy-light-decomposition.js').ValuedTree} ValuedTree */
+  /** @typedef {import('#lib/dsa/algo-engine/practice-tree-techniques.js').TreeOp} TreeOp */
+  /** @typedef {import('#lib/dsa/algo-engine/practice-tree-techniques.js').PracticePreset} PracticePreset */
+  /** @typedef {import('#lib/dsa/components/tree-layout.js').TreeNode} TreeNode */
+  /** @typedef {import('#lib/dsa/components/visual-state.js').VisualState} VisualState */
 
   // A fixed first workload keeps the prerendered HTML and the hydrated page identical.
   const INITIAL = makePracticePreset('sample');

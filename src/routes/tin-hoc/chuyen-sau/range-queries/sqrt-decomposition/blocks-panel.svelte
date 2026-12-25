@@ -1,9 +1,9 @@
 <script>
-  import { enterField, wholeInRange } from '$lib/components/numeric-field.js';
-  import ArrayStrip from '$lib/components/array-strip.svelte';
-  import ChipList from '$lib/components/chip-list.svelte';
-  import CodePanel from '$lib/components/code-panel.svelte';
-  import { STATE_BG } from '$lib/components/visual-state.js';
+  import { enterField, wholeInRange } from '#lib/dsa/components/numeric-field.js';
+  import ArrayStrip from '#lib/dsa/components/array-strip.svelte';
+  import ChipList from '#lib/dsa/components/chip-list.svelte';
+  import CodePanel from '#lib/dsa/components/code-panel.svelte';
+  import { STATE_BG } from '#lib/dsa/components/visual-state.js';
   import {
     BLOCK_MAX_N,
     MAX_BLOCK_OPS,
@@ -13,18 +13,18 @@
     blocksTrace,
     defaultBlockSize,
     parseValues,
-  } from '$lib/algo-engine/sqrt-decomposition.js';
-  import { vi as m } from '$lib/lessons/sqrt-decomposition/copy.vi.js';
+  } from '#lib/dsa/algo-engine/sqrt-decomposition.js';
+  import { vi as m } from '#lib/dsa/lessons/sqrt-decomposition/copy.vi.js';
 
-  /** @typedef {import('$lib/algo-engine/sqrt-decomposition.js').BlockFrame} BlockFrame */
-  /** @typedef {import('$lib/algo-engine/sqrt-decomposition.js').BlockOp} BlockOp */
-  /** @typedef {import('$lib/components/visual-state.js').VisualState} VisualState */
+  /** @typedef {import('#lib/dsa/algo-engine/sqrt-decomposition.js').BlockFrame} BlockFrame */
+  /** @typedef {import('#lib/dsa/algo-engine/sqrt-decomposition.js').BlockOp} BlockOp */
+  /** @typedef {import('#lib/dsa/components/visual-state.js').VisualState} VisualState */
 
   /**
    * The online half of the lesson: block sums with queries and point updates. The page owns the
    * player and the inputs so they survive a switch to the other half.
    * @type {{
-   *   player: ReturnType<typeof import('$lib/player/player.svelte.js').createPlayer<BlockFrame>>,
+   *   player: ReturnType<typeof import('#lib/dsa/player/player.svelte.js').createPlayer<BlockFrame>>,
    *   values: number[],
    *   ops: BlockOp[],
    *   blockSize: number,

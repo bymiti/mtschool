@@ -43,12 +43,8 @@
       >
       <nav aria-label={nav.main} class="-mx-2 flex">
         <a href={resolve('/')} class={navLink}>{nav.home}</a>
-        <a href={resolve(/** @type {import('$app/types').Path} */ ('/tim-bai/'))} class={navLink}
-          >Tìm bài</a
-        >
-        <a href={resolve(/** @type {import('$app/types').Path} */ ('/thuat-ngu/'))} class={navLink}
-          >{nav.glossary}</a
-        >
+        <a href={resolve(/** @type {'/'} */ ('/tim-bai/'))} class={navLink}>Tìm bài</a>
+        <a href={resolve(/** @type {'/'} */ ('/thuat-ngu/'))} class={navLink}>{nav.glossary}</a>
       </nav>
     </div>
   </header>

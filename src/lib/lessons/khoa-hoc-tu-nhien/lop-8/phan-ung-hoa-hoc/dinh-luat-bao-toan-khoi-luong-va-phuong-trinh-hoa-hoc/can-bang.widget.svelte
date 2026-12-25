@@ -1,5 +1,5 @@
 <script>
-  import EquationBalancer from '#lib/domain/equation-balancer.svelte';
+  import EquationBalancer from '#lib/domain/chemistry/equation-balancer.svelte';
   import FeedbackNote from '#lib/core/feedback-note.svelte';
   import { button } from '#lib/core/ui.js';
   import { GAME, judge } from './engine.js';

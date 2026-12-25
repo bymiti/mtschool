@@ -1,7 +1,7 @@
 /**
  * Types shared by the flow board and the pages that draw on it.
  *
- * @typedef {import('$lib/components/visual-state.js').VisualState} VisualState
+ * @typedef {import('#lib/dsa/components/visual-state.js').VisualState} VisualState
  *
  * One arrow on the board: an edge of the flow network, or an arc of the residual graph.
  * @typedef {object} BoardArc

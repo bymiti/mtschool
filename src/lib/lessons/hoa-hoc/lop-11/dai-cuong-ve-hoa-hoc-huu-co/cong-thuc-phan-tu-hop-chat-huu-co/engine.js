@@ -4,7 +4,7 @@
  * smallest whole-number ratio, then find n from the molecular mass. Peak heights
  * are rounded from published spectra and only matter for how the chart looks.
  */
-import { BOOK_MASS, massOfCounts } from '#lib/domain/book-mass.js';
+import { BOOK_MASS, massOfCounts } from '#lib/domain/chemistry/book-mass.js';
 
 /** @typedef {'C' | 'H' | 'N' | 'O'} El */
 /** @typedef {Partial<Record<El, number>>} Percent */

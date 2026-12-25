@@ -1,11 +1,11 @@
 <script>
-  import ChipList from '$lib/components/chip-list.svelte';
-  import CodePanel from '$lib/components/code-panel.svelte';
-  import { letter } from '$lib/components/graph-editor.js';
-  import LessonLayout from '$lib/components/lesson-layout.svelte';
-  import PracticeBlock from '$lib/components/practice-block.svelte';
-  import SegmentedControl from '$lib/components/segmented-control.svelte';
-  import StepControls from '$lib/components/step-controls.svelte';
+  import ChipList from '#lib/dsa/components/chip-list.svelte';
+  import CodePanel from '#lib/dsa/components/code-panel.svelte';
+  import { letter } from '#lib/dsa/components/graph-editor.js';
+  import LessonLayout from '#lib/dsa/components/lesson-layout.svelte';
+  import PracticeBlock from '#lib/dsa/components/practice-block.svelte';
+  import SegmentedControl from '#lib/dsa/components/segmented-control.svelte';
+  import StepControls from '#lib/dsa/components/step-controls.svelte';
   import {
     GRID,
     MAX_SEGMENTS,
@@ -14,16 +14,16 @@
     allPseudocode,
     anyPseudocode,
     sweepTrace,
-  } from '$lib/algo-engine/sweep-line.js';
-  import PointPlane from '$lib/components/point-plane.svelte';
-  import { vi as m } from '$lib/lessons/sweep-line/copy.vi.js';
-  import { createPlayer } from '$lib/player/player.svelte.js';
+  } from '#lib/dsa/algo-engine/sweep-line.js';
+  import PointPlane from '#lib/dsa/components/point-plane.svelte';
+  import { vi as m } from '#lib/dsa/lessons/sweep-line/copy.vi.js';
+  import { createPlayer } from '#lib/dsa/player/player.svelte.js';
 
-  /** @typedef {import('$lib/algo-engine/sweep-line.js').SweepSegment} SweepSegment */
-  /** @typedef {import('$lib/algo-engine/sweep-line.js').SweepFrame} SweepFrame */
-  /** @typedef {import('$lib/algo-engine/sweep-line.js').SweepMethod} Method */
-  /** @typedef {import('$lib/components/visual-state.js').VisualState} VisualState */
-  /** @typedef {import('$lib/components/plane-types.js').PlaneSegment} PlaneSegment */
+  /** @typedef {import('#lib/dsa/algo-engine/sweep-line.js').SweepSegment} SweepSegment */
+  /** @typedef {import('#lib/dsa/algo-engine/sweep-line.js').SweepFrame} SweepFrame */
+  /** @typedef {import('#lib/dsa/algo-engine/sweep-line.js').SweepMethod} Method */
+  /** @typedef {import('#lib/dsa/components/visual-state.js').VisualState} VisualState */
+  /** @typedef {import('#lib/dsa/components/plane-types.js').PlaneSegment} PlaneSegment */
   /** @typedef {keyof typeof SWEEP_PRESETS} Preset */
 
   const PRESET_KEYS = /** @type {Preset[]} */ (Object.keys(SWEEP_PRESETS));

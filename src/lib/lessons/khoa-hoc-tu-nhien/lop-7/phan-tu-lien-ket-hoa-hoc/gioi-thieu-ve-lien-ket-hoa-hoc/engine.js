@@ -4,8 +4,8 @@
  * atom gives electrons to a non-metal atom (ionic bond), or two non-metal
  * atoms share electron pairs (covalent bond).
  */
-import { atomShells, chargeLabel, electronPositions } from '#lib/domain/atom.js';
-import { element } from '#lib/domain/elements.js';
+import { atomShells, chargeLabel, electronPositions } from '#lib/domain/chemistry/atom.js';
+import { element } from '#lib/domain/chemistry/elements.js';
 
 /** Noble gases by their shells, as the first three periods show them. */
 const NOBLE_SHELLS = [

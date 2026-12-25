@@ -1,11 +1,11 @@
 <script>
   import { tick, untrack } from 'svelte';
-  import { t } from '$lib/i18n/index.js';
-  import { SPEEDS } from '$lib/player/player.svelte.js';
+  import { t } from '#lib/dsa/i18n/index.js';
+  import { SPEEDS } from '#lib/dsa/player/player.svelte.js';
   import { playerKey } from './step-keys.js';
   import { formatNumber } from './number-format.js';
 
-  /** @type {{player: import('$lib/player/player.svelte.js').Player}} */
+  /** @type {{player: import('#lib/dsa/player/player.svelte.js').Player}} */
   let { player } = $props();
 
   const c = t().controls;

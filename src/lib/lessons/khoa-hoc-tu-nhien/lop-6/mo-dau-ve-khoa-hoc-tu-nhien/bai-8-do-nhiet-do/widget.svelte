@@ -3,7 +3,7 @@
   import { button, card, textInput } from '#lib/core/ui.js';
   import { formatNumber } from '#lib/core/number-format.js';
   import { clamp, linear } from '#lib/core/visuals/svg-math.js';
-  import { scaleTicks } from '#lib/domain/temperature.js';
+  import { scaleTicks } from '#lib/domain/physics/temperature.js';
   import { parseNumber } from '#lib/units-engine/format.js';
   import FeedbackNote from '#lib/core/feedback-note.svelte';
   import {

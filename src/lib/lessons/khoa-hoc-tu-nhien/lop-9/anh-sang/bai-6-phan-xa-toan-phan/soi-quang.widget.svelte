@@ -3,7 +3,7 @@
   import SliderField from '#lib/core/slider-field.svelte';
   import FeedbackNote from '#lib/core/feedback-note.svelte';
   import { formatNumber, texNumber } from '#lib/core/number-format.js';
-  import { criticalAngle } from '#lib/domain/optics.js';
+  import { criticalAngle } from '#lib/domain/physics/optics.js';
   import { fibrePath } from './engine.js';
 
   const W = 360;

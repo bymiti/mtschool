@@ -4,7 +4,7 @@
   import FeedbackNote from '#lib/core/feedback-note.svelte';
   import SegmentedControl from '#lib/core/segmented-control.svelte';
   import { button } from '#lib/core/ui.js';
-  import ChemFormula from '#lib/domain/chem-formula.svelte';
+  import ChemFormula from '#lib/domain/chemistry/chem-formula.svelte';
   import { ACID_PARTS, ALCOHOL_PARTS, ester } from '../_shared/ester.js';
   import { PUZZLES, judge, puzzleText } from './engine.js';
 

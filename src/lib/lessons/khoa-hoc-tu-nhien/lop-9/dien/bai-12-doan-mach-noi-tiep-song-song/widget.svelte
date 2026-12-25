@@ -3,8 +3,8 @@
   import SegmentedControl from '#lib/core/segmented-control.svelte';
   import { formatNumber, numTex, tidy } from '#lib/core/number-format.js';
   import { card } from '#lib/core/ui.js';
-  import CircuitBoard from '#lib/domain/circuit-board.svelte';
-  import MeterDial from '#lib/domain/meter-dial.svelte';
+  import CircuitBoard from '#lib/domain/physics/circuit-board.svelte';
+  import MeterDial from '#lib/domain/physics/meter-dial.svelte';
   import {
     AMMETER_SCALES,
     VOLTMETER_SCALES,

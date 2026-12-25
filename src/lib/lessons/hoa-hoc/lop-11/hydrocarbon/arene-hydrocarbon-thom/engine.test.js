@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { dist } from '#lib/geom-engine/plane.js';
-import { isBalancedText } from '#lib/domain/reaction.js';
+import { isBalancedText } from '#lib/domain/chemistry/reaction.js';
 import { cloudPoint, groupsOf, relationTo1, ringPoint, substitute, RING_RADIUS } from './engine.js';
 
 describe('benzene ring geometry', () => {

@@ -1,6 +1,6 @@
 <script>
   import { draggable } from '#lib/actions/draggable.svelte.js';
-  import { arrowHead } from '#lib/domain/arrow.js';
+  import { arrowHead } from '#lib/domain/physics/arrow.js';
   import FeedbackNote from '#lib/core/feedback-note.svelte';
   import { frameLoop, reducedMotion } from '#lib/core/motion.js';
   import { formatNumber, numTex } from '#lib/core/number-format.js';

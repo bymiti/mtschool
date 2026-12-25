@@ -3,7 +3,7 @@
   import { formatNumber } from '#lib/core/number-format.js';
   import { button } from '#lib/core/ui.js';
   import LiveRichText from '#lib/components/live-rich-text.svelte';
-  import ChemFormula from '#lib/domain/chem-formula.svelte';
+  import ChemFormula from '#lib/domain/chemistry/chem-formula.svelte';
   import { BOND_LABELS, chi } from '../_shared/bonds.js';
   import { ITEMS, QUESTIONS, deltaLine, itemType, nextStep, rightAnswer } from './engine.js';
 

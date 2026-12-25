@@ -1,15 +1,15 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it } from 'vitest';
 import { flushSync, mount, unmount } from 'svelte';
-import { exerciseProblems } from '$lib/components/answer-check.js';
+import { exerciseProblems } from '#lib/dsa/components/answer-check.js';
 import {
   MAX_EXACT_N,
   MAX_MODULUS,
   MIN_MODULUS,
   RECURRENCES,
   matrixPowTrace,
-} from '$lib/algo-engine/matrix-exponentiation.js';
-import { vi as m } from '$lib/lessons/matrix-exponentiation/copy.vi.js';
+} from '#lib/dsa/algo-engine/matrix-exponentiation.js';
+import { vi as m } from '#lib/dsa/lessons/matrix-exponentiation/copy.vi.js';
 import Page from './+page.svelte';
 
 /** @type {Record<string, any> | null} */
@@ -182,7 +182,7 @@ describe('matrix exponentiation lesson', () => {
         n,
         mod,
       ) =>
-        /** @type {import('$lib/algo-engine/matrix-exponentiation.js').MatrixPowFrame} */ (
+        /** @type {import('#lib/dsa/algo-engine/matrix-exponentiation.js').MatrixPowFrame} */ (
           matrixPowTrace(RECURRENCES[r], n, mod).at(-1)
         );
     expect(/** @type {any} */ (m.practice[0]).answer).toBe(

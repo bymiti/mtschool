@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { rng } from '#lib/core/drill.js';
 import { strictTexFailures, texSpans } from '#lib/core/tex-check.js';
-import { formulaParts } from '#lib/domain/formula.js';
+import { formulaParts } from '#lib/domain/chemistry/formula.js';
 import { ITEMS, buildQuiz, hueOf, judgePick } from './engine.js';
 import {
   REVIEW_SKILLS,

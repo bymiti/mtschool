@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { isBalanced, parseEquation } from '#lib/domain/equation.js';
+import { isBalanced, parseEquation } from '#lib/domain/chemistry/equation.js';
 import { molarMass } from '../_shared/molar.js';
 import { EXPERIMENTS, GAME, judge, panMasses, solution, tilt, total } from './engine.js';
 

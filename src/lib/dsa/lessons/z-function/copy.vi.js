@@ -1,4 +1,4 @@
-/** @typedef {import('$lib/algo-engine/z-function.js').ZFrame} ZFrame */
+/** @typedef {import('#lib/dsa/algo-engine/z-function.js').ZFrame} ZFrame */
 
 export const vi = {
   slug: 'z-function',
@@ -118,7 +118,7 @@ export const vi = {
     ['Bộ nhớ', 'O(n)', 'Một giá trị Z cho mỗi vị trí của xâu.'],
   ],
   practiceTitle: 'Tự kiểm tra',
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'number',

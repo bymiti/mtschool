@@ -1,5 +1,5 @@
-/** @typedef {import('$lib/algo-engine/memoization-tabulation.js').FibFrame} FibFrame */
-/** @typedef {import('$lib/algo-engine/memoization-tabulation.js').FibMode} FibMode */
+/** @typedef {import('#lib/dsa/algo-engine/memoization-tabulation.js').FibFrame} FibFrame */
+/** @typedef {import('#lib/dsa/algo-engine/memoization-tabulation.js').FibMode} FibMode */
 
 /** @param {number} k */
 const fib = (k) => `fib(${k})`;
@@ -158,7 +158,7 @@ export const vi = {
     ],
   ],
   practiceTitle: 'Tự kiểm tra',
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'number',

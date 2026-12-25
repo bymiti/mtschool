@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { parseFormula } from '#lib/domain/formula.js';
+import { parseFormula } from '#lib/domain/chemistry/formula.js';
 import {
   FORMS,
   TARGETS,

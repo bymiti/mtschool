@@ -3,7 +3,7 @@
   import FeedbackNote from '#lib/core/feedback-note.svelte';
   import { focusRing, button } from '#lib/core/ui.js';
   import LiveRichText from '#lib/components/live-rich-text.svelte';
-  import EquationLine from '#lib/domain/equation-line.svelte';
+  import EquationLine from '#lib/domain/chemistry/equation-line.svelte';
   import { METALS, potentialText } from '../_shared/metals.js';
   import { QUESTIONS, card } from './engine.js';
 

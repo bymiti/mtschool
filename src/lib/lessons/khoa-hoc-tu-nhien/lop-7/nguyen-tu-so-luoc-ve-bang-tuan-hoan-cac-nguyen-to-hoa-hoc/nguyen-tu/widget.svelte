@@ -1,7 +1,7 @@
 <script>
   import { button, focusRing } from '#lib/core/ui.js';
   import { formatNumber } from '#lib/core/number-format.js';
-  import AtomModel from '#lib/domain/atom-model.svelte';
+  import AtomModel from '#lib/domain/chemistry/atom-model.svelte';
   import {
     MAX_ELECTRONS,
     MAX_NEUTRONS,

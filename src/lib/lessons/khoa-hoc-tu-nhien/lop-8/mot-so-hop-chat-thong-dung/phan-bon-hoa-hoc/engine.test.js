@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { molarMass } from '#lib/domain/formula.js';
+import { molarMass } from '#lib/domain/chemistry/formula.js';
 import {
   FERTILISERS,
   NEED,

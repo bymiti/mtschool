@@ -1,9 +1,9 @@
 <script>
-  import { createFieldGuard, enterField } from '$lib/components/numeric-field.js';
-  import ChipList from '$lib/components/chip-list.svelte';
-  import CodePanel from '$lib/components/code-panel.svelte';
-  import TreeView from '$lib/components/tree-view.svelte';
-  import { STATE_BG } from '$lib/components/visual-state.js';
+  import { createFieldGuard, enterField } from '#lib/dsa/components/numeric-field.js';
+  import ChipList from '#lib/dsa/components/chip-list.svelte';
+  import CodePanel from '#lib/dsa/components/code-panel.svelte';
+  import TreeView from '#lib/dsa/components/tree-view.svelte';
+  import { STATE_BG } from '#lib/dsa/components/visual-state.js';
   import {
     MAX_KEY,
     MAX_PRIORITY,
@@ -15,19 +15,19 @@
     treapKeys,
     treapPseudocode,
     treapTrace,
-  } from '$lib/algo-engine/treaps-skip-lists.js';
-  import { vi as m } from '$lib/lessons/treaps-skip-lists/copy.vi.js';
+  } from '#lib/dsa/algo-engine/treaps-skip-lists.js';
+  import { vi as m } from '#lib/dsa/lessons/treaps-skip-lists/copy.vi.js';
 
-  /** @typedef {import('$lib/algo-engine/treaps-skip-lists.js').TreapOp} TreapOp */
-  /** @typedef {import('$lib/algo-engine/treaps-skip-lists.js').TreapFrame} TreapFrame */
-  /** @typedef {import('$lib/components/tree-layout.js').TreeNode} TreeNode */
+  /** @typedef {import('#lib/dsa/algo-engine/treaps-skip-lists.js').TreapOp} TreapOp */
+  /** @typedef {import('#lib/dsa/algo-engine/treaps-skip-lists.js').TreapFrame} TreapFrame */
+  /** @typedef {import('#lib/dsa/components/tree-layout.js').TreeNode} TreeNode */
   /** @typedef {'compare'|'path'|'added'|'up'|'down'|'ok'} Role */
 
   /**
    * The treap half of the lesson. The page owns the player, the log and the preset so they survive a
    * switch to the skip list and back.
    * @type {{
-   *   player: ReturnType<typeof import('$lib/player/player.svelte.js').createPlayer<TreapFrame>>,
+   *   player: ReturnType<typeof import('#lib/dsa/player/player.svelte.js').createPlayer<TreapFrame>>,
    *   ops: TreapOp[],
    *   preset: string,
    *   controls: import('svelte').Snippet,
@@ -36,7 +36,7 @@
   let { player, ops = $bindable(), preset = $bindable(), controls } = $props();
 
   const PRESETS = /** @type {const} */ (['shuffled', 'reordered', 'chain', 'random']);
-  /** @type {Record<Role, import('$lib/components/visual-state.js').VisualState>} */
+  /** @type {Record<Role, import('#lib/dsa/components/visual-state.js').VisualState>} */
   const ROLE_STATE = {
     compare: 'compare',
     path: 'visited',

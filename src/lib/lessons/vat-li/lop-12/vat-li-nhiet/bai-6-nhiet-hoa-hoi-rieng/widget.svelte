@@ -4,7 +4,7 @@
   import { fmt, formatNumber, numTex, tidy } from '#lib/core/number-format.js';
   import SliderField from '#lib/core/slider-field.svelte';
   import { button, card } from '#lib/core/ui.js';
-  import { ticksUpTo } from '#lib/domain/ticks.js';
+  import { ticksUpTo } from '#lib/domain/physics/ticks.js';
   import HeatGraph from '../_shared/heat-graph.svelte';
   import { sciTex } from '../_shared/thermal.js';
   import {

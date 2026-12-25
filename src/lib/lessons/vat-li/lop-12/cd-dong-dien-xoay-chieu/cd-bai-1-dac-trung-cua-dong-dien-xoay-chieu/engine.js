@@ -5,7 +5,7 @@
  * reading tasks where the learner reads U, f and φ off the screen.
  */
 import { formatNumber } from '#lib/core/number-format.js';
-import { lagOf, phaseRelation, piTex, piText } from '#lib/domain/oscillation.js';
+import { lagOf, phaseRelation, piTex, piText } from '#lib/domain/physics/oscillation.js';
 import { TAU, rangeFor, rms } from '../_shared/ac.js';
 
 /** Phases are set in steps of π/6. */

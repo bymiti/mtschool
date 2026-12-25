@@ -1,12 +1,12 @@
 <script>
-  import ChipList from '$lib/components/chip-list.svelte';
-  import CodePanel from '$lib/components/code-panel.svelte';
-  import { letter } from '$lib/components/graph-editor.js';
-  import LessonLayout from '$lib/components/lesson-layout.svelte';
-  import { createFieldGuard, enterField, wholeInRange } from '$lib/components/numeric-field.js';
-  import PracticeBlock from '$lib/components/practice-block.svelte';
-  import SegmentedControl from '$lib/components/segmented-control.svelte';
-  import StepControls from '$lib/components/step-controls.svelte';
+  import ChipList from '#lib/dsa/components/chip-list.svelte';
+  import CodePanel from '#lib/dsa/components/code-panel.svelte';
+  import { letter } from '#lib/dsa/components/graph-editor.js';
+  import LessonLayout from '#lib/dsa/components/lesson-layout.svelte';
+  import { createFieldGuard, enterField, wholeInRange } from '#lib/dsa/components/numeric-field.js';
+  import PracticeBlock from '#lib/dsa/components/practice-block.svelte';
+  import SegmentedControl from '#lib/dsa/components/segmented-control.svelte';
+  import StepControls from '#lib/dsa/components/step-controls.svelte';
   import {
     GRID,
     HULL_PRESETS,
@@ -16,15 +16,15 @@
     hullTrace,
     monotonePseudocode,
     randomPoints,
-  } from '$lib/algo-engine/convex-hull.js';
-  import { vi as m } from '$lib/lessons/convex-hull/copy.vi.js';
-  import PointPlane from '$lib/components/point-plane.svelte';
-  import { createPlayer } from '$lib/player/player.svelte.js';
+  } from '#lib/dsa/algo-engine/convex-hull.js';
+  import { vi as m } from '#lib/dsa/lessons/convex-hull/copy.vi.js';
+  import PointPlane from '#lib/dsa/components/point-plane.svelte';
+  import { createPlayer } from '#lib/dsa/player/player.svelte.js';
 
-  /** @typedef {import('$lib/algo-engine/convex-hull.js').HullPoint} HullPoint */
-  /** @typedef {import('$lib/algo-engine/convex-hull.js').HullMethod} Method */
-  /** @typedef {import('$lib/components/visual-state.js').VisualState} VisualState */
-  /** @typedef {import('$lib/components/plane-types.js').PlaneSegment} PlaneSegment */
+  /** @typedef {import('#lib/dsa/algo-engine/convex-hull.js').HullPoint} HullPoint */
+  /** @typedef {import('#lib/dsa/algo-engine/convex-hull.js').HullMethod} Method */
+  /** @typedef {import('#lib/dsa/components/visual-state.js').VisualState} VisualState */
+  /** @typedef {import('#lib/dsa/components/plane-types.js').PlaneSegment} PlaneSegment */
   /** @typedef {keyof typeof HULL_PRESETS} Preset */
 
   const PRESET_KEYS = /** @type {Preset[]} */ (Object.keys(HULL_PRESETS));

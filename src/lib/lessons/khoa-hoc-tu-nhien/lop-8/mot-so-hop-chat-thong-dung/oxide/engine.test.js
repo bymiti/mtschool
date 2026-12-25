@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { isBalancedText } from '#lib/domain/reaction.js';
+import { isBalancedText } from '#lib/domain/chemistry/reaction.js';
 import { OXIDES, classify, mixText, oxide } from './engine.js';
 
 describe('oxides', () => {

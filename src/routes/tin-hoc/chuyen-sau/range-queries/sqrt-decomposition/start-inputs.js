@@ -1,6 +1,6 @@
 /** The lesson's fixed first inputs, and the query sets the Mo panel can load. */
 
-/** @typedef {import('$lib/algo-engine/sqrt-decomposition.js').BlockOp} BlockOp */
+/** @typedef {import('#lib/dsa/algo-engine/sqrt-decomposition.js').BlockOp} BlockOp */
 
 export const BLOCK_START = [3, 1, 4, 1, 5, 9, 2, 6, 5, 3, 5, 8, 9, 7, 9, 3];
 

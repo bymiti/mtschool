@@ -1,4 +1,4 @@
-/** @typedef {import('$lib/algo-engine/floyd-warshall.js').FloydFrame} FloydFrame */
+/** @typedef {import('#lib/dsa/algo-engine/floyd-warshall.js').FloydFrame} FloydFrame */
 
 /** @param {number} d */
 const show = (d) => (d === Infinity ? '∞' : String(d).replace('-', '−'));
@@ -120,7 +120,7 @@ export const vi = {
     ],
   ],
   practiceTitle: 'Tự kiểm tra',
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'number',

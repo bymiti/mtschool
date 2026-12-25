@@ -102,7 +102,7 @@ export const vi = {
   ],
   nextTeaser:
     'Bài sau mở đầu phần chủ đề nâng cao với sparse table (bảng thưa): dựng trước một lần trong O(n log n), rồi trả lời mỗi truy vấn giá trị nhỏ nhất trên đoạn chỉ trong O(1).',
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'multi',

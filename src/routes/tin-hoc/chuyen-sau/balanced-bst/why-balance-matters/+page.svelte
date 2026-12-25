@@ -1,22 +1,22 @@
 <script>
-  import CodePanel from '$lib/components/code-panel.svelte';
-  import LessonLayout from '$lib/components/lesson-layout.svelte';
-  import PracticeBlock from '$lib/components/practice-block.svelte';
-  import StepControls from '$lib/components/step-controls.svelte';
-  import TreeView from '$lib/components/tree-view.svelte';
-  import { STATE_BG } from '$lib/components/visual-state.js';
+  import CodePanel from '#lib/dsa/components/code-panel.svelte';
+  import LessonLayout from '#lib/dsa/components/lesson-layout.svelte';
+  import PracticeBlock from '#lib/dsa/components/practice-block.svelte';
+  import StepControls from '#lib/dsa/components/step-controls.svelte';
+  import TreeView from '#lib/dsa/components/tree-view.svelte';
+  import { STATE_BG } from '#lib/dsa/components/visual-state.js';
   import {
     inorderKeys,
     makeKeys,
     parseKeys,
     whyBalancePseudocode,
     whyBalanceTrace,
-  } from '$lib/algo-engine/why-balance-matters.js';
-  import { vi as m } from '$lib/lessons/why-balance-matters/copy.vi.js';
-  import { createPlayer } from '$lib/player/player.svelte.js';
+  } from '#lib/dsa/algo-engine/why-balance-matters.js';
+  import { vi as m } from '#lib/dsa/lessons/why-balance-matters/copy.vi.js';
+  import { createPlayer } from '#lib/dsa/player/player.svelte.js';
 
-  /** @typedef {import('$lib/algo-engine/why-balance-matters.js').BalanceNode} BalanceNode */
-  /** @typedef {import('$lib/components/tree-layout.js').TreeNode} TreeNode */
+  /** @typedef {import('#lib/dsa/algo-engine/why-balance-matters.js').BalanceNode} BalanceNode */
+  /** @typedef {import('#lib/dsa/components/tree-layout.js').TreeNode} TreeNode */
   /** @typedef {'sorted'|'reversed'|'zigzag'|'balanced'|'random'} Preset */
 
   const PRESETS = /** @type {const} */ (['sorted', 'reversed', 'zigzag', 'balanced', 'random']);

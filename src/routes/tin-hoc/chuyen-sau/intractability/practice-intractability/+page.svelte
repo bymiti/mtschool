@@ -1,9 +1,9 @@
 <script>
-  import CodePanel from '$lib/components/code-panel.svelte';
-  import LessonLayout from '$lib/components/lesson-layout.svelte';
-  import PracticeBlock from '$lib/components/practice-block.svelte';
-  import SegmentedControl from '$lib/components/segmented-control.svelte';
-  import StepControls from '$lib/components/step-controls.svelte';
+  import CodePanel from '#lib/dsa/components/code-panel.svelte';
+  import LessonLayout from '#lib/dsa/components/lesson-layout.svelte';
+  import PracticeBlock from '#lib/dsa/components/practice-block.svelte';
+  import SegmentedControl from '#lib/dsa/components/segmented-control.svelte';
+  import StepControls from '#lib/dsa/components/step-controls.svelte';
   import {
     BINS,
     START_HAND,
@@ -11,11 +11,11 @@
     classifyPseudocode,
     dealHand,
     sortTrace,
-  } from '$lib/algo-engine/practice-intractability.js';
-  import { vi as m } from '$lib/lessons/practice-intractability/copy.vi.js';
-  import { createPlayer } from '$lib/player/player.svelte.js';
+  } from '#lib/dsa/algo-engine/practice-intractability.js';
+  import { vi as m } from '#lib/dsa/lessons/practice-intractability/copy.vi.js';
+  import { createPlayer } from '#lib/dsa/player/player.svelte.js';
 
-  /** @typedef {import('$lib/algo-engine/practice-intractability.js').Bin} Bin */
+  /** @typedef {import('#lib/dsa/algo-engine/practice-intractability.js').Bin} Bin */
 
   // A fixed first hand keeps the prerendered HTML and the hydrated page identical.
   let hand = $state.raw(START_HAND);

@@ -4,7 +4,7 @@
   import FeedbackNote from '#lib/core/feedback-note.svelte';
   import SegmentedControl from '#lib/core/segmented-control.svelte';
   import { button, focusRing } from '#lib/core/ui.js';
-  import TestTube from '#lib/domain/test-tube.svelte';
+  import TestTube from '#lib/domain/chemistry/test-tube.svelte';
   import { viewPoint } from '#lib/geom-engine/solid.js';
   import { CHAINS, chainModel, iodineNote } from './engine.js';
 

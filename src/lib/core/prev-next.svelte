@@ -13,7 +13,7 @@
 
 <nav aria-label={nav.prevNext} class="mt-10 grid gap-3 sm:grid-cols-2">
   {#if prev}
-    <a href={resolve(/** @type {import('$app/types').Path} */ (prev.path))} rel="prev" class={cell}>
+    <a href={resolve(/** @type {'/'} */ (prev.path))} rel="prev" class={cell}>
       <span class="text-sm text-slate-500">← {nav.prev}</span>
       <span class="font-semibold text-slate-900">{prev.lesson.title}</span>
     </a>
@@ -21,11 +21,7 @@
     <span class="hidden sm:block"></span>
   {/if}
   {#if next}
-    <a
-      href={resolve(/** @type {import('$app/types').Path} */ (next.path))}
-      rel="next"
-      class="{cell} sm:text-right"
-    >
+    <a href={resolve(/** @type {'/'} */ (next.path))} rel="next" class="{cell} sm:text-right">
       <span class="text-sm text-slate-500">{nav.next} →</span>
       <span class="font-semibold text-slate-900">{next.lesson.title}</span>
     </a>

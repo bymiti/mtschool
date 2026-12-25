@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import bonds from '#lib/lessons/lop-10/lien-ket-hoa-hoc/lien-ket-cong-hoa-tri/content.vi.js';
+import bonds from '#lib/lessons/hoa-hoc/lop-10/lien-ket-hoa-hoc/lien-ket-cong-hoa-tri/content.vi.js';
 import { BOND_ENERGY } from './bond-energy.js';
 
 /** Every "bond, value" pair of the two-column table in the covalent bond lesson. */

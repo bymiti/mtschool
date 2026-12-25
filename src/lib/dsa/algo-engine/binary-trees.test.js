@@ -12,7 +12,7 @@ import {
   nextLabel,
   removeSubtree,
 } from './binary-trees.js';
-import { childrenOf, depthOf, lastFilled, parentOf } from '$lib/components/slot-tree.js';
+import { childrenOf, depthOf, lastFilled, parentOf } from '#lib/dsa/components/slot-tree.js';
 
 /** Deterministic LCG so sequences are reproducible. */
 function seeded(seed = 1) {

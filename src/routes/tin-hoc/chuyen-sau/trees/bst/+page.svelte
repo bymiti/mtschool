@@ -1,9 +1,9 @@
 <script>
-  import { createFieldGuard, enterField } from '$lib/components/numeric-field.js';
-  import ChipList from '$lib/components/chip-list.svelte';
-  import CodePanel from '$lib/components/code-panel.svelte';
-  import LessonLayout from '$lib/components/lesson-layout.svelte';
-  import StepControls from '$lib/components/step-controls.svelte';
+  import { createFieldGuard, enterField } from '#lib/dsa/components/numeric-field.js';
+  import ChipList from '#lib/dsa/components/chip-list.svelte';
+  import CodePanel from '#lib/dsa/components/code-panel.svelte';
+  import LessonLayout from '#lib/dsa/components/lesson-layout.svelte';
+  import StepControls from '#lib/dsa/components/step-controls.svelte';
   import {
     MAX_NODES,
     MAX_OPS,
@@ -12,11 +12,11 @@
     inorderKeys,
     layoutTree,
     makeOps,
-  } from '$lib/algo-engine/bst.js';
-  import { vi as m } from '$lib/lessons/bst/copy.vi.js';
-  import { createPlayer } from '$lib/player/player.svelte.js';
+  } from '#lib/dsa/algo-engine/bst.js';
+  import { vi as m } from '#lib/dsa/lessons/bst/copy.vi.js';
+  import { createPlayer } from '#lib/dsa/player/player.svelte.js';
 
-  /** @typedef {import('$lib/algo-engine/bst.js').BstOp} BstOp */
+  /** @typedef {import('#lib/dsa/algo-engine/bst.js').BstOp} BstOp */
   /** @typedef {'compare'|'path'|'found'|'new'|'removing'|'successor'|''} NodeState */
 
   const PRESETS = /** @type {const} */ (['balanced', 'sorted', 'random']);

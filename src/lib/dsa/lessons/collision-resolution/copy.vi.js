@@ -1,5 +1,5 @@
-/** @typedef {import('$lib/algo-engine/collision-resolution.js').CollisionFrame} CollisionFrame */
-/** @typedef {import('$lib/algo-engine/collision-resolution.js').ProbeMethod} ProbeMethod */
+/** @typedef {import('#lib/dsa/algo-engine/collision-resolution.js').CollisionFrame} CollisionFrame */
+/** @typedef {import('#lib/dsa/algo-engine/collision-resolution.js').ProbeMethod} ProbeMethod */
 
 /** @type {Record<ProbeMethod, string>} */
 const METHOD_NAMES = {
@@ -172,7 +172,7 @@ export const vi = {
   },
 
   practiceTitle: 'Tự kiểm tra',
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'number',

@@ -1,9 +1,14 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it } from 'vitest';
 import { flushSync, mount, unmount } from 'svelte';
-import { exerciseProblems } from '$lib/components/answer-check.js';
-import { MANACHER_PRESETS, MAX_LEN, naiveExpansions, separate } from '$lib/algo-engine/manacher.js';
-import { vi as m } from '$lib/lessons/manacher/copy.vi.js';
+import { exerciseProblems } from '#lib/dsa/components/answer-check.js';
+import {
+  MANACHER_PRESETS,
+  MAX_LEN,
+  naiveExpansions,
+  separate,
+} from '#lib/dsa/algo-engine/manacher.js';
+import { vi as m } from '#lib/dsa/lessons/manacher/copy.vi.js';
 import Page from './+page.svelte';
 
 /** @type {Record<string, any> | null} */

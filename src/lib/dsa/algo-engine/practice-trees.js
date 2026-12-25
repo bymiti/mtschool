@@ -7,7 +7,7 @@
  * larger, and stops where they split (or where it meets one of them).
  */
 
-import { filled, formatSlots, parseSlots } from '$lib/components/slot-tree.js';
+import { filled, formatSlots, parseSlots } from '#lib/dsa/components/slot-tree.js';
 
 export const MAX_SLOTS = 15;
 export const MAX_KEY = 99;
@@ -75,7 +75,7 @@ const key = (s, i) => /** @type {number} */ (s[i]);
  * Reads keys in array order: comma- or space-separated whole numbers 0–99, `-` for an empty
  * slot. Trailing empty slots are dropped.
  * @param {string} text
- * @returns {{ slots: KeySlots } | { error: import('$lib/components/slot-tree.js').SlotError }}
+ * @returns {{ slots: KeySlots } | { error: import('#lib/dsa/components/slot-tree.js').SlotError }}
  */
 export function parseKeys(text) {
   return parseSlots(text, {

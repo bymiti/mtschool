@@ -2,7 +2,7 @@
   import FeedbackNote from '#lib/core/feedback-note.svelte';
   import SegmentedControl from '#lib/core/segmented-control.svelte';
   import { button, focusRing } from '#lib/core/ui.js';
-  import Pea from '#lib/domain/pea.svelte';
+  import Pea from '#lib/domain/biology/pea.svelte';
   import { CLASSES, CROSSES, className, ratioText, square } from './engine.js';
 
   let crossId = $state(CROSSES[0].id);

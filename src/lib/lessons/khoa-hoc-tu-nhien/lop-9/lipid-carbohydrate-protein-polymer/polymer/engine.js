@@ -4,7 +4,7 @@
  * monomer's, and the materials made from polymers (plastics, fibres, rubber,
  * composites) for the sorting game.
  */
-import { moleculeMassAmu } from '#lib/domain/book-mass.js';
+import { moleculeMassAmu } from '#lib/domain/chemistry/book-mass.js';
 
 /**
  * @typedef {{

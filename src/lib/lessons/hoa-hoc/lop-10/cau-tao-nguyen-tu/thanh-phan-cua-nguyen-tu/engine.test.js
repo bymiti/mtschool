@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { identify } from '#lib/domain/atom.js';
+import { identify } from '#lib/domain/chemistry/atom.js';
 import {
   SIZE_RATIO,
   TARGETS,

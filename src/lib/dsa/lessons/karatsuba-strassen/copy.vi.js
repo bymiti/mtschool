@@ -1,7 +1,7 @@
-/** @typedef {import('$lib/algo-engine/karatsuba-strassen.js').MulFrame} MulFrame */
-/** @typedef {import('$lib/algo-engine/karatsuba-strassen.js').CallNode} CallNode */
-/** @typedef {import('$lib/algo-engine/karatsuba-strassen.js').StrassenFrame} StrassenFrame */
-/** @typedef {import('$lib/algo-engine/karatsuba-strassen.js').SplitMethod} SplitMethod */
+/** @typedef {import('#lib/dsa/algo-engine/karatsuba-strassen.js').MulFrame} MulFrame */
+/** @typedef {import('#lib/dsa/algo-engine/karatsuba-strassen.js').CallNode} CallNode */
+/** @typedef {import('#lib/dsa/algo-engine/karatsuba-strassen.js').StrassenFrame} StrassenFrame */
+/** @typedef {import('#lib/dsa/algo-engine/karatsuba-strassen.js').SplitMethod} SplitMethod */
 
 const SUB = ['₀', '₁', '₂', '₃', '₄', '₅', '₆', '₇'];
 
@@ -260,7 +260,7 @@ export const vi = {
     ['Strassen, bảy tích khối', 'Θ(n^2,81)', 'T(n) = 7T(n/2) + Θ(n²), và log₂ 7 ≈ 2,807.'],
     ['Bộ nhớ thêm', 'O(n) / O(n²)', 'Các tổng và tích trung gian ở mỗi tầng đệ quy.'],
   ],
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'number',

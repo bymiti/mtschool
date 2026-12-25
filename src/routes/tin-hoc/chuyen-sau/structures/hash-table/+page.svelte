@@ -1,10 +1,10 @@
 <script>
-  import ChipList from '$lib/components/chip-list.svelte';
-  import CodePanel from '$lib/components/code-panel.svelte';
-  import LessonLayout from '$lib/components/lesson-layout.svelte';
-  import SegmentedControl from '$lib/components/segmented-control.svelte';
-  import StepControls from '$lib/components/step-controls.svelte';
-  import { formatNumber } from '$lib/components/number-format.js';
+  import ChipList from '#lib/dsa/components/chip-list.svelte';
+  import CodePanel from '#lib/dsa/components/code-panel.svelte';
+  import LessonLayout from '#lib/dsa/components/lesson-layout.svelte';
+  import SegmentedControl from '#lib/dsa/components/segmented-control.svelte';
+  import StepControls from '#lib/dsa/components/step-controls.svelte';
+  import { formatNumber } from '#lib/dsa/components/number-format.js';
   import {
     MAX_KEYS,
     MAX_KEY,
@@ -12,11 +12,11 @@
     hashTableTrace,
     makeKeys,
     parseKeys,
-  } from '$lib/algo-engine/hash-table.js';
-  import { vi as m } from '$lib/lessons/hash-table/copy.vi.js';
-  import { createPlayer } from '$lib/player/player.svelte.js';
+  } from '#lib/dsa/algo-engine/hash-table.js';
+  import { vi as m } from '#lib/dsa/lessons/hash-table/copy.vi.js';
+  import { createPlayer } from '#lib/dsa/player/player.svelte.js';
 
-  /** @typedef {import('$lib/algo-engine/hash-table.js').HashFn} HashFn */
+  /** @typedef {import('#lib/dsa/algo-engine/hash-table.js').HashFn} HashFn */
   /** @typedef {'random'|'sequential'|'multiples-of-8'|'custom'} Preset */
   /** @typedef {'compare'|'hit'|'new'|'moved'|''} ChipState */
 

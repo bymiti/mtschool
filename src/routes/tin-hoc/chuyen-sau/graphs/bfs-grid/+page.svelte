@@ -1,13 +1,13 @@
 <script>
-  import ChipList from '$lib/components/chip-list.svelte';
-  import CodePanel from '$lib/components/code-panel.svelte';
-  import GridBoard from '$lib/components/grid-board.svelte';
-  import LessonLayout from '$lib/components/lesson-layout.svelte';
-  import SegmentedControl from '$lib/components/segmented-control.svelte';
-  import StepControls from '$lib/components/step-controls.svelte';
-  import { bfsGridTrace, bfsPseudocode } from '$lib/algo-engine/graph.js';
-  import { vi as m } from '$lib/lessons/bfs-grid/copy.vi.js';
-  import { createGridEditor } from '$lib/player/grid-editor.svelte.js';
+  import ChipList from '#lib/dsa/components/chip-list.svelte';
+  import CodePanel from '#lib/dsa/components/code-panel.svelte';
+  import GridBoard from '#lib/dsa/components/grid-board.svelte';
+  import LessonLayout from '#lib/dsa/components/lesson-layout.svelte';
+  import SegmentedControl from '#lib/dsa/components/segmented-control.svelte';
+  import StepControls from '#lib/dsa/components/step-controls.svelte';
+  import { bfsGridTrace, bfsPseudocode } from '#lib/dsa/algo-engine/graph.js';
+  import { vi as m } from '#lib/dsa/lessons/bfs-grid/copy.vi.js';
+  import { createGridEditor } from '#lib/dsa/player/grid-editor.svelte.js';
 
   const TOOLS = /** @type {(keyof typeof m.tools)[]} */ (Object.keys(m.tools));
   const ROWS = 10;

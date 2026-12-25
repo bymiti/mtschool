@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { validateDiagram } from '#lib/domain/diagrams.js';
+import { validateDiagram } from '#lib/domain/biology/diagrams.js';
 import { BREAD_MOULD, LAG_DAYS, MUSHROOM, VISIBLE, mouldCover, mouldStage } from './engine.js';
 
 describe('fungi diagrams', () => {

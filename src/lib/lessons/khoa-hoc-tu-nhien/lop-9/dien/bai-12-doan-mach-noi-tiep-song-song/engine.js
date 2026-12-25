@@ -4,7 +4,7 @@
  * current and added voltages, in parallel one voltage and added currents.
  */
 import { tidy } from '#lib/core/number-format.js';
-import { flatNetwork, solveCircuit } from '#lib/domain/circuit.js';
+import { flatNetwork, solveCircuit } from '#lib/domain/physics/circuit.js';
 
 /** @typedef {{ range: number, division: number, labelStep: number }} Scale */
 

@@ -5,7 +5,7 @@
  * checked in tests.
  */
 
-import { formulaParts, prettyFormula } from '#lib/domain/formula.js';
+import { formulaParts, prettyFormula } from '#lib/domain/chemistry/formula.js';
 
 /**
  * @typedef {object} SceneAtom

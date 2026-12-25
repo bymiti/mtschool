@@ -1,7 +1,7 @@
-/** @typedef {import('$lib/algo-engine/practice-union-find.js').StreamFrame} StreamFrame */
-/** @typedef {import('$lib/algo-engine/practice-union-find.js').Edge} Edge */
+/** @typedef {import('#lib/dsa/algo-engine/practice-union-find.js').StreamFrame} StreamFrame */
+/** @typedef {import('#lib/dsa/algo-engine/practice-union-find.js').Edge} Edge */
 
-import { letter } from '$lib/components/graph-editor.js';
+import { letter } from '#lib/dsa/components/graph-editor.js';
 
 /** @param {Edge} e */
 const edgeName = ([u, v]) => `${letter(u)}–${letter(v)}`;
@@ -116,7 +116,7 @@ export const vi = {
     ['Bộ nhớ', 'O(n)', 'Mỗi đỉnh một ô parent và một ô size; không cần lưu các cạnh.'],
   ],
   practiceTitle: 'Luyện tập',
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'number',

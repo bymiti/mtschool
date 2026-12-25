@@ -223,7 +223,7 @@ export function sceneAt(kind, stage, progress) {
   };
 }
 
-/** @type {import('#lib/domain/diagrams.js').Diagram} */
+/** @type {import('#lib/domain/biology/diagrams.js').Diagram} */
 export const ENVELOPED_DIAGRAM = {
   id: 'virus-vo-ngoai',
   title: 'Cấu tạo virus có vỏ ngoài',
@@ -232,7 +232,7 @@ export const ENVELOPED_DIAGRAM = {
   shapes: [
     ...[0, 45, 90, 135, 180, 225, 270, 315].map((deg) => {
       const a = (deg * Math.PI) / 180;
-      return /** @type {import('#lib/domain/diagrams.js').Shape} */ ({
+      return /** @type {import('#lib/domain/biology/diagrams.js').Shape} */ ({
         kind: 'line',
         x1: 150 + Math.cos(a) * 82,
         y1: 120 + Math.sin(a) * 82,
@@ -293,7 +293,7 @@ export const ENVELOPED_DIAGRAM = {
   ],
 };
 
-/** @type {import('#lib/domain/diagrams.js').Diagram} */
+/** @type {import('#lib/domain/biology/diagrams.js').Diagram} */
 export const PHAGE_DIAGRAM = {
   id: 'phage',
   title: 'Cấu tạo thực khuẩn thể (phage)',

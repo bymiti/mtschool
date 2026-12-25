@@ -1,6 +1,6 @@
-/** @typedef {import('$lib/algo-engine/practice-string-algorithms.js').MatcherId} MatcherId */
-/** @typedef {import('$lib/algo-engine/practice-string-algorithms.js').SearchFrame} SearchFrame */
-/** @typedef {import('$lib/algo-engine/practice-string-algorithms.js').StructureFrame} StructureFrame */
+/** @typedef {import('#lib/dsa/algo-engine/practice-string-algorithms.js').MatcherId} MatcherId */
+/** @typedef {import('#lib/dsa/algo-engine/practice-string-algorithms.js').SearchFrame} SearchFrame */
+/** @typedef {import('#lib/dsa/algo-engine/practice-string-algorithms.js').StructureFrame} StructureFrame */
 
 /** @type {Record<MatcherId, string>} */
 const NAMES = {
@@ -283,7 +283,7 @@ export const vi = {
   nextTeaser:
     'Bài tiếp theo, ƯCLN và thuật toán Euclid mở rộng, mở đầu phần số học với cách tìm ước chung lớn nhất và các hệ số Bézout.',
   practiceTitle: 'Bài luyện tập',
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'number',

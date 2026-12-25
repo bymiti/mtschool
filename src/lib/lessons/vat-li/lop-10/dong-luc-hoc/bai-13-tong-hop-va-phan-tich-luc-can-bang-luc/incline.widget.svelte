@@ -3,7 +3,7 @@
   import { formatNumber } from '#lib/core/number-format.js';
   import SliderField from '#lib/core/slider-field.svelte';
   import { card } from '#lib/core/ui.js';
-  import { arrowHead, shaftEnd } from '#lib/domain/arrow.js';
+  import { arrowHead, shaftEnd } from '#lib/domain/physics/arrow.js';
   import { inclineParts } from './engine.js';
 
   const W = 360;

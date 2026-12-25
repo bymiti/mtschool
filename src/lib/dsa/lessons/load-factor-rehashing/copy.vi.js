@@ -1,8 +1,8 @@
-/** @typedef {import('$lib/algo-engine/load-factor-rehashing.js').LoadFrame} LoadFrame */
-/** @typedef {import('$lib/algo-engine/load-factor-rehashing.js').Growth} Growth */
-/** @typedef {import('$lib/algo-engine/load-factor-rehashing.js').Threshold} Threshold */
+/** @typedef {import('#lib/dsa/algo-engine/load-factor-rehashing.js').LoadFrame} LoadFrame */
+/** @typedef {import('#lib/dsa/algo-engine/load-factor-rehashing.js').Growth} Growth */
+/** @typedef {import('#lib/dsa/algo-engine/load-factor-rehashing.js').Threshold} Threshold */
 
-import { formatNumber } from '$lib/components/number-format.js';
+import { formatNumber } from '#lib/dsa/components/number-format.js';
 
 /** @param {number} x */
 const fixed2 = (x) => formatNumber(x, 2);
@@ -122,7 +122,7 @@ export const vi = {
   },
 
   practiceTitle: 'Tự kiểm tra',
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'number',

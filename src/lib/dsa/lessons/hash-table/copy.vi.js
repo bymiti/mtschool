@@ -1,7 +1,7 @@
-/** @typedef {import('$lib/algo-engine/hash-table.js').HashFrame} HashFrame */
-/** @typedef {import('$lib/algo-engine/hash-table.js').HashFn} HashFn */
+/** @typedef {import('#lib/dsa/algo-engine/hash-table.js').HashFrame} HashFrame */
+/** @typedef {import('#lib/dsa/algo-engine/hash-table.js').HashFn} HashFn */
 
-import { formatNumber } from '$lib/components/number-format.js';
+import { formatNumber } from '#lib/dsa/components/number-format.js';
 
 /** @param {number} c */
 const plural = (c) => `${c} phép so sánh`;

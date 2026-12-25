@@ -1,4 +1,4 @@
-/** @typedef {import('$lib/algo-engine/searching.js').SearchFrame} SearchFrame */
+/** @typedef {import('#lib/dsa/algo-engine/searching.js').SearchFrame} SearchFrame */
 
 export const vi = {
   slug: 'binary-search',

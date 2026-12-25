@@ -1,10 +1,10 @@
 <script>
-  import CodePanel from '$lib/components/code-panel.svelte';
-  import LessonLayout from '$lib/components/lesson-layout.svelte';
-  import PracticeBlock from '$lib/components/practice-block.svelte';
-  import SegmentedControl from '$lib/components/segmented-control.svelte';
-  import StepControls from '$lib/components/step-controls.svelte';
-  import { STATE_BG } from '$lib/components/visual-state.js';
+  import CodePanel from '#lib/dsa/components/code-panel.svelte';
+  import LessonLayout from '#lib/dsa/components/lesson-layout.svelte';
+  import PracticeBlock from '#lib/dsa/components/practice-block.svelte';
+  import SegmentedControl from '#lib/dsa/components/segmented-control.svelte';
+  import StepControls from '#lib/dsa/components/step-controls.svelte';
+  import { STATE_BG } from '#lib/dsa/components/visual-state.js';
   import {
     DUMMY,
     MAX_LEN,
@@ -14,15 +14,15 @@
     practicePseudocode,
     practiceTrace,
     randomSorted,
-  } from '$lib/algo-engine/practice-linked-lists.js';
-  import { vi as m } from '$lib/lessons/practice-linked-lists/copy.vi.js';
-  import PointerDiagram from '$lib/lessons/singly-linked-lists/pointer-diagram.svelte';
-  import { createPlayer } from '$lib/player/player.svelte.js';
+  } from '#lib/dsa/algo-engine/practice-linked-lists.js';
+  import { vi as m } from '#lib/dsa/lessons/practice-linked-lists/copy.vi.js';
+  import PointerDiagram from '#lib/dsa/lessons/singly-linked-lists/pointer-diagram.svelte';
+  import { createPlayer } from '#lib/dsa/player/player.svelte.js';
 
-  /** @typedef {import('$lib/algo-engine/practice-linked-lists.js').Problem} Problem */
-  /** @typedef {import('$lib/components/visual-state.js').VisualState} VisualState */
-  /** @typedef {import('$lib/lessons/singly-linked-lists/diagram-types.js').DiagramNode} DiagramNode */
-  /** @typedef {import('$lib/lessons/singly-linked-lists/diagram-types.js').DiagramPointer} DiagramPointer */
+  /** @typedef {import('#lib/dsa/algo-engine/practice-linked-lists.js').Problem} Problem */
+  /** @typedef {import('#lib/dsa/components/visual-state.js').VisualState} VisualState */
+  /** @typedef {import('#lib/dsa/lessons/singly-linked-lists/diagram-types.js').DiagramNode} DiagramNode */
+  /** @typedef {import('#lib/dsa/lessons/singly-linked-lists/diagram-types.js').DiagramPointer} DiagramPointer */
 
   const PROBLEMS = /** @type {const} */ (['merge', 'middle', 'nth']);
 

@@ -1,6 +1,6 @@
-/** @typedef {import('$lib/algo-engine/centroid-decomposition.js').CentroidFrame} CentroidFrame */
+/** @typedef {import('#lib/dsa/algo-engine/centroid-decomposition.js').CentroidFrame} CentroidFrame */
 
-import { formatNumber } from '$lib/components/number-format.js';
+import { formatNumber } from '#lib/dsa/components/number-format.js';
 
 /** Half of n, in Vietnamese notation (decimal comma) when n is odd. @param {number} n */
 const half = (n) => formatNumber(n / 2);
@@ -148,7 +148,7 @@ export const vi = {
     ['Đếm cặp theo cách thô', 'O(n²)', 'Chạy BFS từ mọi nút.'],
   ],
   practiceTitle: 'Tự kiểm tra',
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'choice',

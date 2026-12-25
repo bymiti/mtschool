@@ -4,7 +4,7 @@
   import { formatNumber, tidy } from '#lib/core/number-format.js';
   import SegmentedControl from '#lib/core/segmented-control.svelte';
   import { button, focusRing, textInput } from '#lib/core/ui.js';
-  import LabGlassware from '#lib/domain/lab-glassware.svelte';
+  import LabGlassware from '#lib/domain/chemistry/lab-glassware.svelte';
   import {
     ACID_VOLUME,
     BASE_CONCENTRATION,

@@ -1,7 +1,7 @@
-/** @typedef {import('$lib/algo-engine/segment-tree.js').SegFrame} SegFrame */
-/** @typedef {import('$lib/algo-engine/segment-tree.js').SegMerge} SegMerge */
-/** @typedef {import('$lib/algo-engine/segment-tree.js').SegOp} SegOp */
-/** @typedef {import('$lib/algo-engine/segment-tree.js').SegSpan} SegSpan */
+/** @typedef {import('#lib/dsa/algo-engine/segment-tree.js').SegFrame} SegFrame */
+/** @typedef {import('#lib/dsa/algo-engine/segment-tree.js').SegMerge} SegMerge */
+/** @typedef {import('#lib/dsa/algo-engine/segment-tree.js').SegOp} SegOp */
+/** @typedef {import('#lib/dsa/algo-engine/segment-tree.js').SegSpan} SegSpan */
 
 /** A value with a Unicode minus, and the identities of min and max as infinities. @param {number} x */
 const show = (x) => {
@@ -142,7 +142,7 @@ export const vi = {
     ],
     ['Bộ nhớ', 'O(n)', '2n − 1 nút; dạng mảng dành sẵn 4n ô để vừa với mọi n.'],
   ],
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'number',

@@ -4,7 +4,7 @@
   import { numTex } from '#lib/core/number-format.js';
   import SegmentedControl from '#lib/core/segmented-control.svelte';
   import { button } from '#lib/core/ui.js';
-  import TestTube from '#lib/domain/test-tube.svelte';
+  import TestTube from '#lib/domain/chemistry/test-tube.svelte';
   import { pointsAttr } from '#lib/utils/svg.js';
   import { M_AG } from '../_shared/sugars.js';
   import {

@@ -5,7 +5,7 @@
  * second lists, replication by replication, how a rare base form or the base
  * analogue 5-BU turns one base pair into another.
  */
-import { clean, compareProteins, hydrogenBonds } from '#lib/domain/codons.js';
+import { clean, compareProteins, hydrogenBonds } from '#lib/domain/biology/codons.js';
 
 /** Starting genes, coding strand 5' → 3'. */
 export const GENES = [

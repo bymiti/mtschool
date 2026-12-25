@@ -1,6 +1,6 @@
-/** @typedef {import('$lib/algo-engine/practice-dynamic-programming.js').DesignFrame} DesignFrame */
-/** @typedef {import('$lib/algo-engine/practice-dynamic-programming.js').Problem} Problem */
-/** @typedef {import('$lib/algo-engine/practice-dynamic-programming.js').Term} Term */
+/** @typedef {import('#lib/dsa/algo-engine/practice-dynamic-programming.js').DesignFrame} DesignFrame */
+/** @typedef {import('#lib/dsa/algo-engine/practice-dynamic-programming.js').Problem} Problem */
+/** @typedef {import('#lib/dsa/algo-engine/practice-dynamic-programming.js').Term} Term */
 
 /** A value with a real minus sign, or a dash for an empty cell. @param {number|null} v */
 const num = (v) => (v === null ? '–' : v < 0 ? `−${-v}` : String(v));
@@ -190,7 +190,7 @@ export const vi = {
     ],
   ],
   practiceTitle: 'Bài tập luyện tập',
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'number',

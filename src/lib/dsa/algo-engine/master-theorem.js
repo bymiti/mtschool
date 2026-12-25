@@ -210,7 +210,7 @@ export function dominantLevels(verdict, k) {
  * visited, and once the verdict is in the dominant levels turn sorted and the rest go plain.
  * @param {MasterFrame} f
  * @param {number} level
- * @returns {import('$lib/components/visual-state.js').VisualState}
+ * @returns {import('#lib/dsa/components/visual-state.js').VisualState}
  */
 export function levelState(f, level) {
   if (f.verdict !== null) {

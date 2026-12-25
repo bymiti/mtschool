@@ -1,8 +1,8 @@
 <script>
-  import PedigreeChart from '#lib/domain/pedigree-chart.svelte';
+  import PedigreeChart from '#lib/domain/biology/pedigree-chart.svelte';
 
   /** A family with red–green colour blindness: affected men, carrier women. */
-  /** @type {import('#lib/domain/pedigree.js').Pedigree} */
+  /** @type {import('#lib/domain/biology/pedigree.js').Pedigree} */
   let family = $state({
     people: [
       { id: 'i1', sex: 'M', affected: false },

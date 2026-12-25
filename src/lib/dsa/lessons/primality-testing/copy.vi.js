@@ -1,4 +1,4 @@
-/** @typedef {import('$lib/algo-engine/primality-testing.js').PrimalityFrame} PrimalityFrame */
+/** @typedef {import('#lib/dsa/algo-engine/primality-testing.js').PrimalityFrame} PrimalityFrame */
 
 /** Numbers that mirror the widget use plain programming notation, with no grouping. */
 /** @param {number} v */
@@ -167,7 +167,7 @@ export const vi = {
     ['Bộ nhớ', 'O(1)', 'Chỉ cần x và các bộ đếm. Trang này giữ lại các hàng để em đọc.'],
   ],
   practiceTitle: 'Tự kiểm tra',
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'number',

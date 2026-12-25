@@ -1,5 +1,5 @@
 <script>
-  import EquationLine from '#lib/domain/equation-line.svelte';
+  import EquationLine from '#lib/domain/chemistry/equation-line.svelte';
   import FeedbackNote from '#lib/core/feedback-note.svelte';
   import SegmentedControl from '#lib/core/segmented-control.svelte';
   import SliderField from '#lib/core/slider-field.svelte';

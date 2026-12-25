@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { vi as m } from '$lib/lessons/permutations-subsets/copy.vi.js';
+import { vi as m } from '#lib/dsa/lessons/permutations-subsets/copy.vi.js';
 import {
   GEN_PRESETS,
   MAX_ITEMS,

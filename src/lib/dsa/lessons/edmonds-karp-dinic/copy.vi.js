@@ -1,6 +1,6 @@
-/** @typedef {import('$lib/algo-engine/edmonds-karp-dinic.js').PhaseFrame} PhaseFrame */
-/** @typedef {import('$lib/algo-engine/edmonds-karp-dinic.js').FlowMethod} FlowMethod */
-/** @typedef {import('$lib/algo-engine/ford-fulkerson.js').PathArc} PathArc */
+/** @typedef {import('#lib/dsa/algo-engine/edmonds-karp-dinic.js').PhaseFrame} PhaseFrame */
+/** @typedef {import('#lib/dsa/algo-engine/edmonds-karp-dinic.js').FlowMethod} FlowMethod */
+/** @typedef {import('#lib/dsa/algo-engine/ford-fulkerson.js').PathArc} PathArc */
 
 /**
  * A path as vertex names joined by arrows; a backward step is drawn ⇠.
@@ -169,7 +169,7 @@ export const vi = {
     ['Bộ nhớ', 'O(V + E)', 'Luồng, các cung thặng dư, tầng và một con trỏ cung cho mỗi đỉnh.'],
   ],
   practiceTitle: 'Tự kiểm tra',
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'number',

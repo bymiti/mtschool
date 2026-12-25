@@ -3,8 +3,8 @@
   import { formatNumber } from '#lib/core/number-format.js';
   import SliderField from '#lib/core/slider-field.svelte';
   import { focusRing } from '#lib/core/ui.js';
-  import ChemFormula from '#lib/domain/chem-formula.svelte';
-  import { prettyFormula } from '#lib/domain/formula.js';
+  import ChemFormula from '#lib/domain/chemistry/chem-formula.svelte';
+  import { prettyFormula } from '#lib/domain/chemistry/formula.js';
   import { FRACTIONS, MAX_CARBON, alkane, boilingPoint, fractionOf, formulaTex } from './engine.js';
 
   /** y of each draw-off tray on the column, top to bottom. */

@@ -1,5 +1,5 @@
-/** @typedef {import('$lib/algo-engine/bst.js').BstFrame} BstFrame */
-/** @typedef {import('$lib/algo-engine/bst.js').BstOp} BstOp */
+/** @typedef {import('#lib/dsa/algo-engine/bst.js').BstFrame} BstFrame */
+/** @typedef {import('#lib/dsa/algo-engine/bst.js').BstOp} BstOp */
 
 export const vi = {
   slug: 'bst',

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { atomShells } from '#lib/domain/atom.js';
+import { atomShells } from '#lib/domain/chemistry/atom.js';
 import {
   MAX_ELECTRONS,
   MAX_NEUTRONS,

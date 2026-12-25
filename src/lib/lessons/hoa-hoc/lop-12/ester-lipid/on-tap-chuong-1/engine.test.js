@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { answerText, readNumber } from '#lib/core/decimal.js';
 import { readAnswer, rng, withUnit } from '#lib/core/drill.js';
-import { isBalancedText } from '#lib/domain/reaction.js';
+import { isBalancedText } from '#lib/domain/chemistry/reaction.js';
 import { ester } from '../_shared/ester.js';
 import { PUZZLES, judge, massesOf, puzzleText, solutions, texEquation } from './engine.js';
 import { REVIEW_SKILLS } from './skills.js';

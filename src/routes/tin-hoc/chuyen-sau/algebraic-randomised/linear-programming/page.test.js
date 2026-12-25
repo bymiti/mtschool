@@ -1,16 +1,16 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it } from 'vitest';
 import { flushSync, mount, unmount } from 'svelte';
-import { exerciseProblems } from '$lib/components/answer-check.js';
+import { exerciseProblems } from '#lib/dsa/components/answer-check.js';
 import {
   LP_PRESETS,
   MAX_COEF,
   MAX_CONSTRAINTS,
   MAX_RHS,
   simplexTrace,
-} from '$lib/algo-engine/linear-programming.js';
-import { fvalue } from '$lib/algo-engine/rational.js';
-import { vi as m } from '$lib/lessons/linear-programming/copy.vi.js';
+} from '#lib/dsa/algo-engine/linear-programming.js';
+import { fvalue } from '#lib/dsa/algo-engine/rational.js';
+import { vi as m } from '#lib/dsa/lessons/linear-programming/copy.vi.js';
 import Page from './+page.svelte';
 
 /** @type {Record<string, any> | null} */
@@ -181,7 +181,7 @@ describe('linear programming lesson', () => {
 
   it('stores practice answers the engine agrees with', () => {
     const frames = simplexTrace(LP_PRESETS.classic.c, LP_PRESETS.classic.cons);
-    const end = /** @type {import('$lib/algo-engine/linear-programming.js').LpFrame} */ (
+    const end = /** @type {import('#lib/dsa/algo-engine/linear-programming.js').LpFrame} */ (
       frames.at(-1)
     );
     expect(fvalue(end.z)).toBe(/** @type {any} */ (m.practice[0]).answer);

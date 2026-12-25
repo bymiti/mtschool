@@ -1,9 +1,14 @@
 <script>
-  import ScrollFrame from '$lib/components/scroll-frame.svelte';
-  import { STATE_FILL, STATE_TEXT, rovingStep, stateStroke } from '$lib/components/visual-state.js';
-  import { blockStart, lowbit } from '$lib/algo-engine/fenwick-tree.js';
+  import ScrollFrame from '#lib/dsa/components/scroll-frame.svelte';
+  import {
+    STATE_FILL,
+    STATE_TEXT,
+    rovingStep,
+    stateStroke,
+  } from '#lib/dsa/components/visual-state.js';
+  import { blockStart, lowbit } from '#lib/dsa/algo-engine/fenwick-tree.js';
 
-  /** @typedef {import('$lib/components/visual-state.js').VisualState} VisualState */
+  /** @typedef {import('#lib/dsa/components/visual-state.js').VisualState} VisualState */
 
   /**
    * The Fenwick array with the blocks its cells cover. The top row is t[1..n], with a dashed stop

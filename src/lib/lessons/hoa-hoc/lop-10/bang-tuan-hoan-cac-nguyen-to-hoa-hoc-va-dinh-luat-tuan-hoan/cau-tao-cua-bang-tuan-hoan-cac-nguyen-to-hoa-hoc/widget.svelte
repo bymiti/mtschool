@@ -2,7 +2,7 @@
   import FeedbackNote from '#lib/core/feedback-note.svelte';
   import SegmentedControl from '#lib/core/segmented-control.svelte';
   import { button } from '#lib/core/ui.js';
-  import PeriodicTable from '#lib/domain/periodic-table.svelte';
+  import PeriodicTable from '#lib/domain/chemistry/periodic-table.svelte';
   import { LAST_Z, challengeOrder, judgeTap, place } from './engine.js';
 
   const MODES = [
@@ -12,7 +12,7 @@
   const ORDER = challengeOrder();
 
   let mode = $state('explore');
-  /** @type {import('#lib/domain/periodic-table.js').ColorMode} */
+  /** @type {import('#lib/domain/chemistry/periodic-table.js').ColorMode} */
   let colorBy = $state('block');
   /** @type {number | null} */
   let selected = $state(16);

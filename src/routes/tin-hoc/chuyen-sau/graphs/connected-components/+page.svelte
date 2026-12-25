@@ -1,20 +1,20 @@
 <script>
-  import ChipList from '$lib/components/chip-list.svelte';
-  import CodePanel from '$lib/components/code-panel.svelte';
-  import GridBoard from '$lib/components/grid-board.svelte';
-  import LessonLayout from '$lib/components/lesson-layout.svelte';
-  import PracticeBlock from '$lib/components/practice-block.svelte';
-  import SegmentedControl from '$lib/components/segmented-control.svelte';
-  import StepControls from '$lib/components/step-controls.svelte';
+  import ChipList from '#lib/dsa/components/chip-list.svelte';
+  import CodePanel from '#lib/dsa/components/code-panel.svelte';
+  import GridBoard from '#lib/dsa/components/grid-board.svelte';
+  import LessonLayout from '#lib/dsa/components/lesson-layout.svelte';
+  import PracticeBlock from '#lib/dsa/components/practice-block.svelte';
+  import SegmentedControl from '#lib/dsa/components/segmented-control.svelte';
+  import StepControls from '#lib/dsa/components/step-controls.svelte';
   import {
     MAX_COLS,
     MAX_ROWS,
     componentsPseudocode,
     componentsTrace,
     randomLand,
-  } from '$lib/algo-engine/connected-components.js';
-  import { vi as m } from '$lib/lessons/connected-components/copy.vi.js';
-  import { createPlayer } from '$lib/player/player.svelte.js';
+  } from '#lib/dsa/algo-engine/connected-components.js';
+  import { vi as m } from '#lib/dsa/lessons/connected-components/copy.vi.js';
+  import { createPlayer } from '#lib/dsa/player/player.svelte.js';
 
   const ROWS = MAX_ROWS;
   const COLS = MAX_COLS;

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { parseFormula } from '#lib/domain/formula.js';
-import { isBalancedText, terms } from '#lib/domain/reaction.js';
+import { parseFormula } from '#lib/domain/chemistry/formula.js';
+import { isBalancedText, terms } from '#lib/domain/chemistry/reaction.js';
 import { CHALLENGES, COMPOUNDS, REACTIONS, compound, react, route } from './engine.js';
 
 /** @param {string} text */
@@ -16,7 +16,7 @@ describe('organic conversion map of grade 11', () => {
     const wrong = REACTIONS.filter((r) => {
       const { left, right } = terms(r.equation);
       /**
-       * @param {import('#lib/domain/reaction.js').Term[]} side
+       * @param {import('#lib/domain/chemistry/reaction.js').Term[]} side
        * @param {import('./engine.js').CompoundId} id
        */
       const has = (side, id) => side.some((t) => t.formula === compound(id).formula);

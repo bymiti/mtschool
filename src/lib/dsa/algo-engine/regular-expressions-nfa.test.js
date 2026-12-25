@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { vi as m } from '$lib/lessons/regular-expressions-nfa/copy.vi.js';
+import { vi as m } from '#lib/dsa/lessons/regular-expressions-nfa/copy.vi.js';
 import {
   EPSILON,
   MAX_INPUT,

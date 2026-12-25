@@ -1,11 +1,11 @@
 <script>
-  import ScrollFrame from '$lib/components/scroll-frame.svelte';
-  import { layoutForest } from '$lib/components/tree-layout.js';
-  import { STATE_FILL, STATE_TEXT, stateStroke } from '$lib/components/visual-state.js';
+  import ScrollFrame from '#lib/dsa/components/scroll-frame.svelte';
+  import { layoutForest } from '#lib/dsa/components/tree-layout.js';
+  import { STATE_FILL, STATE_TEXT, stateStroke } from '#lib/dsa/components/visual-state.js';
 
-  /** @typedef {import('$lib/algo-engine/aho-corasick.js').AcNode} AcNode */
-  /** @typedef {import('$lib/components/tree-layout.js').TreeNode} TreeNode */
-  /** @typedef {import('$lib/components/visual-state.js').VisualState} VisualState */
+  /** @typedef {import('#lib/dsa/algo-engine/aho-corasick.js').AcNode} AcNode */
+  /** @typedef {import('#lib/dsa/components/tree-layout.js').TreeNode} TreeNode */
+  /** @typedef {import('#lib/dsa/components/visual-state.js').VisualState} VisualState */
 
   /**
    * A trie with its failure links (dashed curves) and output links (dotted curves) on top of the

@@ -5,8 +5,8 @@
  */
 import { tidy } from '#lib/core/number-format.js';
 import { clamp } from '#lib/core/visuals/svg-math.js';
-import { resultant } from '#lib/domain/force-diagram.js';
-import { toPolar } from '#lib/domain/vector.js';
+import { resultant } from '#lib/domain/physics/force-diagram.js';
+import { toPolar } from '#lib/domain/physics/vector.js';
 
 /** @typedef {{ magnitude: number, angle: number }} PlaneForce */
 

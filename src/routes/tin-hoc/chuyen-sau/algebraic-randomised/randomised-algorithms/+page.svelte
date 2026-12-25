@@ -1,14 +1,14 @@
 <script>
-  import BarChart from '$lib/components/bar-chart.svelte';
-  import CodePanel from '$lib/components/code-panel.svelte';
-  import LessonLayout from '$lib/components/lesson-layout.svelte';
-  import { enterField } from '$lib/components/numeric-field.js';
-  import PracticeBlock from '$lib/components/practice-block.svelte';
-  import SegmentedControl from '$lib/components/segmented-control.svelte';
-  import StepControls from '$lib/components/step-controls.svelte';
-  import { STATE_BG } from '$lib/components/visual-state.js';
-  import { parseValueList } from '$lib/algo-engine/parse-values.js';
-  import { lcg } from '$lib/algo-engine/seeded-random.js';
+  import BarChart from '#lib/dsa/components/bar-chart.svelte';
+  import CodePanel from '#lib/dsa/components/code-panel.svelte';
+  import LessonLayout from '#lib/dsa/components/lesson-layout.svelte';
+  import { enterField } from '#lib/dsa/components/numeric-field.js';
+  import PracticeBlock from '#lib/dsa/components/practice-block.svelte';
+  import SegmentedControl from '#lib/dsa/components/segmented-control.svelte';
+  import StepControls from '#lib/dsa/components/step-controls.svelte';
+  import { STATE_BG } from '#lib/dsa/components/visual-state.js';
+  import { parseValueList } from '#lib/dsa/algo-engine/parse-values.js';
+  import { lcg } from '#lib/dsa/algo-engine/seeded-random.js';
   import {
     MAX_N,
     MAX_RUNS,
@@ -22,12 +22,12 @@
     quicksortRun,
     quicksortTrace,
     worstComparisons,
-  } from '$lib/algo-engine/randomised-algorithms.js';
-  import { vi as m } from '$lib/lessons/randomised-algorithms/copy.vi.js';
-  import { createPlayer } from '$lib/player/player.svelte.js';
+  } from '#lib/dsa/algo-engine/randomised-algorithms.js';
+  import { vi as m } from '#lib/dsa/lessons/randomised-algorithms/copy.vi.js';
+  import { createPlayer } from '#lib/dsa/player/player.svelte.js';
 
-  /** @typedef {import('$lib/components/visual-state.js').VisualState} VisualState */
-  /** @typedef {import('$lib/algo-engine/randomised-algorithms.js').PivotRule} PivotRule */
+  /** @typedef {import('#lib/dsa/components/visual-state.js').VisualState} VisualState */
+  /** @typedef {import('#lib/dsa/algo-engine/randomised-algorithms.js').PivotRule} PivotRule */
   /** @typedef {keyof typeof QUICK_PRESETS} Preset */
   /** @typedef {keyof typeof m.barStates} BarRole */
 

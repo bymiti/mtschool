@@ -1,5 +1,5 @@
-/** @typedef {import('$lib/algo-engine/fenwick-tree.js').FenwickFrame} FenwickFrame */
-/** @typedef {import('$lib/algo-engine/fenwick-tree.js').FenwickOp} FenwickOp */
+/** @typedef {import('#lib/dsa/algo-engine/fenwick-tree.js').FenwickFrame} FenwickFrame */
+/** @typedef {import('#lib/dsa/algo-engine/fenwick-tree.js').FenwickOp} FenwickOp */
 
 /** A signed number with a Unicode minus. @param {number} x */
 const signed = (x) => (x < 0 ? `−${-x}` : String(x));
@@ -155,7 +155,7 @@ export const vi = {
     ['rangeSum(l, r)', 'O(log n)', 'Hai lượt đi tính tiền tố và một phép trừ.'],
     ['Bộ nhớ', 'O(n)', 'Một mảng n ô: không con trỏ, không thêm tầng nào.'],
   ],
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'number',

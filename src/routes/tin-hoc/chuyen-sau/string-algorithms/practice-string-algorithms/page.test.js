@@ -1,15 +1,15 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it } from 'vitest';
 import { flushSync, mount, unmount } from 'svelte';
-import { exerciseProblems } from '$lib/components/answer-check.js';
+import { exerciseProblems } from '#lib/dsa/components/answer-check.js';
 import {
   MAX_PATTERN,
   MAX_TEXT,
   STRING_PRESETS,
   searchTrace,
   structureTrace,
-} from '$lib/algo-engine/practice-string-algorithms.js';
-import { vi as m } from '$lib/lessons/practice-string-algorithms/copy.vi.js';
+} from '#lib/dsa/algo-engine/practice-string-algorithms.js';
+import { vi as m } from '#lib/dsa/lessons/practice-string-algorithms/copy.vi.js';
 import Page from './+page.svelte';
 
 /** @type {Record<string, any> | null} */
@@ -318,11 +318,11 @@ describe('practice: string problems lesson', () => {
 
   it('stores practice answers that the widget actually shows', () => {
     const race = (/** @type {keyof typeof STRING_PRESETS} */ key) =>
-      /** @type {import('$lib/algo-engine/practice-string-algorithms.js').SearchFrame} */ (
+      /** @type {import('#lib/dsa/algo-engine/practice-string-algorithms.js').SearchFrame} */ (
         searchTrace(STRING_PRESETS[key].text, STRING_PRESETS[key].pattern).at(-1)
       );
     const reading = (/** @type {string} */ text) =>
-      /** @type {import('$lib/algo-engine/practice-string-algorithms.js').StructureFrame} */ (
+      /** @type {import('#lib/dsa/algo-engine/practice-string-algorithms.js').StructureFrame} */ (
         structureTrace(text).at(-1)
       );
     const stored = /** @type {any[]} */ (m.practice);

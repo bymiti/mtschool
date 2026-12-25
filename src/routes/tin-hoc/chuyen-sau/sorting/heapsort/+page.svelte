@@ -1,16 +1,20 @@
 <script>
-  import CodePanel from '$lib/components/code-panel.svelte';
-  import HeapView from '$lib/components/heap-view.svelte';
-  import LessonLayout from '$lib/components/lesson-layout.svelte';
-  import PracticeBlock from '$lib/components/practice-block.svelte';
-  import StepControls from '$lib/components/step-controls.svelte';
-  import { STATE_BG } from '$lib/components/visual-state.js';
-  import { heapsortPseudocode, heapsortTrace, parseHeapValues } from '$lib/algo-engine/heapsort.js';
-  import { makeArray } from '$lib/algo-engine/sorting.js';
-  import { vi as m } from '$lib/lessons/heapsort/copy.vi.js';
-  import { createPlayer } from '$lib/player/player.svelte.js';
+  import CodePanel from '#lib/dsa/components/code-panel.svelte';
+  import HeapView from '#lib/dsa/components/heap-view.svelte';
+  import LessonLayout from '#lib/dsa/components/lesson-layout.svelte';
+  import PracticeBlock from '#lib/dsa/components/practice-block.svelte';
+  import StepControls from '#lib/dsa/components/step-controls.svelte';
+  import { STATE_BG } from '#lib/dsa/components/visual-state.js';
+  import {
+    heapsortPseudocode,
+    heapsortTrace,
+    parseHeapValues,
+  } from '#lib/dsa/algo-engine/heapsort.js';
+  import { makeArray } from '#lib/dsa/algo-engine/sorting.js';
+  import { vi as m } from '#lib/dsa/lessons/heapsort/copy.vi.js';
+  import { createPlayer } from '#lib/dsa/player/player.svelte.js';
 
-  /** @typedef {import('$lib/components/visual-state.js').VisualState} VisualState */
+  /** @typedef {import('#lib/dsa/components/visual-state.js').VisualState} VisualState */
   /** @typedef {keyof typeof m.presets} Preset */
 
   const PRESETS = /** @type {Preset[]} */ (Object.keys(m.presets));

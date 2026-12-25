@@ -1,5 +1,5 @@
-/** @typedef {import('$lib/algo-engine/tree-dp.js').TreeDpFrame} TreeDpFrame */
-/** @typedef {import('$lib/algo-engine/tree-dp.js').TreeProblem} TreeProblem */
+/** @typedef {import('#lib/dsa/algo-engine/tree-dp.js').TreeDpFrame} TreeDpFrame */
+/** @typedef {import('#lib/dsa/algo-engine/tree-dp.js').TreeProblem} TreeProblem */
 
 /** @param {number} v */
 const node = (v) => String.fromCharCode(65 + v);
@@ -176,7 +176,7 @@ export const vi = {
     ['Tổng khoảng cách kiểu ngây thơ', 'O(n²)', 'Mỗi nút một lần BFS.'],
   ],
   practiceTitle: 'Tự kiểm tra',
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'number',

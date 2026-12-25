@@ -4,7 +4,7 @@ import { flushSync, mount, unmount } from 'svelte';
 import TreeView from './tree-view.svelte';
 import HeapView from './heap-view.svelte';
 import UnionFindForest from './union-find-forest.svelte';
-import { reactiveProps } from '../../test-support/reactive-props.svelte.js';
+import { reactiveProps } from '../../../test-support/reactive-props.svelte.js';
 
 /** @typedef {import('./tree-layout.js').TreeNode} TreeNode */
 

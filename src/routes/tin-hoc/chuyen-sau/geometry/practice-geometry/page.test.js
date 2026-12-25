@@ -1,9 +1,9 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { flushSync, mount, unmount } from 'svelte';
-import { exerciseProblems } from '$lib/components/answer-check.js';
-import { GEO_PRESETS, puzzleTrace } from '$lib/algo-engine/practice-geometry.js';
-import { vi as m } from '$lib/lessons/practice-geometry/copy.vi.js';
+import { exerciseProblems } from '#lib/dsa/components/answer-check.js';
+import { GEO_PRESETS, puzzleTrace } from '#lib/dsa/algo-engine/practice-geometry.js';
+import { vi as m } from '#lib/dsa/lessons/practice-geometry/copy.vi.js';
 import Page from './+page.svelte';
 
 /** @type {Record<string, any> | null} */

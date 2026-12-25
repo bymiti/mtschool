@@ -3,7 +3,7 @@
  * tool that decides what a click does, and a notice that confirms each edit.
  * A lesson supplies the trace function and, optionally, one terrain tool (mud).
  */
-import { randomWalls } from '$lib/algo-engine/graph.js';
+import { randomWalls } from '#lib/dsa/algo-engine/graph.js';
 import { createPlayer } from './player.svelte.js';
 
 /**

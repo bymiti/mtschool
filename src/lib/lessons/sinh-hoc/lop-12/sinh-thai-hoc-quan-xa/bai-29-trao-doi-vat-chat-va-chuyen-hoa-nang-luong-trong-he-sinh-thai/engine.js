@@ -6,7 +6,7 @@
  * or left uneaten, so a chain cannot grow long.
  */
 
-import { energyAlong } from '#lib/domain/food-web.js';
+import { energyAlong } from '#lib/domain/biology/food-web.js';
 
 export const LEVEL_NAMES = [
   'Sinh vật sản xuất',

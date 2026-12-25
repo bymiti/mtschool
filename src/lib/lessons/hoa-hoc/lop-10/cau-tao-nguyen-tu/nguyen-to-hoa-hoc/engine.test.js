@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { element } from '#lib/domain/elements.js';
+import { element } from '#lib/domain/chemistry/elements.js';
 import {
   ISOTOPE_SETS,
   PRESETS,

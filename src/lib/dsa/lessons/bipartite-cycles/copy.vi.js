@@ -1,4 +1,4 @@
-/** @typedef {import('$lib/algo-engine/bipartite-cycles.js').TwoColourFrame} TwoColourFrame */
+/** @typedef {import('#lib/dsa/algo-engine/bipartite-cycles.js').TwoColourFrame} TwoColourFrame */
 
 /** @param {string[]} names @param {number} i */
 const nm = (names, i) => names[i] ?? String(i);
@@ -149,7 +149,7 @@ export const vi = {
     ],
   ],
   practiceTitle: 'Tự kiểm tra',
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'number',

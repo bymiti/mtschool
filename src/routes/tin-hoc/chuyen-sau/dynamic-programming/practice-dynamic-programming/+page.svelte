@@ -1,11 +1,11 @@
 <script>
-  import CodePanel from '$lib/components/code-panel.svelte';
-  import DpTable from '$lib/components/dp-table.svelte';
-  import LessonLayout from '$lib/components/lesson-layout.svelte';
-  import PracticeBlock from '$lib/components/practice-block.svelte';
-  import SegmentedControl from '$lib/components/segmented-control.svelte';
-  import StepControls from '$lib/components/step-controls.svelte';
-  import { STATE_BG } from '$lib/components/visual-state.js';
+  import CodePanel from '#lib/dsa/components/code-panel.svelte';
+  import DpTable from '#lib/dsa/components/dp-table.svelte';
+  import LessonLayout from '#lib/dsa/components/lesson-layout.svelte';
+  import PracticeBlock from '#lib/dsa/components/practice-block.svelte';
+  import SegmentedControl from '#lib/dsa/components/segmented-control.svelte';
+  import StepControls from '#lib/dsa/components/step-controls.svelte';
+  import { STATE_BG } from '#lib/dsa/components/visual-state.js';
   import {
     ANSWERS,
     BASES,
@@ -24,14 +24,14 @@
     parseValues,
     randomValues,
     runDesign,
-  } from '$lib/algo-engine/practice-dynamic-programming.js';
-  import { vi as m } from '$lib/lessons/practice-dynamic-programming/copy.vi.js';
-  import { createPlayer } from '$lib/player/player.svelte.js';
+  } from '#lib/dsa/algo-engine/practice-dynamic-programming.js';
+  import { vi as m } from '#lib/dsa/lessons/practice-dynamic-programming/copy.vi.js';
+  import { createPlayer } from '#lib/dsa/player/player.svelte.js';
 
-  /** @typedef {import('$lib/algo-engine/practice-dynamic-programming.js').Problem} Problem */
-  /** @typedef {import('$lib/algo-engine/practice-dynamic-programming.js').Design} Design */
-  /** @typedef {import('$lib/algo-engine/practice-dynamic-programming.js').Term} Term */
-  /** @typedef {import('$lib/components/visual-state.js').VisualState} VisualState */
+  /** @typedef {import('#lib/dsa/algo-engine/practice-dynamic-programming.js').Problem} Problem */
+  /** @typedef {import('#lib/dsa/algo-engine/practice-dynamic-programming.js').Design} Design */
+  /** @typedef {import('#lib/dsa/algo-engine/practice-dynamic-programming.js').Term} Term */
+  /** @typedef {import('#lib/dsa/components/visual-state.js').VisualState} VisualState */
   /** @typedef {'current'|'read'|'right'|'wrong'|''} Role */
 
   const INITIAL_PROBLEM = /** @type {Problem} */ ('max-subarray');

@@ -1,4 +1,4 @@
-/** @typedef {import('$lib/algo-engine/lower-upper-bound.js').BoundFrame} BoundFrame */
+/** @typedef {import('#lib/dsa/algo-engine/lower-upper-bound.js').BoundFrame} BoundFrame */
 
 export const vi = {
   slug: 'lower-upper-bound',

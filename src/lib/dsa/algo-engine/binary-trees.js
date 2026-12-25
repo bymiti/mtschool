@@ -13,7 +13,7 @@ import {
   leftOf,
   parentOf,
   rightOf,
-} from '$lib/components/slot-tree.js';
+} from '#lib/dsa/components/slot-tree.js';
 
 /** Deepest level a node may sit on; four levels fill at most 15 slots. */
 export const MAX_DEPTH = 3;

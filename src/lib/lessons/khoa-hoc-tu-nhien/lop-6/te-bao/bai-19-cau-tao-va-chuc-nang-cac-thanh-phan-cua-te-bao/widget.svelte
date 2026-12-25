@@ -1,6 +1,6 @@
 <script>
   import SegmentedControl from '#lib/core/segmented-control.svelte';
-  import DiagramHotspots from '#lib/domain/diagram-hotspots.svelte';
+  import DiagramHotspots from '#lib/domain/biology/diagram-hotspots.svelte';
   import { CELL_DIAGRAMS, CELL_TYPES } from './engine.js';
 
   /** @type {import('./engine.js').CellType} */

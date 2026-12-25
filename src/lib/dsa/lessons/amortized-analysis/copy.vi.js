@@ -1,7 +1,7 @@
-/** @typedef {import('$lib/algo-engine/amortized-analysis.js').CounterFrame} CounterFrame */
+/** @typedef {import('#lib/dsa/algo-engine/amortized-analysis.js').CounterFrame} CounterFrame */
 /** @typedef {'aggregate' | 'accounting' | 'potential'} AmortizedMethod */
 
-import { formatNumber } from '$lib/components/number-format.js';
+import { formatNumber } from '#lib/dsa/components/number-format.js';
 
 /** Bits from the highest down, as written on paper. @param {number[]} bits */
 const binary = (bits) => bits.slice().reverse().join('');
@@ -152,7 +152,7 @@ export const vi = {
     ['Một lần tăng, khấu hao', 'O(1)', 'ĉ = c + ΔΦ ≤ 2 với Φ = số bit 1.'],
     ['Bộ nhớ', 'Θ(k)', 'k bit; các đồng xu và Φ chỉ có trong phép phân tích.'],
   ],
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'number',

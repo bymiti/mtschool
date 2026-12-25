@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { isBalancedText, terms } from '#lib/domain/reaction.js';
+import { isBalancedText, terms } from '#lib/domain/chemistry/reaction.js';
 import { SCENARIOS, mix, scenario, tubeAfter } from './engine.js';
 
 describe('the virtual test tube', () => {

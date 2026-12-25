@@ -75,7 +75,7 @@
 
     <p>
       <a
-        href={resolve(/** @type {import('$app/types').Path} */ (chapterPath))}
+        href={resolve(/** @type {'/'} */ (chapterPath))}
         class="rounded font-semibold text-indigo-600 hover:underline {focusRing}"
         >← {copy.backToChapter}: {chapter.title}</a
       >

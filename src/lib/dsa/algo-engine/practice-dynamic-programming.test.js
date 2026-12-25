@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { vi as copy } from '$lib/lessons/practice-dynamic-programming/copy.vi.js';
+import { vi as copy } from '#lib/dsa/lessons/practice-dynamic-programming/copy.vi.js';
 import {
   ANSWERS,
   BASES,

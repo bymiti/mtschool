@@ -1,6 +1,6 @@
-/** @typedef {import('$lib/algo-engine/augmented-trees.js').AugFrame} AugFrame */
-/** @typedef {import('$lib/algo-engine/augmented-trees.js').AugNode} AugNode */
-/** @typedef {import('$lib/algo-engine/augmented-trees.js').AugOp} AugOp */
+/** @typedef {import('#lib/dsa/algo-engine/augmented-trees.js').AugFrame} AugFrame */
+/** @typedef {import('#lib/dsa/algo-engine/augmented-trees.js').AugNode} AugNode */
+/** @typedef {import('#lib/dsa/algo-engine/augmented-trees.js').AugOp} AugOp */
 
 /** Vietnamese names of the two rotation directions. */
 const SIDE = /** @type {const} */ ({ left: 'trái', right: 'phải' });
@@ -311,7 +311,7 @@ export const vi = {
   nextTeaser:
     'Bài sau là luyện tập: bài toán cây cân bằng, nơi em chạy cùng một dãy thao tác trên BST, cây AVL và skip list để so sánh chi phí.',
   practiceTitle: 'Tự kiểm tra',
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'number',

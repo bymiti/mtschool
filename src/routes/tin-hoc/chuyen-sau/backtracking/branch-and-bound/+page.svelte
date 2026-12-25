@@ -1,12 +1,12 @@
 <script>
-  import ChipList from '$lib/components/chip-list.svelte';
-  import CodePanel from '$lib/components/code-panel.svelte';
-  import LessonLayout from '$lib/components/lesson-layout.svelte';
-  import PracticeBlock from '$lib/components/practice-block.svelte';
-  import SegmentedControl from '$lib/components/segmented-control.svelte';
-  import StepControls from '$lib/components/step-controls.svelte';
-  import TreeView from '$lib/components/tree-view.svelte';
-  import { STATE_BG } from '$lib/components/visual-state.js';
+  import ChipList from '#lib/dsa/components/chip-list.svelte';
+  import CodePanel from '#lib/dsa/components/code-panel.svelte';
+  import LessonLayout from '#lib/dsa/components/lesson-layout.svelte';
+  import PracticeBlock from '#lib/dsa/components/practice-block.svelte';
+  import SegmentedControl from '#lib/dsa/components/segmented-control.svelte';
+  import StepControls from '#lib/dsa/components/step-controls.svelte';
+  import TreeView from '#lib/dsa/components/tree-view.svelte';
+  import { STATE_BG } from '#lib/dsa/components/visual-state.js';
   import {
     BNB_PRESETS,
     MAX_ITEMS,
@@ -17,15 +17,15 @@
     parseCapacity,
     parseItems,
     plainNodeCount,
-  } from '$lib/algo-engine/branch-and-bound.js';
-  import { vi as m } from '$lib/lessons/branch-and-bound/copy.vi.js';
-  import { createPlayer } from '$lib/player/player.svelte.js';
+  } from '#lib/dsa/algo-engine/branch-and-bound.js';
+  import { vi as m } from '#lib/dsa/lessons/branch-and-bound/copy.vi.js';
+  import { createPlayer } from '#lib/dsa/player/player.svelte.js';
 
-  /** @typedef {import('$lib/algo-engine/branch-and-bound.js').SearchOrder} SearchOrder */
-  /** @typedef {import('$lib/algo-engine/branch-and-bound.js').BnbFrame} BnbFrame */
-  /** @typedef {import('$lib/algo-engine/branch-and-bound.js').BnbStatus} BnbStatus */
-  /** @typedef {import('$lib/components/tree-layout.js').TreeNode} TreeNode */
-  /** @typedef {import('$lib/components/visual-state.js').VisualState} VisualState */
+  /** @typedef {import('#lib/dsa/algo-engine/branch-and-bound.js').SearchOrder} SearchOrder */
+  /** @typedef {import('#lib/dsa/algo-engine/branch-and-bound.js').BnbFrame} BnbFrame */
+  /** @typedef {import('#lib/dsa/algo-engine/branch-and-bound.js').BnbStatus} BnbStatus */
+  /** @typedef {import('#lib/dsa/components/tree-layout.js').TreeNode} TreeNode */
+  /** @typedef {import('#lib/dsa/components/visual-state.js').VisualState} VisualState */
 
   const ORDERS = /** @type {SearchOrder[]} */ (['best', 'depth']);
   const FIRST = BNB_PRESETS[0];

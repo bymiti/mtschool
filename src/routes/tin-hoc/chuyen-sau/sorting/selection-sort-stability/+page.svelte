@@ -1,12 +1,12 @@
 <script>
   import { flip } from 'svelte/animate';
   import { prefersReducedMotion } from 'svelte/motion';
-  import CodePanel from '$lib/components/code-panel.svelte';
-  import LessonLayout from '$lib/components/lesson-layout.svelte';
-  import PracticeBlock from '$lib/components/practice-block.svelte';
-  import SegmentedControl from '$lib/components/segmented-control.svelte';
-  import StepControls from '$lib/components/step-controls.svelte';
-  import { STATE_BG } from '$lib/components/visual-state.js';
+  import CodePanel from '#lib/dsa/components/code-panel.svelte';
+  import LessonLayout from '#lib/dsa/components/lesson-layout.svelte';
+  import PracticeBlock from '#lib/dsa/components/practice-block.svelte';
+  import SegmentedControl from '#lib/dsa/components/segmented-control.svelte';
+  import StepControls from '#lib/dsa/components/step-controls.svelte';
+  import { STATE_BG } from '#lib/dsa/components/visual-state.js';
   import {
     equalKeyOrder,
     parseKeys,
@@ -14,12 +14,12 @@
     selectionPseudocode,
     selectionSortTrace,
     toCards,
-  } from '$lib/algo-engine/selection-sort-stability.js';
-  import { vi as m } from '$lib/lessons/selection-sort-stability/copy.vi.js';
-  import { createPlayer } from '$lib/player/player.svelte.js';
+  } from '#lib/dsa/algo-engine/selection-sort-stability.js';
+  import { vi as m } from '#lib/dsa/lessons/selection-sort-stability/copy.vi.js';
+  import { createPlayer } from '#lib/dsa/player/player.svelte.js';
 
-  /** @typedef {import('$lib/algo-engine/selection-sort-stability.js').SelectionVariant} Variant */
-  /** @typedef {import('$lib/components/visual-state.js').VisualState} VisualState */
+  /** @typedef {import('#lib/dsa/algo-engine/selection-sort-stability.js').SelectionVariant} Variant */
+  /** @typedef {import('#lib/dsa/components/visual-state.js').VisualState} VisualState */
   /** @typedef {'moved'|'compare'|'min'|'current'|'sorted'|''} Role */
 
   const VARIANTS = /** @type {Variant[]} */ (['swap', 'shift']);
@@ -51,7 +51,7 @@
     };
     const totals = VARIANTS.map((v) => {
       const last =
-        /** @type {import('$lib/algo-engine/selection-sort-stability.js').SelectionFrame} */ (
+        /** @type {import('#lib/dsa/algo-engine/selection-sort-stability.js').SelectionFrame} */ (
           traces[v].at(-1)
         );
       const groups = equalKeyOrder(last.items);

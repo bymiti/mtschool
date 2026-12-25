@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { vi as m } from '$lib/lessons/practice-intractability/copy.vi.js';
+import { vi as m } from '#lib/dsa/lessons/practice-intractability/copy.vi.js';
 import {
   BINS,
   CARDS,

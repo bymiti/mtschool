@@ -1,24 +1,24 @@
 <script>
-  import { wholeInRange } from '$lib/components/numeric-field.js';
-  import ArrayStrip from '$lib/components/array-strip.svelte';
-  import CodePanel from '$lib/components/code-panel.svelte';
-  import DpTable from '$lib/components/dp-table.svelte';
-  import LessonLayout from '$lib/components/lesson-layout.svelte';
-  import PracticeBlock from '$lib/components/practice-block.svelte';
-  import SegmentedControl from '$lib/components/segmented-control.svelte';
-  import StepControls from '$lib/components/step-controls.svelte';
-  import { STATE_BG } from '$lib/components/visual-state.js';
+  import { wholeInRange } from '#lib/dsa/components/numeric-field.js';
+  import ArrayStrip from '#lib/dsa/components/array-strip.svelte';
+  import CodePanel from '#lib/dsa/components/code-panel.svelte';
+  import DpTable from '#lib/dsa/components/dp-table.svelte';
+  import LessonLayout from '#lib/dsa/components/lesson-layout.svelte';
+  import PracticeBlock from '#lib/dsa/components/practice-block.svelte';
+  import SegmentedControl from '#lib/dsa/components/segmented-control.svelte';
+  import StepControls from '#lib/dsa/components/step-controls.svelte';
+  import { STATE_BG } from '#lib/dsa/components/visual-state.js';
   import {
     SPARSE_OPS,
     parseSparseValues,
     sparsePseudocode,
     sparseTrace,
-  } from '$lib/algo-engine/sparse-table.js';
-  import { vi as m } from '$lib/lessons/sparse-table/copy.vi.js';
-  import { createPlayer } from '$lib/player/player.svelte.js';
+  } from '#lib/dsa/algo-engine/sparse-table.js';
+  import { vi as m } from '#lib/dsa/lessons/sparse-table/copy.vi.js';
+  import { createPlayer } from '#lib/dsa/player/player.svelte.js';
 
-  /** @typedef {import('$lib/algo-engine/sparse-table.js').SparseOp} SparseOp */
-  /** @typedef {import('$lib/components/visual-state.js').VisualState} VisualState */
+  /** @typedef {import('#lib/dsa/algo-engine/sparse-table.js').SparseOp} SparseOp */
+  /** @typedef {import('#lib/dsa/components/visual-state.js').VisualState} VisualState */
 
   // A fixed first input keeps the prerendered HTML and the hydrated page identical.
   const INITIAL = [5, 2, 4, 7, 1, 3, 6, 8];

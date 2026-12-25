@@ -1,5 +1,5 @@
-/** @typedef {import('$lib/algo-engine/rsa-cryptography.js').RsaFrame} RsaFrame */
-/** @typedef {import('$lib/algo-engine/rsa-cryptography.js').AttackFrame} AttackFrame */
+/** @typedef {import('#lib/dsa/algo-engine/rsa-cryptography.js').RsaFrame} RsaFrame */
+/** @typedef {import('#lib/dsa/algo-engine/rsa-cryptography.js').AttackFrame} AttackFrame */
 
 /** Numbers that mirror the widget use plain programming notation, with no grouping. */
 /** @param {number} n */
@@ -192,7 +192,7 @@ export const vi = {
     ['Bộ nhớ', 'O(log n)', 'Chỉ vài số cỡ n. Trang này giữ lại các hàng để hiển thị.'],
   ],
   practiceTitle: 'Tự kiểm tra',
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'number',

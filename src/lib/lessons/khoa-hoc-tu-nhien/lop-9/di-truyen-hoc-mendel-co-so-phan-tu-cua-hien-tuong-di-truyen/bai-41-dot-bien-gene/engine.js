@@ -5,7 +5,7 @@
  * of the lesson widget. The genetic code and the effect on the protein come
  * from the domain codon module.
  */
-import { clean, compareProteins, hydrogenBonds } from '#lib/domain/codons.js';
+import { clean, compareProteins, hydrogenBonds } from '#lib/domain/biology/codons.js';
 
 /** Genes offered in the widget: coding strand, 5' → 3'. */
 export const GENES = [
@@ -82,7 +82,7 @@ export function geneStats(seq) {
  *   id: string;
  *   label: string;
  *   kind: PointKind;
- *   effects: import('#lib/domain/codons.js').MutationEffect[];
+ *   effects: import('#lib/domain/biology/codons.js').MutationEffect[];
  *   hint: string;
  * }} Mission
  */

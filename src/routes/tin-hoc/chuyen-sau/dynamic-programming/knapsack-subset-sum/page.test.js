@@ -1,14 +1,14 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it } from 'vitest';
 import { flushSync, mount, unmount } from 'svelte';
-import { exerciseProblems } from '$lib/components/answer-check.js';
+import { exerciseProblems } from '#lib/dsa/components/answer-check.js';
 import {
   KNAP_PRESETS,
   MAX_CAPACITY,
   greedyValue,
   knapTrace,
-} from '$lib/algo-engine/knapsack-subset-sum.js';
-import { vi as m } from '$lib/lessons/knapsack-subset-sum/copy.vi.js';
+} from '#lib/dsa/algo-engine/knapsack-subset-sum.js';
+import { vi as m } from '#lib/dsa/lessons/knapsack-subset-sum/copy.vi.js';
 import Page from './+page.svelte';
 
 /** @type {Record<string, any> | null} */

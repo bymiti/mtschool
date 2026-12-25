@@ -1,4 +1,4 @@
-/** @typedef {import('$lib/algo-engine/boyer-moore.js').BoyerMooreFrame} BoyerMooreFrame */
+/** @typedef {import('#lib/dsa/algo-engine/boyer-moore.js').BoyerMooreFrame} BoyerMooreFrame */
 
 export const vi = {
   slug: 'boyer-moore',
@@ -137,7 +137,7 @@ export const vi = {
     ['Bộ nhớ', 'O(σ)', 'Bảng vị trí cuối, mỗi chữ cái của bảng chữ cái một ô.'],
   ],
   practiceTitle: 'Tự kiểm tra',
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'number',

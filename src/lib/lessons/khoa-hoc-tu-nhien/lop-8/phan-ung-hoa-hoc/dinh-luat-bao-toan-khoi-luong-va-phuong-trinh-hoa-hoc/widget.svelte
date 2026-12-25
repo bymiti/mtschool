@@ -3,7 +3,7 @@
   import FeedbackNote from '#lib/core/feedback-note.svelte';
   import { button } from '#lib/core/ui.js';
   import { formatNumber } from '#lib/core/number-format.js';
-  import ChemFormula from '#lib/domain/chem-formula.svelte';
+  import ChemFormula from '#lib/domain/chemistry/chem-formula.svelte';
   import { EXPERIMENTS, experiment, panMasses, tilt, total } from './engine.js';
 
   let id = $state('bari');

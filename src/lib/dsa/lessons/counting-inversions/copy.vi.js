@@ -1,4 +1,4 @@
-/** @typedef {import('$lib/algo-engine/counting-inversions.js').InversionFrame} InversionFrame */
+/** @typedef {import('#lib/dsa/algo-engine/counting-inversions.js').InversionFrame} InversionFrame */
 
 /** Pairs a check of every pair reads. @param {number} n */
 const allPairs = (n) => (n * (n - 1)) / 2;
@@ -133,7 +133,7 @@ export const vi = {
       'Hai bản sao L và R của một lượt trộn, cộng call stack (ngăn xếp lời gọi) sâu log₂ n.',
     ],
   ],
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'number',

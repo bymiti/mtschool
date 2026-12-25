@@ -1,5 +1,5 @@
-/** @typedef {import('$lib/algo-engine/practice-advanced-graphs.js').FailureFrame} FailureFrame */
-/** @typedef {import('$lib/algo-engine/practice-advanced-graphs.js').CycleFrame} CycleFrame */
+/** @typedef {import('#lib/dsa/algo-engine/practice-advanced-graphs.js').FailureFrame} FailureFrame */
+/** @typedef {import('#lib/dsa/algo-engine/practice-advanced-graphs.js').CycleFrame} CycleFrame */
 
 /** @param {string[]} names @param {number} i */
 const nm = (names, i) => names[i] ?? String(i);
@@ -156,7 +156,7 @@ export const vi = {
     ],
   ],
   practiceTitle: 'Luyện tập',
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'number',

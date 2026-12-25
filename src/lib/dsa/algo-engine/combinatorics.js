@@ -250,12 +250,12 @@ export function heightsOf(prefix) {
  * The binary tree of a balanced sequence: every sequence is uniquely (A)B, where A becomes the
  * left subtree and B the right one. Nodes are numbered in the order their brackets open.
  * @param {string} seq  A balanced sequence.
- * @returns {import('$lib/components/tree-layout.js').TreeNode | null}
+ * @returns {import('#lib/dsa/components/tree-layout.js').TreeNode | null}
  */
 export function treeOfSequence(seq) {
   let at = 0;
   let count = 0;
-  /** @returns {import('$lib/components/tree-layout.js').TreeNode | null} */
+  /** @returns {import('#lib/dsa/components/tree-layout.js').TreeNode | null} */
   function read() {
     if (at >= seq.length || seq[at] === ')') return null;
     at++;

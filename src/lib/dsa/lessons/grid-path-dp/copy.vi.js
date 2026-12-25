@@ -1,5 +1,5 @@
-/** @typedef {import('$lib/algo-engine/grid-path-dp.js').GridFrame} GridFrame */
-/** @typedef {import('$lib/algo-engine/grid-path-dp.js').GridMode} GridMode */
+/** @typedef {import('#lib/dsa/algo-engine/grid-path-dp.js').GridFrame} GridFrame */
+/** @typedef {import('#lib/dsa/algo-engine/grid-path-dp.js').GridMode} GridMode */
 
 /** @param {number} v */
 const num = (v) => (v === Infinity ? '∞' : String(v));
@@ -168,7 +168,7 @@ export const vi = {
     ['Vét cạn', 'C(m + n − 2, m − 1)', 'Mỗi đường đi một lượt: khoảng 4ⁿ trên lưới n × n.'],
   ],
   practiceTitle: 'Tự kiểm tra',
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'number',

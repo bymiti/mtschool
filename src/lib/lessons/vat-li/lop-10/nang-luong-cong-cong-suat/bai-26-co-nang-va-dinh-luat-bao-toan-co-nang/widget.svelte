@@ -8,8 +8,8 @@
   import SliderField from '#lib/core/slider-field.svelte';
   import { button, card } from '#lib/core/ui.js';
   import { clamp, snap } from '#lib/core/visuals/svg-math.js';
-  import { ticksUpTo } from '#lib/domain/ticks.js';
-  import XyPlot from '#lib/domain/xy-plot.svelte';
+  import { ticksUpTo } from '#lib/domain/physics/ticks.js';
+  import XyPlot from '#lib/domain/physics/xy-plot.svelte';
   import { DRAG, kineticOf, mechanicalOf, potentialOf, releaseAt, stepSwing } from './engine.js';
 
   const W = 360;

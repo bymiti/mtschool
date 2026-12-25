@@ -1,7 +1,7 @@
 <script>
   import SegmentedControl from '#lib/core/segmented-control.svelte';
-  import PhasePlayer from '#lib/domain/phase-player.svelte';
-  import { mitosisFrames } from '#lib/domain/frames.js';
+  import PhasePlayer from '#lib/domain/biology/phase-player.svelte';
+  import { mitosisFrames } from '#lib/domain/biology/frames.js';
 
   const options = [
     { value: 'animal', label: 'Tế bào động vật' },

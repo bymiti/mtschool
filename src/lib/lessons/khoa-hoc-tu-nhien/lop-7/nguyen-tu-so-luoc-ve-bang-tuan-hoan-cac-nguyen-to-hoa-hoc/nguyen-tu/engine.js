@@ -4,7 +4,7 @@
  * next two for the first 20 elements), the charge from protons minus
  * electrons and the mass in amu.
  */
-import { element } from '#lib/domain/elements.js';
+import { element } from '#lib/domain/chemistry/elements.js';
 
 /** Most protons the builder allows: the first 20 elements of the book. */
 export const MAX_PROTONS = 20;

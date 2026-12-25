@@ -1,11 +1,16 @@
 <script>
-  import ChipList from '$lib/components/chip-list.svelte';
-  import CodePanel from '$lib/components/code-panel.svelte';
-  import LessonLayout from '$lib/components/lesson-layout.svelte';
-  import PracticeBlock from '$lib/components/practice-block.svelte';
-  import ScrollFrame from '$lib/components/scroll-frame.svelte';
-  import StepControls from '$lib/components/step-controls.svelte';
-  import { STATE_BG, STATE_FILL, STATE_TEXT, stateStroke } from '$lib/components/visual-state.js';
+  import ChipList from '#lib/dsa/components/chip-list.svelte';
+  import CodePanel from '#lib/dsa/components/code-panel.svelte';
+  import LessonLayout from '#lib/dsa/components/lesson-layout.svelte';
+  import PracticeBlock from '#lib/dsa/components/practice-block.svelte';
+  import ScrollFrame from '#lib/dsa/components/scroll-frame.svelte';
+  import StepControls from '#lib/dsa/components/step-controls.svelte';
+  import {
+    STATE_BG,
+    STATE_FILL,
+    STATE_TEXT,
+    stateStroke,
+  } from '#lib/dsa/components/visual-state.js';
   import {
     RULES,
     deepest,
@@ -13,13 +18,13 @@
     intervalPseudocode,
     intervalTrace,
     parseIntervals,
-  } from '$lib/algo-engine/interval-scheduling.js';
-  import { vi as m } from '$lib/lessons/interval-scheduling/copy.vi.js';
-  import { createPlayer } from '$lib/player/player.svelte.js';
+  } from '#lib/dsa/algo-engine/interval-scheduling.js';
+  import { vi as m } from '#lib/dsa/lessons/interval-scheduling/copy.vi.js';
+  import { createPlayer } from '#lib/dsa/player/player.svelte.js';
 
-  /** @typedef {import('$lib/algo-engine/interval-scheduling.js').Rule} Rule */
-  /** @typedef {import('$lib/algo-engine/interval-scheduling.js').Interval} Interval */
-  /** @typedef {import('$lib/components/visual-state.js').VisualState} VisualState */
+  /** @typedef {import('#lib/dsa/algo-engine/interval-scheduling.js').Rule} Rule */
+  /** @typedef {import('#lib/dsa/algo-engine/interval-scheduling.js').Interval} Interval */
+  /** @typedef {import('#lib/dsa/components/visual-state.js').VisualState} VisualState */
   /** @typedef {keyof typeof m.presets} PresetKey */
   /** @typedef {keyof typeof m.legend} BarKind */
 

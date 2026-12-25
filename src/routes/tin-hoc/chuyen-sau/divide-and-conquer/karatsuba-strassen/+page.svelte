@@ -1,12 +1,12 @@
 <script>
-  import CodePanel from '$lib/components/code-panel.svelte';
-  import DpTable from '$lib/components/dp-table.svelte';
-  import LessonLayout from '$lib/components/lesson-layout.svelte';
-  import PracticeBlock from '$lib/components/practice-block.svelte';
-  import SegmentedControl from '$lib/components/segmented-control.svelte';
-  import StepControls from '$lib/components/step-controls.svelte';
-  import TreeView from '$lib/components/tree-view.svelte';
-  import { STATE_BG } from '$lib/components/visual-state.js';
+  import CodePanel from '#lib/dsa/components/code-panel.svelte';
+  import DpTable from '#lib/dsa/components/dp-table.svelte';
+  import LessonLayout from '#lib/dsa/components/lesson-layout.svelte';
+  import PracticeBlock from '#lib/dsa/components/practice-block.svelte';
+  import SegmentedControl from '#lib/dsa/components/segmented-control.svelte';
+  import StepControls from '#lib/dsa/components/step-controls.svelte';
+  import TreeView from '#lib/dsa/components/tree-view.svelte';
+  import { STATE_BG } from '#lib/dsa/components/visual-state.js';
   import {
     digitProducts,
     fourPseudocode,
@@ -16,15 +16,15 @@
     strassenPseudocode,
     strassenTrace,
     threePseudocode,
-  } from '$lib/algo-engine/karatsuba-strassen.js';
-  import { vi as m } from '$lib/lessons/karatsuba-strassen/copy.vi.js';
-  import { createPlayer } from '$lib/player/player.svelte.js';
+  } from '#lib/dsa/algo-engine/karatsuba-strassen.js';
+  import { vi as m } from '#lib/dsa/lessons/karatsuba-strassen/copy.vi.js';
+  import { createPlayer } from '#lib/dsa/player/player.svelte.js';
 
-  /** @typedef {import('$lib/algo-engine/karatsuba-strassen.js').SplitMethod} SplitMethod */
-  /** @typedef {import('$lib/algo-engine/karatsuba-strassen.js').MulFrame} MulFrame */
-  /** @typedef {import('$lib/algo-engine/karatsuba-strassen.js').Matrix2} Matrix2 */
-  /** @typedef {import('$lib/components/tree-layout.js').TreeNode} TreeNode */
-  /** @typedef {import('$lib/components/visual-state.js').VisualState} VisualState */
+  /** @typedef {import('#lib/dsa/algo-engine/karatsuba-strassen.js').SplitMethod} SplitMethod */
+  /** @typedef {import('#lib/dsa/algo-engine/karatsuba-strassen.js').MulFrame} MulFrame */
+  /** @typedef {import('#lib/dsa/algo-engine/karatsuba-strassen.js').Matrix2} Matrix2 */
+  /** @typedef {import('#lib/dsa/components/tree-layout.js').TreeNode} TreeNode */
+  /** @typedef {import('#lib/dsa/components/visual-state.js').VisualState} VisualState */
   /** @typedef {'numbers' | 'matrices'} Mode */
   /** @typedef {keyof typeof m.examples} ExampleKey */
 
@@ -157,7 +157,7 @@
     strassen.load(strassenTrace(A, B));
   }
 
-  /** @param {import('$lib/algo-engine/karatsuba-strassen.js').CallNode} n @returns {VisualState} */
+  /** @param {import('#lib/dsa/algo-engine/karatsuba-strassen.js').CallNode} n @returns {VisualState} */
   function nodeState(n) {
     if (n.id === frame.current) return 'active';
     if (n.result === null) return 'frontier';

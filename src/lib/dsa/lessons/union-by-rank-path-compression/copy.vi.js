@@ -1,5 +1,5 @@
-/** @typedef {import('$lib/algo-engine/union-by-rank-path-compression.js').RankFrame} RankFrame */
-/** @typedef {import('$lib/algo-engine/union-by-rank-path-compression.js').RankOp} RankOp */
+/** @typedef {import('#lib/dsa/algo-engine/union-by-rank-path-compression.js').RankFrame} RankFrame */
+/** @typedef {import('#lib/dsa/algo-engine/union-by-rank-path-compression.js').RankOp} RankOp */
 
 /** @param {number} k */
 const links = (k) => `${k} liên kết`;
@@ -126,7 +126,7 @@ export const vi = {
     ['Bộ nhớ', 'O(n)', 'Mỗi phần tử một ô parent và một ô rank.'],
   ],
   practiceTitle: 'Tự kiểm tra',
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'number',

@@ -1,4 +1,4 @@
-/** @typedef {import('$lib/algo-engine/modular-exponentiation.js').PowFrame} PowFrame */
+/** @typedef {import('#lib/dsa/algo-engine/modular-exponentiation.js').PowFrame} PowFrame */
 
 export const vi = {
   slug: 'modular-exponentiation',
@@ -106,7 +106,7 @@ export const vi = {
     ['Bộ nhớ', 'O(1)', 'Chỉ cần result, x và e. Trang này giữ lại các hàng để em đọc.'],
   ],
   practiceTitle: 'Tự kiểm tra',
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'multi',

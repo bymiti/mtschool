@@ -1,5 +1,5 @@
 <script>
-  import { t } from '$lib/i18n/index.js';
+  import { t } from '#lib/dsa/i18n/index.js';
 
   /** @type {{lines: string[], active: number[]}} */
   let { lines, active } = $props();

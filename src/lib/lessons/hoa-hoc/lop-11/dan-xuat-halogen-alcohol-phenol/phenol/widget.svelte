@@ -4,8 +4,8 @@
   import SegmentedControl from '#lib/core/segmented-control.svelte';
   import { focusRing } from '#lib/core/ui.js';
   import { linear } from '#lib/core/visuals/svg-math.js';
-  import EquationLine from '#lib/domain/equation-line.svelte';
-  import { prettyFormula } from '#lib/domain/formula.js';
+  import EquationLine from '#lib/domain/chemistry/equation-line.svelte';
+  import { prettyFormula } from '#lib/domain/chemistry/formula.js';
   import { ACID_CHOICES, ACIDS, BASES, acid, base, react, spread } from './engine.js';
 
   const W = 340;

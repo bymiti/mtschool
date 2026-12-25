@@ -6,7 +6,7 @@
   import SegmentedControl from '#lib/core/segmented-control.svelte';
   import SliderField from '#lib/core/slider-field.svelte';
   import { button, card } from '#lib/core/ui.js';
-  import { arrowHead, shaftEnd } from '#lib/domain/arrow.js';
+  import { arrowHead, shaftEnd } from '#lib/domain/physics/arrow.js';
   import { DOOR_CM, OPEN_MOMENT, doorPush, leastForce, openTime, swingSpeed } from './engine.js';
 
   // Top view: hinge O, door leaf DOOR_CM long, PX pixels per cm.

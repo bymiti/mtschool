@@ -1,7 +1,7 @@
 <script>
   import CardSorter from '#lib/core/card-sorter.svelte';
   import { shuffled } from '#lib/core/card-sorter.js';
-  import { prettyFormula } from '#lib/domain/formula.js';
+  import { prettyFormula } from '#lib/domain/chemistry/formula.js';
   import { KINDS, OXIDES } from './engine.js';
 
   const cards = shuffled(

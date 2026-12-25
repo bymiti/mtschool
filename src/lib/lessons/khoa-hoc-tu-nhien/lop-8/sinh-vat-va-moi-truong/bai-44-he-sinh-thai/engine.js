@@ -3,9 +3,9 @@
  * building it link by link: the learner taps the food, then the species
  * that eats it, and each arrow is checked against the web.
  */
-import { foodChains, foodOf } from '#lib/domain/food-web.js';
+import { foodChains, foodOf } from '#lib/domain/biology/food-web.js';
 
-/** @type {import('#lib/domain/food-web.js').FoodWeb} */
+/** @type {import('#lib/domain/biology/food-web.js').FoodWeb} */
 export const WEB = {
   species: [
     { id: 'co', name: 'Cỏ', role: 'producer' },

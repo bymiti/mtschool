@@ -7,9 +7,9 @@
  * charge (n_e = It/F).
  */
 import { numTex, tidy } from '#lib/core/number-format.js';
-import { ELECTRODE_COUPLES, electrodeCouple } from '#lib/domain/electrode-potentials.js';
+import { ELECTRODE_COUPLES, electrodeCouple } from '#lib/domain/chemistry/electrode-potentials.js';
 
-/** @typedef {import('#lib/domain/electrode-potentials.js').Couple} Couple */
+/** @typedef {import('#lib/domain/chemistry/electrode-potentials.js').Couple} Couple */
 
 /** The couples of the book's table, in the order of the electrochemical series (E° rising). */
 export const COUPLES = ELECTRODE_COUPLES;

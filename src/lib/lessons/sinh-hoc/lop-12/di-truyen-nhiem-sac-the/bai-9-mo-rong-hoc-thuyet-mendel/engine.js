@@ -6,7 +6,7 @@
  * Punnett square and its ratio follow.
  */
 import { tidy } from '#lib/core/number-format.js';
-import { ratio } from '#lib/domain/genetics.js';
+import { ratio } from '#lib/domain/biology/genetics.js';
 
 /**
  * @typedef {{ id: string, name: string, color: string }} Phenotype

@@ -4,8 +4,8 @@
   import SliderField from '#lib/core/slider-field.svelte';
   import { button } from '#lib/core/ui.js';
   import { frameLoop, reducedMotion } from '#lib/core/motion.js';
-  import ChemFormula from '#lib/domain/chem-formula.svelte';
-  import { atomColor } from '#lib/domain/molecule.js';
+  import ChemFormula from '#lib/domain/chemistry/chem-formula.svelte';
+  import { atomColor } from '#lib/domain/chemistry/molecule.js';
   import {
     PHASE_TEXT,
     REACTIONS,

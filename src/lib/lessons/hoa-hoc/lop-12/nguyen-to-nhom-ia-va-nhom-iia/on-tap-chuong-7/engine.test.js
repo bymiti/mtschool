@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { isBalancedText, terms } from '#lib/domain/reaction.js';
+import { isBalancedText, terms } from '#lib/domain/chemistry/reaction.js';
 import { CHAINS, answerOf, chain, choicesOf, fromOf } from './engine.js';
 
 describe('conversion chains', () => {

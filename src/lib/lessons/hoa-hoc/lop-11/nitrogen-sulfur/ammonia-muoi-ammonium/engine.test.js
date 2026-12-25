@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { shuffle, rng } from '#lib/core/drill.js';
-import { isBalancedText } from '#lib/domain/reaction.js';
+import { isBalancedText } from '#lib/domain/chemistry/reaction.js';
 import {
   SALTS,
   ammoniumLook,

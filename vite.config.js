@@ -4,15 +4,14 @@ import { sveltekit } from '@sveltejs/kit/vite';
 import { readFileSync } from 'node:fs';
 import { defineConfig } from 'vite';
 
-// Every site serves from /<package name> unless SITE_BASE says otherwise, so this
-// config is identical across the sites that share it.
+// The site serves from /<package name> unless SITE_BASE says otherwise.
 const { name } = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8'));
 const base = process.env.SITE_BASE ?? `/${name}`;
 
 /**
- * Drops the authoring notes from the curriculum in browser code. Only a stub page
- * shows them, and it gets them from the server load, so shipping every lesson's
- * notes would more than double the chunk each page loads first.
+ * Drops the authoring notes from the algorithm extension's curriculum in browser
+ * code, where no page shows them; they would more than double its chunk. The
+ * textbook curricula never reach the browser (`curriculum/index.server.js`).
  * @returns {import('vite').Plugin}
  */
 function slimCurriculum() {
@@ -21,7 +20,7 @@ function slimCurriculum() {
     enforce: 'pre',
     applyToEnvironment: (environment) => environment.name === 'client',
     transform: {
-      filter: { id: /\/src\/lib\/curriculum\/lop-\d+\.json$/ },
+      filter: { id: /\/src\/lib\/dsa\/curriculum\/dsa\.json$/ },
       handler: (code) => ({
         code: JSON.stringify(JSON.parse(code), (key, value) =>
           key === 'keyIdeas' || key === 'interactiveIdea' ? undefined : value,
@@ -75,16 +74,6 @@ export default defineConfig({
       // origin is the live host that url.origin reports while prerendering, so the
       // sitemap and canonical links name absolute URLs; SITE_ORIGIN overrides it like SITE_BASE does base.
       paths: { base, origin: process.env.SITE_ORIGIN ?? 'https://bymiti.github.io' },
-      prerender: {
-        // A site with no old URLs has an empty legacy redirect table, so its
-        // redirect route renders nothing. Any other unseen route is a bug.
-        handleUnseenRoutes: ({ routes }) => {
-          const unexpected = routes.filter((r) => r !== '/[strand=strand]/[slug]');
-          if (unexpected.length > 0) {
-            throw new Error(`Prerenderable routes never reached: ${unexpected.join(', ')}`);
-          }
-        },
-      },
       // Hash mode puts a CSP meta tag with script hashes on every prerendered page.
       // Inline styles stay allowed because Svelte writes style attributes at runtime
       // and KaTeX markup carries inline styles.

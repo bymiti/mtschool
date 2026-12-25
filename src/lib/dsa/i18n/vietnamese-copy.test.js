@@ -1,14 +1,14 @@
 import { describe, expect, it } from 'vitest';
-import { oldToneMarks } from '$lib/components/tone-marks.js';
-import curriculum from '$lib/curriculum/dsa.json';
-import * as gridCopy from '$lib/lessons/grid-copy.vi.js';
-import { allTerms } from '$lib/glossary/index.js';
+import { oldToneMarks } from '#lib/dsa/components/tone-marks.js';
+import curriculum from '#lib/dsa/curriculum/dsa.json';
+import * as gridCopy from '#lib/dsa/lessons/grid-copy.vi.js';
+import { allTerms } from '#lib/dsa/glossary/index.js';
 import { english, glosses, names } from './glossary.js';
 import * as siteCopy from './site.vi.js';
 
 // Every lesson copy module; each one joins these checks by its name.
 const lessonCopies = /** @type {Record<string, { vi: { topic: string } }>} */ (
-  import.meta.glob('/src/lib/lessons/*/copy.vi.js', { eager: true })
+  import.meta.glob('/src/lib/dsa/lessons/*/copy.vi.js', { eager: true })
 );
 
 /**
@@ -173,6 +173,12 @@ const sources = [
   ),
 ];
 
+describe('the lesson copy modules', () => {
+  it('are all found, so the checks below cover every lesson', () => {
+    expect(Object.keys(lessonCopies)).toHaveLength(186);
+  });
+});
+
 describe('withoutAllowedEnglish', () => {
   it('drops glosses, names and code but keeps other English', () => {
     expect(withoutAllowedEnglish('chốt (pivot) và chia để trị (divide and conquer)')).toBe(
@@ -265,14 +271,20 @@ describe.each(sources)('Vietnamese copy in %s', (_, strings) => {
   });
 });
 
-// Every source file as text, to catch UTF-8 that was read as Latin-1 or Windows-1252 and saved
+// Every source file of the extension as text, to catch UTF-8 that was read as Latin-1 or Windows-1252 and saved
 // again ("dừng" turned into "d" + "á»«" + "ng").
 const rawSources = /** @type {Record<string, string>} */ (
-  import.meta.glob(['/src/**/*.{js,svelte,json,html,css}', '/scripts/*.js'], {
-    query: '?raw',
-    import: 'default',
-    eager: true,
-  })
+  import.meta.glob(
+    [
+      '/src/lib/dsa/**/*.{js,svelte,json,html,css}',
+      '/src/routes/tin-hoc/chuyen-sau/**/*.{js,svelte,json,html,css}',
+    ],
+    {
+      query: '?raw',
+      import: 'default',
+      eager: true,
+    },
+  )
 );
 // The lead bytes of Vietnamese letters as Windows-1252 text: E1 BA/BB (ạ-ỹ), C3 (á, â, ê, ô…),
 // C4 (ă, đ), C6 (ơ, ư), and E2 80 (dashes and quotes). Escaped so this file does not match itself.

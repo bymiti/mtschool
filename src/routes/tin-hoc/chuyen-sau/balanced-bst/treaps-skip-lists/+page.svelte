@@ -1,16 +1,16 @@
 <script>
-  import LessonLayout from '$lib/components/lesson-layout.svelte';
-  import PracticeBlock from '$lib/components/practice-block.svelte';
-  import SegmentedControl from '$lib/components/segmented-control.svelte';
-  import StepControls from '$lib/components/step-controls.svelte';
+  import LessonLayout from '#lib/dsa/components/lesson-layout.svelte';
+  import PracticeBlock from '#lib/dsa/components/practice-block.svelte';
+  import SegmentedControl from '#lib/dsa/components/segmented-control.svelte';
+  import StepControls from '#lib/dsa/components/step-controls.svelte';
   import {
     makeSkipOps,
     makeTreapOps,
     skipListTrace,
     treapTrace,
-  } from '$lib/algo-engine/treaps-skip-lists.js';
-  import { vi as m } from '$lib/lessons/treaps-skip-lists/copy.vi.js';
-  import { createPlayer } from '$lib/player/player.svelte.js';
+  } from '#lib/dsa/algo-engine/treaps-skip-lists.js';
+  import { vi as m } from '#lib/dsa/lessons/treaps-skip-lists/copy.vi.js';
+  import { createPlayer } from '#lib/dsa/player/player.svelte.js';
   import SkipListPanel from './skip-list-panel.svelte';
   import TreapPanel from './treap-panel.svelte';
 

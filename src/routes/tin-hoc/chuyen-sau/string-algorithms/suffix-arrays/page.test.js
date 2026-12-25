@@ -1,9 +1,9 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it } from 'vitest';
 import { flushSync, mount, unmount } from 'svelte';
-import { exerciseProblems } from '$lib/components/answer-check.js';
-import { MAX_LEN } from '$lib/algo-engine/suffix-arrays.js';
-import { vi as m } from '$lib/lessons/suffix-arrays/copy.vi.js';
+import { exerciseProblems } from '#lib/dsa/components/answer-check.js';
+import { MAX_LEN } from '#lib/dsa/algo-engine/suffix-arrays.js';
+import { vi as m } from '#lib/dsa/lessons/suffix-arrays/copy.vi.js';
 import Page from './+page.svelte';
 
 /** @type {Record<string, any> | null} */

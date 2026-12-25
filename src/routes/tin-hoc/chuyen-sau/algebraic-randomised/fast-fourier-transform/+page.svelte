@@ -1,12 +1,17 @@
 <script>
-  import CodePanel from '$lib/components/code-panel.svelte';
-  import LessonLayout from '$lib/components/lesson-layout.svelte';
-  import { enterField } from '$lib/components/numeric-field.js';
-  import PracticeBlock from '$lib/components/practice-block.svelte';
-  import ScrollFrame from '$lib/components/scroll-frame.svelte';
-  import StepControls from '$lib/components/step-controls.svelte';
-  import { STATE_BG, STATE_FILL, STATE_TEXT, stateStroke } from '$lib/components/visual-state.js';
-  import { parseValueList } from '$lib/algo-engine/parse-values.js';
+  import CodePanel from '#lib/dsa/components/code-panel.svelte';
+  import LessonLayout from '#lib/dsa/components/lesson-layout.svelte';
+  import { enterField } from '#lib/dsa/components/numeric-field.js';
+  import PracticeBlock from '#lib/dsa/components/practice-block.svelte';
+  import ScrollFrame from '#lib/dsa/components/scroll-frame.svelte';
+  import StepControls from '#lib/dsa/components/step-controls.svelte';
+  import {
+    STATE_BG,
+    STATE_FILL,
+    STATE_TEXT,
+    stateStroke,
+  } from '#lib/dsa/components/visual-state.js';
+  import { parseValueList } from '#lib/dsa/algo-engine/parse-values.js';
   import {
     FFT_PRESETS,
     MAX_ABS,
@@ -14,13 +19,13 @@
     fftPseudocode,
     fftTrace,
     rootOfUnity,
-  } from '$lib/algo-engine/fast-fourier-transform.js';
-  import { vi as m } from '$lib/lessons/fast-fourier-transform/copy.vi.js';
-  import { createPlayer } from '$lib/player/player.svelte.js';
+  } from '#lib/dsa/algo-engine/fast-fourier-transform.js';
+  import { vi as m } from '#lib/dsa/lessons/fast-fourier-transform/copy.vi.js';
+  import { createPlayer } from '#lib/dsa/player/player.svelte.js';
 
-  /** @typedef {import('$lib/components/visual-state.js').VisualState} VisualState */
+  /** @typedef {import('#lib/dsa/components/visual-state.js').VisualState} VisualState */
   /** @typedef {keyof typeof FFT_PRESETS} Preset */
-  /** @typedef {import('$lib/algo-engine/fast-fourier-transform.js').Complex} Complex */
+  /** @typedef {import('#lib/dsa/algo-engine/fast-fourier-transform.js').Complex} Complex */
 
   const PRESET_KEYS = /** @type {Preset[]} */ (Object.keys(FFT_PRESETS));
   /** @type {{ key: keyof typeof m.legend, state: VisualState, dashed?: boolean }[]} */

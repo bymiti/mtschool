@@ -1,8 +1,8 @@
-/** @typedef {import('$lib/algo-engine/geometry-orientation.js').OrientationFrame} OrientationFrame */
-/** @typedef {import('$lib/algo-engine/geometry-orientation.js').Point} Point */
-/** @typedef {import('$lib/algo-engine/geometry-orientation.js').Turn} Turn */
+/** @typedef {import('#lib/dsa/algo-engine/geometry-orientation.js').OrientationFrame} OrientationFrame */
+/** @typedef {import('#lib/dsa/algo-engine/geometry-orientation.js').Point} Point */
+/** @typedef {import('#lib/dsa/algo-engine/geometry-orientation.js').Turn} Turn */
 
-import { decimalComma, formatNumber } from '$lib/components/number-format.js';
+import { decimalComma, formatNumber } from '#lib/dsa/components/number-format.js';
 
 /** @param {number} v */
 const num = (v) => formatNumber(v).replace('-', '−');
@@ -143,7 +143,7 @@ export const vi = {
   nextTeaser:
     'Bài sau dùng chính phép kiểm tra hướng quay này để xét giao của hai đoạn thẳng mà không cần giải phương trình đường thẳng nào.',
   practiceTitle: 'Tự kiểm tra',
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'number',

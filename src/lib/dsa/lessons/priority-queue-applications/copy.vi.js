@@ -1,5 +1,5 @@
-/** @typedef {import('$lib/algo-engine/priority-queue-applications.js').MergeFrame} MergeFrame */
-/** @typedef {import('$lib/algo-engine/priority-queue-applications.js').TopKFrame} TopKFrame */
+/** @typedef {import('#lib/dsa/algo-engine/priority-queue-applications.js').MergeFrame} MergeFrame */
+/** @typedef {import('#lib/dsa/algo-engine/priority-queue-applications.js').TopKFrame} TopKFrame */
 
 /** @param {number} j */
 const listName = (j) => 'ABCDE'[j] ?? String(j + 1);
@@ -160,7 +160,7 @@ export const vi = {
     ['Bộ nhớ', 'O(k)', 'Heap giữ một phần tử cho mỗi danh sách, hoặc k số thắng.'],
   ],
   practiceTitle: 'Tự kiểm tra',
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'number',

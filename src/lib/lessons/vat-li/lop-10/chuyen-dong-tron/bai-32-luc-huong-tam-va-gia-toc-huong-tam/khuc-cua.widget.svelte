@@ -5,8 +5,8 @@
   import SliderField from '#lib/core/slider-field.svelte';
   import { card } from '#lib/core/ui.js';
   import { linear } from '#lib/core/visuals/svg-math.js';
-  import ForceArrow from '#lib/domain/force-arrow.svelte';
-  import { arcPath, pointAt } from '#lib/domain/circular.js';
+  import ForceArrow from '#lib/domain/physics/force-arrow.svelte';
+  import { arcPath, pointAt } from '#lib/domain/physics/circular.js';
   import { CAR_MASS, MAX_TILT, ROADS, curve, sweepOnBoard } from './engine.js';
 
   const W = 360;

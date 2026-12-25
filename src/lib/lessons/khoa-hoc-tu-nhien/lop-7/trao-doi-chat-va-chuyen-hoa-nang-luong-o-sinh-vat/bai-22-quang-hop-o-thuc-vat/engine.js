@@ -96,7 +96,7 @@ export function ready(inLeaf) {
   return INPUTS.every((id) => inLeaf.includes(id));
 }
 
-/** @typedef {import('#lib/domain/diagrams.js').Diagram} Diagram */
+/** @typedef {import('#lib/domain/biology/diagrams.js').Diagram} Diagram */
 
 /**
  * The leaf as the organ of photosynthesis: a whole leaf on the left and a

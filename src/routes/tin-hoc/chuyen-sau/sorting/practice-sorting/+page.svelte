@@ -1,10 +1,10 @@
 <script>
-  import ArrayStrip from '$lib/components/array-strip.svelte';
-  import CodePanel from '$lib/components/code-panel.svelte';
-  import LessonLayout from '$lib/components/lesson-layout.svelte';
-  import PracticeBlock from '$lib/components/practice-block.svelte';
-  import StepControls from '$lib/components/step-controls.svelte';
-  import { STATE_BG } from '$lib/components/visual-state.js';
+  import ArrayStrip from '#lib/dsa/components/array-strip.svelte';
+  import CodePanel from '#lib/dsa/components/code-panel.svelte';
+  import LessonLayout from '#lib/dsa/components/lesson-layout.svelte';
+  import PracticeBlock from '#lib/dsa/components/practice-block.svelte';
+  import StepControls from '#lib/dsa/components/step-controls.svelte';
+  import { STATE_BG } from '#lib/dsa/components/visual-state.js';
   import {
     CONSTRAINTS,
     MAX_N,
@@ -18,14 +18,14 @@
     raceResults,
     raceTrace,
     shapeValues,
-  } from '$lib/algo-engine/practice-sorting.js';
-  import { vi as m } from '$lib/lessons/practice-sorting/copy.vi.js';
-  import { createPlayer } from '$lib/player/player.svelte.js';
+  } from '#lib/dsa/algo-engine/practice-sorting.js';
+  import { vi as m } from '#lib/dsa/lessons/practice-sorting/copy.vi.js';
+  import { createPlayer } from '#lib/dsa/player/player.svelte.js';
 
-  /** @typedef {import('$lib/algo-engine/practice-sorting.js').Shape} Shape */
-  /** @typedef {import('$lib/algo-engine/practice-sorting.js').Constraint} Constraint */
-  /** @typedef {import('$lib/algo-engine/practice-sorting.js').Lane} Lane */
-  /** @typedef {import('$lib/components/visual-state.js').VisualState} VisualState */
+  /** @typedef {import('#lib/dsa/algo-engine/practice-sorting.js').Shape} Shape */
+  /** @typedef {import('#lib/dsa/algo-engine/practice-sorting.js').Constraint} Constraint */
+  /** @typedef {import('#lib/dsa/algo-engine/practice-sorting.js').Lane} Lane */
+  /** @typedef {import('#lib/dsa/components/visual-state.js').VisualState} VisualState */
 
   // A fixed first input keeps the prerendered HTML and the hydrated page identical.
   const INITIAL = [42, 17, 88, 17, 63, 5, 71, 42, 29, 94, 56, 8];

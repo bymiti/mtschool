@@ -2,9 +2,9 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { flushSync, mount, unmount } from 'svelte';
 import Page from './+page.svelte';
-import { exerciseProblems } from '$lib/components/answer-check.js';
-import { fenwickTrace } from '$lib/algo-engine/fenwick-tree.js';
-import { vi as m } from '$lib/lessons/fenwick-tree/copy.vi.js';
+import { exerciseProblems } from '#lib/dsa/components/answer-check.js';
+import { fenwickTrace } from '#lib/dsa/algo-engine/fenwick-tree.js';
+import { vi as m } from '#lib/dsa/lessons/fenwick-tree/copy.vi.js';
 
 /** @type {Record<string, any> | null} */
 let app = null;

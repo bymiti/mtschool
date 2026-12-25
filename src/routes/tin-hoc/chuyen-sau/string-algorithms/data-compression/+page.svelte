@@ -1,24 +1,24 @@
 <script>
-  import ArrayStrip from '$lib/components/array-strip.svelte';
-  import ChipList from '$lib/components/chip-list.svelte';
-  import CodePanel from '$lib/components/code-panel.svelte';
-  import LessonLayout from '$lib/components/lesson-layout.svelte';
-  import { enterField } from '$lib/components/numeric-field.js';
-  import PracticeBlock from '$lib/components/practice-block.svelte';
-  import StepControls from '$lib/components/step-controls.svelte';
-  import TreeView from '$lib/components/tree-view.svelte';
+  import ArrayStrip from '#lib/dsa/components/array-strip.svelte';
+  import ChipList from '#lib/dsa/components/chip-list.svelte';
+  import CodePanel from '#lib/dsa/components/code-panel.svelte';
+  import LessonLayout from '#lib/dsa/components/lesson-layout.svelte';
+  import { enterField } from '#lib/dsa/components/numeric-field.js';
+  import PracticeBlock from '#lib/dsa/components/practice-block.svelte';
+  import StepControls from '#lib/dsa/components/step-controls.svelte';
+  import TreeView from '#lib/dsa/components/tree-view.svelte';
   import {
     COMPRESSION_PRESETS,
     MAX_LEN,
     compressionPseudocode,
     compressionTrace,
-  } from '$lib/algo-engine/data-compression.js';
-  import { vi as m } from '$lib/lessons/data-compression/copy.vi.js';
-  import { createPlayer } from '$lib/player/player.svelte.js';
-  import { parseLetters } from '$lib/algo-engine/text-match.js';
+  } from '#lib/dsa/algo-engine/data-compression.js';
+  import { vi as m } from '#lib/dsa/lessons/data-compression/copy.vi.js';
+  import { createPlayer } from '#lib/dsa/player/player.svelte.js';
+  import { parseLetters } from '#lib/dsa/algo-engine/text-match.js';
 
-  /** @typedef {import('$lib/algo-engine/data-compression.js').HuffTree} HuffTree */
-  /** @typedef {import('$lib/components/tree-layout.js').TreeNode} TreeNode */
+  /** @typedef {import('#lib/dsa/algo-engine/data-compression.js').HuffTree} HuffTree */
+  /** @typedef {import('#lib/dsa/components/tree-layout.js').TreeNode} TreeNode */
   /** @typedef {keyof typeof COMPRESSION_PRESETS} Preset */
 
   const PRESET_KEYS = /** @type {Preset[]} */ (Object.keys(COMPRESSION_PRESETS));

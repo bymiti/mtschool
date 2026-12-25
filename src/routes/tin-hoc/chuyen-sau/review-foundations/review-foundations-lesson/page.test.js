@@ -2,8 +2,8 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { flushSync, mount, unmount } from 'svelte';
 import Page from './+page.svelte';
-import { checkAnswer, exerciseProblems } from '$lib/components/answer-check.js';
-import { vi as m } from '$lib/lessons/review-foundations-lesson/copy.vi.js';
+import { checkAnswer, exerciseProblems } from '#lib/dsa/components/answer-check.js';
+import { vi as m } from '#lib/dsa/lessons/review-foundations-lesson/copy.vi.js';
 
 /** @type {Record<string, any> | null} */
 let app = null;
@@ -55,7 +55,7 @@ function type(q, value) {
   flushSync();
 }
 
-/** @param {(ex: import('$lib/components/answer-check.js').Exercise) => boolean} test */
+/** @param {(ex: import('#lib/dsa/components/answer-check.js').Exercise) => boolean} test */
 const indexOf = (test) => m.practice.findIndex(test);
 
 describe('review: foundations', () => {

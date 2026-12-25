@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { mutate, translate } from '#lib/domain/codons.js';
+import { mutate, translate } from '#lib/domain/biology/codons.js';
 import { GENES, MISSIONS, changeText, geneStats, missionMet, pointChange } from './engine.js';
 
 const [gene, globin] = GENES.map((g) => g.seq);

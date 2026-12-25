@@ -1,5 +1,5 @@
-/** @typedef {import('$lib/algo-engine/bipartite-matching.js').MatchFrame} MatchFrame */
-/** @typedef {import('$lib/algo-engine/bipartite-matching.js').MatchMethod} MatchMethod */
+/** @typedef {import('#lib/dsa/algo-engine/bipartite-matching.js').MatchFrame} MatchFrame */
+/** @typedef {import('#lib/dsa/algo-engine/bipartite-matching.js').MatchMethod} MatchMethod */
 
 /** Name of left vertex i. @param {number} i */
 const leftName = (i) => String.fromCharCode(65 + i);
@@ -139,7 +139,7 @@ export const vi = {
     ['Bộ nhớ', 'O(V + E)', 'Danh sách kề, một đỉnh ghép cho mỗi đỉnh và các dấu đã thăm.'],
   ],
   practiceTitle: 'Tự kiểm tra',
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'number',

@@ -2,7 +2,7 @@
   import FeedbackNote from '#lib/core/feedback-note.svelte';
   import LiveRichText from '#lib/components/live-rich-text.svelte';
   import { button } from '#lib/core/ui.js';
-  import EquationLine from '#lib/domain/equation-line.svelte';
+  import EquationLine from '#lib/domain/chemistry/equation-line.svelte';
   import SvgFormula from '../_shared/svg-formula.svelte';
   import { NODES, STEPS, node, oxText, progressText, trend } from './engine.js';
 

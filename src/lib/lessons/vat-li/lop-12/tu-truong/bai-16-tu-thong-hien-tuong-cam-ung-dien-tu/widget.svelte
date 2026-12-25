@@ -4,7 +4,7 @@
   import { frameLoop, reducedMotion } from '#lib/core/motion.js';
   import { formatFixed, formatNumber } from '#lib/core/number-format.js';
   import { button, card } from '#lib/core/ui.js';
-  import OscGraph from '#lib/domain/osc-graph.svelte';
+  import OscGraph from '#lib/domain/physics/osc-graph.svelte';
   import CoilTopView from '../_shared/coil-top-view.svelte';
   import { COIL, PERIOD, angleAt, readingAt } from './engine.js';
 

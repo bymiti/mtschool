@@ -1,13 +1,13 @@
 <script>
-  import { t } from '$lib/i18n/index.js';
+  import { t } from '#lib/dsa/i18n/index.js';
   import { resolve } from '$app/paths';
-  import { lessonNeighbors, topicPath } from '$lib/lessons/paths.js';
+  import { lessonNeighbors, topicPath } from '#lib/dsa/lessons/paths.js';
   import { scrollRegions } from './scroll-regions.js';
   import GlossaryTerms from './glossary-terms.svelte';
 
   /**
    * @type {{
-   *   lesson: import('$lib/lessons/registry.js').LessonCopy,
+   *   lesson: import('#lib/dsa/lessons/registry.js').LessonCopy,
    *   children: import('svelte').Snippet,
    * }}
    */

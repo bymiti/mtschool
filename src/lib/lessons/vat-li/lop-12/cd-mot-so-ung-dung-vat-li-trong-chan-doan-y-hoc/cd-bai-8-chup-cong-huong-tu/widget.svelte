@@ -5,7 +5,7 @@
   import SegmentedControl from '#lib/core/segmented-control.svelte';
   import SliderField from '#lib/core/slider-field.svelte';
   import { button, card } from '#lib/core/ui.js';
-  import XyPlot from '#lib/domain/xy-plot.svelte';
+  import XyPlot from '#lib/domain/physics/xy-plot.svelte';
   import { SLICES, TISSUES, fieldAt, hitSlices, larmor, relax } from './engine.js';
 
   const FIELD_OPTIONS = [

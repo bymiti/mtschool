@@ -4,9 +4,9 @@
   import { button } from '#lib/core/ui.js';
   import { richText } from '#lib/core/tex-text.js';
   import LiveRichText from '#lib/components/live-rich-text.svelte';
-  import ChemFormula from '#lib/domain/chem-formula.svelte';
-  import EquationLine from '#lib/domain/equation-line.svelte';
-  import TestTube from '#lib/domain/test-tube.svelte';
+  import ChemFormula from '#lib/domain/chemistry/chem-formula.svelte';
+  import EquationLine from '#lib/domain/chemistry/equation-line.svelte';
+  import TestTube from '#lib/domain/chemistry/test-tube.svelte';
   import { SCENARIOS, scenario, tubeAfter } from './engine.js';
 
   const options = SCENARIOS.map((s) => ({ value: s.id, label: s.name }));

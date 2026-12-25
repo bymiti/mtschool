@@ -6,7 +6,7 @@
   import { button, textInput } from '#lib/core/ui.js';
   import { numTex } from '#lib/core/number-format.js';
   import { readNumber } from '#lib/core/decimal.js';
-  import RayOpticsBench from '#lib/domain/ray-optics-bench.svelte';
+  import RayOpticsBench from '#lib/domain/physics/ray-optics-bench.svelte';
   import { clamp } from '#lib/core/visuals/svg-math.js';
   import { PRESETS, closeEnough, solveLens } from './engine.js';
 

@@ -1,9 +1,9 @@
 <script>
-  import CodePanel from '$lib/components/code-panel.svelte';
-  import LessonLayout from '$lib/components/lesson-layout.svelte';
-  import PracticeBlock from '$lib/components/practice-block.svelte';
-  import StepControls from '$lib/components/step-controls.svelte';
-  import { STATE_BG } from '$lib/components/visual-state.js';
+  import CodePanel from '#lib/dsa/components/code-panel.svelte';
+  import LessonLayout from '#lib/dsa/components/lesson-layout.svelte';
+  import PracticeBlock from '#lib/dsa/components/practice-block.svelte';
+  import StepControls from '#lib/dsa/components/step-controls.svelte';
+  import { STATE_BG } from '#lib/dsa/components/visual-state.js';
   import {
     BUCKETS,
     SNIPPETS,
@@ -11,13 +11,13 @@
     doublingTrace,
     gradePlacement,
     snippetById,
-  } from '$lib/algo-engine/practice-complexity.js';
-  import { vi as m } from '$lib/lessons/practice-complexity/copy.vi.js';
-  import { createPlayer } from '$lib/player/player.svelte.js';
+  } from '#lib/dsa/algo-engine/practice-complexity.js';
+  import { vi as m } from '#lib/dsa/lessons/practice-complexity/copy.vi.js';
+  import { createPlayer } from '#lib/dsa/player/player.svelte.js';
 
-  /** @typedef {import('$lib/algo-engine/practice-complexity.js').Bucket} Bucket */
-  /** @typedef {import('$lib/algo-engine/practice-complexity.js').SnippetId} SnippetId */
-  /** @typedef {import('$lib/algo-engine/practice-complexity.js').Snippet} Snippet */
+  /** @typedef {import('#lib/dsa/algo-engine/practice-complexity.js').Bucket} Bucket */
+  /** @typedef {import('#lib/dsa/algo-engine/practice-complexity.js').SnippetId} SnippetId */
+  /** @typedef {import('#lib/dsa/algo-engine/practice-complexity.js').Snippet} Snippet */
 
   // A fixed first state keeps the prerendered HTML and the hydrated page identical.
   const emptyPlacement = () =>

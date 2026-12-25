@@ -1,12 +1,17 @@
 <script>
-  import '../app.css';
-  import '$lib/site/decor.css';
+  // Fonts of the extension only, so no other page loads them. They go through Vite here,
+  // because Tailwind inlines CSS imports without rebasing their font URLs.
+  import '@fontsource/inter/400.css';
+  import '@fontsource/inter/500.css';
+  import '@fontsource/inter/600.css';
+  import '@fontsource/inter/700.css';
+  import '@fontsource/jetbrains-mono/400.css';
   import { asset, resolve } from '$app/paths';
   import { page } from '$app/state';
-  import { t } from '$lib/i18n/index.js';
-  import { levels } from '$lib/curriculum/index.js';
-  import { topicPath } from '$lib/lessons/paths.js';
-  import { sisterHref, sisterSites } from '$lib/site/sister-sites.js';
+  import { t } from '#lib/dsa/i18n/index.js';
+  import { levels } from '#lib/dsa/curriculum/index.js';
+  import { topicPath } from '#lib/dsa/lessons/paths.js';
+  import { sisterHref, sisterSites } from '#lib/dsa/site/sister-sites.js';
 
   let { children } = $props();
   const copy = t();

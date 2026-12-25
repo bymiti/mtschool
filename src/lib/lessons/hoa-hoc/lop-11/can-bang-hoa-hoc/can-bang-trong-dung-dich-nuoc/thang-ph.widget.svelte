@@ -1,5 +1,5 @@
 <script>
-  import PhScale from '#lib/domain/ph-scale.svelte';
+  import PhScale from '#lib/domain/chemistry/ph-scale.svelte';
 
   let ph = $state(2.4);
 </script>

@@ -1,10 +1,10 @@
 <script>
   import { button, focusRing } from '#lib/core/ui.js';
   import { formatNumber } from '#lib/core/number-format.js';
-  import ChemFormula from '#lib/domain/chem-formula.svelte';
-  import MoleculeViewer from '#lib/domain/molecule-viewer.svelte';
-  import { atomColor } from '#lib/domain/molecule.js';
-  import { element } from '#lib/domain/elements.js';
+  import ChemFormula from '#lib/domain/chemistry/chem-formula.svelte';
+  import MoleculeViewer from '#lib/domain/chemistry/molecule-viewer.svelte';
+  import { atomColor } from '#lib/domain/chemistry/molecule.js';
+  import { element } from '#lib/domain/chemistry/elements.js';
   import {
     KIT,
     MAX_EACH,

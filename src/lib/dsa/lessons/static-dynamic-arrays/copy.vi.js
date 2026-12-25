@@ -1,7 +1,7 @@
-/** @typedef {import('$lib/algo-engine/static-dynamic-arrays.js').ArrayFrame} ArrayFrame */
-/** @typedef {import('$lib/algo-engine/static-dynamic-arrays.js').Growth} Growth */
+/** @typedef {import('#lib/dsa/algo-engine/static-dynamic-arrays.js').ArrayFrame} ArrayFrame */
+/** @typedef {import('#lib/dsa/algo-engine/static-dynamic-arrays.js').Growth} Growth */
 
-import { formatNumber } from '$lib/components/number-format.js';
+import { formatNumber } from '#lib/dsa/components/number-format.js';
 
 /** Two decimal places unless whole, as on the steps-per-push card. @param {number} x */
 const num = (x) => (Number.isInteger(x) ? String(x) : formatNumber(x, 2));
@@ -115,7 +115,7 @@ export const vi = {
     ['n lần thêm, tăng từng ô', 'Θ(n²) tổng cộng', 'Sao chép 1 + 2 + … + (n − 1) = n(n − 1)/2.'],
     ['Bộ nhớ', 'Θ(n)', 'Gấp đôi thì nhiều nhất khoảng một nửa số ô còn trống.'],
   ],
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'number',

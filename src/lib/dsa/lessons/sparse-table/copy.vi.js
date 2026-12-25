@@ -1,5 +1,5 @@
-/** @typedef {import('$lib/algo-engine/sparse-table.js').SparseFrame} SparseFrame */
-/** @typedef {import('$lib/algo-engine/sparse-table.js').SparseOp} SparseOp */
+/** @typedef {import('#lib/dsa/algo-engine/sparse-table.js').SparseFrame} SparseFrame */
+/** @typedef {import('#lib/dsa/algo-engine/sparse-table.js').SparseOp} SparseOp */
 
 /** @param {SparseOp} op */
 const opName = (op) => op;
@@ -144,7 +144,7 @@ export const vi = {
     ['Cập nhật một giá trị', 'O(n log n)', 'Dựng lại: nhiều khối có thể chứa ô vừa đổi.'],
     ['Bộ nhớ', 'O(n log n)', 'Mỗi tầng một hàng tối đa n ô.'],
   ],
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'number',

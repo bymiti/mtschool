@@ -2,7 +2,7 @@
   import FeedbackNote from '#lib/core/feedback-note.svelte';
   import { intText } from '#lib/core/number-format.js';
   import SliderField from '#lib/core/slider-field.svelte';
-  import ChemFormula from '#lib/domain/chem-formula.svelte';
+  import ChemFormula from '#lib/domain/chemistry/chem-formula.svelte';
   import { HALOGENS, stateAt, statesLine } from './engine.js';
 
   let temperature = $state(25);

@@ -1,5 +1,5 @@
-/** @typedef {import('$lib/algo-engine/practice-intractability.js').SortFrame} SortFrame */
-/** @typedef {import('$lib/algo-engine/practice-intractability.js').Bin} Bin */
+/** @typedef {import('#lib/dsa/algo-engine/practice-intractability.js').SortFrame} SortFrame */
+/** @typedef {import('#lib/dsa/algo-engine/practice-intractability.js').Bin} Bin */
 
 /** @type {Record<string, {name: string, statement: string, why: string}>} */
 const cards = {
@@ -188,7 +188,7 @@ export const vi = {
     ],
   ],
   practiceTitle: 'Câu hỏi',
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'number',

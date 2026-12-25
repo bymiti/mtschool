@@ -1,5 +1,5 @@
-/** @typedef {import('$lib/algo-engine/prim.js').PrimFrame} PrimFrame */
-/** @typedef {import('$lib/algo-engine/prim.js').PrimEntry} PrimEntry */
+/** @typedef {import('#lib/dsa/algo-engine/prim.js').PrimFrame} PrimFrame */
+/** @typedef {import('#lib/dsa/algo-engine/prim.js').PrimEntry} PrimEntry */
 /** @typedef {{u: number, v: number, w: number}} EdgeInfo */
 
 /** @param {number} d */
@@ -143,7 +143,7 @@ export const vi = {
     ['Bộ nhớ', 'O(V + E)', 'Cờ “trong cây” và khoá cho mỗi đỉnh, cùng tối đa E mục trong heap.'],
   ],
   practiceTitle: 'Tự kiểm tra',
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'text',

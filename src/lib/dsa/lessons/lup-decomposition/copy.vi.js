@@ -1,5 +1,5 @@
-/** @typedef {import('$lib/algo-engine/lup-decomposition.js').LupFrame} LupFrame */
-/** @typedef {import('$lib/algo-engine/rational.js').Frac} Frac */
+/** @typedef {import('#lib/dsa/algo-engine/lup-decomposition.js').LupFrame} LupFrame */
+/** @typedef {import('#lib/dsa/algo-engine/rational.js').Frac} Frac */
 
 /** A fraction as text: 3, −7/5. @param {Frac} f */
 const fracText = (f) => {
@@ -135,7 +135,7 @@ export const vi = {
     ['Bộ nhớ', 'Θ(n²)', 'L và U dùng chung mảng của chính ma trận; π tốn thêm n số.'],
   ],
   practiceTitle: 'Tự kiểm tra',
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'number',

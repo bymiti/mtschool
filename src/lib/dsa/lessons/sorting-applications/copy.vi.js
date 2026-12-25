@@ -1,8 +1,8 @@
-import { isCorrectMerge, mergedBlocks } from '$lib/algo-engine/sorting-applications.js';
+import { isCorrectMerge, mergedBlocks } from '#lib/dsa/algo-engine/sorting-applications.js';
 
-/** @typedef {import('$lib/algo-engine/sorting-applications.js').MergeFrame} MergeFrame */
-/** @typedef {import('$lib/algo-engine/sorting-applications.js').DedupFrame} DedupFrame */
-/** @typedef {import('$lib/algo-engine/sorting-applications.js').Comparator} Comparator */
+/** @typedef {import('#lib/dsa/algo-engine/sorting-applications.js').MergeFrame} MergeFrame */
+/** @typedef {import('#lib/dsa/algo-engine/sorting-applications.js').DedupFrame} DedupFrame */
+/** @typedef {import('#lib/dsa/algo-engine/sorting-applications.js').Comparator} Comparator */
 
 /** @param {{start: number, end: number}} x */
 const span = (x) => `${x.start}–${x.end}`;
@@ -156,7 +156,7 @@ export const vi = {
     ['Loại trùng không sắp xếp', 'O(n²)', 'Có thể phải so sánh mọi cặp giá trị.'],
   ],
   practiceTitle: 'Tự kiểm tra',
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'text',

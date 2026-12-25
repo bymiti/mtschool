@@ -1,10 +1,10 @@
 <script>
-  import ChipList from '$lib/components/chip-list.svelte';
-  import CodePanel from '$lib/components/code-panel.svelte';
-  import LessonLayout from '$lib/components/lesson-layout.svelte';
-  import PracticeBlock from '$lib/components/practice-block.svelte';
-  import ScrollFrame from '$lib/components/scroll-frame.svelte';
-  import StepControls from '$lib/components/step-controls.svelte';
+  import ChipList from '#lib/dsa/components/chip-list.svelte';
+  import CodePanel from '#lib/dsa/components/code-panel.svelte';
+  import LessonLayout from '#lib/dsa/components/lesson-layout.svelte';
+  import PracticeBlock from '#lib/dsa/components/practice-block.svelte';
+  import ScrollFrame from '#lib/dsa/components/scroll-frame.svelte';
+  import StepControls from '#lib/dsa/components/step-controls.svelte';
   import {
     FEASIBLE_FROM,
     answerPseudocode,
@@ -14,9 +14,9 @@
     makeWeights,
     packDays,
     parseWeights,
-  } from '$lib/algo-engine/binary-search-on-answer.js';
-  import { vi as m } from '$lib/lessons/binary-search-on-answer/copy.vi.js';
-  import { createPlayer } from '$lib/player/player.svelte.js';
+  } from '#lib/dsa/algo-engine/binary-search-on-answer.js';
+  import { vi as m } from '#lib/dsa/lessons/binary-search-on-answer/copy.vi.js';
+  import { createPlayer } from '#lib/dsa/player/player.svelte.js';
 
   // A fixed first input keeps the prerendered HTML and the hydrated page identical.
   const INITIAL = [7, 2, 5, 10, 8, 4, 9, 3];

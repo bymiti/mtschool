@@ -1,5 +1,5 @@
 <script>
-  import DiagramHotspots from '#lib/domain/diagram-hotspots.svelte';
+  import DiagramHotspots from '#lib/domain/biology/diagram-hotspots.svelte';
   import { ENDOCRINE_MAP } from './engine.js';
 </script>
 

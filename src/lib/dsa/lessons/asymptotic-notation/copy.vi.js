@@ -1,8 +1,8 @@
-/** @typedef {import('$lib/algo-engine/asymptotic-notation.js').AsymptoticFrame} AsymptoticFrame */
-/** @typedef {import('$lib/algo-engine/asymptotic-notation.js').GrowthKey} GrowthKey */
-/** @typedef {import('$lib/algo-engine/asymptotic-notation.js').Poly} Poly */
+/** @typedef {import('#lib/dsa/algo-engine/asymptotic-notation.js').AsymptoticFrame} AsymptoticFrame */
+/** @typedef {import('#lib/dsa/algo-engine/asymptotic-notation.js').GrowthKey} GrowthKey */
+/** @typedef {import('#lib/dsa/algo-engine/asymptotic-notation.js').Poly} Poly */
 
-import { decimalComma, formatNumber } from '$lib/components/number-format.js';
+import { decimalComma, formatNumber } from '#lib/dsa/components/number-format.js';
 
 const SUP = /** @type {Record<string, string>} */ ({
   0: '⁰',
@@ -83,7 +83,7 @@ export const vi = {
   valuesTitle: 'Giá trị tại n này',
   verdictTitle: 'Kết luận',
   verdictPending: 'Chạy đến bước cuối để xem kết luận.',
-  /** @type {Record<import('$lib/algo-engine/asymptotic-notation.js').Verdict, string>} */
+  /** @type {Record<import('#lib/dsa/algo-engine/asymptotic-notation.js').Verdict, string>} */
   verdictShort: { theta: 'Θ (chặt)', 'big-o': 'Chỉ O (cận trên)', omega: 'Chỉ Ω (cận dưới)' },
   practiceTitle: 'Tự kiểm tra',
   /** @param {AsymptoticFrame} f @param {Poly} p @param {GrowthKey} bound */
@@ -97,7 +97,7 @@ export const vi = {
           ? `n = ${f.n}: f(n) = ${fmt(/** @type {number} */ (f.f))} và ${g} = 0, nên tại đây tỉ số không xác định.`
           : `n = ${f.n}: f(n) = ${fmt(/** @type {number} */ (f.f))}, ${g} = ${fmt(/** @type {number} */ (f.g))}, tỉ số ${fmt(f.ratio)}.`;
       case 'done': {
-        const w = /** @type {import('$lib/algo-engine/asymptotic-notation.js').Witness} */ (
+        const w = /** @type {import('#lib/dsa/algo-engine/asymptotic-notation.js').Witness} */ (
           f.witness
         );
         const fp = `f(n) = ${polyText(p)}`;
@@ -122,7 +122,7 @@ export const vi = {
     ['f = Ω(g)', 'f ≥ c·g', 'Cận dưới: với một c > 0, một n₀ nào đó và mọi n ≥ n₀.'],
     ['f = Θ(g)', 'c₁·g ≤ f ≤ c₂·g', 'Cả hai cận cùng lúc: f và g tăng cùng tốc độ.'],
   ],
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'text',

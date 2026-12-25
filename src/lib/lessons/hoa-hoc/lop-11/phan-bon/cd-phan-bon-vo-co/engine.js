@@ -4,7 +4,7 @@
  * for a potash fertiliser, so the P and K of a salt are counted as if they
  * were the oxides. Masses use the book's rounded atomic masses.
  */
-import { atomCounts, moleculeMassAmu } from '#lib/domain/book-mass.js';
+import { atomCounts, moleculeMassAmu } from '#lib/domain/chemistry/book-mass.js';
 import { tidy } from '#lib/core/number-format.js';
 
 /** @typedef {'N' | 'P2O5' | 'K2O'} Nutrient */

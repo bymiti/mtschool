@@ -1,6 +1,6 @@
-/** @typedef {import('$lib/algo-engine/lcs-edit-distance.js').StringDpFrame} StringDpFrame */
-/** @typedef {import('$lib/algo-engine/lcs-edit-distance.js').StringDpMode} StringDpMode */
-/** @typedef {import('$lib/algo-engine/lcs-edit-distance.js').StringDpOp} StringDpOp */
+/** @typedef {import('#lib/dsa/algo-engine/lcs-edit-distance.js').StringDpFrame} StringDpFrame */
+/** @typedef {import('#lib/dsa/algo-engine/lcs-edit-distance.js').StringDpMode} StringDpMode */
+/** @typedef {import('#lib/dsa/algo-engine/lcs-edit-distance.js').StringDpOp} StringDpOp */
 
 /** @param {StringDpOp} o */
 const opLabel = (o) =>
@@ -163,7 +163,7 @@ export const vi = {
     ],
   ],
   practiceTitle: 'Tự kiểm tra',
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'number',

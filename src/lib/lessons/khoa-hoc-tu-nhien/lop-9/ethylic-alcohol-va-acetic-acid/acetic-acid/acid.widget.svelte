@@ -1,6 +1,6 @@
 <script>
   import FeedbackNote from '#lib/core/feedback-note.svelte';
-  import EquationLine from '#lib/domain/equation-line.svelte';
+  import EquationLine from '#lib/domain/chemistry/equation-line.svelte';
   import { button } from '#lib/core/ui.js';
   import { REAGENTS } from './engine.js';
 

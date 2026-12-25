@@ -1,6 +1,6 @@
-/** @typedef {import('$lib/algo-engine/permutations-subsets.js').GenFrame} GenFrame */
-/** @typedef {import('$lib/algo-engine/permutations-subsets.js').GenMode} GenMode */
-/** @typedef {import('$lib/algo-engine/permutations-subsets.js').GenNode} GenNode */
+/** @typedef {import('#lib/dsa/algo-engine/permutations-subsets.js').GenFrame} GenFrame */
+/** @typedef {import('#lib/dsa/algo-engine/permutations-subsets.js').GenMode} GenMode */
+/** @typedef {import('#lib/dsa/algo-engine/permutations-subsets.js').GenNode} GenNode */
 
 /** @param {string} s */
 const shown = (s) => (s === '' ? '∅' : s);
@@ -112,7 +112,7 @@ export const vi = {
     ['Bộ nhớ', 'O(n)', 'Đường đi và call stack (ngăn xếp lời gọi), không tính các kết quả đã lưu.'],
   ],
   practiceTitle: 'Tự kiểm tra',
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'number',

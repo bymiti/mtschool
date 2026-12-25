@@ -4,11 +4,11 @@
  * both shows what a structural formula does not tell: its angles are only a
  * way of writing. Lengths are in ångström, angles in degrees; z points up.
  */
-import { molecule } from '#lib/domain/molecule.js';
+import { molecule } from '#lib/domain/chemistry/molecule.js';
 import { add3, cross3, dot3, mul3, sub3 } from '#lib/geom-engine/solid.js';
 
 /** @typedef {import('#lib/geom-engine/solid.js').P3} P3 */
-/** @typedef {import('#lib/domain/molecule.js').Bond} Bond */
+/** @typedef {import('#lib/domain/chemistry/molecule.js').Bond} Bond */
 /**
  * @typedef {object} Model3d
  * @property {string} id
@@ -158,7 +158,7 @@ function sulfuricAcid() {
 
 /**
  * The structural formula of H₂SO₄: the book draws it with S(VI).
- * @type {import('#lib/domain/molecule.js').Molecule}
+ * @type {import('#lib/domain/chemistry/molecule.js').Molecule}
  */
 const SULFURIC_ACID_DRAWING = {
   id: 'h2so4',
@@ -184,7 +184,7 @@ const SULFURIC_ACID_DRAWING = {
 };
 
 /**
- * @param {import('#lib/domain/molecule.js').Molecule | undefined} drawing
+ * @param {import('#lib/domain/chemistry/molecule.js').Molecule | undefined} drawing
  * @param {P3[]} solid
  * @param {string} shape
  * @param {string} tip

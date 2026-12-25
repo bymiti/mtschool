@@ -1,4 +1,4 @@
-/** @typedef {import('$lib/algo-engine/digit-dp.js').DigitFrame} DigitFrame */
+/** @typedef {import('#lib/dsa/algo-engine/digit-dp.js').DigitFrame} DigitFrame */
 
 /** @param {number} a @param {number} b */
 const span = (a, b) => (a === b ? `tổng ${a}` : `các tổng ${a}..${b}`);
@@ -136,7 +136,7 @@ export const vi = {
     ['Vét cạn', 'O(N · len)', 'Mọi số từ 0 đến N, mỗi số cộng từng chữ số.'],
   ],
   practiceTitle: 'Tự kiểm tra',
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'number',

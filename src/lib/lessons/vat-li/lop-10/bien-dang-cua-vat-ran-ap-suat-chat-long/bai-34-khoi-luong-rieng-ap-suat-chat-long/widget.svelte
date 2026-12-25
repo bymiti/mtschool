@@ -5,10 +5,10 @@
   import SegmentedControl from '#lib/core/segmented-control.svelte';
   import { card } from '#lib/core/ui.js';
   import { clamp } from '#lib/core/visuals/svg-math.js';
-  import ForceArrow from '#lib/domain/force-arrow.svelte';
-  import { qty } from '#lib/domain/materials.js';
-  import { ticksUpTo } from '#lib/domain/ticks.js';
-  import XyPlot from '#lib/domain/xy-plot.svelte';
+  import ForceArrow from '#lib/domain/physics/force-arrow.svelte';
+  import { qty } from '#lib/domain/physics/materials.js';
+  import { ticksUpTo } from '#lib/domain/physics/ticks.js';
+  import XyPlot from '#lib/domain/physics/xy-plot.svelte';
   import { pointsAttr } from '#lib/utils/svg.js';
   import {
     G,

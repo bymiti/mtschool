@@ -5,7 +5,7 @@
   import SegmentedControl from '#lib/core/segmented-control.svelte';
   import { button, card } from '#lib/core/ui.js';
   import { clamp } from '#lib/core/visuals/svg-math.js';
-  import XyPlot from '#lib/domain/xy-plot.svelte';
+  import XyPlot from '#lib/domain/physics/xy-plot.svelte';
   import {
     CYST,
     DEPTH,

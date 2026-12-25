@@ -3,7 +3,7 @@
   import { formatFixed, formatNumber, numTex } from '#lib/core/number-format.js';
   import SliderField from '#lib/core/slider-field.svelte';
   import { card } from '#lib/core/ui.js';
-  import ForceArrow from '#lib/domain/force-arrow.svelte';
+  import ForceArrow from '#lib/domain/physics/force-arrow.svelte';
   import { bounce } from './engine.js';
 
   const W = 360;

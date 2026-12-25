@@ -1,7 +1,7 @@
-/** @typedef {import('$lib/algo-engine/amortized-dynamic-arrays.js').AppendFrame} AppendFrame */
+/** @typedef {import('#lib/dsa/algo-engine/amortized-dynamic-arrays.js').AppendFrame} AppendFrame */
 /** @typedef {'accounting' | 'aggregate'} AppendMethod */
 
-import { formatNumber } from '$lib/components/number-format.js';
+import { formatNumber } from '#lib/dsa/components/number-format.js';
 
 /** Whole numbers as they are, others to two decimals. @param {number} x */
 const num = (x) => (Number.isInteger(x) ? String(x) : formatNumber(x, 2));
@@ -145,7 +145,7 @@ export const vi = {
     ],
     ['Bộ nhớ', 'Θ(n)', 'Sức chứa nhỏ hơn 2n; các đồng xu chỉ có trong phép phân tích.'],
   ],
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'number',

@@ -1,6 +1,6 @@
-/** @typedef {import('$lib/algo-engine/practice-flows.js').ModelFrame} ModelFrame */
-/** @typedef {import('$lib/algo-engine/practice-flows.js').ModelCheck} ModelCheck */
-/** @typedef {import('$lib/algo-engine/ford-fulkerson.js').PathArc} PathArc */
+/** @typedef {import('#lib/dsa/algo-engine/practice-flows.js').ModelFrame} ModelFrame */
+/** @typedef {import('#lib/dsa/algo-engine/practice-flows.js').ModelCheck} ModelCheck */
+/** @typedef {import('#lib/dsa/algo-engine/ford-fulkerson.js').PathArc} PathArc */
 
 /**
  * A path as vertex names joined by arrows; a backward step is drawn ⇠.
@@ -181,7 +181,7 @@ export const vi = {
     ['Bộ nhớ', 'O(V + E)', 'Mô hình, các luồng trên đó và các cung thặng dư.'],
   ],
   practiceTitle: 'Mô hình hoá và giải',
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'number',

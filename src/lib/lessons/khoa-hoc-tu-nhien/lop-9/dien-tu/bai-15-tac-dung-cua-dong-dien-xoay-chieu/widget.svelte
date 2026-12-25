@@ -13,8 +13,8 @@
     nailPull,
     needleTilt,
   } from './engine.js';
-  import CurrentTrace from '#lib/domain/current-trace.svelte';
-  import { pushSample } from '#lib/domain/current-trace.js';
+  import CurrentTrace from '#lib/domain/physics/current-trace.svelte';
+  import { pushSample } from '#lib/domain/physics/current-trace.js';
 
   const SPAN = 4;
   const SPEEDS = [

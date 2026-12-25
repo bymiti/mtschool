@@ -147,7 +147,7 @@ export function recursionTrace(rec) {
  * The drawn tree for a frame as tree-view nodes. Summed levels are visited, the level being
  * summed is active, freshly split subproblems are pending (frontier).
  * @param {RecursionFrame} f
- * @returns {import('$lib/components/tree-layout.js').TreeNode[]}
+ * @returns {import('#lib/dsa/components/tree-layout.js').TreeNode[]}
  */
 export function treeRoots(f) {
   /** @param {number} level */
@@ -157,7 +157,7 @@ export function treeRoots(f) {
     if (level === f.current) return f.kind === 'expand' ? 'frontier' : 'active';
     return level < f.current ? 'visited' : '';
   }
-  /** @param {number} level @param {number} index @returns {import('$lib/components/tree-layout.js').TreeNode} */
+  /** @param {number} level @param {number} index @returns {import('#lib/dsa/components/tree-layout.js').TreeNode} */
   function build(level, index) {
     const size = f.n / f.rec.b ** level;
     const children =
@@ -168,7 +168,9 @@ export function treeRoots(f) {
       id: `${level}:${index}`,
       label: String(size),
       children,
-      state: /** @type {import('$lib/components/visual-state.js').VisualState} */ (stateOf(level)),
+      state: /** @type {import('#lib/dsa/components/visual-state.js').VisualState} */ (
+        stateOf(level)
+      ),
     };
   }
   return [build(0, 0)];

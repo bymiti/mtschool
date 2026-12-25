@@ -1,7 +1,7 @@
 <script>
   import FeedbackNote from '#lib/core/feedback-note.svelte';
   import SegmentedControl from '#lib/core/segmented-control.svelte';
-  import PunnettSquare from '#lib/domain/punnett-square.svelte';
+  import PunnettSquare from '#lib/domain/biology/punnett-square.svelte';
   import { FATHERS, MOTHERS, quarterText, risk } from './engine.js';
 
   /** @type {import('./engine.js').RiskMode} */

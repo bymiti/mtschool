@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it } from 'vitest';
 import { flushSync, mount, unmount } from 'svelte';
-import { exerciseProblems } from '$lib/components/answer-check.js';
+import { exerciseProblems } from '#lib/dsa/components/answer-check.js';
 import {
   BIG_PRESETS,
   MAX_COEFF,
@@ -14,8 +14,8 @@ import {
   bigTrace,
   recurrenceByLoop,
   recurrenceTrace,
-} from '$lib/algo-engine/practice-algebraic-randomised.js';
-import { vi as m } from '$lib/lessons/practice-algebraic-randomised/copy.vi.js';
+} from '#lib/dsa/algo-engine/practice-algebraic-randomised.js';
+import { vi as m } from '#lib/dsa/lessons/practice-algebraic-randomised/copy.vi.js';
 import Page from './+page.svelte';
 
 /** @type {Record<string, any> | null} */

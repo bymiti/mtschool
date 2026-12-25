@@ -5,7 +5,7 @@
  * exocytosis. No DOM here, so all of it is tested in Node.
  */
 
-import { seeded } from '#lib/domain/diagrams.js';
+import { seeded } from '#lib/domain/biology/diagrams.js';
 
 export const BOARD_W = 360;
 export const BOARD_H = 220;
@@ -401,7 +401,7 @@ export function bulkShape(id, step) {
   return { path: flat, vesicle: { cy: 170, r: belly * 0.86 }, cargoY: 170 };
 }
 
-/** @type {import('#lib/domain/diagrams.js').Shape[]} */
+/** @type {import('#lib/domain/biology/diagrams.js').Shape[]} */
 const LIPIDS = [];
 for (let x = 12; x <= 348; x += 16) {
   LIPIDS.push(
@@ -414,7 +414,7 @@ for (let x = 12; x <= 348; x += 16) {
 
 /**
  * The fluid mosaic membrane, drawn with its outer face up.
- * @type {import('#lib/domain/diagrams.js').Diagram}
+ * @type {import('#lib/domain/biology/diagrams.js').Diagram}
  */
 export const MEMBRANE = {
   id: 'mang-kham-dong',

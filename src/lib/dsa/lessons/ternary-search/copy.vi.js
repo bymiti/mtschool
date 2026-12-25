@@ -1,7 +1,7 @@
-/** @typedef {import('$lib/algo-engine/ternary-search.js').TernaryFrame} TernaryFrame */
-/** @typedef {import('$lib/algo-engine/ternary-search.js').Shape} Shape */
+/** @typedef {import('#lib/dsa/algo-engine/ternary-search.js').TernaryFrame} TernaryFrame */
+/** @typedef {import('#lib/dsa/algo-engine/ternary-search.js').Shape} Shape */
 
-import { formatNumber, joinNumbers } from '$lib/components/number-format.js';
+import { formatNumber, joinNumbers } from '#lib/dsa/components/number-format.js';
 
 /** Three decimals, the precision the plot can show. @param {number} x */
 const fmt = (x) => formatNumber(x, 3);
@@ -73,7 +73,7 @@ export const vi = {
   /** @param {number} lo @param {number} hi */
   interval: (lo, hi) => `[${joinNumbers([fmt(lo), fmt(hi)])}]`,
   practiceTitle: 'Tự kiểm tra',
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'number',

@@ -1,7 +1,7 @@
 <script>
   import { resolve } from '$app/paths';
-  import { t } from '$lib/i18n/index.js';
-  import { termsForLesson } from '$lib/glossary/index.js';
+  import { t } from '#lib/dsa/i18n/index.js';
+  import { termsForLesson } from '#lib/dsa/glossary/index.js';
 
   /** @type {{ topic: string, slug: string }} */
   let { topic, slug } = $props();

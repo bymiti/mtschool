@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { formulaParts } from '#lib/domain/formula.js';
+import { formulaParts } from '#lib/domain/chemistry/formula.js';
 import {
   METALS,
   colouredByD,

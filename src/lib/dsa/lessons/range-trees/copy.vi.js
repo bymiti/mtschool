@@ -1,5 +1,5 @@
-/** @typedef {import('$lib/algo-engine/range-trees.js').RangeFrame} RangeFrame */
-/** @typedef {import('$lib/algo-engine/range-trees.js').RangeNode} RangeNode */
+/** @typedef {import('#lib/dsa/algo-engine/range-trees.js').RangeFrame} RangeFrame */
+/** @typedef {import('#lib/dsa/algo-engine/range-trees.js').RangeNode} RangeNode */
 
 /** @param {RangeFrame} f @param {number} id */
 const nodeOf = (f, id) => /** @type {RangeNode} */ (f.nodes.find((n) => n.id === id));
@@ -185,7 +185,7 @@ export const vi = {
   nextTeaser:
     'Tiếp theo là bài luyện tập: bài toán hình học, nơi em tự dự đoán từng con số trong ba bài toán: điểm nằm phía nào của đường thẳng, diện tích trong hàng rào ngắn nhất và cặp điểm xa nhau nhất.',
   practiceTitle: 'Tự kiểm tra',
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'number',

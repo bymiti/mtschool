@@ -1,9 +1,9 @@
 <script>
-  import PhScale from '#lib/domain/ph-scale.svelte';
+  import PhScale from '#lib/domain/chemistry/ph-scale.svelte';
   import FeedbackNote from '#lib/core/feedback-note.svelte';
   import { button, card, focusRing } from '#lib/core/ui.js';
   import { formatNumber } from '#lib/core/number-format.js';
-  import { litmus, phenolphthalein, universalColor } from '#lib/domain/ph.js';
+  import { litmus, phenolphthalein, universalColor } from '#lib/domain/chemistry/ph.js';
   import { SAMPLES, judge } from './engine.js';
 
   let guess = $state(7);

@@ -1,7 +1,7 @@
 <script>
   import FeedbackNote from '#lib/core/feedback-note.svelte';
   import { button, focusRing, textInput } from '#lib/core/ui.js';
-  import { AMINO_ACIDS, CODON_TABLE, RNA_BASES, STOP } from '#lib/domain/codons.js';
+  import { AMINO_ACIDS, CODON_TABLE, RNA_BASES, STOP } from '#lib/domain/biology/codons.js';
   import {
     MAX_BASES,
     PRESETS,

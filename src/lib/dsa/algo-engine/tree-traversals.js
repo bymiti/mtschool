@@ -6,7 +6,7 @@
  * position of "visit node" changes between the three. Level order uses a FIFO queue instead.
  */
 
-import { filled, formatSlots, parseSlots } from '$lib/components/slot-tree.js';
+import { filled, formatSlots, parseSlots } from '#lib/dsa/components/slot-tree.js';
 
 /** Four levels of the array layout. */
 export const MAX_SLOTS = 15;
@@ -73,7 +73,7 @@ export const traversalPseudocode = {
  * Reads a tree written in array order: comma- or space-separated labels, `-` for an empty
  * slot. Trailing empty slots are dropped.
  * @param {string} text
- * @returns {{ slots: Slots } | { error: import('$lib/components/slot-tree.js').SlotError }}
+ * @returns {{ slots: Slots } | { error: import('#lib/dsa/components/slot-tree.js').SlotError }}
  */
 export function parseTree(text) {
   return parseSlots(text, {

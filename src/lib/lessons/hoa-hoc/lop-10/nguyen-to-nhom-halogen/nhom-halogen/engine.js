@@ -4,7 +4,7 @@
  * salt solution, which is decided by the order of oxidising strength.
  */
 import { intText } from '#lib/core/number-format.js';
-import { prettyFormula } from '#lib/domain/formula.js';
+import { prettyFormula } from '#lib/domain/chemistry/formula.js';
 
 /**
  * Melting and boiling points in °C, rounded to whole degrees.

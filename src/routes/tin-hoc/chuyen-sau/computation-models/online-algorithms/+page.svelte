@@ -1,13 +1,13 @@
 <script>
-  import ArrayStrip from '$lib/components/array-strip.svelte';
-  import CodePanel from '$lib/components/code-panel.svelte';
-  import LessonLayout from '$lib/components/lesson-layout.svelte';
-  import { enterField } from '$lib/components/numeric-field.js';
-  import PracticeBlock from '$lib/components/practice-block.svelte';
-  import SegmentedControl from '$lib/components/segmented-control.svelte';
-  import StepControls from '$lib/components/step-controls.svelte';
-  import { STATE_BG, STATE_FILL } from '$lib/components/visual-state.js';
-  import { parseLetters } from '$lib/algo-engine/text-match.js';
+  import ArrayStrip from '#lib/dsa/components/array-strip.svelte';
+  import CodePanel from '#lib/dsa/components/code-panel.svelte';
+  import LessonLayout from '#lib/dsa/components/lesson-layout.svelte';
+  import { enterField } from '#lib/dsa/components/numeric-field.js';
+  import PracticeBlock from '#lib/dsa/components/practice-block.svelte';
+  import SegmentedControl from '#lib/dsa/components/segmented-control.svelte';
+  import StepControls from '#lib/dsa/components/step-controls.svelte';
+  import { STATE_BG, STATE_FILL } from '#lib/dsa/components/visual-state.js';
+  import { parseLetters } from '#lib/dsa/algo-engine/text-match.js';
   import {
     MAX_BUY,
     MAX_DAYS,
@@ -21,16 +21,16 @@
     ratioCurve,
     skiPseudocode,
     skiTrace,
-  } from '$lib/algo-engine/online-algorithms.js';
-  import { vi as m } from '$lib/lessons/online-algorithms/copy.vi.js';
-  import { createPlayer } from '$lib/player/player.svelte.js';
+  } from '#lib/dsa/algo-engine/online-algorithms.js';
+  import { vi as m } from '#lib/dsa/lessons/online-algorithms/copy.vi.js';
+  import { createPlayer } from '#lib/dsa/player/player.svelte.js';
 
   /** @typedef {'ski'|'paging'} Mode */
   /** @typedef {'play'|'fixed'|'never'} Plan */
   /** @typedef {'random'|'adversary'} Rule */
   /** @typedef {keyof typeof m.presets} Preset */
-  /** @typedef {import('$lib/algo-engine/online-algorithms.js').SkiAction} SkiAction */
-  /** @typedef {import('$lib/components/visual-state.js').VisualState} VisualState */
+  /** @typedef {import('#lib/dsa/algo-engine/online-algorithms.js').SkiAction} SkiAction */
+  /** @typedef {import('#lib/dsa/components/visual-state.js').VisualState} VisualState */
 
   // Fixed defaults keep the prerendered HTML and the hydrated page identical; the secret season
   // length changes only when the learner asks for a new season.

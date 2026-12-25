@@ -4,8 +4,8 @@
   import Stepper from '#lib/core/stepper.svelte';
   import FeedbackNote from '#lib/core/feedback-note.svelte';
   import { formatNumber } from '#lib/core/number-format.js';
-  import ChemFormula from '#lib/domain/chem-formula.svelte';
-  import { prettyFormula } from '#lib/domain/formula.js';
+  import ChemFormula from '#lib/domain/chemistry/chem-formula.svelte';
+  import { prettyFormula } from '#lib/domain/chemistry/formula.js';
   import { molarMass } from '../_shared/molar.js';
   import { REACTIONS, actual, massOf, reaction, simulate } from './engine.js';
 

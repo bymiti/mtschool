@@ -1,6 +1,6 @@
-/** @typedef {import('$lib/algo-engine/practice-searching.js').DebugFrame} DebugFrame */
-/** @typedef {import('$lib/algo-engine/practice-searching.js').Outcome} Outcome */
-/** @typedef {import('$lib/algo-engine/practice-searching.js').Version} Version */
+/** @typedef {import('#lib/dsa/algo-engine/practice-searching.js').DebugFrame} DebugFrame */
+/** @typedef {import('#lib/dsa/algo-engine/practice-searching.js').Outcome} Outcome */
+/** @typedef {import('#lib/dsa/algo-engine/practice-searching.js').Version} Version */
 
 /** @type {Record<Outcome, string>} */
 const OUTCOMES = {
@@ -104,7 +104,7 @@ export const vi = {
   statesTitle: '(lo, hi) ở đầu mỗi lượt',
   statesEmpty: 'Chưa có lượt nào',
   practiceTitle: 'Câu hỏi gỡ lỗi',
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'multi',

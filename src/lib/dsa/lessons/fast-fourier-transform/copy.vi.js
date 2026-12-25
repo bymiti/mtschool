@@ -1,7 +1,7 @@
-/** @typedef {import('$lib/algo-engine/fast-fourier-transform.js').FftFrame} FftFrame */
-/** @typedef {import('$lib/algo-engine/fast-fourier-transform.js').Complex} Complex */
+/** @typedef {import('#lib/dsa/algo-engine/fast-fourier-transform.js').FftFrame} FftFrame */
+/** @typedef {import('#lib/dsa/algo-engine/fast-fourier-transform.js').Complex} Complex */
 
-import { formatNumber } from '$lib/components/number-format.js';
+import { formatNumber } from '#lib/dsa/components/number-format.js';
 
 const SUP = ['⁰', '¹', '²', '³', '⁴', '⁵', '⁶', '⁷', '⁸', '⁹'];
 const SUB = ['₀', '₁', '₂', '₃', '₄', '₅', '₆', '₇', '₈', '₉'];
@@ -196,7 +196,7 @@ export const vi = {
     ['Bộ nhớ', 'O(n)', 'Bản lặp làm tại chỗ trên một mảng n giá trị.'],
   ],
   practiceTitle: 'Tự kiểm tra',
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'number',

@@ -1,7 +1,7 @@
-import { findLesson, lessonOrder } from '$lib/curriculum/index.js';
+import { findLesson, lessonOrder } from '#lib/dsa/curriculum/index.js';
 
 // Path helpers live apart so pages can link lessons without bundling every lesson's copy.
-export { lessonNeighbors, lessonPath, topicPath } from './paths.js';
+export { hubPath, lessonNeighbors, lessonPath, topicPath } from './paths.js';
 
 /**
  * Fields every lesson copy module provides to the shared layout and hubs.
@@ -17,7 +17,7 @@ export { lessonNeighbors, lessonPath, topicPath } from './paths.js';
  * @property {string[]} [complexityHead]  Column headers when the default Case/Cost/Why does not fit.
  * @property {string[][]} complexity  Rows of [case, cost, why].
  * @property {string} nextTeaser
- * @property {import('$lib/components/answer-check.js').Exercise[]} [practice]  Answer-checked
+ * @property {import('#lib/dsa/components/answer-check.js').Exercise[]} [practice]  Answer-checked
  *   questions for the page's practice block; required for practice and review lessons.
  */
 

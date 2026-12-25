@@ -3,7 +3,7 @@
   import FeedbackNote from '#lib/core/feedback-note.svelte';
   import SegmentedControl from '#lib/core/segmented-control.svelte';
   import { button } from '#lib/core/ui.js';
-  import { prettyFormula } from '#lib/domain/formula.js';
+  import { prettyFormula } from '#lib/domain/chemistry/formula.js';
   import MechanismScene from '../_shared/mechanism-scene.svelte';
   import { BONDS, cleave } from './engine.js';
 

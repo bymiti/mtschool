@@ -1,7 +1,7 @@
 <script>
   import FeedbackNote from '#lib/core/feedback-note.svelte';
   import { button } from '#lib/core/ui.js';
-  import PeriodicTable from '#lib/domain/periodic-table.svelte';
+  import PeriodicTable from '#lib/domain/chemistry/periodic-table.svelte';
   import { RIDDLES, clueText, judgeGuess, points } from './engine.js';
 
   let round = $state(0);

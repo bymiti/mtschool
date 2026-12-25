@@ -1,7 +1,7 @@
-/** @typedef {import('$lib/algo-engine/dp-optimisations.js').HullFrame} HullFrame */
-/** @typedef {import('$lib/algo-engine/dp-optimisations.js').Line} Line */
+/** @typedef {import('#lib/dsa/algo-engine/dp-optimisations.js').HullFrame} HullFrame */
+/** @typedef {import('#lib/dsa/algo-engine/dp-optimisations.js').Line} Line */
 
-import { formatNumber } from '$lib/components/number-format.js';
+import { formatNumber } from '#lib/dsa/components/number-format.js';
 
 /** @param {number} id */
 const name = (id) => `L${id + 1}`;
@@ -153,7 +153,7 @@ export const vi = {
     ['Tối ưu Knuth', 'O(n²)', 'Các khoảng điểm chia trên một đường chéo cộng lại chỉ còn O(n).'],
   ],
   practiceTitle: 'Tự kiểm tra',
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'number',

@@ -1,4 +1,4 @@
-/** @typedef {import('$lib/algo-engine/matrix-exponentiation.js').MatrixPowFrame} MatrixPowFrame */
+/** @typedef {import('#lib/dsa/algo-engine/matrix-exponentiation.js').MatrixPowFrame} MatrixPowFrame */
 
 /** A number as code writes it: no grouping, so it matches the visual. @param {number} n */
 const num = (n) => String(n);
@@ -141,7 +141,7 @@ export const vi = {
     ],
   ],
   practiceTitle: 'Tự kiểm tra',
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'number',

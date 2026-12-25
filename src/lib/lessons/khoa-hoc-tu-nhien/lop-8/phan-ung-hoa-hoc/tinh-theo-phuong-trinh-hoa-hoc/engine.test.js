@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { isBalanced, parseEquation } from '#lib/domain/equation.js';
+import { isBalanced, parseEquation } from '#lib/domain/chemistry/equation.js';
 import { REACTIONS, actual, massOf, reaction, simulate, yieldPercent } from './engine.js';
 
 describe.each(REACTIONS)('$id', (r) => {

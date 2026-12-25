@@ -1,12 +1,12 @@
 <script>
-  import ChipList from '$lib/components/chip-list.svelte';
-  import CodePanel from '$lib/components/code-panel.svelte';
-  import GraphCanvas from '$lib/components/graph-canvas.svelte';
-  import { graphShape, letter } from '$lib/components/graph-editor.js';
-  import LessonLayout from '$lib/components/lesson-layout.svelte';
-  import PracticeBlock from '$lib/components/practice-block.svelte';
-  import SegmentedControl from '$lib/components/segmented-control.svelte';
-  import StepControls from '$lib/components/step-controls.svelte';
+  import ChipList from '#lib/dsa/components/chip-list.svelte';
+  import CodePanel from '#lib/dsa/components/code-panel.svelte';
+  import GraphCanvas from '#lib/dsa/components/graph-canvas.svelte';
+  import { graphShape, letter } from '#lib/dsa/components/graph-editor.js';
+  import LessonLayout from '#lib/dsa/components/lesson-layout.svelte';
+  import PracticeBlock from '#lib/dsa/components/practice-block.svelte';
+  import SegmentedControl from '#lib/dsa/components/segmented-control.svelte';
+  import StepControls from '#lib/dsa/components/step-controls.svelte';
   import {
     MAX_NODES,
     MAX_WEIGHT,
@@ -17,16 +17,16 @@
     minimumTree,
     secondBestPseudocode,
     secondBestTrace,
-  } from '$lib/algo-engine/practice-mst.js';
-  import { vi as m } from '$lib/lessons/practice-mst/copy.vi.js';
-  import { createPlayer } from '$lib/player/player.svelte.js';
+  } from '#lib/dsa/algo-engine/practice-mst.js';
+  import { vi as m } from '#lib/dsa/lessons/practice-mst/copy.vi.js';
+  import { createPlayer } from '#lib/dsa/player/player.svelte.js';
 
-  /** @typedef {import('$lib/components/graph-editor.js').GraphNode} GraphNode */
-  /** @typedef {import('$lib/components/graph-editor.js').GraphEdge} GraphEdge */
-  /** @typedef {import('$lib/components/visual-state.js').VisualState} VisualState */
-  /** @typedef {import('$lib/algo-engine/practice-mst.js').BottleneckFrame} BottleneckFrame */
-  /** @typedef {import('$lib/algo-engine/practice-mst.js').SecondBestFrame} SecondBestFrame */
-  /** @typedef {import('$lib/algo-engine/practice-mst.js').TreeVerdict} TreeVerdict */
+  /** @typedef {import('#lib/dsa/components/graph-editor.js').GraphNode} GraphNode */
+  /** @typedef {import('#lib/dsa/components/graph-editor.js').GraphEdge} GraphEdge */
+  /** @typedef {import('#lib/dsa/components/visual-state.js').VisualState} VisualState */
+  /** @typedef {import('#lib/dsa/algo-engine/practice-mst.js').BottleneckFrame} BottleneckFrame */
+  /** @typedef {import('#lib/dsa/algo-engine/practice-mst.js').SecondBestFrame} SecondBestFrame */
+  /** @typedef {import('#lib/dsa/algo-engine/practice-mst.js').TreeVerdict} TreeVerdict */
   /** @typedef {'predict' | 'bottleneck' | 'second'} Mode */
 
   /** @type {GraphNode[]} */

@@ -1,9 +1,9 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it } from 'vitest';
 import { flushSync, mount, unmount } from 'svelte';
-import { exerciseProblems } from '$lib/components/answer-check.js';
-import { mergeTrace, middleTrace, nthTrace } from '$lib/algo-engine/practice-linked-lists.js';
-import { vi as m } from '$lib/lessons/practice-linked-lists/copy.vi.js';
+import { exerciseProblems } from '#lib/dsa/components/answer-check.js';
+import { mergeTrace, middleTrace, nthTrace } from '#lib/dsa/algo-engine/practice-linked-lists.js';
+import { vi as m } from '#lib/dsa/lessons/practice-linked-lists/copy.vi.js';
 import Page from './+page.svelte';
 
 /** @type {Record<string, any> | null} */

@@ -1,9 +1,9 @@
 <script>
-  import CodePanel from '$lib/components/code-panel.svelte';
-  import LessonLayout from '$lib/components/lesson-layout.svelte';
-  import PracticeBlock from '$lib/components/practice-block.svelte';
-  import SegmentedControl from '$lib/components/segmented-control.svelte';
-  import StepControls from '$lib/components/step-controls.svelte';
+  import CodePanel from '#lib/dsa/components/code-panel.svelte';
+  import LessonLayout from '#lib/dsa/components/lesson-layout.svelte';
+  import PracticeBlock from '#lib/dsa/components/practice-block.svelte';
+  import SegmentedControl from '#lib/dsa/components/segmented-control.svelte';
+  import StepControls from '#lib/dsa/components/step-controls.svelte';
   import {
     GROWTH_KEYS,
     MAX_A,
@@ -13,12 +13,12 @@
     MIN_N,
     asymptoticPseudocode,
     asymptoticTrace,
-  } from '$lib/algo-engine/asymptotic-notation.js';
-  import { vi as m } from '$lib/lessons/asymptotic-notation/copy.vi.js';
-  import { createPlayer } from '$lib/player/player.svelte.js';
+  } from '#lib/dsa/algo-engine/asymptotic-notation.js';
+  import { vi as m } from '#lib/dsa/lessons/asymptotic-notation/copy.vi.js';
+  import { createPlayer } from '#lib/dsa/player/player.svelte.js';
 
-  /** @typedef {import('$lib/algo-engine/asymptotic-notation.js').GrowthKey} GrowthKey */
-  /** @typedef {import('$lib/algo-engine/asymptotic-notation.js').Poly} Poly */
+  /** @typedef {import('#lib/dsa/algo-engine/asymptotic-notation.js').GrowthKey} GrowthKey */
+  /** @typedef {import('#lib/dsa/algo-engine/asymptotic-notation.js').Poly} Poly */
   /** @typedef {'a'|'b'|'c'|'maxN'} Field */
 
   // A fixed first input keeps the prerendered HTML and the hydrated page identical.

@@ -1,8 +1,8 @@
-/** @typedef {import('$lib/algo-engine/online-algorithms.js').SkiFrame} SkiFrame */
-/** @typedef {import('$lib/algo-engine/online-algorithms.js').PagingFrame} PagingFrame */
-/** @typedef {import('$lib/algo-engine/online-algorithms.js').Policy} Policy */
+/** @typedef {import('#lib/dsa/algo-engine/online-algorithms.js').SkiFrame} SkiFrame */
+/** @typedef {import('#lib/dsa/algo-engine/online-algorithms.js').PagingFrame} PagingFrame */
+/** @typedef {import('#lib/dsa/algo-engine/online-algorithms.js').Policy} Policy */
 
-import { formatRounded } from '$lib/components/number-format.js';
+import { formatRounded } from '#lib/dsa/components/number-format.js';
 
 /** At most two decimals, with no trailing zeros. @param {number} v */
 const num = (v) => (Number.isFinite(v) ? formatRounded(v) : '∞');
@@ -193,7 +193,7 @@ export const vi = {
     ],
   ],
   practiceTitle: 'Tự kiểm tra',
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'number',

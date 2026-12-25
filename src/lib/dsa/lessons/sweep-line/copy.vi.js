@@ -1,9 +1,9 @@
-/** @typedef {import('$lib/algo-engine/sweep-line.js').SweepFrame} SweepFrame */
-/** @typedef {import('$lib/algo-engine/sweep-line.js').SweepEvent} SweepEvent */
-/** @typedef {import('$lib/algo-engine/sweep-line.js').SweepHit} SweepHit */
-/** @typedef {import('$lib/algo-engine/sweep-line.js').Point} Point */
+/** @typedef {import('#lib/dsa/algo-engine/sweep-line.js').SweepFrame} SweepFrame */
+/** @typedef {import('#lib/dsa/algo-engine/sweep-line.js').SweepEvent} SweepEvent */
+/** @typedef {import('#lib/dsa/algo-engine/sweep-line.js').SweepHit} SweepHit */
+/** @typedef {import('#lib/dsa/algo-engine/sweep-line.js').Point} Point */
 
-import { formatNumber, joinNumbers } from '$lib/components/number-format.js';
+import { formatNumber, joinNumbers } from '#lib/dsa/components/number-format.js';
 
 /** @param {number} v */
 const coord = (v) => {
@@ -156,7 +156,7 @@ export const vi = {
   nextTeaser:
     'Bài sau dựng cây đoạn nhiều chiều và tìm kiếm trong hình chữ nhật: trả lời nhanh câu hỏi những điểm nào nằm trong một hình chữ nhật.',
   practiceTitle: 'Tự kiểm tra',
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'number',

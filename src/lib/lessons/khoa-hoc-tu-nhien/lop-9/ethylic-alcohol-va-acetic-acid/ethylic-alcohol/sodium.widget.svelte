@@ -1,7 +1,7 @@
 <script>
   import FeedbackNote from '#lib/core/feedback-note.svelte';
-  import EquationLine from '#lib/domain/equation-line.svelte';
-  import { atomColor } from '#lib/domain/molecule.js';
+  import EquationLine from '#lib/domain/chemistry/equation-line.svelte';
+  import { atomColor } from '#lib/domain/chemistry/molecule.js';
   import { button } from '#lib/core/ui.js';
   import { ETHANOL_ATOMS, ETHANOL_BONDS, sodiumProducts, trySodium } from './engine.js';
 

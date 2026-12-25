@@ -1,5 +1,5 @@
-/** @typedef {import('$lib/algo-engine/practice-stacks-queues.js').PracticeFrame} PracticeFrame */
-/** @typedef {import('$lib/algo-engine/practice-stacks-queues.js').PracticeOp} PracticeOp */
+/** @typedef {import('#lib/dsa/algo-engine/practice-stacks-queues.js').PracticeFrame} PracticeFrame */
+/** @typedef {import('#lib/dsa/algo-engine/practice-stacks-queues.js').PracticeOp} PracticeOp */
 
 /** @param {number[]} s */
 const topOf = (s) => s[s.length - 1];
@@ -146,7 +146,7 @@ export const vi = {
     ['Bộ nhớ', 'O(n)', 'Mỗi phần tử nằm trong một stack; mins chứa nhiều nhất n giá trị.'],
   ],
   practiceTitle: 'Luyện tập với hộp thử nghiệm',
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'number',

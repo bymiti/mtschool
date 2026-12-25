@@ -41,11 +41,7 @@
     mounted
       ? startedCount(
           chapter.lessons.map((l) =>
-            resolve(
-              /** @type {import('$app/types').Path} */ (
-                lessonPath(grade.grade, chapter.slug, l.slug)
-              ),
-            ),
+            resolve(/** @type {'/'} */ (lessonPath(grade.grade, chapter.slug, l.slug))),
           ),
         )
       : 0,
@@ -53,7 +49,7 @@
 </script>
 
 <a
-  href={resolve(/** @type {import('$app/types').Path} */ (path))}
+  href={resolve(/** @type {'/'} */ (path))}
   class="flex h-full flex-col gap-2 {hubCard} {live ? '' : 'opacity-75'}"
 >
   <div class="flex items-start justify-between gap-3">

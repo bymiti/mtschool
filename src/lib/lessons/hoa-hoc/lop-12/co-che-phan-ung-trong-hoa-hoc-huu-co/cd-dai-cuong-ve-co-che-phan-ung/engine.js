@@ -5,7 +5,7 @@
  */
 
 import { numTex } from '#lib/core/number-format.js';
-import { element } from '#lib/domain/elements.js';
+import { element } from '#lib/domain/chemistry/elements.js';
 
 /**
  * @typedef {object} BondCase

@@ -5,7 +5,7 @@
   import { button } from '#lib/core/ui.js';
   import LiveRichText from '#lib/components/live-rich-text.svelte';
   import { richText } from '#lib/core/tex-text.js';
-  import EquationLine from '#lib/domain/equation-line.svelte';
+  import EquationLine from '#lib/domain/chemistry/equation-line.svelte';
   import { METALS, ionText, metal, outcome, potentialText, reagent } from '../_shared/metals.js';
 
   const PICKED = ['K', 'Na', 'Mg', 'Al', 'Zn', 'Fe', 'Ni', 'Sn', 'Cu', 'Ag'];

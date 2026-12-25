@@ -2,8 +2,8 @@
   import FeedbackNote from '#lib/core/feedback-note.svelte';
   import { button, focusRing } from '#lib/core/ui.js';
   import LiveRichText from '#lib/components/live-rich-text.svelte';
-  import ChemFormula from '#lib/domain/chem-formula.svelte';
-  import TestTube from '#lib/domain/test-tube.svelte';
+  import ChemFormula from '#lib/domain/chemistry/chem-formula.svelte';
+  import TestTube from '#lib/domain/chemistry/test-tube.svelte';
   import { buildQuiz, judgePick } from './engine.js';
 
   /** @typedef {import('./engine.js').Item} Item */

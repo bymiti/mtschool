@@ -1,12 +1,12 @@
 <script>
-  import { createFieldGuard, enterField, wholeInRange } from '$lib/components/numeric-field.js';
-  import ChipList from '$lib/components/chip-list.svelte';
-  import CodePanel from '$lib/components/code-panel.svelte';
-  import LessonLayout from '$lib/components/lesson-layout.svelte';
-  import PracticeBlock from '$lib/components/practice-block.svelte';
-  import SegmentedControl from '$lib/components/segmented-control.svelte';
-  import StepControls from '$lib/components/step-controls.svelte';
-  import { STATE_BG } from '$lib/components/visual-state.js';
+  import { createFieldGuard, enterField, wholeInRange } from '#lib/dsa/components/numeric-field.js';
+  import ChipList from '#lib/dsa/components/chip-list.svelte';
+  import CodePanel from '#lib/dsa/components/code-panel.svelte';
+  import LessonLayout from '#lib/dsa/components/lesson-layout.svelte';
+  import PracticeBlock from '#lib/dsa/components/practice-block.svelte';
+  import SegmentedControl from '#lib/dsa/components/segmented-control.svelte';
+  import StepControls from '#lib/dsa/components/step-controls.svelte';
+  import { STATE_BG } from '#lib/dsa/components/visual-state.js';
   import {
     MAX_NODES,
     MAX_OPS,
@@ -22,16 +22,16 @@
     layoutDoubly,
     liveSlots,
     makeOps,
-  } from '$lib/algo-engine/doubly-circular-lists.js';
-  import { vi as m } from '$lib/lessons/doubly-circular-lists/copy.vi.js';
-  import PointerDiagram from '$lib/lessons/singly-linked-lists/pointer-diagram.svelte';
-  import { createPlayer } from '$lib/player/player.svelte.js';
+  } from '#lib/dsa/algo-engine/doubly-circular-lists.js';
+  import { vi as m } from '#lib/dsa/lessons/doubly-circular-lists/copy.vi.js';
+  import PointerDiagram from '#lib/dsa/lessons/singly-linked-lists/pointer-diagram.svelte';
+  import { createPlayer } from '#lib/dsa/player/player.svelte.js';
 
-  /** @typedef {import('$lib/algo-engine/doubly-circular-lists.js').DoublyOp} DoublyOp */
-  /** @typedef {import('$lib/algo-engine/doubly-circular-lists.js').ListMode} ListMode */
-  /** @typedef {import('$lib/components/visual-state.js').VisualState} VisualState */
-  /** @typedef {import('$lib/lessons/singly-linked-lists/diagram-types.js').DiagramNode} DiagramNode */
-  /** @typedef {import('$lib/lessons/singly-linked-lists/diagram-types.js').DiagramPointer} DiagramPointer */
+  /** @typedef {import('#lib/dsa/algo-engine/doubly-circular-lists.js').DoublyOp} DoublyOp */
+  /** @typedef {import('#lib/dsa/algo-engine/doubly-circular-lists.js').ListMode} ListMode */
+  /** @typedef {import('#lib/dsa/components/visual-state.js').VisualState} VisualState */
+  /** @typedef {import('#lib/dsa/lessons/singly-linked-lists/diagram-types.js').DiagramNode} DiagramNode */
+  /** @typedef {import('#lib/dsa/lessons/singly-linked-lists/diagram-types.js').DiagramPointer} DiagramPointer */
 
   const PRESETS = /** @type {const} */ (['back', 'front', 'random']);
   const MODES = /** @type {const} */ (['sentinel', 'plain']);

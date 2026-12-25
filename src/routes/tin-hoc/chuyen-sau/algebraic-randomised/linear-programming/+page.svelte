@@ -1,13 +1,13 @@
 <script>
-  import CodePanel from '$lib/components/code-panel.svelte';
-  import LessonLayout from '$lib/components/lesson-layout.svelte';
-  import { enterField, wholeInRange } from '$lib/components/numeric-field.js';
-  import PointPlane from '$lib/components/point-plane.svelte';
-  import PracticeBlock from '$lib/components/practice-block.svelte';
-  import ScrollFrame from '$lib/components/scroll-frame.svelte';
-  import StepControls from '$lib/components/step-controls.svelte';
-  import { STATE_BG } from '$lib/components/visual-state.js';
-  import { fcmp, fvalue } from '$lib/algo-engine/rational.js';
+  import CodePanel from '#lib/dsa/components/code-panel.svelte';
+  import LessonLayout from '#lib/dsa/components/lesson-layout.svelte';
+  import { enterField, wholeInRange } from '#lib/dsa/components/numeric-field.js';
+  import PointPlane from '#lib/dsa/components/point-plane.svelte';
+  import PracticeBlock from '#lib/dsa/components/practice-block.svelte';
+  import ScrollFrame from '#lib/dsa/components/scroll-frame.svelte';
+  import StepControls from '#lib/dsa/components/step-controls.svelte';
+  import { STATE_BG } from '#lib/dsa/components/visual-state.js';
+  import { fcmp, fvalue } from '#lib/dsa/algo-engine/rational.js';
   import {
     LP_PRESETS,
     MAX_COEF,
@@ -20,14 +20,14 @@
     simplexPseudocode,
     simplexTrace,
     viewSize,
-  } from '$lib/algo-engine/linear-programming.js';
-  import { vi as m } from '$lib/lessons/linear-programming/copy.vi.js';
-  import { createPlayer } from '$lib/player/player.svelte.js';
+  } from '#lib/dsa/algo-engine/linear-programming.js';
+  import { vi as m } from '#lib/dsa/lessons/linear-programming/copy.vi.js';
+  import { createPlayer } from '#lib/dsa/player/player.svelte.js';
 
-  /** @typedef {import('$lib/components/visual-state.js').VisualState} VisualState */
-  /** @typedef {import('$lib/components/plane-types.js').PlanePoint} PlanePoint */
-  /** @typedef {import('$lib/components/plane-types.js').PlaneSegment} PlaneSegment */
-  /** @typedef {import('$lib/algo-engine/linear-programming.js').Constraint} Constraint */
+  /** @typedef {import('#lib/dsa/components/visual-state.js').VisualState} VisualState */
+  /** @typedef {import('#lib/dsa/components/plane-types.js').PlanePoint} PlanePoint */
+  /** @typedef {import('#lib/dsa/components/plane-types.js').PlaneSegment} PlaneSegment */
+  /** @typedef {import('#lib/dsa/algo-engine/linear-programming.js').Constraint} Constraint */
   /** @typedef {keyof typeof LP_PRESETS} Preset */
   /** @typedef {keyof typeof m.cornerRoles} CornerRole */
 
@@ -144,7 +144,7 @@
       .sort((p, q) => p.angle - q.angle);
   });
 
-  /** @param {{ x: import('$lib/algo-engine/rational.js').Frac, y: import('$lib/algo-engine/rational.js').Frac }} p @returns {CornerRole} */
+  /** @param {{ x: import('#lib/dsa/algo-engine/rational.js').Frac, y: import('#lib/dsa/algo-engine/rational.js').Frac }} p @returns {CornerRole} */
   function roleOf(p) {
     const here = fcmp(p.x, frame.x) === 0 && fcmp(p.y, frame.y) === 0;
     if (here) return frame.status === 'optimal' ? 'best' : 'now';

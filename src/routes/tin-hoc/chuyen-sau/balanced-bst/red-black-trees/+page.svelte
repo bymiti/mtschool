@@ -1,12 +1,12 @@
 <script>
-  import { createFieldGuard, enterField } from '$lib/components/numeric-field.js';
-  import ChipList from '$lib/components/chip-list.svelte';
-  import CodePanel from '$lib/components/code-panel.svelte';
-  import LessonLayout from '$lib/components/lesson-layout.svelte';
-  import PracticeBlock from '$lib/components/practice-block.svelte';
-  import ScrollFrame from '$lib/components/scroll-frame.svelte';
-  import StepControls from '$lib/components/step-controls.svelte';
-  import { layoutForest } from '$lib/components/tree-layout.js';
+  import { createFieldGuard, enterField } from '#lib/dsa/components/numeric-field.js';
+  import ChipList from '#lib/dsa/components/chip-list.svelte';
+  import CodePanel from '#lib/dsa/components/code-panel.svelte';
+  import LessonLayout from '#lib/dsa/components/lesson-layout.svelte';
+  import PracticeBlock from '#lib/dsa/components/practice-block.svelte';
+  import ScrollFrame from '#lib/dsa/components/scroll-frame.svelte';
+  import StepControls from '#lib/dsa/components/step-controls.svelte';
+  import { layoutForest } from '#lib/dsa/components/tree-layout.js';
   import {
     MAX_KEY,
     MAX_NODES,
@@ -17,12 +17,12 @@
     makeOps,
     redBlackPseudocode,
     redBlackTrace,
-  } from '$lib/algo-engine/red-black-trees.js';
-  import { vi as m } from '$lib/lessons/red-black-trees/copy.vi.js';
-  import { createPlayer } from '$lib/player/player.svelte.js';
+  } from '#lib/dsa/algo-engine/red-black-trees.js';
+  import { vi as m } from '#lib/dsa/lessons/red-black-trees/copy.vi.js';
+  import { createPlayer } from '#lib/dsa/player/player.svelte.js';
 
-  /** @typedef {import('$lib/algo-engine/red-black-trees.js').RbOp} RbOp */
-  /** @typedef {import('$lib/components/tree-layout.js').TreeNode} TreeNode */
+  /** @typedef {import('#lib/dsa/algo-engine/red-black-trees.js').RbOp} RbOp */
+  /** @typedef {import('#lib/dsa/components/tree-layout.js').TreeNode} TreeNode */
 
   const PRESETS = /** @type {const} */ (['clrs', 'uncle', 'inner', 'outer', 'sorted', 'random']);
   const WALK_KINDS = ['visit', 'go-left', 'go-right', 'found', 'dup'];
@@ -178,10 +178,10 @@
 
   const lines = $derived(
     layout.edges.map((e) => {
-      const a = /** @type {import('$lib/components/tree-layout.js').PlacedNode} */ (
+      const a = /** @type {import('#lib/dsa/components/tree-layout.js').PlacedNode} */ (
         layout.byId.get(e.from)
       );
-      const b = /** @type {import('$lib/components/tree-layout.js').PlacedNode} */ (
+      const b = /** @type {import('#lib/dsa/components/tree-layout.js').PlacedNode} */ (
         layout.byId.get(e.to)
       );
       return {

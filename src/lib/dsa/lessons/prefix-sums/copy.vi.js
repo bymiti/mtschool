@@ -1,5 +1,5 @@
-/** @typedef {import('$lib/algo-engine/prefix-sums.js').PrefixFrame} PrefixFrame */
-/** @typedef {import('$lib/algo-engine/prefix-sums.js').PrefixMode} PrefixMode */
+/** @typedef {import('#lib/dsa/algo-engine/prefix-sums.js').PrefixFrame} PrefixFrame */
+/** @typedef {import('#lib/dsa/algo-engine/prefix-sums.js').PrefixMode} PrefixMode */
 
 /** A signed number with a Unicode minus. @param {number} x */
 const signed = (x) => (x < 0 ? `−${-x}` : String(x));
@@ -138,7 +138,7 @@ export const vi = {
     ['q lần cập nhật, rồi đọc a', 'O(n + q)', 'q lần O(1), rồi một lượt dựng lại O(n).'],
     ['Bộ nhớ', 'O(n)', 'P có n + 1 phần tử; D có n.'],
   ],
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'number',

@@ -5,9 +5,12 @@
     <link rel="icon" href="%sveltekit.assets%/favicon.svg" type="image/svg+xml" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     %sveltekit.head%
+    <!-- The offset keeps the bubble above the step player of the algorithm lessons, which sticks
+         to the bottom on phones. -->
     <script
       src="https://cdn.jsdelivr.net/npm/@tiennm99/aboutme@1"
       data-profile="https://aboutme.tiennm99.workers.dev/profile.json"
+      data-offset="248"
       defer
     ></script>
   </head>

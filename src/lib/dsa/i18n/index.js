@@ -1,5 +1,5 @@
 import * as siteCopy from './site.vi.js';
-import { topicOrder, topics } from '$lib/curriculum/index.js';
+import { topicOrder, topics } from '#lib/dsa/curriculum/index.js';
 
 const locales = { vi: { ...siteCopy, topics, topicOrder } };
 const defaultLocale = 'vi';

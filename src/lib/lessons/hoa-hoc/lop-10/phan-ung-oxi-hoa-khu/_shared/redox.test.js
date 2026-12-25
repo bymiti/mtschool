@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { balance, parseEquation } from '#lib/domain/equation.js';
-import { parseFormula } from '#lib/domain/formula.js';
-import { isBalancedText } from '#lib/domain/reaction.js';
+import { balance, parseEquation } from '#lib/domain/chemistry/equation.js';
+import { parseFormula } from '#lib/domain/chemistry/formula.js';
+import { isBalancedText } from '#lib/domain/chemistry/reaction.js';
 import {
   OX_CASES,
   REACTIONS,

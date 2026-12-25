@@ -4,7 +4,7 @@
  * shutter plate to the millisecond, with the small errors of a real bench.
  */
 import { tidy } from '#lib/core/number-format.js';
-import { scatter } from '#lib/domain/scatter.js';
+import { scatter } from '#lib/domain/physics/scatter.js';
 import { collide } from '../_shared/collision.js';
 
 /** Length of the shutter plate, in metres. */

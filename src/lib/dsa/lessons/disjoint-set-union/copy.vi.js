@@ -1,5 +1,5 @@
-/** @typedef {import('$lib/algo-engine/disjoint-set-union.js').DsuFrame} DsuFrame */
-/** @typedef {import('$lib/algo-engine/disjoint-set-union.js').DsuOp} DsuOp */
+/** @typedef {import('#lib/dsa/algo-engine/disjoint-set-union.js').DsuFrame} DsuFrame */
+/** @typedef {import('#lib/dsa/algo-engine/disjoint-set-union.js').DsuOp} DsuOp */
 
 /** @param {number[]} g */
 const groupText = (g) => `{${g.join(', ')}}`;
@@ -103,7 +103,7 @@ export const vi = {
     ['Bộ nhớ', 'O(n)', 'Mỗi phần tử một ô parent.'],
   ],
   practiceTitle: 'Tự kiểm tra',
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'number',

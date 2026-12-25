@@ -3,7 +3,7 @@
  * view of each objective, focus, and the judging of a photo.
  */
 
-import { seeded } from '#lib/domain/diagrams.js';
+import { seeded } from '#lib/domain/biology/diagrams.js';
 
 /** @typedef {'vi-khuan' | 'vay-hanh' | 'niem-mac'} SpecimenId */
 

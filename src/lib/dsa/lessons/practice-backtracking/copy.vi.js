@@ -1,6 +1,6 @@
-/** @typedef {import('$lib/algo-engine/practice-backtracking.js').WordFrame} WordFrame */
-/** @typedef {import('$lib/algo-engine/practice-backtracking.js').SumFrame} SumFrame */
-/** @typedef {import('$lib/algo-engine/practice-backtracking.js').SumNode} SumNode */
+/** @typedef {import('#lib/dsa/algo-engine/practice-backtracking.js').WordFrame} WordFrame */
+/** @typedef {import('#lib/dsa/algo-engine/practice-backtracking.js').SumFrame} SumFrame */
+/** @typedef {import('#lib/dsa/algo-engine/practice-backtracking.js').SumNode} SumNode */
 
 export const vi = {
   slug: 'practice-backtracking',
@@ -184,7 +184,7 @@ export const vi = {
     ['Tổng tổ hợp, bộ nhớ', 'O(T / min)', 'Đường đi sâu nhất dài bằng tổng chia cho số nhỏ nhất.'],
   ],
   practiceTitle: 'Luyện tập',
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'number',

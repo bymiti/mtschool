@@ -2,11 +2,11 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { flushSync, mount, unmount } from 'svelte';
 import Page from './+page.svelte';
-import { exerciseProblems } from '$lib/components/answer-check.js';
-import { SNIPPETS } from '$lib/algo-engine/practice-complexity.js';
-import { vi as m } from '$lib/lessons/practice-complexity/copy.vi.js';
+import { exerciseProblems } from '#lib/dsa/components/answer-check.js';
+import { SNIPPETS } from '#lib/dsa/algo-engine/practice-complexity.js';
+import { vi as m } from '#lib/dsa/lessons/practice-complexity/copy.vi.js';
 
-/** @typedef {import('$lib/algo-engine/practice-complexity.js').SnippetId} SnippetId */
+/** @typedef {import('#lib/dsa/algo-engine/practice-complexity.js').SnippetId} SnippetId */
 
 /** @type {Record<string, any> | null} */
 let app = null;
@@ -57,7 +57,7 @@ function card(id) {
 const bucket = (name) =>
   /** @type {HTMLElement} */ (document.querySelector(`section[aria-label="${name}"]`));
 
-/** @param {SnippetId} id @param {import('$lib/algo-engine/practice-complexity.js').Bucket} b */
+/** @param {SnippetId} id @param {import('#lib/dsa/algo-engine/practice-complexity.js').Bucket} b */
 function move(id, b) {
   click(card(id));
   click(button(m.putHereLabel(m.buckets[b])));

@@ -3,7 +3,7 @@
   import SliderField from '#lib/core/slider-field.svelte';
   import FeedbackNote from '#lib/core/feedback-note.svelte';
   import { button } from '#lib/core/ui.js';
-  import RayOpticsBench from '#lib/domain/ray-optics-bench.svelte';
+  import RayOpticsBench from '#lib/domain/physics/ray-optics-bench.svelte';
   import { TARGETS, ZONE_TEXT, meetsTarget, zoneOf } from './engine.js';
 
   /** @type {'hoi-tu' | 'phan-ki'} */

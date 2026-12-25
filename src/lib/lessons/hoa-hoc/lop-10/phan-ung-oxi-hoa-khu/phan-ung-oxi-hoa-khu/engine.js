@@ -2,8 +2,8 @@
  * The steps of the electron balance tool: what a tap on an atom means, what
  * a choice of reducing or oxidising agent means, and the checks of each step.
  */
-import { isBalanced, parseEquation } from '#lib/domain/equation.js';
-import { prettyFormula } from '#lib/domain/formula.js';
+import { isBalanced, parseEquation } from '#lib/domain/chemistry/equation.js';
+import { prettyFormula } from '#lib/domain/chemistry/formula.js';
 import { changeOf, halfElectrons, onText } from '../_shared/redox.js';
 
 /** @typedef {import('../_shared/redox.js').Reaction} Reaction */

@@ -2,7 +2,7 @@
   import { button } from '#lib/core/ui.js';
   import SegmentedControl from '#lib/core/segmented-control.svelte';
   import SliderField from '#lib/core/slider-field.svelte';
-  import MotionPlot from '#lib/domain/motion-plot.svelte';
+  import MotionPlot from '#lib/domain/physics/motion-plot.svelte';
   import { formatNumber } from '#lib/units-engine/format.js';
   import {
     FIT_THRESHOLD,

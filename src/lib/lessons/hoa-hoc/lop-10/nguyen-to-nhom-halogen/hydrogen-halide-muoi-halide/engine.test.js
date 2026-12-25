@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { isBalancedText } from '#lib/domain/reaction.js';
+import { isBalancedText } from '#lib/domain/chemistry/reaction.js';
 import { HALIDES, REDUCTIONS, SULFUR_STEPS, judgeTube, makeTubes } from './engine.js';
 
 const halide = (/** @type {string} */ id) => {

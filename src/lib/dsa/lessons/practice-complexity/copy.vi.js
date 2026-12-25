@@ -1,8 +1,8 @@
-/** @typedef {import('$lib/algo-engine/practice-complexity.js').DoublingFrame} DoublingFrame */
-/** @typedef {import('$lib/algo-engine/practice-complexity.js').Bucket} Bucket */
-/** @typedef {import('$lib/algo-engine/practice-complexity.js').SnippetId} SnippetId */
+/** @typedef {import('#lib/dsa/algo-engine/practice-complexity.js').DoublingFrame} DoublingFrame */
+/** @typedef {import('#lib/dsa/algo-engine/practice-complexity.js').Bucket} Bucket */
+/** @typedef {import('#lib/dsa/algo-engine/practice-complexity.js').SnippetId} SnippetId */
 
-import { decimalComma } from '$lib/components/number-format.js';
+import { decimalComma } from '#lib/dsa/components/number-format.js';
 
 /**
  * A number in programming notation, as a reader would type it: whole numbers with no grouping,
@@ -145,7 +145,7 @@ export const vi = {
     ['Hai vòng lặp lồng nhau đến n, hoặc đến i', 'O(n²)', 'Khoảng × 4.'],
     ['Hai lời gọi đệ quy với n − 1 và n − 2', 'O(2ⁿ)', 'Chính tỉ số cũng cứ tăng mãi.'],
   ],
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'number',

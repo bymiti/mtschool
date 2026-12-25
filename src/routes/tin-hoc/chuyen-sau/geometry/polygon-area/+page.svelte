@@ -1,11 +1,11 @@
 <script>
-  import CodePanel from '$lib/components/code-panel.svelte';
-  import LessonLayout from '$lib/components/lesson-layout.svelte';
-  import { createFieldGuard, enterField, wholeInRange } from '$lib/components/numeric-field.js';
-  import PracticeBlock from '$lib/components/practice-block.svelte';
-  import ScrollFrame from '$lib/components/scroll-frame.svelte';
-  import SegmentedControl from '$lib/components/segmented-control.svelte';
-  import StepControls from '$lib/components/step-controls.svelte';
+  import CodePanel from '#lib/dsa/components/code-panel.svelte';
+  import LessonLayout from '#lib/dsa/components/lesson-layout.svelte';
+  import { createFieldGuard, enterField, wholeInRange } from '#lib/dsa/components/numeric-field.js';
+  import PracticeBlock from '#lib/dsa/components/practice-block.svelte';
+  import ScrollFrame from '#lib/dsa/components/scroll-frame.svelte';
+  import SegmentedControl from '#lib/dsa/components/segmented-control.svelte';
+  import StepControls from '#lib/dsa/components/step-controls.svelte';
   import {
     GRID,
     MAX_VERTICES,
@@ -17,15 +17,15 @@
     selfIntersects,
     shoelacePseudocode,
     windingPseudocode,
-  } from '$lib/algo-engine/polygon-area.js';
-  import PointPlane from '$lib/components/point-plane.svelte';
-  import { vi as m } from '$lib/lessons/polygon-area/copy.vi.js';
-  import { createPlayer } from '$lib/player/player.svelte.js';
+  } from '#lib/dsa/algo-engine/polygon-area.js';
+  import PointPlane from '#lib/dsa/components/point-plane.svelte';
+  import { vi as m } from '#lib/dsa/lessons/polygon-area/copy.vi.js';
+  import { createPlayer } from '#lib/dsa/player/player.svelte.js';
 
-  /** @typedef {import('$lib/algo-engine/polygon-area.js').Point} Point */
-  /** @typedef {import('$lib/algo-engine/polygon-area.js').PolygonMethod} Method */
-  /** @typedef {import('$lib/components/visual-state.js').VisualState} VisualState */
-  /** @typedef {import('$lib/components/plane-types.js').PlaneSegment} PlaneSegment */
+  /** @typedef {import('#lib/dsa/algo-engine/polygon-area.js').Point} Point */
+  /** @typedef {import('#lib/dsa/algo-engine/polygon-area.js').PolygonMethod} Method */
+  /** @typedef {import('#lib/dsa/components/visual-state.js').VisualState} VisualState */
+  /** @typedef {import('#lib/dsa/components/plane-types.js').PlaneSegment} PlaneSegment */
   /** @typedef {keyof typeof POLYGON_PRESETS} Preset */
 
   const PRESET_KEYS = /** @type {Preset[]} */ (Object.keys(POLYGON_PRESETS));
@@ -213,7 +213,7 @@
   });
 
   const polygons = $derived.by(() => {
-    /** @type {import('$lib/components/plane-types.js').PlanePolygon[]} */
+    /** @type {import('#lib/dsa/components/plane-types.js').PlanePolygon[]} */
     const out = [{ key: 'poly', pts: frame.polygon, state: 'visited' }];
     if (frame.method === 'shoelace' && frame.edge !== null) {
       const row = frame.rows[frame.rows.length - 1];

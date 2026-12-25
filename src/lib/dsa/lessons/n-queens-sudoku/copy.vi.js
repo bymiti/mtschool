@@ -1,6 +1,6 @@
-/** @typedef {import('$lib/algo-engine/n-queens-sudoku.js').QueensFrame} QueensFrame */
-/** @typedef {import('$lib/algo-engine/n-queens-sudoku.js').SudokuFrame} SudokuFrame */
-/** @typedef {import('$lib/algo-engine/n-queens-sudoku.js').SudokuReject} SudokuReject */
+/** @typedef {import('#lib/dsa/algo-engine/n-queens-sudoku.js').QueensFrame} QueensFrame */
+/** @typedef {import('#lib/dsa/algo-engine/n-queens-sudoku.js').SudokuFrame} SudokuFrame */
+/** @typedef {import('#lib/dsa/algo-engine/n-queens-sudoku.js').SudokuReject} SudokuReject */
 
 /** @param {number[]} xs */
 const listOf = (xs) =>
@@ -180,7 +180,7 @@ export const vi = {
     ],
   ],
   practiceTitle: 'Tự kiểm tra',
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'number',

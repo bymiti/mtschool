@@ -1,13 +1,13 @@
 <script>
-  import ChipList from '$lib/components/chip-list.svelte';
-  import CodePanel from '$lib/components/code-panel.svelte';
-  import LessonLayout from '$lib/components/lesson-layout.svelte';
-  import PracticeBlock from '$lib/components/practice-block.svelte';
-  import SegmentedControl from '$lib/components/segmented-control.svelte';
-  import StackQueueView from '$lib/components/stack-queue-view.svelte';
-  import StepControls from '$lib/components/step-controls.svelte';
-  import TreeView from '$lib/components/tree-view.svelte';
-  import { STATE_BG } from '$lib/components/visual-state.js';
+  import ChipList from '#lib/dsa/components/chip-list.svelte';
+  import CodePanel from '#lib/dsa/components/code-panel.svelte';
+  import LessonLayout from '#lib/dsa/components/lesson-layout.svelte';
+  import PracticeBlock from '#lib/dsa/components/practice-block.svelte';
+  import SegmentedControl from '#lib/dsa/components/segmented-control.svelte';
+  import StackQueueView from '#lib/dsa/components/stack-queue-view.svelte';
+  import StepControls from '#lib/dsa/components/step-controls.svelte';
+  import TreeView from '#lib/dsa/components/tree-view.svelte';
+  import { STATE_BG } from '#lib/dsa/components/visual-state.js';
   import {
     ORDERS,
     PRESETS,
@@ -17,15 +17,15 @@
     traversalOrder,
     traversalPseudocode,
     traversalTrace,
-  } from '$lib/algo-engine/tree-traversals.js';
-  import { vi as m } from '$lib/lessons/tree-traversals/copy.vi.js';
-  import { createPlayer } from '$lib/player/player.svelte.js';
+  } from '#lib/dsa/algo-engine/tree-traversals.js';
+  import { vi as m } from '#lib/dsa/lessons/tree-traversals/copy.vi.js';
+  import { createPlayer } from '#lib/dsa/player/player.svelte.js';
 
-  /** @typedef {import('$lib/algo-engine/tree-traversals.js').Slots} Slots */
-  /** @typedef {import('$lib/algo-engine/tree-traversals.js').TraversalOrder} TraversalOrder */
-  /** @typedef {import('$lib/algo-engine/tree-traversals.js').TraversalPreset} TraversalPreset */
-  /** @typedef {import('$lib/components/tree-layout.js').TreeNode} TreeNode */
-  /** @typedef {import('$lib/components/visual-state.js').VisualState} VisualState */
+  /** @typedef {import('#lib/dsa/algo-engine/tree-traversals.js').Slots} Slots */
+  /** @typedef {import('#lib/dsa/algo-engine/tree-traversals.js').TraversalOrder} TraversalOrder */
+  /** @typedef {import('#lib/dsa/algo-engine/tree-traversals.js').TraversalPreset} TraversalPreset */
+  /** @typedef {import('#lib/dsa/components/tree-layout.js').TreeNode} TreeNode */
+  /** @typedef {import('#lib/dsa/components/visual-state.js').VisualState} VisualState */
 
   // A fixed first tree keeps the prerendered HTML and the hydrated page identical.
   const INITIAL = /** @type {{ slots: Slots }} */ (parseTree(PRESET_TEXT.letters)).slots;

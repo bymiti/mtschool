@@ -4,10 +4,10 @@
  * recessive disease on an autosome or on the X chromosome.
  */
 
-import { conflict, consistentModes, layoutPedigree } from '#lib/domain/pedigree.js';
+import { conflict, consistentModes, layoutPedigree } from '#lib/domain/biology/pedigree.js';
 
-/** @typedef {import('#lib/domain/pedigree.js').Pedigree} Pedigree */
-/** @typedef {import('#lib/domain/pedigree.js').Mode} Mode */
+/** @typedef {import('#lib/domain/biology/pedigree.js').Pedigree} Pedigree */
+/** @typedef {import('#lib/domain/biology/pedigree.js').Mode} Mode */
 
 /**
  * @typedef {{

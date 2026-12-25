@@ -1,7 +1,7 @@
-/** @typedef {import('$lib/algo-engine/recursion-induction.js').InductionFrame} InductionFrame */
-/** @typedef {import('$lib/algo-engine/recursion-induction.js').InductionProgram} InductionProgram */
-/** @typedef {import('$lib/algo-engine/recursion-induction.js').CheckPhase} CheckPhase */
-/** @typedef {import('$lib/algo-engine/recursion-induction.js').CheckEntry} CheckEntry */
+/** @typedef {import('#lib/dsa/algo-engine/recursion-induction.js').InductionFrame} InductionFrame */
+/** @typedef {import('#lib/dsa/algo-engine/recursion-induction.js').InductionProgram} InductionProgram */
+/** @typedef {import('#lib/dsa/algo-engine/recursion-induction.js').CheckPhase} CheckPhase */
+/** @typedef {import('#lib/dsa/algo-engine/recursion-induction.js').CheckEntry} CheckEntry */
 
 /** @param {number} v */
 const num = (v) => String(v).replace('-', '−');
@@ -224,7 +224,7 @@ export const vi = {
     ],
   ],
   practiceTitle: 'Tự kiểm tra',
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'multi',

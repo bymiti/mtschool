@@ -4,7 +4,7 @@
   import SliderField from '#lib/core/slider-field.svelte';
   import { formatFixed, formatNumber } from '#lib/core/number-format.js';
   import { button } from '#lib/core/ui.js';
-  import EquationLine from '#lib/domain/equation-line.svelte';
+  import EquationLine from '#lib/domain/chemistry/equation-line.svelte';
   import { RAIN_STAGES, SOILS, isAcidRain, lakePh, lakeState, rainPh } from './engine.js';
 
   /** @typedef {keyof typeof SOILS} Soil */

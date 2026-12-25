@@ -2,7 +2,7 @@
   import FeedbackNote from '#lib/core/feedback-note.svelte';
   import SegmentedControl from '#lib/core/segmented-control.svelte';
   import { button, card } from '#lib/core/ui.js';
-  import ForceArrow from '#lib/domain/force-arrow.svelte';
+  import ForceArrow from '#lib/domain/physics/force-arrow.svelte';
   import { vortexTurn } from './engine.js';
 
   const W = 340;

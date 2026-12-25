@@ -1,5 +1,5 @@
 <script>
-  import DiagramHotspots from '#lib/domain/diagram-hotspots.svelte';
+  import DiagramHotspots from '#lib/domain/biology/diagram-hotspots.svelte';
   import { MEMBRANE } from './engine.js';
 </script>
 

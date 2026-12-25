@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { cascade, trophicLevels, validate } from '#lib/domain/food-web.js';
+import { cascade, trophicLevels, validate } from '#lib/domain/biology/food-web.js';
 import { WEB, chainsText, judgeLink } from './engine.js';
 
 describe('grassland food web', () => {

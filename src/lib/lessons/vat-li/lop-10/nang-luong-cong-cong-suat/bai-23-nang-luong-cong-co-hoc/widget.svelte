@@ -6,7 +6,7 @@
   import { button, card } from '#lib/core/ui.js';
   import { arcPath } from '#lib/core/visuals/angle-math.js';
   import { clamp } from '#lib/core/visuals/svg-math.js';
-  import ForceArrow from '#lib/domain/force-arrow.svelte';
+  import ForceArrow from '#lib/domain/physics/force-arrow.svelte';
   import {
     ANGLE_STEP,
     FORCE_MAX,

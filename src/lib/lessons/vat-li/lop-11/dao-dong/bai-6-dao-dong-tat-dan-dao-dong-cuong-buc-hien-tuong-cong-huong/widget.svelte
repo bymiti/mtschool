@@ -5,9 +5,9 @@
   import SegmentedControl from '#lib/core/segmented-control.svelte';
   import SliderField from '#lib/core/slider-field.svelte';
   import { button, card } from '#lib/core/ui.js';
-  import XyPlot from '#lib/domain/xy-plot.svelte';
-  import OscGraph from '#lib/domain/osc-graph.svelte';
-  import SpringMass from '#lib/domain/spring-mass.svelte';
+  import XyPlot from '#lib/domain/physics/xy-plot.svelte';
+  import OscGraph from '#lib/domain/physics/osc-graph.svelte';
+  import SpringMass from '#lib/domain/physics/spring-mass.svelte';
   import {
     DRAGS,
     F_MAX,

@@ -1,5 +1,5 @@
-/** @typedef {import('$lib/algo-engine/fixed-parameter-algorithms.js').FptFrame} FptFrame */
-/** @typedef {import('$lib/algo-engine/fixed-parameter-algorithms.js').SearchNode} SearchNode */
+/** @typedef {import('#lib/dsa/algo-engine/fixed-parameter-algorithms.js').FptFrame} FptFrame */
+/** @typedef {import('#lib/dsa/algo-engine/fixed-parameter-algorithms.js').SearchNode} SearchNode */
 
 /** @param {string[]} names @param {number[]} set */
 const setText = (names, set) => (set.length ? `{${set.map((i) => names[i]).join(', ')}}` : '{ }');
@@ -134,7 +134,7 @@ export const vi = {
     ['Bộ nhớ', 'O(k + m)', 'Một đường đi gồm tối đa k lần chọn, cộng với đồ thị.'],
   ],
   practiceTitle: 'Tự kiểm tra',
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'number',

@@ -4,7 +4,7 @@
  * its name and sample reactions with water, dilute HCl and NaOH solution
  * (null where no reaction happens under ordinary conditions).
  */
-import { prettyFormula } from '#lib/domain/formula.js';
+import { prettyFormula } from '#lib/domain/chemistry/formula.js';
 
 /** @typedef {'base' | 'acid' | 'luong-tinh' | 'trung-tinh'} OxideKind */
 /** @typedef {'water' | 'acid' | 'base'} Reagent */

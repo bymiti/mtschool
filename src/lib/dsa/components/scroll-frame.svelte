@@ -1,5 +1,5 @@
 <script>
-  import { t } from '$lib/i18n/index.js';
+  import { t } from '#lib/dsa/i18n/index.js';
 
   /**
    * Horizontal scroller for a drawing that keeps a readable minimum width. It joins the tab

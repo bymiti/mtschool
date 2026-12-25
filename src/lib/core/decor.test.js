@@ -1,26 +1,33 @@
 /// <reference types="node" />
 import { describe, expect, it } from 'vitest';
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
-import { grades } from '#lib/curriculum/index.js';
 import { KID_MAX_GRADE } from './band.js';
+import { SUBJECTS } from './subjects.js';
 
 /**
- * The band theme's contract with each site: core (app.css) reads only the
- * custom properties of the site-owned `src/lib/site/decor.css`, whose art lives
- * in `src/lib/site/decor/`. These checks hold the art to the drawing rules and
- * the byte budget, so decoration stays light, static and free of text.
+ * The band theme's contract with the subjects: app.css reads only the custom
+ * properties of `src/lib/site/decor.css`, whose art lives in one folder per
+ * subject under `src/lib/site/decor/`. These checks hold the art to the drawing
+ * rules and the byte budget, so decoration stays light, static and free of text.
  */
 
 const root = new URL('../../../', import.meta.url);
 const siteDir = new URL('src/lib/site/', root);
 const decorDir = new URL('decor/', siteDir);
 const decorCss = readFileSync(new URL('decor.css', siteDir), 'utf8');
-const svgFiles = readdirSync(decorDir).filter((f) => f.endsWith('.svg'));
-const svgs = svgFiles.map((name) => ({
-  name,
-  bytes: statSync(new URL(name, decorDir)).size,
-  text: readFileSync(new URL(name, decorDir), 'utf8'),
-}));
+const folders = readdirSync(decorDir);
+const svgs = folders.flatMap((folder) =>
+  readdirSync(new URL(`${folder}/`, decorDir)).map((file) => {
+    const url = new URL(`${folder}/${file}`, decorDir);
+    return {
+      folder,
+      file,
+      name: `${folder}/${file}`,
+      bytes: statSync(url).size,
+      text: readFileSync(url, 'utf8'),
+    };
+  }),
+);
 
 const KB = 1024;
 const ALLOWED = new Set([
@@ -35,53 +42,84 @@ const ALLOWED = new Set([
   'polygon',
 ]);
 
-/** @param {string} name */
-const defines = (name) => new RegExp(`${name}\\s*:`).test(decorCss);
+/**
+ * The declarations of the block with this selector, or '' without one.
+ * @param {string} selector
+ */
+function block(selector) {
+  const start = decorCss.indexOf(`${selector} {`);
+  return start === -1 ? '' : decorCss.slice(start, decorCss.indexOf('}', start));
+}
+
+/** @param {string} css @param {string} name */
+const defines = (css, name) => new RegExp(`${name}\\s*:`).test(css);
+const REQUIRED = ['--tile-line', '--spot-line', '--subject-tint', '--subject-ink'];
 
 describe('site decoration contract', () => {
-  it('defines the line art and the subject colours', () => {
-    for (const name of ['--tile-line', '--spot-line', '--subject-tint', '--subject-ink']) {
-      expect(defines(name), name).toBe(true);
+  it('defines the default line art and colours', () => {
+    for (const name of REQUIRED) expect(defines(block(':root'), name), name).toBe(true);
+  });
+
+  // Every subject starts from the maths art of :root and replaces what differs.
+  it.each(SUBJECTS.map((s) => s.slug).filter((slug) => slug !== 'toan'))(
+    'defines the line art and colours of %s',
+    (slug) => {
+      const css = block(`[data-subject='${slug}']`);
+      for (const name of REQUIRED) expect(defines(css, name), name).toBe(true);
+    },
+  );
+
+  it('defines kid art once, on :root, for the subjects with tiểu học grades', () => {
+    expect(SUBJECTS.some((s) => s.from <= KID_MAX_GRADE)).toBe(true);
+    for (const name of ['--tile-kid', '--spot-kid']) {
+      expect(defines(block(':root'), name), name).toBe(true);
     }
   });
 
-  it('defines kid art when the curriculum has tiểu học grades', () => {
-    if (!grades().some((g) => g.grade <= KID_MAX_GRADE)) return;
-    expect(defines('--tile-kid'), '--tile-kid').toBe(true);
-    expect(defines('--spot-kid'), '--spot-kid').toBe(true);
-  });
-
-  it('points every url() at a file in decor/', () => {
+  it('points every url() at a file in decor/, and uses every file', () => {
     const urls = [...decorCss.matchAll(/url\(\s*['"]?([^'")]+)['"]?\s*\)/g)].map((m) => m[1]);
     expect(urls.length).toBeGreaterThan(0);
     for (const url of urls) {
-      expect(url, url).toMatch(/^\.\/decor\/[\w-]+\.svg$/);
+      expect(url, url).toMatch(/^\.\/decor\/[\w-]+\/[\w-]+\.svg$/);
       expect(existsSync(new URL(url, siteDir)), url).toBe(true);
     }
+    for (const { name } of svgs) expect(urls, name).toContain(`./decor/${name}`);
   });
 });
 
 describe('decoration art', () => {
+  it('sits in folders named after subjects', () => {
+    for (const folder of folders) {
+      expect(
+        SUBJECTS.map((s) => /** @type {string} */ (s.slug)),
+        folder,
+      ).toContain(folder);
+    }
+  });
+
   it('stays within the byte budget', () => {
-    for (const { name, bytes } of svgs) {
-      if (name.startsWith('tile-')) expect(bytes, name).toBeLessThanOrEqual(6 * KB);
-      else if (name.startsWith('spot-')) expect(bytes, name).toBeLessThanOrEqual(3 * KB);
-      else throw new Error(`${name}: decoration files are named tile-* or spot-*`);
+    for (const { name, file, bytes } of svgs) {
+      if (file.startsWith('tile-')) expect(bytes, name).toBeLessThanOrEqual(6 * KB);
+      else if (file.startsWith('spot-')) expect(bytes, name).toBeLessThanOrEqual(3 * KB);
+      else throw new Error(`${name}: decoration files are SVGs named tile-* or spot-*`);
     }
     const total = svgs.reduce((n, s) => n + s.bytes, 0);
     expect(total).toBeLessThanOrEqual(24 * KB);
   });
 
-  it('uses only plain shapes, with a viewBox and no text, links or metadata', () => {
-    for (const { name, text } of svgs) {
-      const tags = [...text.matchAll(/<\s*([A-Za-z][\w:-]*)/g)].map((m) => m[1]);
-      for (const tag of tags) expect(ALLOWED.has(tag), `${name}: <${tag}>`).toBe(true);
-      expect(text, name).toMatch(/<svg[^>]*\sviewBox="/);
-      expect(text.replace('http://www.w3.org/2000/svg', ''), name).not.toMatch(/https?:|href/);
-      expect(text, name).not.toMatch(/<!--|<\?|\sid=|\sclass=|\sstyle=/);
-      expect(text, `${name}: coordinates use at most one decimal`).not.toMatch(/\d\.\d{2}/);
-    }
-  });
+  it.each(folders)(
+    'uses only plain shapes in %s, with a viewBox and no text, links or metadata',
+    (folder) => {
+      for (const { name, text } of svgs.filter((s) => s.folder === folder)) {
+        const tags = [...text.matchAll(/<\s*([A-Za-z][\w:-]*)/g)].map((m) => m[1]);
+        for (const tag of tags) expect(ALLOWED.has(tag), `${name}: <${tag}>`).toBe(true);
+        expect(text, name).toMatch(/<svg[^>]*\sviewBox="/);
+        expect(text.replace('http://www.w3.org/2000/svg', ''), name).not.toMatch(/https?:|href/);
+        expect(text, name).not.toMatch(/<!--|<\?|\sid=|\sclass=|\sstyle=/);
+        expect(text, `${name}: coordinates use at most one decimal`).not.toMatch(/\d\.\d{2}/);
+      }
+    },
+  );
 });
 
 describe('theme CSS in app.css', () => {

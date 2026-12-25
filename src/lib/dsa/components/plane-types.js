@@ -3,7 +3,7 @@
  * name them; a Svelte component's instance script does not export types.
  */
 
-/** @typedef {import('$lib/components/visual-state.js').VisualState} VisualState */
+/** @typedef {import('#lib/dsa/components/visual-state.js').VisualState} VisualState */
 
 /**
  * @typedef {object} PlanePoint

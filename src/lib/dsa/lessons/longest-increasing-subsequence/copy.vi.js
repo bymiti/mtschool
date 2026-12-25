@@ -1,5 +1,5 @@
-/** @typedef {import('$lib/algo-engine/longest-increasing-subsequence.js').LisFrame} LisFrame */
-/** @typedef {import('$lib/algo-engine/longest-increasing-subsequence.js').LisMethod} LisMethod */
+/** @typedef {import('#lib/dsa/algo-engine/longest-increasing-subsequence.js').LisFrame} LisFrame */
+/** @typedef {import('#lib/dsa/algo-engine/longest-increasing-subsequence.js').LisMethod} LisMethod */
 
 /** @param {number} n */
 const num = (n) => String(n).replace('-', '−');
@@ -142,7 +142,7 @@ export const vi = {
     ['Dựng lại LIS', 'O(độ dài)', 'Theo prev hoặc các con trỏ ngược từ giá trị cuối của dãy.'],
   ],
   practiceTitle: 'Tự kiểm tra',
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'number',

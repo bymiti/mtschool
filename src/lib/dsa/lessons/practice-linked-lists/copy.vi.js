@@ -1,4 +1,4 @@
-/** @typedef {import('$lib/algo-engine/practice-linked-lists.js').PracticeFrame} PracticeFrame */
+/** @typedef {import('#lib/dsa/algo-engine/practice-linked-lists.js').PracticeFrame} PracticeFrame */
 
 /** A node id in narration: dummy, null, or the node's value. */
 /** @param {PracticeFrame} f @param {number} id */
@@ -152,7 +152,7 @@ export const vi = {
     ['Bộ nhớ thêm', 'O(1)', 'Vài con trỏ; các nút được nối lại, không bao giờ bị chép.'],
   ],
   practiceTitle: 'Bài luyện tập',
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'number',

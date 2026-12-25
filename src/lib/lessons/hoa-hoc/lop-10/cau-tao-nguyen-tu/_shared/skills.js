@@ -6,7 +6,12 @@
  */
 import { int, pick } from '#lib/core/drill.js';
 import { numTex } from '#lib/core/number-format.js';
-import { configTex, element, outerElectrons, unpairedElectrons } from '#lib/domain/elements.js';
+import {
+  configTex,
+  element,
+  outerElectrons,
+  unpairedElectrons,
+} from '#lib/domain/chemistry/elements.js';
 
 /** Common isotopes as [Z, N], one per element. */
 export const NUCLIDES = /** @type {Array<[number, number]>} */ ([

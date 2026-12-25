@@ -1,12 +1,12 @@
 <script>
-  import CodePanel from '$lib/components/code-panel.svelte';
-  import LessonLayout from '$lib/components/lesson-layout.svelte';
-  import { createFieldGuard, enterField, wholeInRange } from '$lib/components/numeric-field.js';
-  import PracticeBlock from '$lib/components/practice-block.svelte';
-  import StepControls from '$lib/components/step-controls.svelte';
-  import { STATE_BG } from '$lib/components/visual-state.js';
-  import { parseValueList } from '$lib/algo-engine/parse-values.js';
-  import { lcg } from '$lib/algo-engine/seeded-random.js';
+  import CodePanel from '#lib/dsa/components/code-panel.svelte';
+  import LessonLayout from '#lib/dsa/components/lesson-layout.svelte';
+  import { createFieldGuard, enterField, wholeInRange } from '#lib/dsa/components/numeric-field.js';
+  import PracticeBlock from '#lib/dsa/components/practice-block.svelte';
+  import StepControls from '#lib/dsa/components/step-controls.svelte';
+  import { STATE_BG } from '#lib/dsa/components/visual-state.js';
+  import { parseValueList } from '#lib/dsa/algo-engine/parse-values.js';
+  import { lcg } from '#lib/dsa/algo-engine/seeded-random.js';
   import {
     HASH_PRESETS,
     MAX_KEY,
@@ -22,11 +22,11 @@
     perfectHashPseudocode,
     perfectHashTrace,
     sampleDraw,
-  } from '$lib/algo-engine/universal-perfect-hashing.js';
-  import { vi as m } from '$lib/lessons/universal-perfect-hashing/copy.vi.js';
-  import { createPlayer } from '$lib/player/player.svelte.js';
+  } from '#lib/dsa/algo-engine/universal-perfect-hashing.js';
+  import { vi as m } from '#lib/dsa/lessons/universal-perfect-hashing/copy.vi.js';
+  import { createPlayer } from '#lib/dsa/player/player.svelte.js';
 
-  /** @typedef {import('$lib/components/visual-state.js').VisualState} VisualState */
+  /** @typedef {import('#lib/dsa/components/visual-state.js').VisualState} VisualState */
   /** @typedef {keyof typeof HASH_PRESETS} Preset */
   /** @typedef {keyof typeof m.roleMarkers} Role */
 

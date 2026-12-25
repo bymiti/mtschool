@@ -1,10 +1,10 @@
 <script>
-  import { createFieldGuard, enterField } from '$lib/components/numeric-field.js';
-  import ArrayStrip from '$lib/components/array-strip.svelte';
-  import ChipList from '$lib/components/chip-list.svelte';
-  import CodePanel from '$lib/components/code-panel.svelte';
-  import TreeView from '$lib/components/tree-view.svelte';
-  import { STATE_BG } from '$lib/components/visual-state.js';
+  import { createFieldGuard, enterField } from '#lib/dsa/components/numeric-field.js';
+  import ArrayStrip from '#lib/dsa/components/array-strip.svelte';
+  import ChipList from '#lib/dsa/components/chip-list.svelte';
+  import CodePanel from '#lib/dsa/components/code-panel.svelte';
+  import TreeView from '#lib/dsa/components/tree-view.svelte';
+  import { STATE_BG } from '#lib/dsa/components/visual-state.js';
   import {
     MAX_KEY,
     MAX_KEYS,
@@ -14,19 +14,19 @@
     makeOrderOps,
     orderPseudocode,
     orderTrace,
-  } from '$lib/algo-engine/augmented-trees.js';
-  import { vi as m } from '$lib/lessons/augmented-trees/copy.vi.js';
+  } from '#lib/dsa/algo-engine/augmented-trees.js';
+  import { vi as m } from '#lib/dsa/lessons/augmented-trees/copy.vi.js';
   import { LEGEND, QUERY_TYPES, ROLE_STATE, roleOf } from './node-roles.js';
 
-  /** @typedef {import('$lib/algo-engine/augmented-trees.js').OrderOp} OrderOp */
-  /** @typedef {import('$lib/algo-engine/augmented-trees.js').AugFrame} AugFrame */
-  /** @typedef {import('$lib/components/tree-layout.js').TreeNode} TreeNode */
+  /** @typedef {import('#lib/dsa/algo-engine/augmented-trees.js').OrderOp} OrderOp */
+  /** @typedef {import('#lib/dsa/algo-engine/augmented-trees.js').AugFrame} AugFrame */
+  /** @typedef {import('#lib/dsa/components/tree-layout.js').TreeNode} TreeNode */
 
   /**
    * The subtree-size half of the lesson. The page owns the player, the log and the preset so they
    * survive a switch to the interval tree and back.
    * @type {{
-   *   player: ReturnType<typeof import('$lib/player/player.svelte.js').createPlayer<AugFrame>>,
+   *   player: ReturnType<typeof import('#lib/dsa/player/player.svelte.js').createPlayer<AugFrame>>,
    *   ops: OrderOp[],
    *   preset: string,
    *   controls: import('svelte').Snippet,

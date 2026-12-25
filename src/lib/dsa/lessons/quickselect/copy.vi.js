@@ -1,5 +1,5 @@
-/** @typedef {import('$lib/algo-engine/quickselect.js').SelectFrame} SelectFrame */
-/** @typedef {import('$lib/algo-engine/quickselect.js').PivotRule} PivotRule */
+/** @typedef {import('#lib/dsa/algo-engine/quickselect.js').SelectFrame} SelectFrame */
+/** @typedef {import('#lib/dsa/algo-engine/quickselect.js').PivotRule} PivotRule */
 
 export const vi = {
   slug: 'quickselect',
@@ -144,7 +144,7 @@ export const vi = {
       'Vòng lặp phân hoạch tại chỗ; phép tìm trung vị đệ quy cần call stack (ngăn xếp lời gọi).',
     ],
   ],
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'number',

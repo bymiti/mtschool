@@ -4,7 +4,7 @@
  * the two daughter molecules (each one old and one new strand) and the
  * counts after k rounds of replication.
  */
-import { complement } from '#lib/domain/codons.js';
+import { complement } from '#lib/domain/biology/codons.js';
 
 /** Short genes (coding strand, 5' → 3') used by the widget. */
 export const GENES = ['ATGCGTAC', 'TACGGATC', 'GCATTCGA', 'ATGGCATT', 'CTAGGCAT'];

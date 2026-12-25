@@ -5,8 +5,8 @@
   import { button, focusRing } from '#lib/core/ui.js';
   import { turnSolid } from '#lib/actions/turn-solid.js';
   import { viewPoint } from '#lib/geom-engine/solid.js';
-  import ChemFormula from '#lib/domain/chem-formula.svelte';
-  import { prettyFormula } from '#lib/domain/formula.js';
+  import ChemFormula from '#lib/domain/chemistry/chem-formula.svelte';
+  import { prettyFormula } from '#lib/domain/chemistry/formula.js';
   import { formulaTex } from '../_shared/complex-data.js';
   import {
     COMPLEXES,

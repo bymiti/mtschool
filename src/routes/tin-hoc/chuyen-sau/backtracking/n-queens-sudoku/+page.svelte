@@ -1,11 +1,11 @@
 <script>
-  import ChipList from '$lib/components/chip-list.svelte';
-  import CodePanel from '$lib/components/code-panel.svelte';
-  import LessonLayout from '$lib/components/lesson-layout.svelte';
-  import PracticeBlock from '$lib/components/practice-block.svelte';
-  import SegmentedControl from '$lib/components/segmented-control.svelte';
-  import StepControls from '$lib/components/step-controls.svelte';
-  import { STATE_BG } from '$lib/components/visual-state.js';
+  import ChipList from '#lib/dsa/components/chip-list.svelte';
+  import CodePanel from '#lib/dsa/components/code-panel.svelte';
+  import LessonLayout from '#lib/dsa/components/lesson-layout.svelte';
+  import PracticeBlock from '#lib/dsa/components/practice-block.svelte';
+  import SegmentedControl from '#lib/dsa/components/segmented-control.svelte';
+  import StepControls from '#lib/dsa/components/step-controls.svelte';
+  import { STATE_BG } from '#lib/dsa/components/visual-state.js';
   import {
     MAX_QUEENS,
     MAX_QUEENS_ALL,
@@ -17,15 +17,15 @@
     queensTrace,
     sudokuPseudocode,
     sudokuTrace,
-  } from '$lib/algo-engine/n-queens-sudoku.js';
-  import { vi as m } from '$lib/lessons/n-queens-sudoku/copy.vi.js';
-  import { createPlayer } from '$lib/player/player.svelte.js';
-  import PuzzleBoard from '$lib/components/puzzle-board.svelte';
+  } from '#lib/dsa/algo-engine/n-queens-sudoku.js';
+  import { vi as m } from '#lib/dsa/lessons/n-queens-sudoku/copy.vi.js';
+  import { createPlayer } from '#lib/dsa/player/player.svelte.js';
+  import PuzzleBoard from '#lib/dsa/components/puzzle-board.svelte';
 
-  /** @typedef {import('$lib/algo-engine/n-queens-sudoku.js').QueensGoal} QueensGoal */
-  /** @typedef {import('$lib/algo-engine/n-queens-sudoku.js').QueensFrame} QueensFrame */
-  /** @typedef {import('$lib/algo-engine/n-queens-sudoku.js').SudokuFrame} SudokuFrame */
-  /** @typedef {import('$lib/components/visual-state.js').VisualState} VisualState */
+  /** @typedef {import('#lib/dsa/algo-engine/n-queens-sudoku.js').QueensGoal} QueensGoal */
+  /** @typedef {import('#lib/dsa/algo-engine/n-queens-sudoku.js').QueensFrame} QueensFrame */
+  /** @typedef {import('#lib/dsa/algo-engine/n-queens-sudoku.js').SudokuFrame} SudokuFrame */
+  /** @typedef {import('#lib/dsa/components/visual-state.js').VisualState} VisualState */
   /** @typedef {'queens'|'sudoku'} Puzzle */
 
   const PUZZLES = /** @type {Puzzle[]} */ (['queens', 'sudoku']);

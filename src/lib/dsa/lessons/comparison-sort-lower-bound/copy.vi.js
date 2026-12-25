@@ -1,7 +1,7 @@
-/** @typedef {import('$lib/algo-engine/comparison-sort-lower-bound.js').TreeFrame} TreeFrame */
-/** @typedef {import('$lib/algo-engine/comparison-sort-lower-bound.js').DecisionNode} DecisionNode */
+/** @typedef {import('#lib/dsa/algo-engine/comparison-sort-lower-bound.js').TreeFrame} TreeFrame */
+/** @typedef {import('#lib/dsa/algo-engine/comparison-sort-lower-bound.js').DecisionNode} DecisionNode */
 
-import { formatNumber } from '$lib/components/number-format.js';
+import { formatNumber } from '#lib/dsa/components/number-format.js';
 
 const NAMES = ['A', 'B', 'C'];
 
@@ -119,7 +119,7 @@ export const vi = {
     ],
   ],
   practiceTitle: 'Tự kiểm tra',
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'number',

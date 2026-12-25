@@ -2,7 +2,7 @@
   import FeedbackNote from '#lib/core/feedback-note.svelte';
   import { button } from '#lib/core/ui.js';
   import { formatNumber } from '#lib/core/number-format.js';
-  import TraceChart from '#lib/domain/trace-chart.svelte';
+  import TraceChart from '#lib/domain/biology/trace-chart.svelte';
   import { K, MAX, START, afterDisaster, explain, nextYear, trendOf } from './engine.js';
 
   const RELEASE = 600;

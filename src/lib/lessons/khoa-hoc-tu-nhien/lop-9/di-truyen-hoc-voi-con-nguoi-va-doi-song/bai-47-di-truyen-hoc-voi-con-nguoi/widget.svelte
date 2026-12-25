@@ -3,8 +3,8 @@
   import LiveRichText from '#lib/components/live-rich-text.svelte';
   import SegmentedControl from '#lib/core/segmented-control.svelte';
   import { button } from '#lib/core/ui.js';
-  import PedigreeChart from '#lib/domain/pedigree-chart.svelte';
-  import { possibleGenotypes } from '#lib/domain/pedigree.js';
+  import PedigreeChart from '#lib/domain/biology/pedigree-chart.svelte';
+  import { possibleGenotypes } from '#lib/domain/biology/pedigree.js';
   import {
     SCENARIOS,
     alleleTokens,

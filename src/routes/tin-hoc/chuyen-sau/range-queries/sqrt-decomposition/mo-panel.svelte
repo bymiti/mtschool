@@ -1,8 +1,8 @@
 <script>
-  import ArrayStrip from '$lib/components/array-strip.svelte';
-  import ChipList from '$lib/components/chip-list.svelte';
-  import CodePanel from '$lib/components/code-panel.svelte';
-  import { STATE_BG } from '$lib/components/visual-state.js';
+  import ArrayStrip from '#lib/dsa/components/array-strip.svelte';
+  import ChipList from '#lib/dsa/components/chip-list.svelte';
+  import CodePanel from '#lib/dsa/components/code-panel.svelte';
+  import { STATE_BG } from '#lib/dsa/components/visual-state.js';
   import {
     MO_MAX_N,
     formatQueries,
@@ -10,19 +10,19 @@
     moTrace,
     parseQueries,
     parseValues,
-  } from '$lib/algo-engine/sqrt-decomposition.js';
-  import { vi as m } from '$lib/lessons/sqrt-decomposition/copy.vi.js';
+  } from '#lib/dsa/algo-engine/sqrt-decomposition.js';
+  import { vi as m } from '#lib/dsa/lessons/sqrt-decomposition/copy.vi.js';
   import { MO_PRESETS } from './start-inputs.js';
 
-  /** @typedef {import('$lib/algo-engine/sqrt-decomposition.js').MoFrame} MoFrame */
-  /** @typedef {import('$lib/algo-engine/sqrt-decomposition.js').MoQuery} MoQuery */
-  /** @typedef {import('$lib/components/visual-state.js').VisualState} VisualState */
+  /** @typedef {import('#lib/dsa/algo-engine/sqrt-decomposition.js').MoFrame} MoFrame */
+  /** @typedef {import('#lib/dsa/algo-engine/sqrt-decomposition.js').MoQuery} MoQuery */
+  /** @typedef {import('#lib/dsa/components/visual-state.js').VisualState} VisualState */
 
   /**
    * The offline half of the lesson: Mo's algorithm counting distinct values. The page owns the
    * player and the inputs so they survive a switch to the other half.
    * @type {{
-   *   player: ReturnType<typeof import('$lib/player/player.svelte.js').createPlayer<MoFrame>>,
+   *   player: ReturnType<typeof import('#lib/dsa/player/player.svelte.js').createPlayer<MoFrame>>,
    *   values: number[],
    *   queries: MoQuery[],
    *   preset: string,

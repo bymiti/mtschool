@@ -1,4 +1,4 @@
-/** @typedef {import('$lib/algo-engine/kruskal.js').KruskalFrame} KruskalFrame */
+/** @typedef {import('#lib/dsa/algo-engine/kruskal.js').KruskalFrame} KruskalFrame */
 /** @typedef {{u: number, v: number, w: number}} EdgeInfo */
 
 /** @param {EdgeInfo | undefined} e @param {string[]} names */
@@ -120,7 +120,7 @@ export const vi = {
     ['Bộ nhớ', 'O(V + E)', 'Danh sách cạnh đã sắp xếp, cùng một cha và một hạng cho mỗi đỉnh.'],
   ],
   practiceTitle: 'Tự kiểm tra',
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'order',

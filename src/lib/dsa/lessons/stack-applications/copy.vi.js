@@ -1,6 +1,6 @@
-/** @typedef {import('$lib/algo-engine/stack-applications.js').AppFrame} AppFrame */
+/** @typedef {import('#lib/dsa/algo-engine/stack-applications.js').AppFrame} AppFrame */
 
-import { formatNumber } from '$lib/algo-engine/stack-applications.js';
+import { formatNumber } from '#lib/dsa/algo-engine/stack-applications.js';
 
 /** @param {AppFrame} f */
 const top = (f) => f.stack[f.stack.length - 1];
@@ -163,7 +163,7 @@ export const vi = {
     ['Bộ nhớ thêm', 'O(n)', 'Stack có thể cùng lúc chứa mọi dấu mở, mọi số hay mọi khung.'],
   ],
   practiceTitle: 'Tự kiểm tra',
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'number',

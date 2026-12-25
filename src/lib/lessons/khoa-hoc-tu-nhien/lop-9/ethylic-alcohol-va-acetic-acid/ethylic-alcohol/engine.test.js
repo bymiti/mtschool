@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { isBalancedText } from '#lib/domain/reaction.js';
-import { moleculeMassAmu } from '#lib/domain/book-mass.js';
+import { isBalancedText } from '#lib/domain/chemistry/reaction.js';
+import { moleculeMassAmu } from '#lib/domain/chemistry/book-mass.js';
 import {
   ETHANOL_ATOMS,
   ETHANOL_BONDS,

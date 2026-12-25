@@ -1,14 +1,14 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it } from 'vitest';
 import { flushSync, mount, unmount } from 'svelte';
-import { exerciseProblems } from '$lib/components/answer-check.js';
+import { exerciseProblems } from '#lib/dsa/components/answer-check.js';
 import {
   MAX_BASE,
   MAX_EXPONENT,
   MAX_MODULUS,
   powTrace,
-} from '$lib/algo-engine/modular-exponentiation.js';
-import { vi as m } from '$lib/lessons/modular-exponentiation/copy.vi.js';
+} from '#lib/dsa/algo-engine/modular-exponentiation.js';
+import { vi as m } from '#lib/dsa/lessons/modular-exponentiation/copy.vi.js';
 import Page from './+page.svelte';
 
 /** @type {Record<string, any> | null} */
@@ -152,7 +152,7 @@ describe('modular exponentiation lesson', () => {
 
   it('stores practice answers the engine agrees with', () => {
     const end = /** @param {number} a @param {number} e @param {number} mod */ (a, e, mod) =>
-      /** @type {import('$lib/algo-engine/modular-exponentiation.js').PowFrame} */ (
+      /** @type {import('#lib/dsa/algo-engine/modular-exponentiation.js').PowFrame} */ (
         powTrace(a, e, mod).at(-1)
       );
     expect(/** @type {any} */ (m.practice[2]).answer).toBe(end(3, 13, 7).result);

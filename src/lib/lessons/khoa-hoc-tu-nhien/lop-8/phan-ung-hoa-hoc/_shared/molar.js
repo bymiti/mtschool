@@ -1,12 +1,12 @@
 /**
  * Molar quantities the way the grade 8 KNTT book computes them: rounded
- * atomic masses (H 1, O 16, Cl 35,5, from `#lib/domain/book-mass.js`), the
+ * atomic masses (H 1, O 16, Cl 35,5, from `#lib/domain/chemistry/book-mass.js`), the
  * Avogadro number 6,022 × 10²³ and the molar volume of a gas at standard
  * conditions (25 °C, 1 bar), 24,79 L.
  */
-import { parseFormula } from '#lib/domain/formula.js';
+import { parseFormula } from '#lib/domain/chemistry/formula.js';
 import { formatNumber, tidy } from '#lib/core/number-format.js';
-import { BOOK_MASS } from '#lib/domain/book-mass.js';
+import { BOOK_MASS } from '#lib/domain/chemistry/book-mass.js';
 
 /** Avogadro number N_A, particles per mol. */
 export const AVOGADRO = 6.022e23;

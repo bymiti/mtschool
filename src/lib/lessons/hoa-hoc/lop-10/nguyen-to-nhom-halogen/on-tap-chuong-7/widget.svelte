@@ -3,9 +3,9 @@
   import FeedbackNote from '#lib/core/feedback-note.svelte';
   import SegmentedControl from '#lib/core/segmented-control.svelte';
   import { button } from '#lib/core/ui.js';
-  import ChemFormula from '#lib/domain/chem-formula.svelte';
-  import EquationLine from '#lib/domain/equation-line.svelte';
-  import { prettyFormula } from '#lib/domain/formula.js';
+  import ChemFormula from '#lib/domain/chemistry/chem-formula.svelte';
+  import EquationLine from '#lib/domain/chemistry/equation-line.svelte';
+  import { prettyFormula } from '#lib/domain/chemistry/formula.js';
   import { CHAINS, isRight } from './engine.js';
 
   const CHOICES = CHAINS.map((c) => ({ value: c.id, label: c.title }));

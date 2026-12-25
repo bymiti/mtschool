@@ -1,11 +1,49 @@
-/* mtmath's subject art and colours for the age-band theme in app.css. Each
-   site owns this file and the SVGs in ./decor/; core reads only these custom
-   properties. */
+/* Subject art and colours for the age-band theme in app.css, which reads only
+   these custom properties. The maths art is the site default; a subject that
+   sets no kid art inherits it from here. `data-subject` must sit on the element
+   that carries `data-band` or on an ancestor, because app.css resolves the art
+   there. */
 :root {
-  --tile-line: url('./decor/tile-line.svg');
-  --spot-line: url('./decor/spot-line.svg');
-  --tile-kid: url('./decor/tile-kid.svg');
-  --spot-kid: url('./decor/spot-kid.svg');
+  --tile-line: url('./decor/toan/tile-line.svg');
+  --spot-line: url('./decor/toan/spot-line.svg');
+  --tile-kid: url('./decor/toan/tile-kid.svg');
+  --spot-kid: url('./decor/toan/spot-kid.svg');
   --subject-tint: #eef2ff;
   --subject-ink: #4338ca;
+}
+
+/* One book of physics, chemistry and biology: it borrows their art. */
+[data-subject='khoa-hoc-tu-nhien'] {
+  --tile-line: url('./decor/vat-li/tile-line.svg');
+  --spot-line: url('./decor/sinh-hoc/spot-line.svg');
+  --subject-tint: #fef3c7;
+  --subject-ink: #92400e;
+}
+
+[data-subject='vat-li'] {
+  --tile-line: url('./decor/vat-li/tile-line.svg');
+  --spot-line: url('./decor/vat-li/spot-line.svg');
+  --subject-tint: #e0f2fe;
+  --subject-ink: #075985;
+}
+
+[data-subject='hoa-hoc'] {
+  --tile-line: url('./decor/hoa-hoc/tile-line.svg');
+  --spot-line: url('./decor/hoa-hoc/spot-line.svg');
+  --subject-tint: #d1fae5;
+  --subject-ink: #065f46;
+}
+
+[data-subject='sinh-hoc'] {
+  --tile-line: url('./decor/sinh-hoc/tile-line.svg');
+  --spot-line: url('./decor/sinh-hoc/spot-line.svg');
+  --subject-tint: #ecfccb;
+  --subject-ink: #3f6212;
+}
+
+[data-subject='tin-hoc'] {
+  --tile-line: url('./decor/tin-hoc/tile-line.svg');
+  --spot-line: url('./decor/tin-hoc/spot-line.svg');
+  --subject-tint: #ccfbf1;
+  --subject-ink: #115e59;
 }

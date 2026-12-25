@@ -1,13 +1,13 @@
 <script>
-  import { createFieldGuard, enterField } from '$lib/components/numeric-field.js';
-  import ChipList from '$lib/components/chip-list.svelte';
-  import CodePanel from '$lib/components/code-panel.svelte';
-  import HeapView from '$lib/components/heap-view.svelte';
-  import LessonLayout from '$lib/components/lesson-layout.svelte';
-  import PracticeBlock from '$lib/components/practice-block.svelte';
-  import SegmentedControl from '$lib/components/segmented-control.svelte';
-  import StepControls from '$lib/components/step-controls.svelte';
-  import { STATE_BG } from '$lib/components/visual-state.js';
+  import { createFieldGuard, enterField } from '#lib/dsa/components/numeric-field.js';
+  import ChipList from '#lib/dsa/components/chip-list.svelte';
+  import CodePanel from '#lib/dsa/components/code-panel.svelte';
+  import HeapView from '#lib/dsa/components/heap-view.svelte';
+  import LessonLayout from '#lib/dsa/components/lesson-layout.svelte';
+  import PracticeBlock from '#lib/dsa/components/practice-block.svelte';
+  import SegmentedControl from '#lib/dsa/components/segmented-control.svelte';
+  import StepControls from '#lib/dsa/components/step-controls.svelte';
+  import { STATE_BG } from '#lib/dsa/components/visual-state.js';
   import {
     MAX_OPS,
     MAX_SIZE,
@@ -17,14 +17,14 @@
     heapPseudocode,
     makeHeapOps,
     sizeAfter,
-  } from '$lib/algo-engine/binary-heaps.js';
-  import { vi as m } from '$lib/lessons/binary-heaps/copy.vi.js';
-  import { createPlayer } from '$lib/player/player.svelte.js';
+  } from '#lib/dsa/algo-engine/binary-heaps.js';
+  import { vi as m } from '#lib/dsa/lessons/binary-heaps/copy.vi.js';
+  import { createPlayer } from '#lib/dsa/player/player.svelte.js';
 
-  /** @typedef {import('$lib/algo-engine/binary-heaps.js').HeapOp} HeapOp */
-  /** @typedef {import('$lib/algo-engine/binary-heaps.js').HeapKind} HeapKind */
-  /** @typedef {import('$lib/algo-engine/binary-heaps.js').HeapOpsPreset} HeapOpsPreset */
-  /** @typedef {import('$lib/components/visual-state.js').VisualState} VisualState */
+  /** @typedef {import('#lib/dsa/algo-engine/binary-heaps.js').HeapOp} HeapOp */
+  /** @typedef {import('#lib/dsa/algo-engine/binary-heaps.js').HeapKind} HeapKind */
+  /** @typedef {import('#lib/dsa/algo-engine/binary-heaps.js').HeapOpsPreset} HeapOpsPreset */
+  /** @typedef {import('#lib/dsa/components/visual-state.js').VisualState} VisualState */
 
   const PRESETS = /** @type {HeapOpsPreset[]} */ (Object.keys(m.presets));
   const HEAP_OPTIONS = /** @type {HeapKind[]} */ (['min', 'max']).map((value) => ({

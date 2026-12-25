@@ -1,4 +1,4 @@
-import { lessons } from '$lib/lessons/registry.js';
+import { lessons } from '#lib/dsa/lessons/registry.js';
 
 /**
  * Only the fields the home list shows: the page links every lesson, so one more field, such as

@@ -10,9 +10,9 @@ import Layout from './+layout.svelte';
 import { entries, load } from './[topic]/+page.server.js';
 import { load as homeLoad } from './+page.server.js';
 import { page } from '$app/state';
-import { t } from '$lib/i18n/index.js';
-import { lessonNeighbors, lessonPath, lessons } from '$lib/lessons/registry.js';
-import { findLesson, lessonOrder, levels } from '$lib/curriculum/index.js';
+import { t } from '#lib/dsa/i18n/index.js';
+import { lessonNeighbors, lessonPath, lessons } from '#lib/dsa/lessons/registry.js';
+import { findLesson, lessonOrder, levels } from '#lib/dsa/curriculum/index.js';
 
 // Lesson pages load on demand, so the path tests can render whichever lessons are first and last.
 const lessonPages =

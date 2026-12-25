@@ -1,4 +1,4 @@
-/** @typedef {import('$lib/algo-engine/dijkstra-grid.js').DijkstraFrame} DijkstraFrame */
+/** @typedef {import('#lib/dsa/algo-engine/dijkstra-grid.js').DijkstraFrame} DijkstraFrame */
 import { gridCopy } from '../grid-copy.vi.js';
 
 export const vi = {

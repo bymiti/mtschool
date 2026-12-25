@@ -30,7 +30,7 @@
   const Widget = $derived(props.widget ?? null);
   const widgets = $derived(props.widgets ?? {});
   const path = $derived(lessonPath(grade.grade, chapter.slug, lesson.slug));
-  const storageKey = $derived(resolve(/** @type {import('$app/types').Path} */ (path)));
+  const storageKey = $derived(resolve(/** @type {'/'} */ (path)));
 
   /** Blocks a card reads aloud; widgets, display TeX and tables are not spoken. */
   const SILENT = ['widget', 'tex'];

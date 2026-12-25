@@ -3,12 +3,17 @@
   import FeedbackNote from '#lib/core/feedback-note.svelte';
   import Stepper from '#lib/core/stepper.svelte';
   import { button, textInput } from '#lib/core/ui.js';
-  import ChemFormula from '#lib/domain/chem-formula.svelte';
-  import { branchKey, buildSkeleton, judgeName, nameAlkane } from '#lib/domain/alkane-name.js';
+  import ChemFormula from '#lib/domain/chemistry/chem-formula.svelte';
+  import {
+    branchKey,
+    buildSkeleton,
+    judgeName,
+    nameAlkane,
+  } from '#lib/domain/chemistry/alkane-name.js';
   import { MAX_LENGTH, MIN_LENGTH, randomBench } from './engine.js';
 
-  /** @typedef {import('#lib/domain/alkane-name.js').Side} Side */
-  /** @typedef {import('#lib/domain/alkane-name.js').BranchSize} BranchSize */
+  /** @typedef {import('#lib/domain/chemistry/alkane-name.js').Side} Side */
+  /** @typedef {import('#lib/domain/chemistry/alkane-name.js').BranchSize} BranchSize */
 
   const COL = 56;
   const ROW = 42;
@@ -18,7 +23,10 @@
 
   let length = $state(5);
   let branches = $state(
-    /** @type {import('#lib/domain/alkane-name.js').Branches} */ ({ '1:up': 1, '2:down': 2 }),
+    /** @type {import('#lib/domain/chemistry/alkane-name.js').Branches} */ ({
+      '1:up': 1,
+      '2:down': 2,
+    }),
   );
   let typed = $state('');
   let shown = $state(false);

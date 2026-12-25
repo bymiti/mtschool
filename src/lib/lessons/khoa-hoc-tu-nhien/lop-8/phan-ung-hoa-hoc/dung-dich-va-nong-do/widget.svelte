@@ -4,8 +4,8 @@
   import FeedbackNote from '#lib/core/feedback-note.svelte';
   import { focusRing } from '#lib/core/ui.js';
   import { formatNumber } from '#lib/core/number-format.js';
-  import ChemFormula from '#lib/domain/chem-formula.svelte';
-  import { prettyFormula } from '#lib/domain/formula.js';
+  import ChemFormula from '#lib/domain/chemistry/chem-formula.svelte';
+  import { prettyFormula } from '#lib/domain/chemistry/formula.js';
   import { SOLUTES, approxMolarity, dissolve, molarity, shade, solute } from './engine.js';
 
   let formula = $state('CuSO4');

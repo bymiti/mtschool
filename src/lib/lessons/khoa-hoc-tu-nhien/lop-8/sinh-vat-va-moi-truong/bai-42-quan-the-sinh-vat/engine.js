@@ -5,9 +5,9 @@
  * domain population model: more young than breeders is developing, about
  * as many is stable, fewer is declining.
  */
-import { pyramidShape } from '#lib/domain/population.js';
+import { pyramidShape } from '#lib/domain/biology/population.js';
 
-/** @typedef {import('#lib/domain/population.js').PyramidShape} PyramidShape */
+/** @typedef {import('#lib/domain/biology/population.js').PyramidShape} PyramidShape */
 /**
  * @typedef {{
  *   id: string;

@@ -4,7 +4,7 @@
  * bonds, length and helical turns, and the points of a flat drawing of the
  * helix (10 base pairs per turn).
  */
-import { clean, complement, hydrogenBonds } from '#lib/domain/codons.js';
+import { clean, complement, hydrogenBonds } from '#lib/domain/biology/codons.js';
 
 export const DNA_BASES = /** @type {const} */ (['A', 'T', 'G', 'C']);
 

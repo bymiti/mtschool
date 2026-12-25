@@ -9,14 +9,14 @@ import {
   LIGAND_BASE,
   chargeSup,
   complexCharge as chargeOf,
-} from '#lib/domain/complex.js';
+} from '#lib/domain/chemistry/complex.js';
 
 export { chargeSup };
-export { formulaTex } from '#lib/domain/formula.js';
+export { formulaTex } from '#lib/domain/chemistry/formula.js';
 
 /**
  * A ligand of the shared table with the drawn colour of its donor atom.
- * @typedef {import('#lib/domain/complex.js').LigandBase & { colour: string }} Ligand
+ * @typedef {import('#lib/domain/chemistry/complex.js').LigandBase & { colour: string }} Ligand
  */
 
 /** @type {Ligand[]} */
@@ -35,7 +35,7 @@ export function ligand(id) {
   return l;
 }
 
-/** @typedef {import('#lib/domain/complex.js').CentreBase} Centre */
+/** @typedef {import('#lib/domain/chemistry/complex.js').CentreBase} Centre */
 
 /** @type {Centre[]} */
 export const CENTRES = Object.values(CENTRE_BASE);
@@ -67,7 +67,7 @@ function ligandPart(l, n) {
   return n === 1 ? body : `${body}${n}`;
 }
 
-/** @typedef {import('#lib/domain/complex.js').Part} Part */
+/** @typedef {import('#lib/domain/chemistry/complex.js').Part} Part */
 
 /**
  * The charge of the complex: the centre's charge plus every ligand's.

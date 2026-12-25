@@ -1,5 +1,5 @@
-/** @typedef {import('$lib/algo-engine/linear-search.js').LinearFrame} LinearFrame */
-/** @typedef {import('$lib/algo-engine/linear-search.js').LinearVariant} LinearVariant */
+/** @typedef {import('#lib/dsa/algo-engine/linear-search.js').LinearFrame} LinearFrame */
+/** @typedef {import('#lib/dsa/algo-engine/linear-search.js').LinearVariant} LinearVariant */
 
 export const vi = {
   slug: 'linear-search',
@@ -82,7 +82,7 @@ export const vi = {
   compareRow: (comparisons, bounds) =>
     `${comparisons} phép so sánh + ${bounds} lần kiểm tra biên = ${comparisons + bounds}`,
   practiceTitle: 'Tự kiểm tra',
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'number',

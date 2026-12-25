@@ -3,8 +3,8 @@
   import SegmentedControl from '#lib/core/segmented-control.svelte';
   import { button, focusRing } from '#lib/core/ui.js';
   import LiveRichText from '#lib/components/live-rich-text.svelte';
-  import ChemFormula from '#lib/domain/chem-formula.svelte';
-  import EquationLine from '#lib/domain/equation-line.svelte';
+  import ChemFormula from '#lib/domain/chemistry/chem-formula.svelte';
+  import EquationLine from '#lib/domain/chemistry/equation-line.svelte';
   import { CHAINS, answerOf, chain, choicesOf, fromOf } from './engine.js';
 
   const chainOptions = CHAINS.map((c) => ({ value: c.id, label: c.name }));

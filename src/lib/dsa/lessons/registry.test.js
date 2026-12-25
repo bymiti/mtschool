@@ -1,8 +1,15 @@
 import { describe, expect, it } from 'vitest';
-import { t } from '$lib/i18n/index.js';
-import { chapters, lessonOrder } from '$lib/curriculum/index.js';
+import { t } from '#lib/dsa/i18n/index.js';
+import { chapters, lessonOrder } from '#lib/dsa/curriculum/index.js';
 import { hasStaticRoute } from './static-routes.js';
-import { lessonNeighbors, lessonPath, lessons, lessonsByTopic, topicPath } from './registry.js';
+import {
+  hubPath,
+  lessonNeighbors,
+  lessonPath,
+  lessons,
+  lessonsByTopic,
+  topicPath,
+} from './registry.js';
 
 describe('registry', () => {
   it('groups lessons by topic in registry order', () => {
@@ -67,9 +74,10 @@ describe('registry', () => {
 
   it('builds directory-style paths with trailing slashes', () => {
     expect(lessonPath({ topic: 'sorting', slug: 'bubble-insertion-sort' })).toBe(
-      '/sorting/bubble-insertion-sort/',
+      '/tin-hoc/chuyen-sau/sorting/bubble-insertion-sort/',
     );
-    expect(topicPath('graphs')).toBe('/graphs/');
+    expect(topicPath('graphs')).toBe('/tin-hoc/chuyen-sau/graphs/');
+    expect(hubPath()).toBe('/tin-hoc/chuyen-sau/');
   });
 
   it('gives every lesson the fields the layout renders', () => {

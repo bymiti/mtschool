@@ -1,9 +1,9 @@
 <script>
   import FeedbackNote from '#lib/core/feedback-note.svelte';
-  import ChemFormula from '#lib/domain/chem-formula.svelte';
-  import { prettyFormula } from '#lib/domain/formula.js';
+  import ChemFormula from '#lib/domain/chemistry/chem-formula.svelte';
+  import { prettyFormula } from '#lib/domain/chemistry/formula.js';
   import { button, focusRing } from '#lib/core/ui.js';
-  import EquationLine from '#lib/domain/equation-line.svelte';
+  import EquationLine from '#lib/domain/chemistry/equation-line.svelte';
   import { NAME, SERIES, predict, rank, solutionOf } from './engine.js';
 
   /** @typedef {import('./engine.js').MetalId} MetalId */

@@ -216,7 +216,7 @@ export const TASKS = [
 
 const SKIN = { fill: '#fecdd3', stroke: '#be123c', width: 2 };
 
-/** @type {import('#lib/domain/diagrams.js').Diagram} */
+/** @type {import('#lib/domain/biology/diagrams.js').Diagram} */
 export const FEMALE_ORGANS = {
   id: 'co-quan-sinh-duc-nu',
   title: 'Cơ quan sinh dục nữ (nhìn từ phía trước)',

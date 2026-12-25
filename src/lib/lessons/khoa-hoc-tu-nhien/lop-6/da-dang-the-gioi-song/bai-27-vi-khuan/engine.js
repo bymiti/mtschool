@@ -115,7 +115,7 @@ export function timeWords(hours) {
   return m ? `${h} giờ ${m} phút` : `${h} giờ`;
 }
 
-/** @type {import('#lib/domain/diagrams.js').Diagram} */
+/** @type {import('#lib/domain/biology/diagrams.js').Diagram} */
 export const BACTERIUM = {
   id: 'vi-khuan-hinh-que',
   title: 'Cấu tạo tế bào vi khuẩn (hình que)',
@@ -124,7 +124,7 @@ export const BACTERIUM = {
   shapes: [
     ...[110, 160, 210, 260].map(
       (x) =>
-        /** @type {import('#lib/domain/diagrams.js').Shape} */ ({
+        /** @type {import('#lib/domain/biology/diagrams.js').Shape} */ ({
           kind: 'line',
           x1: x,
           y1: 80,
@@ -136,7 +136,7 @@ export const BACTERIUM = {
     ),
     ...[130, 190, 250].map(
       (x) =>
-        /** @type {import('#lib/domain/diagrams.js').Shape} */ ({
+        /** @type {import('#lib/domain/biology/diagrams.js').Shape} */ ({
           kind: 'line',
           x1: x,
           y1: 160,
@@ -191,7 +191,7 @@ export const BACTERIUM = {
       [175, 140],
     ].map(
       ([cx, cy]) =>
-        /** @type {import('#lib/domain/diagrams.js').Shape} */ ({
+        /** @type {import('#lib/domain/biology/diagrams.js').Shape} */ ({
           kind: 'circle',
           cx,
           cy,

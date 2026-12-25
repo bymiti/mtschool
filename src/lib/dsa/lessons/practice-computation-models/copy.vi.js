@@ -1,7 +1,7 @@
-/** @typedef {import('$lib/algo-engine/practice-computation-models.js').MatchFrame} MatchFrame */
-/** @typedef {import('$lib/algo-engine/practice-computation-models.js').Model} Model */
+/** @typedef {import('#lib/dsa/algo-engine/practice-computation-models.js').MatchFrame} MatchFrame */
+/** @typedef {import('#lib/dsa/algo-engine/practice-computation-models.js').Model} Model */
 
-import { formatRounded } from '$lib/components/number-format.js';
+import { formatRounded } from '#lib/dsa/components/number-format.js';
 
 /** Whole numbers in plain digits, ratios with two decimals, ∞ for no bound. @param {number} v */
 const num = (v) => (!Number.isFinite(v) ? '∞' : Number.isInteger(v) ? String(v) : formatRounded(v));
@@ -221,7 +221,7 @@ export const vi = {
     ['Trực tuyến', 'Tỉ số cạnh tranh', 'Thuê ván trượt 2 − 1/b; phân trang LRU k'],
   ],
   practiceTitle: 'Luyện tập',
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'number',

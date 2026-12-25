@@ -1,14 +1,14 @@
 <script>
-  import ArrayStrip from '$lib/components/array-strip.svelte';
-  import ChipList from '$lib/components/chip-list.svelte';
-  import CodePanel from '$lib/components/code-panel.svelte';
-  import { letter } from '$lib/components/graph-editor.js';
-  import LessonLayout from '$lib/components/lesson-layout.svelte';
-  import { createFieldGuard, enterField, wholeInRange } from '$lib/components/numeric-field.js';
-  import PracticeBlock from '$lib/components/practice-block.svelte';
-  import StepControls from '$lib/components/step-controls.svelte';
-  import TreeView from '$lib/components/tree-view.svelte';
-  import { STATE_BG } from '$lib/components/visual-state.js';
+  import ArrayStrip from '#lib/dsa/components/array-strip.svelte';
+  import ChipList from '#lib/dsa/components/chip-list.svelte';
+  import CodePanel from '#lib/dsa/components/code-panel.svelte';
+  import { letter } from '#lib/dsa/components/graph-editor.js';
+  import LessonLayout from '#lib/dsa/components/lesson-layout.svelte';
+  import { createFieldGuard, enterField, wholeInRange } from '#lib/dsa/components/numeric-field.js';
+  import PracticeBlock from '#lib/dsa/components/practice-block.svelte';
+  import StepControls from '#lib/dsa/components/step-controls.svelte';
+  import TreeView from '#lib/dsa/components/tree-view.svelte';
+  import { STATE_BG } from '#lib/dsa/components/visual-state.js';
   import {
     GRID,
     MAX_POINTS,
@@ -16,18 +16,18 @@
     randomPoints,
     rangeTreePseudocode,
     rangeTreeTrace,
-  } from '$lib/algo-engine/range-trees.js';
-  import { vi as m } from '$lib/lessons/range-trees/copy.vi.js';
-  import PointPlane from '$lib/components/point-plane.svelte';
-  import { createPlayer } from '$lib/player/player.svelte.js';
+  } from '#lib/dsa/algo-engine/range-trees.js';
+  import { vi as m } from '#lib/dsa/lessons/range-trees/copy.vi.js';
+  import PointPlane from '#lib/dsa/components/point-plane.svelte';
+  import { createPlayer } from '#lib/dsa/player/player.svelte.js';
 
-  /** @typedef {import('$lib/algo-engine/range-trees.js').RangePoint} RangePoint */
-  /** @typedef {import('$lib/algo-engine/range-trees.js').RangeNode} RangeNode */
-  /** @typedef {import('$lib/algo-engine/range-trees.js').RangeQuery} RangeQuery */
-  /** @typedef {import('$lib/components/visual-state.js').VisualState} VisualState */
-  /** @typedef {import('$lib/components/tree-layout.js').TreeNode} TreeNode */
-  /** @typedef {import('$lib/components/plane-types.js').PlanePoint} PlanePoint */
-  /** @typedef {import('$lib/components/plane-types.js').PlaneSegment} PlaneSegment */
+  /** @typedef {import('#lib/dsa/algo-engine/range-trees.js').RangePoint} RangePoint */
+  /** @typedef {import('#lib/dsa/algo-engine/range-trees.js').RangeNode} RangeNode */
+  /** @typedef {import('#lib/dsa/algo-engine/range-trees.js').RangeQuery} RangeQuery */
+  /** @typedef {import('#lib/dsa/components/visual-state.js').VisualState} VisualState */
+  /** @typedef {import('#lib/dsa/components/tree-layout.js').TreeNode} TreeNode */
+  /** @typedef {import('#lib/dsa/components/plane-types.js').PlanePoint} PlanePoint */
+  /** @typedef {import('#lib/dsa/components/plane-types.js').PlaneSegment} PlaneSegment */
   /** @typedef {keyof typeof RANGE_PRESETS} Preset */
   /** @typedef {keyof typeof m.roles} Role */
 

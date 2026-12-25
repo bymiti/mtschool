@@ -5,7 +5,7 @@
  * learner's calculated concentration.
  * Volumes are in mL, concentrations in mol/L.
  */
-import { strongAcidPh, strongBasePh } from '#lib/domain/ph.js';
+import { strongAcidPh, strongBasePh } from '#lib/domain/chemistry/ph.js';
 
 /** Standard HCl solution in the flask. */
 export const ACID_C = 0.1;

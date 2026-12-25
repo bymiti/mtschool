@@ -1,6 +1,6 @@
 <script>
   import SegmentedControl from '#lib/core/segmented-control.svelte';
-  import ChemFormula from '#lib/domain/chem-formula.svelte';
+  import ChemFormula from '#lib/domain/chemistry/chem-formula.svelte';
   import CondensedText from './condensed-text.svelte';
   import { FORMS, hydrogensOf } from './engine.js';
 

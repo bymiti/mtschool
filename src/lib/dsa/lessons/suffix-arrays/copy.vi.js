@@ -1,4 +1,4 @@
-/** @typedef {import('$lib/algo-engine/suffix-arrays.js').SuffixFrame} SuffixFrame */
+/** @typedef {import('#lib/dsa/algo-engine/suffix-arrays.js').SuffixFrame} SuffixFrame */
 
 export const vi = {
   slug: 'suffix-arrays',
@@ -132,7 +132,7 @@ export const vi = {
     ['Bộ nhớ', 'O(n)', 'Mảng hậu tố, mảng hạng và mảng LCP mỗi mảng gồm n số nguyên.'],
   ],
   practiceTitle: 'Tự kiểm tra',
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'order',

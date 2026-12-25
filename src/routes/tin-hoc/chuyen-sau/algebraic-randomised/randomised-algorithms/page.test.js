@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it } from 'vitest';
 import { flushSync, mount, unmount } from 'svelte';
-import { exerciseProblems } from '$lib/components/answer-check.js';
+import { exerciseProblems } from '#lib/dsa/components/answer-check.js';
 import {
   MAX_N,
   MAX_RUNS,
@@ -11,8 +11,8 @@ import {
   RUN_BATCH,
   expectedComparisons,
   quicksortTrace,
-} from '$lib/algo-engine/randomised-algorithms.js';
-import { vi as m } from '$lib/lessons/randomised-algorithms/copy.vi.js';
+} from '#lib/dsa/algo-engine/randomised-algorithms.js';
+import { vi as m } from '#lib/dsa/lessons/randomised-algorithms/copy.vi.js';
 import Page from './+page.svelte';
 
 /** @type {Record<string, any> | null} */

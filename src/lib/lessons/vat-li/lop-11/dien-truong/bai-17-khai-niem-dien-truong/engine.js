@@ -5,7 +5,7 @@
  * proportional to each charge.
  */
 import { tidy } from '#lib/core/number-format.js';
-import { traceFieldLine } from '#lib/domain/vector-field.js';
+import { traceFieldLine } from '#lib/domain/physics/vector-field.js';
 import { fieldAt } from '../_shared/charges.js';
 
 /** @typedef {{ x: number, y: number, q: number }} Placed position in cm, charge in nC */

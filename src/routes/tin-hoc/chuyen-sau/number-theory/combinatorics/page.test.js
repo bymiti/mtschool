@@ -1,15 +1,15 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it } from 'vitest';
 import { flushSync, mount, unmount } from 'svelte';
-import { exerciseProblems } from '$lib/components/answer-check.js';
+import { exerciseProblems } from '#lib/dsa/components/answer-check.js';
 import {
   binomial,
   catalan,
   lucasTrace,
   MAX_PRIME,
   MAX_ROWS,
-} from '$lib/algo-engine/combinatorics.js';
-import { vi as m } from '$lib/lessons/combinatorics/copy.vi.js';
+} from '#lib/dsa/algo-engine/combinatorics.js';
+import { vi as m } from '#lib/dsa/lessons/combinatorics/copy.vi.js';
 import Page from './+page.svelte';
 
 /** @type {Record<string, any> | null} */

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { oldToneMarks } from '$lib/components/tone-marks.js';
-import { chapters, findLesson } from '$lib/curriculum/index.js';
-import { english } from '$lib/i18n/glossary.js';
+import { oldToneMarks } from '#lib/dsa/components/tone-marks.js';
+import { chapters, findLesson } from '#lib/dsa/curriculum/index.js';
+import { english } from '#lib/dsa/i18n/glossary.js';
 import { allTerms, fold, groups, letterOf, termsForLesson } from './index.js';
 
 // Raw sources, for the size budget only.

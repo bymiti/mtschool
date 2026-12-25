@@ -1,4 +1,4 @@
-/** @typedef {import('$lib/algo-engine/regular-expressions-nfa.js').NfaFrame} NfaFrame */
+/** @typedef {import('#lib/dsa/algo-engine/regular-expressions-nfa.js').NfaFrame} NfaFrame */
 
 /** @param {number[]} set */
 const setText = (set) => `{${set.join(', ')}}`;
@@ -137,7 +137,7 @@ export const vi = {
     ['Bộ nhớ', 'O(m)', 'Đồ thị, cộng một tập đang hoạt động chứa nhiều nhất tất cả trạng thái.'],
   ],
   practiceTitle: 'Tự kiểm tra',
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'number',

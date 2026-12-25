@@ -6,7 +6,7 @@
  * same spin). Covers the first 20 elements, the scope of the lesson; the 3d
  * row is drawn to show that 4s fills first.
  */
-import { element, formatConfiguration, shellCounts } from '#lib/domain/elements.js';
+import { element, formatConfiguration, shellCounts } from '#lib/domain/chemistry/elements.js';
 
 /** @typedef {1 | -1} Spin up (1) or down (-1) */
 /** @typedef {Spin[][]} Boxes the orbitals of one subshell, each holding 0-2 spins */

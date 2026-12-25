@@ -12,7 +12,7 @@
  */
 
 import { parseValueList } from './parse-values.js';
-import { makeHeap } from '$lib/components/item-heap.js';
+import { makeHeap } from '#lib/dsa/components/item-heap.js';
 
 /**
  * @typedef {'median'|'closest'} HeapProblem

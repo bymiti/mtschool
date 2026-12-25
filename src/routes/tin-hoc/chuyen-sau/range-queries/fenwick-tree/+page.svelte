@@ -1,11 +1,11 @@
 <script>
-  import { enterField, wholeInRange } from '$lib/components/numeric-field.js';
-  import ChipList from '$lib/components/chip-list.svelte';
-  import CodePanel from '$lib/components/code-panel.svelte';
-  import LessonLayout from '$lib/components/lesson-layout.svelte';
-  import PracticeBlock from '$lib/components/practice-block.svelte';
-  import StepControls from '$lib/components/step-controls.svelte';
-  import { STATE_BG } from '$lib/components/visual-state.js';
+  import { enterField, wholeInRange } from '#lib/dsa/components/numeric-field.js';
+  import ChipList from '#lib/dsa/components/chip-list.svelte';
+  import CodePanel from '#lib/dsa/components/code-panel.svelte';
+  import LessonLayout from '#lib/dsa/components/lesson-layout.svelte';
+  import PracticeBlock from '#lib/dsa/components/practice-block.svelte';
+  import StepControls from '#lib/dsa/components/step-controls.svelte';
+  import { STATE_BG } from '#lib/dsa/components/visual-state.js';
   import {
     MAX_OPS,
     MAX_VALUE,
@@ -15,13 +15,13 @@
     fenwickTrace,
     lowbit,
     parseFenwickValues,
-  } from '$lib/algo-engine/fenwick-tree.js';
-  import { vi as m } from '$lib/lessons/fenwick-tree/copy.vi.js';
-  import { createPlayer } from '$lib/player/player.svelte.js';
+  } from '#lib/dsa/algo-engine/fenwick-tree.js';
+  import { vi as m } from '#lib/dsa/lessons/fenwick-tree/copy.vi.js';
+  import { createPlayer } from '#lib/dsa/player/player.svelte.js';
   import FenwickArcs from './fenwick-arcs.svelte';
 
-  /** @typedef {import('$lib/algo-engine/fenwick-tree.js').FenwickOp} FenwickOp */
-  /** @typedef {import('$lib/components/visual-state.js').VisualState} VisualState */
+  /** @typedef {import('#lib/dsa/algo-engine/fenwick-tree.js').FenwickOp} FenwickOp */
+  /** @typedef {import('#lib/dsa/components/visual-state.js').VisualState} VisualState */
 
   // A fixed first input keeps the prerendered HTML and the hydrated page identical.
   const INITIAL = [3, 1, 4, 1, 5, 9, 2, 6];

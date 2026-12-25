@@ -2,8 +2,8 @@
   import FeedbackNote from '#lib/core/feedback-note.svelte';
   import SegmentedControl from '#lib/core/segmented-control.svelte';
   import { button } from '#lib/core/ui.js';
-  import PopulationChart from '#lib/domain/population-chart.svelte';
-  import { PYRAMID_LABELS, pyramidShape } from '#lib/domain/population.js';
+  import PopulationChart from '#lib/domain/biology/population-chart.svelte';
+  import { PYRAMID_LABELS, pyramidShape } from '#lib/domain/biology/population.js';
   import { SCENARIOS, SHAPE_CHOICES, forecast, shapeOf } from './engine.js';
 
   let scenarioId = $state(SCENARIOS[0].id);

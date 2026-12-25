@@ -1,4 +1,4 @@
-/** @typedef {import('$lib/algo-engine/strongly-connected-components.js').SccFrame} SccFrame */
+/** @typedef {import('#lib/dsa/algo-engine/strongly-connected-components.js').SccFrame} SccFrame */
 
 /** @param {string[]} names @param {number} i */
 const nm = (names, i) => names[i] ?? String(i);
@@ -160,7 +160,7 @@ export const vi = {
     ],
   ],
   practiceTitle: 'Tự kiểm tra',
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'number',

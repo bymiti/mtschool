@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it } from 'vitest';
 import { flushSync, mount, unmount } from 'svelte';
-import { exerciseProblems } from '$lib/components/answer-check.js';
+import { exerciseProblems } from '#lib/dsa/components/answer-check.js';
 import {
   GAME_PRESETS,
   MAX_MOVE,
@@ -13,8 +13,8 @@ import {
   grundyValues,
   nimSum,
   winningMoves,
-} from '$lib/algo-engine/sprague-grundy.js';
-import { vi as m } from '$lib/lessons/sprague-grundy/copy.vi.js';
+} from '#lib/dsa/algo-engine/sprague-grundy.js';
+import { vi as m } from '#lib/dsa/lessons/sprague-grundy/copy.vi.js';
 import Page from './+page.svelte';
 
 /** @type {Record<string, any> | null} */

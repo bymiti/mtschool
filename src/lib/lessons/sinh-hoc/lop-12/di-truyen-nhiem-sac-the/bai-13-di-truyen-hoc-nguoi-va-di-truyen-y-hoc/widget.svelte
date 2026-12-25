@@ -2,15 +2,15 @@
   import FeedbackNote from '#lib/core/feedback-note.svelte';
   import SegmentedControl from '#lib/core/segmented-control.svelte';
   import { button } from '#lib/core/ui.js';
-  import PedigreeChart from '#lib/domain/pedigree-chart.svelte';
-  import { MODES, MODE_LABELS } from '#lib/domain/pedigree.js';
+  import PedigreeChart from '#lib/domain/biology/pedigree-chart.svelte';
+  import { MODES, MODE_LABELS } from '#lib/domain/biology/pedigree.js';
   import { FAMILIES, clues, judge } from './engine.js';
 
   let familyId = $state(FAMILIES[0].id);
   const family = $derived(FAMILIES.find((f) => f.id === familyId) ?? FAMILIES[0]);
-  /** @type {import('#lib/domain/pedigree.js').Pedigree} */
+  /** @type {import('#lib/domain/biology/pedigree.js').Pedigree} */
   let pedigree = $state(structuredClone(FAMILIES[0].pedigree));
-  /** @type {import('#lib/domain/pedigree.js').Mode | null} */
+  /** @type {import('#lib/domain/biology/pedigree.js').Mode | null} */
   let guess = $state(null);
   let showClues = $state(false);
   let full = $state(false);

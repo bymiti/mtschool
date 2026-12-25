@@ -1,5 +1,5 @@
-/** @typedef {import('$lib/algo-engine/sets-maps-counting.js').CountFrame} CountFrame */
-/** @typedef {import('$lib/algo-engine/sets-maps-counting.js').CountMode} CountMode */
+/** @typedef {import('#lib/dsa/algo-engine/sets-maps-counting.js').CountFrame} CountFrame */
+/** @typedef {import('#lib/dsa/algo-engine/sets-maps-counting.js').CountMode} CountMode */
 
 /** @param {string} w */
 const q = (w) => `“${w}”`;
@@ -123,7 +123,7 @@ export const vi = {
   },
 
   practiceTitle: 'Tự kiểm tra',
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'number',

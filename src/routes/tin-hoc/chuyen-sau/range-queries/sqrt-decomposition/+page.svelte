@@ -1,17 +1,17 @@
 <script>
-  import LessonLayout from '$lib/components/lesson-layout.svelte';
-  import PracticeBlock from '$lib/components/practice-block.svelte';
-  import SegmentedControl from '$lib/components/segmented-control.svelte';
-  import StepControls from '$lib/components/step-controls.svelte';
-  import { blocksTrace, moTrace } from '$lib/algo-engine/sqrt-decomposition.js';
-  import { vi as m } from '$lib/lessons/sqrt-decomposition/copy.vi.js';
-  import { createPlayer } from '$lib/player/player.svelte.js';
+  import LessonLayout from '#lib/dsa/components/lesson-layout.svelte';
+  import PracticeBlock from '#lib/dsa/components/practice-block.svelte';
+  import SegmentedControl from '#lib/dsa/components/segmented-control.svelte';
+  import StepControls from '#lib/dsa/components/step-controls.svelte';
+  import { blocksTrace, moTrace } from '#lib/dsa/algo-engine/sqrt-decomposition.js';
+  import { vi as m } from '#lib/dsa/lessons/sqrt-decomposition/copy.vi.js';
+  import { createPlayer } from '#lib/dsa/player/player.svelte.js';
   import BlocksPanel from './blocks-panel.svelte';
   import MoPanel from './mo-panel.svelte';
   import { BLOCK_START, BLOCK_START_OPS, MO_PRESETS } from './start-inputs.js';
 
-  /** @typedef {import('$lib/algo-engine/sqrt-decomposition.js').BlockOp} BlockOp */
-  /** @typedef {import('$lib/algo-engine/sqrt-decomposition.js').MoQuery} MoQuery */
+  /** @typedef {import('#lib/dsa/algo-engine/sqrt-decomposition.js').BlockOp} BlockOp */
+  /** @typedef {import('#lib/dsa/algo-engine/sqrt-decomposition.js').MoQuery} MoQuery */
 
   // Fixed first inputs keep the prerendered HTML and the hydrated page identical.
   let mode = $state('blocks');

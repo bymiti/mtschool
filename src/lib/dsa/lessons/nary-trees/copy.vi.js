@@ -1,4 +1,4 @@
-/** @typedef {import('$lib/algo-engine/nary-trees.js').NaryFrame} NaryFrame */
+/** @typedef {import('#lib/dsa/algo-engine/nary-trees.js').NaryFrame} NaryFrame */
 
 /** @param {number} h */
 const hText = (h) => (h < 0 ? '−1' : String(h));
@@ -123,7 +123,7 @@ export const vi = {
     ['Bộ nhớ danh sách con', 'O(n)', 'Mọi nút trừ gốc xuất hiện trong đúng một danh sách.'],
   ],
   practiceTitle: 'Tự kiểm tra',
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'number',

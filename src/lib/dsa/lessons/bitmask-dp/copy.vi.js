@@ -1,4 +1,4 @@
-/** @typedef {import('$lib/algo-engine/bitmask-dp.js').TspFrame} TspFrame */
+/** @typedef {import('#lib/dsa/algo-engine/bitmask-dp.js').TspFrame} TspFrame */
 
 /** @param {number} c */
 const city = (c) => String.fromCharCode(65 + c);
@@ -153,7 +153,7 @@ export const vi = {
     ['Vét cạn', 'O(n!)', '(n − 1)! thứ tự các thành phố sau A, mỗi thứ tự đo trong O(n).'],
   ],
   practiceTitle: 'Tự kiểm tra',
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'number',

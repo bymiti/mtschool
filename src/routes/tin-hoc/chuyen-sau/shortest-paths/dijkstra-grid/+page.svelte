@@ -1,22 +1,22 @@
 <script>
-  import ChipList from '$lib/components/chip-list.svelte';
-  import CodePanel from '$lib/components/code-panel.svelte';
-  import GridBoard from '$lib/components/grid-board.svelte';
-  import LessonLayout from '$lib/components/lesson-layout.svelte';
-  import SegmentedControl from '$lib/components/segmented-control.svelte';
-  import StepControls from '$lib/components/step-controls.svelte';
+  import ChipList from '#lib/dsa/components/chip-list.svelte';
+  import CodePanel from '#lib/dsa/components/code-panel.svelte';
+  import GridBoard from '#lib/dsa/components/grid-board.svelte';
+  import LessonLayout from '#lib/dsa/components/lesson-layout.svelte';
+  import SegmentedControl from '#lib/dsa/components/segmented-control.svelte';
+  import StepControls from '#lib/dsa/components/step-controls.svelte';
   import {
     MUD_COST,
     dijkstraGridTrace,
     dijkstraPseudocode,
     pathCost,
     randomTerrain,
-  } from '$lib/algo-engine/dijkstra-grid.js';
-  import { bfsGridTrace } from '$lib/algo-engine/graph.js';
-  import { vi as m } from '$lib/lessons/dijkstra-grid/copy.vi.js';
-  import { createGridEditor } from '$lib/player/grid-editor.svelte.js';
+  } from '#lib/dsa/algo-engine/dijkstra-grid.js';
+  import { bfsGridTrace } from '#lib/dsa/algo-engine/graph.js';
+  import { vi as m } from '#lib/dsa/lessons/dijkstra-grid/copy.vi.js';
+  import { createGridEditor } from '#lib/dsa/player/grid-editor.svelte.js';
 
-  /** @typedef {import('$lib/player/grid-editor.svelte.js').GridInput} GridInput */
+  /** @typedef {import('#lib/dsa/player/grid-editor.svelte.js').GridInput} GridInput */
   const TOOLS = /** @type {(keyof typeof m.tools)[]} */ (Object.keys(m.tools));
   const ROWS = 10;
   const COLS = 16;
@@ -35,7 +35,7 @@
 
   /**
    * The mud layer: the page owns the costs, the editor decides when to change them.
-   * @type {import('$lib/player/grid-editor.svelte.js').TerrainTool}
+   * @type {import('#lib/dsa/player/grid-editor.svelte.js').TerrainTool}
    */
   const mud = {
     tool: 'mud',

@@ -35,7 +35,7 @@
 
 {#if last}
   <a
-    href={resolve(/** @type {import('$app/types').Path} */ (last.path))}
+    href={resolve(/** @type {'/'} */ (last.path))}
     class="mx-auto mb-4 flex min-h-24 max-w-md items-center justify-center px-4 py-2 {hubCard}"
   >
     <span class="line-clamp-3 font-semibold text-indigo-700">{resume.label(last.title)}</span>

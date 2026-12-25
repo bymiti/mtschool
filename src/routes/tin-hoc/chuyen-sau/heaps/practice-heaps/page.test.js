@@ -2,9 +2,9 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { flushSync, mount, unmount } from 'svelte';
 import Page from './+page.svelte';
-import { medianTrace } from '$lib/algo-engine/practice-heaps.js';
-import { exerciseProblems } from '$lib/components/answer-check.js';
-import { vi as m } from '$lib/lessons/practice-heaps/copy.vi.js';
+import { medianTrace } from '#lib/dsa/algo-engine/practice-heaps.js';
+import { exerciseProblems } from '#lib/dsa/components/answer-check.js';
+import { vi as m } from '#lib/dsa/lessons/practice-heaps/copy.vi.js';
 
 /** @type {Record<string, any> | null} */
 let app = null;

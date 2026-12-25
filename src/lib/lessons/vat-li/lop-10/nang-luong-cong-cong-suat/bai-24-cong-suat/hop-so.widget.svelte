@@ -4,8 +4,8 @@
   import SegmentedControl from '#lib/core/segmented-control.svelte';
   import SliderField from '#lib/core/slider-field.svelte';
   import { card } from '#lib/core/ui.js';
-  import { ticksUpTo } from '#lib/domain/ticks.js';
-  import XyPlot from '#lib/domain/xy-plot.svelte';
+  import { ticksUpTo } from '#lib/domain/physics/ticks.js';
+  import XyPlot from '#lib/domain/physics/xy-plot.svelte';
   import { GEARS, ROADS, bestGear, pullOf } from './engine.js';
 
   const V_MAX = 40;

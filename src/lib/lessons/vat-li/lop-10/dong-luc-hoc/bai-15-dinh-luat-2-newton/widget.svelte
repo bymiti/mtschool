@@ -5,7 +5,7 @@
   import SliderField from '#lib/core/slider-field.svelte';
   import { button, card } from '#lib/core/ui.js';
   import { linear } from '#lib/core/visuals/svg-math.js';
-  import { arrowHead, shaftEnd } from '#lib/domain/arrow.js';
+  import { arrowHead, shaftEnd } from '#lib/domain/physics/arrow.js';
   import DataPlot from './data-plot.svelte';
   import {
     FORCES,

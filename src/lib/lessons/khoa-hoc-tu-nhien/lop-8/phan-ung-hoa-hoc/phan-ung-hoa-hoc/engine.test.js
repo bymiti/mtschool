@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { parseFormula } from '#lib/domain/formula.js';
-import { isBalanced, parseEquation } from '#lib/domain/equation.js';
+import { parseFormula } from '#lib/domain/chemistry/formula.js';
+import { isBalanced, parseEquation } from '#lib/domain/chemistry/equation.js';
 import {
   REACTIONS,
   atomTally,

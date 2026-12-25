@@ -17,7 +17,7 @@
         {#if i > 0}<span aria-hidden="true">›</span>{/if}
         {#if item.href && i < items.length - 1}
           <a
-            href={resolve(/** @type {import('$app/types').Path} */ (item.href))}
+            href={resolve(/** @type {'/'} */ (item.href))}
             class="rounded py-1 text-indigo-600 hover:underline {focusRing}">{item.label}</a
           >
         {:else}

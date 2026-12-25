@@ -6,7 +6,7 @@
  * of field lines outside the magnet, which is all the lesson draws; the
  * inside of each body is hidden. Coordinates are in field units, y up.
  */
-import { fieldAt, traceFieldLine } from '#lib/domain/vector-field.js';
+import { fieldAt, traceFieldLine } from '#lib/domain/physics/vector-field.js';
 
 /** @typedef {{ x: number, y: number }} Vec */
 /** @typedef {{ x: number, y: number, strength: number }} Source */

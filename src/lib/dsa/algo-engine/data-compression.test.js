@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { vi as m } from '$lib/lessons/data-compression/copy.vi.js';
+import { vi as m } from '#lib/dsa/lessons/data-compression/copy.vi.js';
 import {
   COMPRESSION_PRESETS,
   FIRST_LZW_CODE,

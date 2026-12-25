@@ -1,6 +1,6 @@
-/** @typedef {import('$lib/algo-engine/knapsack-subset-sum.js').KnapFrame} KnapFrame */
-/** @typedef {import('$lib/algo-engine/knapsack-subset-sum.js').KnapProblem} KnapProblem */
-/** @typedef {import('$lib/algo-engine/knapsack-subset-sum.js').KnapLayout} KnapLayout */
+/** @typedef {import('#lib/dsa/algo-engine/knapsack-subset-sum.js').KnapFrame} KnapFrame */
+/** @typedef {import('#lib/dsa/algo-engine/knapsack-subset-sum.js').KnapProblem} KnapProblem */
+/** @typedef {import('#lib/dsa/algo-engine/knapsack-subset-sum.js').KnapLayout} KnapLayout */
 
 /** @param {number[]} items */
 const names = (items) => items.map((i) => `món ${i}`).join(', ');
@@ -231,7 +231,7 @@ export const vi = {
     ['Đi ngược', 'O(n)', 'Mỗi món một bước, từ hàng n về hàng 0.'],
   ],
   practiceTitle: 'Tự kiểm tra',
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'number',

@@ -1,8 +1,8 @@
 <script>
   import FeedbackNote from '#lib/core/feedback-note.svelte';
   import SegmentedControl from '#lib/core/segmented-control.svelte';
-  import PhasePlayer from '#lib/domain/phase-player.svelte';
-  import { BLUE, distinctTypes, gametesOf, meiosisFrames } from '#lib/domain/frames.js';
+  import PhasePlayer from '#lib/domain/biology/phase-player.svelte';
+  import { BLUE, distinctTypes, gametesOf, meiosisFrames } from '#lib/domain/biology/frames.js';
 
   const crossOptions = [
     { value: 'yes', label: 'Có trao đổi chéo' },

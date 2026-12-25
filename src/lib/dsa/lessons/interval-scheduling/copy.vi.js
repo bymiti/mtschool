@@ -1,5 +1,5 @@
-/** @typedef {import('$lib/algo-engine/interval-scheduling.js').IntervalFrame} IntervalFrame */
-/** @typedef {import('$lib/algo-engine/interval-scheduling.js').Rule} Rule */
+/** @typedef {import('#lib/dsa/algo-engine/interval-scheduling.js').IntervalFrame} IntervalFrame */
+/** @typedef {import('#lib/dsa/algo-engine/interval-scheduling.js').Rule} Rule */
 
 /** Interval names: A, B, C, … in the typed order. @param {number} i */
 const name = (i) => String.fromCharCode(65 + i);
@@ -183,7 +183,7 @@ export const vi = {
     ],
     ['Bộ nhớ thêm', 'O(n)', 'Thứ tự đã sắp xếp, danh sách đã chọn và heap.'],
   ],
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'number',

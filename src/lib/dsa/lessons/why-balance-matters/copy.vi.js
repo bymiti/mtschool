@@ -1,4 +1,4 @@
-/** @typedef {import('$lib/algo-engine/why-balance-matters.js').WhyBalanceFrame} WhyBalanceFrame */
+/** @typedef {import('#lib/dsa/algo-engine/why-balance-matters.js').WhyBalanceFrame} WhyBalanceFrame */
 
 /** Vietnamese names of the two rotation directions. */
 const SIDE = /** @type {const} */ ({ left: 'trái', right: 'phải' });
@@ -105,7 +105,7 @@ export const vi = {
   nextTeaser:
     'Bài sau đi sâu vào cây AVL: hệ số cân bằng, bốn trường hợp lệch và cách phép quay đơn, quay kép sửa chúng.',
   practiceTitle: 'Tự kiểm tra',
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'number',

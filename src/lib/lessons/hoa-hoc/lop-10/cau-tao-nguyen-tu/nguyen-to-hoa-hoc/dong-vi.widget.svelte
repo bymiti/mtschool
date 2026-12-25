@@ -1,7 +1,7 @@
 <script>
   import Tex from '#lib/components/tex.svelte';
   import SegmentedControl from '#lib/core/segmented-control.svelte';
-  import AtomModel from '#lib/domain/atom-model.svelte';
+  import AtomModel from '#lib/domain/chemistry/atom-model.svelte';
   import { ISOTOPE_SETS, notationTex, particles } from './engine.js';
 
   const ELEMENT_OPTIONS = ISOTOPE_SETS.map((s, i) => ({ value: i, label: s.name }));

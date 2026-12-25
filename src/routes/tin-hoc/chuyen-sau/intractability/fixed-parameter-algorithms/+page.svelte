@@ -1,13 +1,13 @@
 <script>
-  import CodePanel from '$lib/components/code-panel.svelte';
-  import GraphCanvas from '$lib/components/graph-canvas.svelte';
-  import { graphShape, letter } from '$lib/components/graph-editor.js';
-  import LessonLayout from '$lib/components/lesson-layout.svelte';
-  import PracticeBlock from '$lib/components/practice-block.svelte';
-  import SegmentedControl from '$lib/components/segmented-control.svelte';
-  import StepControls from '$lib/components/step-controls.svelte';
-  import TreeView from '$lib/components/tree-view.svelte';
-  import { STATE_BG } from '$lib/components/visual-state.js';
+  import CodePanel from '#lib/dsa/components/code-panel.svelte';
+  import GraphCanvas from '#lib/dsa/components/graph-canvas.svelte';
+  import { graphShape, letter } from '#lib/dsa/components/graph-editor.js';
+  import LessonLayout from '#lib/dsa/components/lesson-layout.svelte';
+  import PracticeBlock from '#lib/dsa/components/practice-block.svelte';
+  import SegmentedControl from '#lib/dsa/components/segmented-control.svelte';
+  import StepControls from '#lib/dsa/components/step-controls.svelte';
+  import TreeView from '#lib/dsa/components/tree-view.svelte';
+  import { STATE_BG } from '#lib/dsa/components/visual-state.js';
   import {
     FPT_PRESETS,
     MAX_K,
@@ -15,17 +15,17 @@
     fptPseudocode,
     fptTrace,
     subsetsUpTo,
-  } from '$lib/algo-engine/fixed-parameter-algorithms.js';
-  import { vi as m } from '$lib/lessons/fixed-parameter-algorithms/copy.vi.js';
-  import { createPlayer } from '$lib/player/player.svelte.js';
+  } from '#lib/dsa/algo-engine/fixed-parameter-algorithms.js';
+  import { vi as m } from '#lib/dsa/lessons/fixed-parameter-algorithms/copy.vi.js';
+  import { createPlayer } from '#lib/dsa/player/player.svelte.js';
 
-  /** @typedef {import('$lib/components/graph-editor.js').GraphNode} GraphNode */
-  /** @typedef {import('$lib/components/graph-editor.js').GraphEdge} GraphEdge */
-  /** @typedef {import('$lib/components/visual-state.js').VisualState} VisualState */
-  /** @typedef {import('$lib/components/tree-layout.js').TreeNode} TreeNode */
-  /** @typedef {import('$lib/algo-engine/fixed-parameter-algorithms.js').FptFrame} FptFrame */
-  /** @typedef {import('$lib/algo-engine/fixed-parameter-algorithms.js').FptPreset} FptPreset */
-  /** @typedef {import('$lib/algo-engine/fixed-parameter-algorithms.js').SearchStatus} SearchStatus */
+  /** @typedef {import('#lib/dsa/components/graph-editor.js').GraphNode} GraphNode */
+  /** @typedef {import('#lib/dsa/components/graph-editor.js').GraphEdge} GraphEdge */
+  /** @typedef {import('#lib/dsa/components/visual-state.js').VisualState} VisualState */
+  /** @typedef {import('#lib/dsa/components/tree-layout.js').TreeNode} TreeNode */
+  /** @typedef {import('#lib/dsa/algo-engine/fixed-parameter-algorithms.js').FptFrame} FptFrame */
+  /** @typedef {import('#lib/dsa/algo-engine/fixed-parameter-algorithms.js').FptPreset} FptPreset */
+  /** @typedef {import('#lib/dsa/algo-engine/fixed-parameter-algorithms.js').SearchStatus} SearchStatus */
 
   /** @param {FptPreset} p */
   const nodesOf = (p) =>

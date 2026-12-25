@@ -1,6 +1,6 @@
-/** @typedef {import('$lib/algo-engine/van-emde-boas.js').VebFrame} VebFrame */
-/** @typedef {import('$lib/algo-engine/van-emde-boas.js').VebOp} VebOp */
-/** @typedef {import('$lib/algo-engine/van-emde-boas.js').VebOpType} VebOpType */
+/** @typedef {import('#lib/dsa/algo-engine/van-emde-boas.js').VebFrame} VebFrame */
+/** @typedef {import('#lib/dsa/algo-engine/van-emde-boas.js').VebOp} VebOp */
+/** @typedef {import('#lib/dsa/algo-engine/van-emde-boas.js').VebOpType} VebOpType */
 
 export const vi = {
   slug: 'van-emde-boas',
@@ -208,7 +208,7 @@ export const vi = {
     ],
   ],
   practiceTitle: 'Tự kiểm tra',
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'text',

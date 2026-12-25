@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { parseFormula } from '#lib/domain/formula.js';
-import { isBalancedText } from '#lib/domain/reaction.js';
+import { parseFormula } from '#lib/domain/chemistry/formula.js';
+import { isBalancedText } from '#lib/domain/chemistry/reaction.js';
 import {
   ALCOHOLS,
   POLYOLS,

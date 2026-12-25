@@ -1,9 +1,14 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it } from 'vitest';
 import { flushSync, mount, unmount } from 'svelte';
-import { exerciseProblems } from '$lib/components/answer-check.js';
-import { MAX_BASE, MAX_BASES, MAX_N, primalityTrace } from '$lib/algo-engine/primality-testing.js';
-import { vi as m } from '$lib/lessons/primality-testing/copy.vi.js';
+import { exerciseProblems } from '#lib/dsa/components/answer-check.js';
+import {
+  MAX_BASE,
+  MAX_BASES,
+  MAX_N,
+  primalityTrace,
+} from '#lib/dsa/algo-engine/primality-testing.js';
+import { vi as m } from '#lib/dsa/lessons/primality-testing/copy.vi.js';
 import Page from './+page.svelte';
 
 /** @type {Record<string, any> | null} */
@@ -202,9 +207,9 @@ describe('primality testing lesson', () => {
   });
 
   it('stores practice answers the engine agrees with', () => {
-    /** @param {import('$lib/algo-engine/primality-testing.js').PrimalityMethod} how @param {number} n @param {number[]} [bases] */
+    /** @param {import('#lib/dsa/algo-engine/primality-testing.js').PrimalityMethod} how @param {number} n @param {number[]} [bases] */
     const end = (how, n, bases = []) =>
-      /** @type {import('$lib/algo-engine/primality-testing.js').PrimalityFrame} */ (
+      /** @type {import('#lib/dsa/algo-engine/primality-testing.js').PrimalityFrame} */ (
         primalityTrace(how, n, bases).at(-1)
       );
     const q = m.practice.map((ex) => /** @type {any} */ (ex));

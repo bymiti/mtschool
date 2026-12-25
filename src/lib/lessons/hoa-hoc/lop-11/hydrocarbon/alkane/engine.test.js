@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { rng } from '#lib/core/drill.js';
-import { buildSkeleton, nameAlkane } from '#lib/domain/alkane-name.js';
+import { buildSkeleton, nameAlkane } from '#lib/domain/chemistry/alkane-name.js';
 import { randomBench } from './engine.js';
 
 describe('the alkane bench', () => {

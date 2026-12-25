@@ -2,9 +2,9 @@
   import LiveRichText from '#lib/components/live-rich-text.svelte';
   import FeedbackNote from '#lib/core/feedback-note.svelte';
   import { button } from '#lib/core/ui.js';
-  import EquationBalancer from '#lib/domain/equation-balancer.svelte';
-  import EquationLine from '#lib/domain/equation-line.svelte';
-  import ChemFormula from '#lib/domain/chem-formula.svelte';
+  import EquationBalancer from '#lib/domain/chemistry/equation-balancer.svelte';
+  import EquationLine from '#lib/domain/chemistry/equation-line.svelte';
+  import ChemFormula from '#lib/domain/chemistry/chem-formula.svelte';
   import { REACTIONS, bookText, halfElectrons, halfTex, scheme } from '../_shared/redox.js';
 
   let at = $state(0);

@@ -1,6 +1,6 @@
 <script>
-  import ChemFormula from '#lib/domain/chem-formula.svelte';
-  import { prettyFormula } from '#lib/domain/formula.js';
+  import ChemFormula from '#lib/domain/chemistry/chem-formula.svelte';
+  import { prettyFormula } from '#lib/domain/chemistry/formula.js';
   import { terms } from './reaction.js';
 
   /** @typedef {import('./reaction.js').Term} Term */

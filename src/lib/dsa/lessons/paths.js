@@ -1,11 +1,19 @@
-import { findLesson, lessonOrder } from '$lib/curriculum/index.js';
+import { findLesson, lessonOrder } from '#lib/dsa/curriculum/index.js';
+
+/** Where the extension lives in the site; nothing else writes this prefix. */
+const ROOT = '/tin-hoc/chuyen-sau';
+
+/** Path of the extension's home page, with its three levels. */
+export function hubPath() {
+  return `${ROOT}/`;
+}
 
 /**
  * Path of a lesson page, written or not.
  * @param {{ topic: string, slug: string }} lesson
  */
 export function lessonPath(lesson) {
-  return `/${lesson.topic}/${lesson.slug}/`;
+  return `${ROOT}/${lesson.topic}/${lesson.slug}/`;
 }
 
 /**
@@ -37,5 +45,5 @@ export function lessonNeighbors(slug) {
  * @param {string} topic
  */
 export function topicPath(topic) {
-  return `/${topic}/`;
+  return `${ROOT}/${topic}/`;
 }

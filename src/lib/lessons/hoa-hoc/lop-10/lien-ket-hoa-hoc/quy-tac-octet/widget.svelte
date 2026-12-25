@@ -3,8 +3,8 @@
   import FeedbackNote from '#lib/core/feedback-note.svelte';
   import SegmentedControl from '#lib/core/segmented-control.svelte';
   import { button } from '#lib/core/ui.js';
-  import { chargeLabel } from '#lib/domain/atom.js';
-  import { prettyFormula } from '#lib/domain/formula.js';
+  import { chargeLabel } from '#lib/domain/chemistry/atom.js';
+  import { prettyFormula } from '#lib/domain/chemistry/formula.js';
   import {
     BOARD,
     PRESETS,

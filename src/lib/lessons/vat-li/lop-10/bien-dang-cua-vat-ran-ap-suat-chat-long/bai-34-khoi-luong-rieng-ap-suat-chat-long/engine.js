@@ -3,7 +3,7 @@
  * passes a pressure on through a closed liquid. Pressures are in pascal, depths
  * in metres, piston areas in cm² and strokes in cm.
  */
-import { material } from '#lib/domain/materials.js';
+import { material } from '#lib/domain/physics/materials.js';
 
 /** The book's free-fall acceleration, in m/s². */
 export const G = 9.8;

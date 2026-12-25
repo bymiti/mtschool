@@ -1,5 +1,5 @@
 <script>
-  import { arrowHead, shaftEnd } from '#lib/domain/arrow.js';
+  import { arrowHead, shaftEnd } from '#lib/domain/physics/arrow.js';
 
   /**
    * One force arrow inside an SVG, tail to tip in pixels, with its name beside

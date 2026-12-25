@@ -1,15 +1,15 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it } from 'vitest';
 import { flushSync, mount, unmount } from 'svelte';
-import { exerciseProblems } from '$lib/components/answer-check.js';
+import { exerciseProblems } from '#lib/dsa/components/answer-check.js';
 import {
   AHO_PRESETS,
   MAX_PATTERNS,
   MAX_PATTERN_LEN,
   MAX_TEXT,
   naiveComparisons,
-} from '$lib/algo-engine/aho-corasick.js';
-import { vi as m } from '$lib/lessons/aho-corasick/copy.vi.js';
+} from '#lib/dsa/algo-engine/aho-corasick.js';
+import { vi as m } from '#lib/dsa/lessons/aho-corasick/copy.vi.js';
 import Page from './+page.svelte';
 
 /** @type {Record<string, any> | null} */

@@ -1,5 +1,5 @@
 <script>
-  import DnaCodonTranslator from '#lib/domain/dna-codon-translator.svelte';
+  import DnaCodonTranslator from '#lib/domain/biology/dna-codon-translator.svelte';
 </script>
 
 <DnaCodonTranslator

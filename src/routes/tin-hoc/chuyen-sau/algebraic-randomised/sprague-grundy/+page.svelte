@@ -1,13 +1,13 @@
 <script>
-  import ArrayStrip from '$lib/components/array-strip.svelte';
-  import CodePanel from '$lib/components/code-panel.svelte';
-  import LessonLayout from '$lib/components/lesson-layout.svelte';
-  import { createFieldGuard, enterField, wholeInRange } from '$lib/components/numeric-field.js';
-  import PracticeBlock from '$lib/components/practice-block.svelte';
-  import SegmentedControl from '$lib/components/segmented-control.svelte';
-  import StepControls from '$lib/components/step-controls.svelte';
-  import { STATE_BG } from '$lib/components/visual-state.js';
-  import { parseValueList } from '$lib/algo-engine/parse-values.js';
+  import ArrayStrip from '#lib/dsa/components/array-strip.svelte';
+  import CodePanel from '#lib/dsa/components/code-panel.svelte';
+  import LessonLayout from '#lib/dsa/components/lesson-layout.svelte';
+  import { createFieldGuard, enterField, wholeInRange } from '#lib/dsa/components/numeric-field.js';
+  import PracticeBlock from '#lib/dsa/components/practice-block.svelte';
+  import SegmentedControl from '#lib/dsa/components/segmented-control.svelte';
+  import StepControls from '#lib/dsa/components/step-controls.svelte';
+  import { STATE_BG } from '#lib/dsa/components/visual-state.js';
+  import { parseValueList } from '#lib/dsa/algo-engine/parse-values.js';
   import {
     GAME_PRESETS,
     MAX_MOVE,
@@ -23,12 +23,12 @@
     nimSum,
     takesFrom,
     winningMoves,
-  } from '$lib/algo-engine/sprague-grundy.js';
-  import { vi as m } from '$lib/lessons/sprague-grundy/copy.vi.js';
-  import { createPlayer } from '$lib/player/player.svelte.js';
+  } from '#lib/dsa/algo-engine/sprague-grundy.js';
+  import { vi as m } from '#lib/dsa/lessons/sprague-grundy/copy.vi.js';
+  import { createPlayer } from '#lib/dsa/player/player.svelte.js';
 
-  /** @typedef {import('$lib/components/visual-state.js').VisualState} VisualState */
-  /** @typedef {import('$lib/algo-engine/sprague-grundy.js').GameRule} GameRule */
+  /** @typedef {import('#lib/dsa/components/visual-state.js').VisualState} VisualState */
+  /** @typedef {import('#lib/dsa/algo-engine/sprague-grundy.js').GameRule} GameRule */
   /** @typedef {keyof typeof GAME_PRESETS} Preset */
 
   const PRESET_KEYS = /** @type {Preset[]} */ (Object.keys(GAME_PRESETS));

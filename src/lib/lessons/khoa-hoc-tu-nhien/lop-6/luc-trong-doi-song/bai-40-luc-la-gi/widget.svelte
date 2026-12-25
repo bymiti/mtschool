@@ -2,8 +2,8 @@
   import SegmentedControl from '#lib/core/segmented-control.svelte';
   import { card } from '#lib/core/ui.js';
   import { formatNumber } from '#lib/core/number-format.js';
-  import { arrowHead, shaftEnd } from '#lib/domain/arrow.js';
-  import { fromPolar, toPolar } from '#lib/domain/vector.js';
+  import { arrowHead, shaftEnd } from '#lib/domain/physics/arrow.js';
+  import { fromPolar, toPolar } from '#lib/domain/physics/vector.js';
   import {
     BALLS,
     DIRECTIONS,

@@ -1,9 +1,9 @@
 <script>
-  import ChipList from '$lib/components/chip-list.svelte';
-  import CodePanel from '$lib/components/code-panel.svelte';
-  import ScrollFrame from '$lib/components/scroll-frame.svelte';
-  import TreeView from '$lib/components/tree-view.svelte';
-  import { STATE_BG, STATE_FILL, stateStroke } from '$lib/components/visual-state.js';
+  import ChipList from '#lib/dsa/components/chip-list.svelte';
+  import CodePanel from '#lib/dsa/components/code-panel.svelte';
+  import ScrollFrame from '#lib/dsa/components/scroll-frame.svelte';
+  import TreeView from '#lib/dsa/components/tree-view.svelte';
+  import { STATE_BG, STATE_FILL, stateStroke } from '#lib/dsa/components/visual-state.js';
   import {
     MAX_INTERVALS,
     MAX_KEY,
@@ -13,19 +13,19 @@
     intervalPseudocode,
     intervalTrace,
     makeIntervalOps,
-  } from '$lib/algo-engine/augmented-trees.js';
-  import { vi as m } from '$lib/lessons/augmented-trees/copy.vi.js';
+  } from '#lib/dsa/algo-engine/augmented-trees.js';
+  import { vi as m } from '#lib/dsa/lessons/augmented-trees/copy.vi.js';
   import { LEGEND, QUERY_TYPES, ROLE_STATE, roleOf } from './node-roles.js';
 
-  /** @typedef {import('$lib/algo-engine/augmented-trees.js').IntervalOp} IntervalOp */
-  /** @typedef {import('$lib/algo-engine/augmented-trees.js').AugFrame} AugFrame */
-  /** @typedef {import('$lib/components/tree-layout.js').TreeNode} TreeNode */
+  /** @typedef {import('#lib/dsa/algo-engine/augmented-trees.js').IntervalOp} IntervalOp */
+  /** @typedef {import('#lib/dsa/algo-engine/augmented-trees.js').AugFrame} AugFrame */
+  /** @typedef {import('#lib/dsa/components/tree-layout.js').TreeNode} TreeNode */
 
   /**
    * The interval half of the lesson: a tree ordered by low endpoint, each node storing the
    * largest high endpoint of its subtree, with the same intervals drawn on a number line.
    * @type {{
-   *   player: ReturnType<typeof import('$lib/player/player.svelte.js').createPlayer<AugFrame>>,
+   *   player: ReturnType<typeof import('#lib/dsa/player/player.svelte.js').createPlayer<AugFrame>>,
    *   ops: IntervalOp[],
    *   preset: string,
    *   controls: import('svelte').Snippet,

@@ -5,7 +5,7 @@
  * one, and each has wrong choices drawn from real mistakes with the reason.
  */
 import { rng, shuffle } from '#lib/core/drill.js';
-import { prettyFormula } from '#lib/domain/formula.js';
+import { prettyFormula } from '#lib/domain/chemistry/formula.js';
 
 /**
  * @typedef {{ formula: string, why: string }} Trap

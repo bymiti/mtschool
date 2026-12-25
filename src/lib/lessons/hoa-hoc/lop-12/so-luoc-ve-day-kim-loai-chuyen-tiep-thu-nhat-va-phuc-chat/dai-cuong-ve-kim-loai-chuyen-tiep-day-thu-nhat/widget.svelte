@@ -5,9 +5,9 @@
   import { formatNumber } from '#lib/core/number-format.js';
   import { button, focusRing } from '#lib/core/ui.js';
   import Tex from '#lib/components/tex.svelte';
-  import ChemFormula from '#lib/domain/chem-formula.svelte';
-  import { prettyFormula } from '#lib/domain/formula.js';
-  import TestTube from '#lib/domain/test-tube.svelte';
+  import ChemFormula from '#lib/domain/chemistry/chem-formula.svelte';
+  import { prettyFormula } from '#lib/domain/chemistry/formula.js';
+  import TestTube from '#lib/domain/chemistry/test-tube.svelte';
   import {
     METALS,
     colouredByD,

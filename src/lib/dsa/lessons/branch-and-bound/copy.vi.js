@@ -1,8 +1,8 @@
-/** @typedef {import('$lib/algo-engine/branch-and-bound.js').BnbFrame} BnbFrame */
-/** @typedef {import('$lib/algo-engine/branch-and-bound.js').BnbNode} BnbNode */
-/** @typedef {import('$lib/algo-engine/branch-and-bound.js').BnbItem} BnbItem */
+/** @typedef {import('#lib/dsa/algo-engine/branch-and-bound.js').BnbFrame} BnbFrame */
+/** @typedef {import('#lib/dsa/algo-engine/branch-and-bound.js').BnbNode} BnbNode */
+/** @typedef {import('#lib/dsa/algo-engine/branch-and-bound.js').BnbItem} BnbItem */
 
-import { formatRounded } from '$lib/components/number-format.js';
+import { formatRounded } from '#lib/dsa/components/number-format.js';
 
 /** At most two decimals, with no trailing zeros. @param {number} v */
 const num = (v) => formatRounded(v);
@@ -135,7 +135,7 @@ export const vi = {
     ],
   ],
   practiceTitle: 'Tự kiểm tra',
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'number',

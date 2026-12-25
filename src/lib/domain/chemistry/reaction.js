@@ -4,7 +4,7 @@
  * precipitate. `terms` splits one into coefficient, formula and mark for
  * drawing; `isBalancedText` checks it against atom conservation.
  */
-import { isBalanced, parseEquation } from '#lib/domain/equation.js';
+import { isBalanced, parseEquation } from '#lib/domain/chemistry/equation.js';
 
 /** @typedef {{ coefficient: number, formula: string, mark: '' | '↑' | '↓' }} Term */
 /** @typedef {{ left: Term[], arrow: string, right: Term[] }} SplitEquation */

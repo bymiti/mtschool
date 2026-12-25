@@ -20,9 +20,9 @@
     signedFlux,
     swing,
   } from './engine.js';
-  import CurrentTrace from '#lib/domain/current-trace.svelte';
-  import Galvanometer from '#lib/domain/galvanometer.svelte';
-  import { pushSample } from '#lib/domain/current-trace.js';
+  import CurrentTrace from '#lib/domain/physics/current-trace.svelte';
+  import Galvanometer from '#lib/domain/physics/galvanometer.svelte';
+  import { pushSample } from '#lib/domain/physics/current-trace.js';
 
   const W = 360;
   const H = 190;

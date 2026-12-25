@@ -1,5 +1,5 @@
-/** @typedef {import('$lib/algo-engine/modular-inverse-crt.js').ModFrame} ModFrame */
-/** @typedef {import('$lib/algo-engine/modular-inverse-crt.js').ModClock} ModClock */
+/** @typedef {import('#lib/dsa/algo-engine/modular-inverse-crt.js').ModFrame} ModFrame */
+/** @typedef {import('#lib/dsa/algo-engine/modular-inverse-crt.js').ModClock} ModClock */
 
 /** Plain text for a number that may be negative. @param {number} v */
 const num = (v) => (v < 0 ? `−${-v}` : String(v));
@@ -210,7 +210,7 @@ export const vi = {
     ['Bộ nhớ', 'O(k)', 'Các đồng dư thức, cộng thêm R và M.'],
   ],
   practiceTitle: 'Tự kiểm tra',
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'number',

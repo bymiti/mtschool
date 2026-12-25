@@ -1,4 +1,4 @@
-/** @typedef {import('$lib/algo-engine/dfs-grid.js').DfsFrame} DfsFrame */
+/** @typedef {import('#lib/dsa/algo-engine/dfs-grid.js').DfsFrame} DfsFrame */
 import { gridCopy } from '../grid-copy.vi.js';
 
 export const vi = {

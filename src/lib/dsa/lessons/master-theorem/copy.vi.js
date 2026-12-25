@@ -1,8 +1,8 @@
-/** @typedef {import('$lib/algo-engine/master-theorem.js').MasterFrame} MasterFrame */
-/** @typedef {import('$lib/algo-engine/master-theorem.js').Recurrence} Recurrence */
-/** @typedef {import('$lib/algo-engine/master-theorem.js').MasterCase} MasterCase */
+/** @typedef {import('#lib/dsa/algo-engine/master-theorem.js').MasterFrame} MasterFrame */
+/** @typedef {import('#lib/dsa/algo-engine/master-theorem.js').Recurrence} Recurrence */
+/** @typedef {import('#lib/dsa/algo-engine/master-theorem.js').MasterCase} MasterCase */
 
-import { decimalComma, formatNumber } from '$lib/components/number-format.js';
+import { decimalComma, formatNumber } from '#lib/dsa/components/number-format.js';
 
 const SUB = /** @type {Record<number, string>} */ ({ 2: '₂', 3: '₃', 4: '₄' });
 
@@ -126,7 +126,7 @@ export const vi = {
   recLine: (r, n) => `T(n) = ${recText(r)}, T(1) = 1; vẽ với n = ${r.b}^${r.k} = ${n}`,
   treeLabel: 'Cây đệ quy: mỗi lời gọi ghi cỡ của nó, bên dưới là f(cỡ)',
   emptyTree: 'Chưa có cây.',
-  /** @param {import('$lib/components/tree-layout.js').TreeNode} node @param {number} depth */
+  /** @param {import('#lib/dsa/components/tree-layout.js').TreeNode} node @param {number} depth */
   nodeLabel: (node, depth) =>
     `Lời gọi cỡ ${node.label} ở tầng ${depth}, chi phí ${node.note}${node.state ? `, ${vi.states[node.state] ?? node.state}` : ''}`,
   states: /** @type {Record<string, string>} */ ({
@@ -232,7 +232,7 @@ export const vi = {
     ],
     ['Độ sâu đệ quy', 'log_b n tầng', 'Qua mỗi tầng, kích thước giảm đi b lần.'],
   ],
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'text',

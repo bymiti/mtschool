@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { validateDiagram } from '#lib/domain/diagrams.js';
+import { validateDiagram } from '#lib/domain/biology/diagrams.js';
 import { EXERCISE_HEAT, SKIN_SECTION, skinResponse } from './engine.js';
 
 describe('skin temperature response', () => {

@@ -1,4 +1,4 @@
-/** @typedef {import('$lib/algo-engine/p-np-reductions.js').ReductionFrame} ReductionFrame */
+/** @typedef {import('#lib/dsa/algo-engine/p-np-reductions.js').ReductionFrame} ReductionFrame */
 
 /** @param {string[]} names @param {number[]} set */
 const setText = (names, set) => (set.length ? `{${set.map((i) => names[i]).join(', ')}}` : '{ }');
@@ -115,7 +115,7 @@ export const vi = {
     ['Bộ nhớ', 'O(n²)', 'H có thể có tới n(n − 1)/2 cạnh.'],
   ],
   practiceTitle: 'Tự kiểm tra',
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'number',

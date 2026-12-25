@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { mutate, translate } from '#lib/domain/codons.js';
+import { mutate, translate } from '#lib/domain/biology/codons.js';
 import { GENES, PATHWAYS, TASKS, changeOf, geneStats, oneChange, pairBonds } from './engine.js';
 
 /** Every single-base change of a sequence. @param {string} seq */

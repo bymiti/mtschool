@@ -6,7 +6,7 @@
   import SliderField from '#lib/core/slider-field.svelte';
   import { button, card } from '#lib/core/ui.js';
   import { clamp, linear } from '#lib/core/visuals/svg-math.js';
-  import ForceArrow from '#lib/domain/force-arrow.svelte';
+  import ForceArrow from '#lib/domain/physics/force-arrow.svelte';
   import AirCart from '../_shared/air-cart.svelte';
   import { collide, kineticSum, momentum } from '../_shared/collision.js';
   import { CART, TRACK, endTime, meetTime, stateAt } from './engine.js';

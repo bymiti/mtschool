@@ -1,4 +1,4 @@
-/** @typedef {import('$lib/algo-engine/lca-binary-lifting.js').LiftFrame} LiftFrame */
+/** @typedef {import('#lib/dsa/algo-engine/lca-binary-lifting.js').LiftFrame} LiftFrame */
 
 /** 2^k written with a superscript. @param {number} k */
 const pow = (k) => `2${'⁰¹²³⁴⁵⁶⁷⁸⁹'[k]}`;
@@ -159,7 +159,7 @@ export const vi = {
     ['Bộ nhớ', 'O(n log n)', 'Cho bảng nhảy; bản thân chu trình Euler chỉ O(n).'],
   ],
   practiceTitle: 'Tự kiểm tra',
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'number',

@@ -1,5 +1,5 @@
-/** @typedef {import('$lib/algo-engine/tries.js').TrieFrame} TrieFrame */
-/** @typedef {import('$lib/algo-engine/tries.js').TrieOp} TrieOp */
+/** @typedef {import('#lib/dsa/algo-engine/tries.js').TrieFrame} TrieFrame */
+/** @typedef {import('#lib/dsa/algo-engine/tries.js').TrieOp} TrieOp */
 
 export const vi = {
   slug: 'tries',
@@ -160,7 +160,7 @@ export const vi = {
     ],
   ],
   practiceTitle: 'Tự kiểm tra',
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'number',

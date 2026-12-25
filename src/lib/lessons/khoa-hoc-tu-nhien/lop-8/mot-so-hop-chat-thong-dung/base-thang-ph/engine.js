@@ -4,7 +4,7 @@
  * it lies within `TOLERANCE` of the real value, since real samples vary.
  */
 import { formatNumber } from '#lib/core/number-format.js';
-import { SUBSTANCES, litmus, medium, phenolphthalein } from '#lib/domain/ph.js';
+import { SUBSTANCES, litmus, medium, phenolphthalein } from '#lib/domain/chemistry/ph.js';
 
 /** How far a placement may be from the typical pH and still count. */
 export const TOLERANCE = 1;

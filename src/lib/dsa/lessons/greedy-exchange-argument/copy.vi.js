@@ -1,4 +1,4 @@
-/** @typedef {import('$lib/algo-engine/greedy-exchange-argument.js').ChangeFrame} ChangeFrame */
+/** @typedef {import('#lib/dsa/algo-engine/greedy-exchange-argument.js').ChangeFrame} ChangeFrame */
 
 /**
  * A payment as a sum, largest coin first: 4 + 1 + 1.
@@ -150,7 +150,7 @@ export const vi = {
       'Một bảng QHĐ cho 1..L, và mỗi số tiền một lần chạy tham lam O(k).',
     ],
   ],
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'number',

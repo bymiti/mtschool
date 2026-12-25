@@ -1,7 +1,7 @@
 <script>
   import FeedbackNote from '#lib/core/feedback-note.svelte';
   import { button, card } from '#lib/core/ui.js';
-  import { arrowHead } from '#lib/domain/arrow.js';
+  import { arrowHead } from '#lib/domain/physics/arrow.js';
   import CircuitSymbol from '../_shared/circuit-symbol.svelte';
   import { PART_NAMES, evaluateLoop, workingParts } from './engine.js';
 

@@ -3,10 +3,10 @@
  * palette state and one marker from the copy, so no role relies on colour alone.
  */
 
-/** @typedef {import('$lib/algo-engine/augmented-trees.js').AugFrame} AugFrame */
+/** @typedef {import('#lib/dsa/algo-engine/augmented-trees.js').AugFrame} AugFrame */
 /** @typedef {'compare'|'path'|'added'|'retrace'|'up'|'down'|'successor'|'answer'} Role */
 
-/** @type {Record<Role, import('$lib/components/visual-state.js').VisualState>} */
+/** @type {Record<Role, import('#lib/dsa/components/visual-state.js').VisualState>} */
 export const ROLE_STATE = {
   compare: 'compare',
   path: 'visited',

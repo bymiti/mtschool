@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { bondValences } from '#lib/domain/molecule.js';
-import { isBalancedText } from '#lib/domain/reaction.js';
+import { bondValences } from '#lib/domain/chemistry/molecule.js';
+import { isBalancedText } from '#lib/domain/chemistry/reaction.js';
 import {
   ALKANES,
   alkaneFormula,

@@ -6,7 +6,7 @@
   import { frameLoop } from '#lib/core/motion.js';
   import { formatFixed, formatNumber, numTex } from '#lib/core/number-format.js';
   import { button, card } from '#lib/core/ui.js';
-  import XyPlot from '#lib/domain/xy-plot.svelte';
+  import XyPlot from '#lib/domain/physics/xy-plot.svelte';
   import { countLeft, lawCurve, remaining, step } from './engine.js';
 
   /** Simulated seconds per step. */

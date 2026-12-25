@@ -1,4 +1,4 @@
-/** @typedef {import('$lib/algo-engine/distributed-algorithms.js').FloodFrame} FloodFrame */
+/** @typedef {import('#lib/dsa/algo-engine/distributed-algorithms.js').FloodFrame} FloodFrame */
 
 /** 'A', 'A và B', 'A, B và C'. @param {string[]} items */
 const list = (items) =>
@@ -118,7 +118,7 @@ export const vi = {
     ],
   ],
   practiceTitle: 'Tự kiểm tra',
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'number',

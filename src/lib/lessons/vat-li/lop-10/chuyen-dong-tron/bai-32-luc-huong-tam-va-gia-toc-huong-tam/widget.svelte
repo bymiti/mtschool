@@ -4,8 +4,8 @@
   import { formatFixed, formatNumber, numTex, tidy } from '#lib/core/number-format.js';
   import SliderField from '#lib/core/slider-field.svelte';
   import { button, card } from '#lib/core/ui.js';
-  import ForceArrow from '#lib/domain/force-arrow.svelte';
-  import { TAU, pointAt, tangentAt, toRad } from '#lib/domain/circular.js';
+  import ForceArrow from '#lib/domain/physics/force-arrow.svelte';
+  import { TAU, pointAt, tangentAt, toRad } from '#lib/domain/physics/circular.js';
   import {
     HIT_RADIUS,
     TARGETS,

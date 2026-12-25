@@ -1,11 +1,11 @@
 <script>
-  import ChipList from '$lib/components/chip-list.svelte';
-  import CodePanel from '$lib/components/code-panel.svelte';
-  import LessonLayout from '$lib/components/lesson-layout.svelte';
-  import PracticeBlock from '$lib/components/practice-block.svelte';
-  import SegmentedControl from '$lib/components/segmented-control.svelte';
-  import StepControls from '$lib/components/step-controls.svelte';
-  import { STATE_BG } from '$lib/components/visual-state.js';
+  import ChipList from '#lib/dsa/components/chip-list.svelte';
+  import CodePanel from '#lib/dsa/components/code-panel.svelte';
+  import LessonLayout from '#lib/dsa/components/lesson-layout.svelte';
+  import PracticeBlock from '#lib/dsa/components/practice-block.svelte';
+  import SegmentedControl from '#lib/dsa/components/segmented-control.svelte';
+  import StepControls from '#lib/dsa/components/step-controls.svelte';
+  import { STATE_BG } from '#lib/dsa/components/visual-state.js';
   import {
     M,
     MAX_KEY,
@@ -14,12 +14,12 @@
     makeKeys,
     parseKeys,
     probeSlot,
-  } from '$lib/algo-engine/collision-resolution.js';
-  import { vi as m } from '$lib/lessons/collision-resolution/copy.vi.js';
-  import { createPlayer } from '$lib/player/player.svelte.js';
+  } from '#lib/dsa/algo-engine/collision-resolution.js';
+  import { vi as m } from '#lib/dsa/lessons/collision-resolution/copy.vi.js';
+  import { createPlayer } from '#lib/dsa/player/player.svelte.js';
 
-  /** @typedef {import('$lib/algo-engine/collision-resolution.js').ProbeMethod} ProbeMethod */
-  /** @typedef {import('$lib/algo-engine/collision-resolution.js').CollisionPreset} CollisionPreset */
+  /** @typedef {import('#lib/dsa/algo-engine/collision-resolution.js').ProbeMethod} ProbeMethod */
+  /** @typedef {import('#lib/dsa/algo-engine/collision-resolution.js').CollisionPreset} CollisionPreset */
   /** @typedef {'compare'|'collision'|'active'|'sorted'|'frontier'|''} CellState */
 
   const METHODS = /** @type {ProbeMethod[]} */ (['linear', 'quadratic', 'double']);
@@ -168,12 +168,13 @@
     [m.stats.failed, String(frame.failed), 'failed'],
   ]);
 
-  const legend = /** @type {[import('$lib/components/visual-state.js').VisualState, string][]} */ ([
-    ['compare', `${m.marks.compare} / ${m.marks.collision} ${m.legend.compare}`],
-    ['active', `${m.marks.active} ${m.legend.active}`],
-    ['sorted', `${m.marks.sorted} ${m.legend.sorted}`],
-    ['frontier', `${m.marks.frontier} ${m.legend.frontier}`],
-  ]);
+  const legend =
+    /** @type {[import('#lib/dsa/components/visual-state.js').VisualState, string][]} */ ([
+      ['compare', `${m.marks.compare} / ${m.marks.collision} ${m.legend.compare}`],
+      ['active', `${m.marks.active} ${m.legend.active}`],
+      ['sorted', `${m.marks.sorted} ${m.legend.sorted}`],
+      ['frontier', `${m.marks.frontier} ${m.legend.frontier}`],
+    ]);
 
   const labelClass =
     'flex flex-col gap-1 text-xs font-semibold tracking-wide text-slate-500 uppercase';

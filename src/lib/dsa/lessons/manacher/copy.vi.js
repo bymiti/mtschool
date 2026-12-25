@@ -1,5 +1,5 @@
-/** @typedef {import('$lib/algo-engine/manacher.js').ManacherFrame} ManacherFrame */
-import { palindromeAt } from '$lib/algo-engine/manacher.js';
+/** @typedef {import('#lib/dsa/algo-engine/manacher.js').ManacherFrame} ManacherFrame */
+import { palindromeAt } from '#lib/dsa/algo-engine/manacher.js';
 
 export const vi = {
   slug: 'manacher',
@@ -132,7 +132,7 @@ export const vi = {
     ['Bộ nhớ', 'O(n)', 'Xâu đã chèn dấu ngăn cách và một bán kính cho mỗi vị trí.'],
   ],
   practiceTitle: 'Tự kiểm tra',
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'number',

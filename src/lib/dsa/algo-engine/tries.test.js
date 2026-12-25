@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { vi as m } from '$lib/lessons/tries/copy.vi.js';
+import { vi as m } from '#lib/dsa/lessons/tries/copy.vi.js';
 import {
   MAX_LEN,
   MAX_OPS,
@@ -10,7 +10,7 @@ import {
   triePseudocode,
   trieTrace,
 } from './tries.js';
-import { parseLetters } from '$lib/algo-engine/text-match.js';
+import { parseLetters } from '#lib/dsa/algo-engine/text-match.js';
 
 /** Deterministic LCG so random words are reproducible. */
 function seeded(seed = 1) {

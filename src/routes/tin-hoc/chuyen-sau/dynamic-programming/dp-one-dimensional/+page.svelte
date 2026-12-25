@@ -1,12 +1,17 @@
 <script>
-  import ChipList from '$lib/components/chip-list.svelte';
-  import CodePanel from '$lib/components/code-panel.svelte';
-  import LessonLayout from '$lib/components/lesson-layout.svelte';
-  import PracticeBlock from '$lib/components/practice-block.svelte';
-  import ScrollFrame from '$lib/components/scroll-frame.svelte';
-  import SegmentedControl from '$lib/components/segmented-control.svelte';
-  import StepControls from '$lib/components/step-controls.svelte';
-  import { STATE_BG, STATE_FILL, STATE_TEXT, stateStroke } from '$lib/components/visual-state.js';
+  import ChipList from '#lib/dsa/components/chip-list.svelte';
+  import CodePanel from '#lib/dsa/components/code-panel.svelte';
+  import LessonLayout from '#lib/dsa/components/lesson-layout.svelte';
+  import PracticeBlock from '#lib/dsa/components/practice-block.svelte';
+  import ScrollFrame from '#lib/dsa/components/scroll-frame.svelte';
+  import SegmentedControl from '#lib/dsa/components/segmented-control.svelte';
+  import StepControls from '#lib/dsa/components/step-controls.svelte';
+  import {
+    STATE_BG,
+    STATE_FILL,
+    STATE_TEXT,
+    stateStroke,
+  } from '#lib/dsa/components/visual-state.js';
   import {
     DEFAULT_INPUT,
     MAX_AMOUNT,
@@ -18,12 +23,12 @@
     oneDimPseudocode,
     oneDimTrace,
     parseOneDimList,
-  } from '$lib/algo-engine/dp-one-dimensional.js';
-  import { vi as m } from '$lib/lessons/dp-one-dimensional/copy.vi.js';
-  import { createPlayer } from '$lib/player/player.svelte.js';
+  } from '#lib/dsa/algo-engine/dp-one-dimensional.js';
+  import { vi as m } from '#lib/dsa/lessons/dp-one-dimensional/copy.vi.js';
+  import { createPlayer } from '#lib/dsa/player/player.svelte.js';
 
-  /** @typedef {import('$lib/algo-engine/dp-one-dimensional.js').OneDimProblem} OneDimProblem */
-  /** @typedef {import('$lib/components/visual-state.js').VisualState} VisualState */
+  /** @typedef {import('#lib/dsa/algo-engine/dp-one-dimensional.js').OneDimProblem} OneDimProblem */
+  /** @typedef {import('#lib/dsa/components/visual-state.js').VisualState} VisualState */
   /** @typedef {'current'|'read'|'chosen'|'base'|'answer'|'path'|''} Role */
 
   const PROBLEMS = /** @type {OneDimProblem[]} */ (['stairs', 'coins', 'robber']);

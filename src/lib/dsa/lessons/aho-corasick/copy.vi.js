@@ -1,5 +1,5 @@
-/** @typedef {import('$lib/algo-engine/aho-corasick.js').AcFrame} AcFrame */
-import { prefixOf } from '$lib/algo-engine/aho-corasick.js';
+/** @typedef {import('#lib/dsa/algo-engine/aho-corasick.js').AcFrame} AcFrame */
+import { prefixOf } from '#lib/dsa/algo-engine/aho-corasick.js';
 
 /** A node by the prefix it stands for. @param {AcFrame} f @param {number} id */
 const name = (f, id) => (id === 0 ? 'gốc' : `“${prefixOf(f.nodes, id)}”`);
@@ -163,7 +163,7 @@ export const vi = {
     ['Bộ nhớ', 'O(L)', 'Một nút cho mỗi tiền tố khác nhau, cùng các cạnh và hai liên kết của nó.'],
   ],
   practiceTitle: 'Tự kiểm tra',
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'number',

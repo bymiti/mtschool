@@ -1,12 +1,12 @@
 <script>
-  import ChipList from '$lib/components/chip-list.svelte';
-  import CodePanel from '$lib/components/code-panel.svelte';
-  import LessonLayout from '$lib/components/lesson-layout.svelte';
-  import PracticeBlock from '$lib/components/practice-block.svelte';
-  import ScrollFrame from '$lib/components/scroll-frame.svelte';
-  import SegmentedControl from '$lib/components/segmented-control.svelte';
-  import StepControls from '$lib/components/step-controls.svelte';
-  import { formatNumber } from '$lib/components/number-format.js';
+  import ChipList from '#lib/dsa/components/chip-list.svelte';
+  import CodePanel from '#lib/dsa/components/code-panel.svelte';
+  import LessonLayout from '#lib/dsa/components/lesson-layout.svelte';
+  import PracticeBlock from '#lib/dsa/components/practice-block.svelte';
+  import ScrollFrame from '#lib/dsa/components/scroll-frame.svelte';
+  import SegmentedControl from '#lib/dsa/components/segmented-control.svelte';
+  import StepControls from '#lib/dsa/components/step-controls.svelte';
+  import { formatNumber } from '#lib/dsa/components/number-format.js';
   import {
     DOMAIN,
     EPSILONS,
@@ -18,11 +18,11 @@
     roundsNeeded,
     ternaryPseudocode,
     ternaryTrace,
-  } from '$lib/algo-engine/ternary-search.js';
-  import { vi as m } from '$lib/lessons/ternary-search/copy.vi.js';
-  import { createPlayer } from '$lib/player/player.svelte.js';
+  } from '#lib/dsa/algo-engine/ternary-search.js';
+  import { vi as m } from '#lib/dsa/lessons/ternary-search/copy.vi.js';
+  import { createPlayer } from '#lib/dsa/player/player.svelte.js';
 
-  /** @typedef {import('$lib/algo-engine/ternary-search.js').Shape} Shape */
+  /** @typedef {import('#lib/dsa/algo-engine/ternary-search.js').Shape} Shape */
 
   const [A, B] = DOMAIN;
   // A fixed first input keeps the prerendered HTML and the hydrated page identical.

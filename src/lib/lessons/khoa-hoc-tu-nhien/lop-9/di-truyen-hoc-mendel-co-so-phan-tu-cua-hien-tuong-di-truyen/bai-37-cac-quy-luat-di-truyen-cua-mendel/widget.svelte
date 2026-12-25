@@ -5,8 +5,8 @@
   import { rng } from '#lib/core/drill.js';
   import { formatNumber } from '#lib/core/number-format.js';
   import { button, focusRing } from '#lib/core/ui.js';
-  import PunnettSquare from '#lib/domain/punnett-square.svelte';
-  import Pea from '#lib/domain/pea.svelte';
+  import PunnettSquare from '#lib/domain/biology/punnett-square.svelte';
+  import Pea from '#lib/domain/biology/pea.svelte';
   import {
     ONE_GENE,
     TRAITS,

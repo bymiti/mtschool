@@ -90,7 +90,7 @@ export function animalText(a, stage) {
     : `Bước 4: ${a.label} đẻ con; phôi phát triển trong tử cung của cơ thể mẹ, rồi mẹ đẻ ra ${a.young}.`;
 }
 
-/** @type {import('#lib/domain/diagrams.js').Diagram} */
+/** @type {import('#lib/domain/biology/diagrams.js').Diagram} */
 export const FLOWER = {
   id: 'cau-tao-hoa',
   title: 'Cấu tạo hoa lưỡng tính (cắt dọc)',

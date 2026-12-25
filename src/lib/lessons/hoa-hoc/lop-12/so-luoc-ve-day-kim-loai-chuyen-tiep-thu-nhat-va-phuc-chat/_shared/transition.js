@@ -4,7 +4,7 @@
  * lesson compares, the common oxidation states and the colour of a typical
  * species in each state. An ion loses its 4s electrons first, then 3d ones.
  */
-import { electronConfiguration } from '#lib/domain/elements.js';
+import { electronConfiguration } from '#lib/domain/chemistry/elements.js';
 
 /**
  * @typedef {object} State

@@ -1,5 +1,5 @@
-/** @typedef {import('$lib/algo-engine/practice-greedy.js').PuzzleFrame} PuzzleFrame */
-/** @typedef {import('$lib/algo-engine/practice-greedy.js').Puzzle} Puzzle */
+/** @typedef {import('#lib/dsa/algo-engine/practice-greedy.js').PuzzleFrame} PuzzleFrame */
+/** @typedef {import('#lib/dsa/algo-engine/practice-greedy.js').Puzzle} Puzzle */
 
 /**
  * An answer in words: yes or no, a number of jumps, or a number of boats.
@@ -210,7 +210,7 @@ export const vi = {
       'Rẻ trên các trường hợp nhỏ, cũng là nơi phản ví dụ hay ẩn nấp.',
     ],
   ],
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'choice',

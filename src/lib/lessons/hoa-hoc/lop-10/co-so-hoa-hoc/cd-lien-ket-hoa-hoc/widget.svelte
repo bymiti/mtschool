@@ -3,7 +3,7 @@
   import { formatNumber } from '#lib/core/number-format.js';
   import Stepper from '#lib/core/stepper.svelte';
   import { focusRing } from '#lib/core/ui.js';
-  import { atomColor } from '#lib/domain/molecule.js';
+  import { atomColor } from '#lib/domain/chemistry/molecule.js';
   import { arrowView, dragView, viewPoint } from '#lib/geom-engine/solid.js';
   import { pointsAttr } from '#lib/utils/svg.js';
   import { MODELS, arcBetween, modelFor, vseprTex } from './engine.js';

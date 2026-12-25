@@ -1,7 +1,7 @@
 <script>
   import { draggable } from '#lib/actions/draggable.svelte.js';
-  import ForceArrow from '#lib/domain/force-arrow.svelte';
-  import { arrowHead } from '#lib/domain/arrow.js';
+  import ForceArrow from '#lib/domain/physics/force-arrow.svelte';
+  import { arrowHead } from '#lib/domain/physics/arrow.js';
   import FeedbackNote from '#lib/core/feedback-note.svelte';
   import { formatNumber, sciTex, sciText } from '#lib/core/number-format.js';
   import SegmentedControl from '#lib/core/segmented-control.svelte';

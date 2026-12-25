@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 // Every algo-engine module; its exports whose name holds "Pseudocode" are the pseudocode panels.
 const engines = /** @type {Record<string, Record<string, unknown>>} */ (
-  import.meta.glob(['/src/lib/algo-engine/*.js', '!/src/lib/algo-engine/*.test.js'], {
+  import.meta.glob(['/src/lib/dsa/algo-engine/*.js', '!/src/lib/dsa/algo-engine/*.test.js'], {
     eager: true,
   })
 );

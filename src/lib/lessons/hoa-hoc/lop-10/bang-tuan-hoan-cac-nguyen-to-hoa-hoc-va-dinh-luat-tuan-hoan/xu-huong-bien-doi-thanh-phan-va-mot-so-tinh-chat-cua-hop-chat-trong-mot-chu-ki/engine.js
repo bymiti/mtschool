@@ -3,11 +3,11 @@
  * element, their acid–base character and equations that show it, and the
  * check of a learner's guess of that character.
  */
-import { element } from '#lib/domain/elements.js';
-import { COMPOUNDS, OXIDE_NATURE, formulaTex, roman } from '#lib/domain/compounds.js';
+import { element } from '#lib/domain/chemistry/elements.js';
+import { COMPOUNDS, OXIDE_NATURE, formulaTex, roman } from '#lib/domain/chemistry/compounds.js';
 
-/** @typedef {import('#lib/domain/compounds.js').Nature} Nature */
-/** @typedef {import('#lib/domain/compounds.js').HighestCompounds} HighestCompounds */
+/** @typedef {import('#lib/domain/chemistry/compounds.js').Nature} Nature */
+/** @typedef {import('#lib/domain/chemistry/compounds.js').HighestCompounds} HighestCompounds */
 
 /**
  * @typedef {HighestCompounds & {
@@ -70,7 +70,7 @@ const EXTRA = {
 /** Na to Cl, in the order of the period. */
 export const PERIOD3 = /** @type {Period3Entry[]} */ (
   COMPOUNDS.filter((c) => c.z >= 11 && c.z <= 17).map((c) => {
-    const el = /** @type {import('#lib/domain/elements.js').Element} */ (element(c.z));
+    const el = /** @type {import('#lib/domain/chemistry/elements.js').Element} */ (element(c.z));
     return { ...c, symbol: el.symbol, name: el.name, ...EXTRA[c.z] };
   })
 );

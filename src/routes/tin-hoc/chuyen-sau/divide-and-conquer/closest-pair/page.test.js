@@ -2,9 +2,9 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { flushSync, mount, unmount } from 'svelte';
 import Page from './+page.svelte';
-import { exerciseProblems } from '$lib/components/answer-check.js';
-import { closestTrace } from '$lib/algo-engine/closest-pair.js';
-import { vi as m } from '$lib/lessons/closest-pair/copy.vi.js';
+import { exerciseProblems } from '#lib/dsa/components/answer-check.js';
+import { closestTrace } from '#lib/dsa/algo-engine/closest-pair.js';
+import { vi as m } from '#lib/dsa/lessons/closest-pair/copy.vi.js';
 
 /** @type {Record<string, any> | null} */
 let app = null;

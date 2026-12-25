@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { rng } from '#lib/core/drill.js';
 import { tidy } from '#lib/core/number-format.js';
-import { element, outerElectrons } from '#lib/domain/elements.js';
+import { element, outerElectrons } from '#lib/domain/chemistry/elements.js';
 import { REVIEW_SKILLS, oxideMassSkill, positionSkill } from './skills.js';
 
 describe('review skills', () => {

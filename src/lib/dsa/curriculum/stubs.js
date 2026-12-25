@@ -20,7 +20,7 @@
  * @param {string} slug
  */
 export function lessonRouteFile(topic, slug) {
-  return `src/routes/${topic}/${slug}/+page.svelte`;
+  return `src/routes/tin-hoc/chuyen-sau/${topic}/${slug}/+page.svelte`;
 }
 
 /**

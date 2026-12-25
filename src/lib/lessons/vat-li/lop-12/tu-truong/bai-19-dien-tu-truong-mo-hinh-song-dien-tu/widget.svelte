@@ -6,7 +6,7 @@
   import { formatNumber, numTex, tidy } from '#lib/core/number-format.js';
   import SliderField from '#lib/core/slider-field.svelte';
   import { button, card, focusRing } from '#lib/core/ui.js';
-  import ForceArrow from '#lib/domain/force-arrow.svelte';
+  import ForceArrow from '#lib/domain/physics/force-arrow.svelte';
   import { viewPoint } from '#lib/geom-engine/solid.js';
   import { fieldsAt, samples, wavelengthOf } from './engine.js';
 

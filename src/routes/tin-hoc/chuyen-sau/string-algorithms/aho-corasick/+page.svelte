@@ -1,13 +1,13 @@
 <script>
-  import ArrayStrip from '$lib/components/array-strip.svelte';
-  import ChipList from '$lib/components/chip-list.svelte';
-  import CodePanel from '$lib/components/code-panel.svelte';
-  import LessonLayout from '$lib/components/lesson-layout.svelte';
-  import { enterField } from '$lib/components/numeric-field.js';
-  import PracticeBlock from '$lib/components/practice-block.svelte';
-  import SegmentedControl from '$lib/components/segmented-control.svelte';
-  import StepControls from '$lib/components/step-controls.svelte';
-  import { STATE_BG } from '$lib/components/visual-state.js';
+  import ArrayStrip from '#lib/dsa/components/array-strip.svelte';
+  import ChipList from '#lib/dsa/components/chip-list.svelte';
+  import CodePanel from '#lib/dsa/components/code-panel.svelte';
+  import LessonLayout from '#lib/dsa/components/lesson-layout.svelte';
+  import { enterField } from '#lib/dsa/components/numeric-field.js';
+  import PracticeBlock from '#lib/dsa/components/practice-block.svelte';
+  import SegmentedControl from '#lib/dsa/components/segmented-control.svelte';
+  import StepControls from '#lib/dsa/components/step-controls.svelte';
+  import { STATE_BG } from '#lib/dsa/components/visual-state.js';
   import {
     AHO_PRESETS,
     MAX_PATTERNS,
@@ -18,13 +18,13 @@
     naiveComparisons,
     parsePatterns,
     prefixOf,
-  } from '$lib/algo-engine/aho-corasick.js';
-  import { vi as m } from '$lib/lessons/aho-corasick/copy.vi.js';
-  import { createPlayer } from '$lib/player/player.svelte.js';
+  } from '#lib/dsa/algo-engine/aho-corasick.js';
+  import { vi as m } from '#lib/dsa/lessons/aho-corasick/copy.vi.js';
+  import { createPlayer } from '#lib/dsa/player/player.svelte.js';
   import AcBoard from './ac-board.svelte';
-  import { parseLetters } from '$lib/algo-engine/text-match.js';
+  import { parseLetters } from '#lib/dsa/algo-engine/text-match.js';
 
-  /** @typedef {import('$lib/components/visual-state.js').VisualState} VisualState */
+  /** @typedef {import('#lib/dsa/components/visual-state.js').VisualState} VisualState */
   /** @typedef {keyof typeof AHO_PRESETS} Preset */
   /** @typedef {keyof typeof m.states} Role */
 

@@ -1,5 +1,5 @@
-/** @typedef {import('$lib/algo-engine/sliding-window.js').WindowFrame} WindowFrame */
-/** @typedef {import('$lib/algo-engine/sliding-window.js').WindowMode} WindowMode */
+/** @typedef {import('#lib/dsa/algo-engine/sliding-window.js').WindowFrame} WindowFrame */
+/** @typedef {import('#lib/dsa/algo-engine/sliding-window.js').WindowMode} WindowMode */
 
 export const vi = {
   slug: 'sliding-window',
@@ -125,7 +125,7 @@ export const vi = {
     ['Mọi mảng con, vét cạn', 'O(n²)', 'Phải thử n(n + 1)/2 mảng con.'],
     ['Bộ nhớ thêm', 'O(1)', 'l, r, tổng chạy và giá trị tốt nhất.'],
   ],
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'number',

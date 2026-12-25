@@ -1,7 +1,7 @@
-/** @typedef {import('$lib/algo-engine/practice-arrays-strings.js').PracticeFrame} PracticeFrame */
-/** @typedef {import('$lib/algo-engine/practice-arrays-strings.js').ProblemId} ProblemId */
-/** @typedef {import('$lib/algo-engine/practice-arrays-strings.js').Technique} Technique */
-/** @typedef {import('$lib/algo-engine/practice-arrays-strings.js').Fit} Fit */
+/** @typedef {import('#lib/dsa/algo-engine/practice-arrays-strings.js').PracticeFrame} PracticeFrame */
+/** @typedef {import('#lib/dsa/algo-engine/practice-arrays-strings.js').ProblemId} ProblemId */
+/** @typedef {import('#lib/dsa/algo-engine/practice-arrays-strings.js').Technique} Technique */
+/** @typedef {import('#lib/dsa/algo-engine/practice-arrays-strings.js').Fit} Fit */
 
 /** A number with a true minus sign. @param {number} v */
 const num = (v) => (v < 0 ? `−${-v}` : String(v));
@@ -364,7 +364,7 @@ export const vi = {
       'Dựng P một lần, rồi một phép trừ cho mỗi truy vấn; cộng từng đoạn là O(q·n).',
     ],
   ],
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'number',

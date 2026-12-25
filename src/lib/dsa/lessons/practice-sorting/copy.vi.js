@@ -1,7 +1,7 @@
-/** @typedef {import('$lib/algo-engine/practice-sorting.js').RaceFrame} RaceFrame */
-/** @typedef {import('$lib/algo-engine/practice-sorting.js').SortId} SortId */
-/** @typedef {import('$lib/algo-engine/practice-sorting.js').Shape} Shape */
-/** @typedef {import('$lib/algo-engine/practice-sorting.js').Constraint} Constraint */
+/** @typedef {import('#lib/dsa/algo-engine/practice-sorting.js').RaceFrame} RaceFrame */
+/** @typedef {import('#lib/dsa/algo-engine/practice-sorting.js').SortId} SortId */
+/** @typedef {import('#lib/dsa/algo-engine/practice-sorting.js').Shape} Shape */
+/** @typedef {import('#lib/dsa/algo-engine/practice-sorting.js').Constraint} Constraint */
 
 const TAGS = 'abcdefghijklmnop';
 
@@ -174,7 +174,7 @@ export const vi = {
     ],
     ['Heapsort', 'O(n log n)', 'Trung bình cũng O(n log n); thêm O(1); không ổn định.'],
   ],
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'multi',

@@ -1,14 +1,14 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it } from 'vitest';
 import { flushSync, mount, unmount } from 'svelte';
-import { exerciseProblems } from '$lib/components/answer-check.js';
+import { exerciseProblems } from '#lib/dsa/components/answer-check.js';
 import {
   FFT_PRESETS,
   MAX_ABS,
   MAX_COEFFS,
   fftTrace,
-} from '$lib/algo-engine/fast-fourier-transform.js';
-import { vi as m } from '$lib/lessons/fast-fourier-transform/copy.vi.js';
+} from '#lib/dsa/algo-engine/fast-fourier-transform.js';
+import { vi as m } from '#lib/dsa/lessons/fast-fourier-transform/copy.vi.js';
 import Page from './+page.svelte';
 
 /** @type {Record<string, any> | null} */
@@ -159,7 +159,7 @@ describe('fast Fourier transform lesson', () => {
 
   it('stores practice answers the engine agrees with', () => {
     const end = /** @param {number[]} a @param {number[]} b */ (a, b) =>
-      /** @type {import('$lib/algo-engine/fast-fourier-transform.js').FftFrame} */ (
+      /** @type {import('#lib/dsa/algo-engine/fast-fourier-transform.js').FftFrame} */ (
         fftTrace(a, b).at(-1)
       );
     expect(/** @type {any} */ (m.practice[0]).answer).toBe(

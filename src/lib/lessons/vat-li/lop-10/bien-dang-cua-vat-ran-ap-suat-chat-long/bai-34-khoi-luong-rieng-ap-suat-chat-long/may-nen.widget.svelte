@@ -5,8 +5,8 @@
   import SegmentedControl from '#lib/core/segmented-control.svelte';
   import SliderField from '#lib/core/slider-field.svelte';
   import { button, card } from '#lib/core/ui.js';
-  import ForceArrow from '#lib/domain/force-arrow.svelte';
-  import { qty } from '#lib/domain/materials.js';
+  import ForceArrow from '#lib/domain/physics/force-arrow.svelte';
+  import { qty } from '#lib/domain/physics/materials.js';
   import { GOAL, LOADS, STROKE, press } from './engine.js';
 
   const W = 360;

@@ -2,7 +2,7 @@
   import FeedbackNote from '#lib/core/feedback-note.svelte';
   import SegmentedControl from '#lib/core/segmented-control.svelte';
   import { button } from '#lib/core/ui.js';
-  import FoodWeb from '#lib/domain/food-web.svelte';
+  import FoodWeb from '#lib/domain/biology/food-web.svelte';
   import { WEB, chainsText, judgeLink, linkKey, nameOf } from './engine.js';
 
   const W = 340;

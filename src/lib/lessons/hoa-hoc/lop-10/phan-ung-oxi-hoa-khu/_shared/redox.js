@@ -5,7 +5,7 @@
  * multipliers that make the electrons given equal the electrons taken.
  */
 import { MINUS } from '#lib/core/number-format.js';
-import { parseFormula } from '#lib/domain/formula.js';
+import { parseFormula } from '#lib/domain/chemistry/formula.js';
 
 /**
  * @typedef {{ formula: string, ox: Record<string, number> }} Species

@@ -75,9 +75,7 @@
             {#each level.grades as g, i (g.grade)}
               <li>
                 <a
-                  href={resolve(
-                    /** @type {import('$app/types').Path} */ (`/${gradeSlug(g.grade)}/`),
-                  )}
+                  href={resolve(/** @type {'/'} */ (`/${gradeSlug(g.grade)}/`))}
                   class={kid
                     ? `${cardLayout} ${hubCardShape} ${pastels[i % pastels.length]}`
                     : cardClass}
@@ -102,10 +100,7 @@
     <ul class="grid gap-[var(--hub-gap)] sm:grid-cols-2 lg:grid-cols-3">
       {#each strandList as s (s.slug)}
         <li>
-          <a
-            href={resolve(/** @type {import('$app/types').Path} */ (`/${s.slug}/`))}
-            class={cardClass}
-          >
+          <a href={resolve(/** @type {'/'} */ (`/${s.slug}/`))} class={cardClass}>
             <span class="font-bold text-slate-900">{s.title}</span>
             {#if s.blurb}<span class="text-sm text-slate-500">{s.blurb}</span>{/if}
           </a>
@@ -116,10 +111,7 @@
 
   <section aria-labelledby="glossary" class="pb-6">
     <h2 id="glossary" class="sr-only">{glossary.title}</h2>
-    <a
-      href={resolve(/** @type {import('$app/types').Path} */ ('/thuat-ngu/'))}
-      class="{cardClass} sm:max-w-sm"
-    >
+    <a href={resolve(/** @type {'/'} */ ('/thuat-ngu/'))} class="{cardClass} sm:max-w-sm">
       <span class="font-bold text-slate-900">{glossary.title}</span>
       <span class="text-sm text-slate-500">{glossary.blurb}</span>
     </a>

@@ -1,5 +1,5 @@
-/** @typedef {import('$lib/algo-engine/practice-number-theory.js').PracticeFrame} PracticeFrame */
-/** @typedef {import('$lib/algo-engine/practice-number-theory.js').CalcOp} CalcOp */
+/** @typedef {import('#lib/dsa/algo-engine/practice-number-theory.js').PracticeFrame} PracticeFrame */
+/** @typedef {import('#lib/dsa/algo-engine/practice-number-theory.js').CalcOp} CalcOp */
 
 /** Numbers that mirror the widget use plain programming notation, with no grouping. */
 /** @param {number} n */
@@ -192,7 +192,7 @@ export const vi = {
     ],
   ],
   practiceTitle: 'Bài tập',
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'number',

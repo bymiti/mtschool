@@ -1,5 +1,5 @@
 <script>
-  import MeterDial from '#lib/domain/meter-dial.svelte';
+  import MeterDial from '#lib/domain/physics/meter-dial.svelte';
   import FeedbackNote from '#lib/core/feedback-note.svelte';
   import { formatNumber, numTex } from '#lib/core/number-format.js';
   import SliderField from '#lib/core/slider-field.svelte';

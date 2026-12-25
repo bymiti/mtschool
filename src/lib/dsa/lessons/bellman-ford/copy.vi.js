@@ -1,4 +1,4 @@
-/** @typedef {import('$lib/algo-engine/bellman-ford.js').BellmanFordFrame} BellmanFordFrame */
+/** @typedef {import('#lib/dsa/algo-engine/bellman-ford.js').BellmanFordFrame} BellmanFordFrame */
 
 /** @param {number} d */
 const show = (d) => (d === Infinity ? '∞' : String(d).replace('-', '−'));
@@ -131,7 +131,7 @@ export const vi = {
     ['Bộ nhớ', 'O(V)', 'Mỗi đỉnh một nhãn và một cha (bảng chỉ dùng cho bài học).'],
   ],
   practiceTitle: 'Tự kiểm tra',
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'number',

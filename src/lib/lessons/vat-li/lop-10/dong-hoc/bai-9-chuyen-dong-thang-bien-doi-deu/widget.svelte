@@ -7,7 +7,7 @@
   import { formatNumber, numTex } from '#lib/core/number-format.js';
   import { button, card } from '#lib/core/ui.js';
   import { clamp, linear } from '#lib/core/visuals/svg-math.js';
-  import { arrowHead, shaftEnd } from '#lib/domain/arrow.js';
+  import { arrowHead, shaftEnd } from '#lib/domain/physics/arrow.js';
   import {
     KIND_TEXT,
     T_MAX,

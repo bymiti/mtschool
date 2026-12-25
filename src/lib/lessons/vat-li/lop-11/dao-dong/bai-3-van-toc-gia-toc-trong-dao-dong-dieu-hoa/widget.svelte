@@ -5,10 +5,10 @@
   import SegmentedControl from '#lib/core/segmented-control.svelte';
   import SliderField from '#lib/core/slider-field.svelte';
   import { button, card } from '#lib/core/ui.js';
-  import ForceArrow from '#lib/domain/force-arrow.svelte';
-  import OscGraph from '#lib/domain/osc-graph.svelte';
-  import SpringMass from '#lib/domain/spring-mass.svelte';
-  import { TAU, piText, stateAt } from '#lib/domain/oscillation.js';
+  import ForceArrow from '#lib/domain/physics/force-arrow.svelte';
+  import OscGraph from '#lib/domain/physics/osc-graph.svelte';
+  import SpringMass from '#lib/domain/physics/spring-mass.svelte';
+  import { TAU, piText, stateAt } from '#lib/domain/physics/oscillation.js';
   import { GOALS, axisFor, extremes, motionKind, reached } from './engine.js';
 
   const PERIODS = [

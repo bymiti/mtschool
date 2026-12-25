@@ -1,4 +1,4 @@
-/** @typedef {import('$lib/algo-engine/binary-search-on-answer.js').AnswerFrame} AnswerFrame */
+/** @typedef {import('#lib/dsa/algo-engine/binary-search-on-answer.js').AnswerFrame} AnswerFrame */
 
 export const vi = {
   slug: 'binary-search-on-answer',
@@ -85,7 +85,7 @@ export const vi = {
   /** @param {number} cap @param {boolean} ok */
   testedChip: (cap, ok) => `${cap} ${ok ? '✓' : '✕'}`,
   practiceTitle: 'Tự kiểm tra',
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'number',

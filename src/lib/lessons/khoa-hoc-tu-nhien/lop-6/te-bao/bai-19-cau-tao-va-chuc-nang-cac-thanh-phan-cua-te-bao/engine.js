@@ -3,7 +3,7 @@
  * component, and the structure table the comparison widget quizzes.
  */
 
-/** @typedef {import('#lib/domain/diagrams.js').Diagram} Diagram */
+/** @typedef {import('#lib/domain/biology/diagrams.js').Diagram} Diagram */
 /** @typedef {'nhan-so' | 'dong-vat' | 'thuc-vat'} CellType */
 
 export const CELL_TYPES = /** @type {Array<{ value: CellType, label: string }>} */ ([

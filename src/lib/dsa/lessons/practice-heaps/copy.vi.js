@@ -1,8 +1,8 @@
-/** @typedef {import('$lib/algo-engine/practice-heaps.js').MedianFrame} MedianFrame */
-/** @typedef {import('$lib/algo-engine/practice-heaps.js').ClosestFrame} ClosestFrame */
-/** @typedef {import('$lib/algo-engine/practice-heaps.js').Point} Point */
+/** @typedef {import('#lib/dsa/algo-engine/practice-heaps.js').MedianFrame} MedianFrame */
+/** @typedef {import('#lib/dsa/algo-engine/practice-heaps.js').ClosestFrame} ClosestFrame */
+/** @typedef {import('#lib/dsa/algo-engine/practice-heaps.js').Point} Point */
 
-import { formatNumber } from '$lib/components/number-format.js';
+import { formatNumber } from '#lib/dsa/components/number-format.js';
 
 /** @param {number} i */
 const pointName = (i) => 'ABCDEFGHIJKL'[i] ?? String(i + 1);
@@ -184,7 +184,7 @@ export const vi = {
     ['Bộ nhớ, k điểm gần nhất', 'O(k)', 'Heap chỉ giữ k điểm thắng.'],
   ],
   practiceTitle: 'Luyện tập',
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'number',

@@ -2,7 +2,7 @@
   import FeedbackNote from '#lib/core/feedback-note.svelte';
   import SegmentedControl from '#lib/core/segmented-control.svelte';
   import { button } from '#lib/core/ui.js';
-  import EquationLine from '#lib/domain/equation-line.svelte';
+  import EquationLine from '#lib/domain/chemistry/equation-line.svelte';
   import { ACTIVITY_NAMES, METHODS, SOURCES, source, verdict } from './engine.js';
 
   /** @typedef {import('./engine.js').MethodId} MethodId */

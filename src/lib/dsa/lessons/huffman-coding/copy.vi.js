@@ -1,7 +1,7 @@
-/** @typedef {import('$lib/algo-engine/huffman-coding.js').HuffFrame} HuffFrame */
-/** @typedef {import('$lib/algo-engine/huffman-coding.js').HuffNode} HuffNode */
+/** @typedef {import('#lib/dsa/algo-engine/huffman-coding.js').HuffFrame} HuffFrame */
+/** @typedef {import('#lib/dsa/algo-engine/huffman-coding.js').HuffNode} HuffNode */
 
-import { formatNumber } from '$lib/components/number-format.js';
+import { formatNumber } from '#lib/dsa/components/number-format.js';
 
 /**
  * The symbols under a node, left to right: a leaf is its symbol, a merged node joins its leaves.
@@ -123,7 +123,7 @@ export const vi = {
     ['Mã hoá một văn bản m kí hiệu', 'O(m · L)', 'Tra mã của từng kí hiệu rồi ghi các bit của nó.'],
     ['Bộ nhớ thêm', 'O(n)', 'Cây có n lá và n − 1 nút gộp.'],
   ],
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'number',

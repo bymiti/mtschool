@@ -11,14 +11,14 @@ import {
   element,
   formatConfiguration,
   metalKind,
-} from '#lib/domain/elements.js';
+} from '#lib/domain/chemistry/elements.js';
 import {
   COMPOUNDS,
   HYDROXIDE_NATURE,
   formulaTex,
   oxideFormula,
   roman,
-} from '#lib/domain/compounds.js';
+} from '#lib/domain/chemistry/compounds.js';
 
 /**
  * @typedef {object} Question

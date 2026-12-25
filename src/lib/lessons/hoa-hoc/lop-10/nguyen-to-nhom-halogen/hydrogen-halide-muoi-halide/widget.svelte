@@ -2,9 +2,9 @@
   import { tick } from 'svelte';
   import FeedbackNote from '#lib/core/feedback-note.svelte';
   import { button } from '#lib/core/ui.js';
-  import ChemFormula from '#lib/domain/chem-formula.svelte';
-  import EquationLine from '#lib/domain/equation-line.svelte';
-  import TestTube from '#lib/domain/test-tube.svelte';
+  import ChemFormula from '#lib/domain/chemistry/chem-formula.svelte';
+  import EquationLine from '#lib/domain/chemistry/equation-line.svelte';
+  import TestTube from '#lib/domain/chemistry/test-tube.svelte';
   import { HALIDES, judgeTube, makeTubes } from './engine.js';
 
   const FULL = 3;

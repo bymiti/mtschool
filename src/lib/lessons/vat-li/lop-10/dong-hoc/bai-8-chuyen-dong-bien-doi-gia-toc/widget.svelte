@@ -5,7 +5,7 @@
   import { frameLoop, reducedMotion, wrap } from '#lib/core/motion.js';
   import { formatNumber, numTex } from '#lib/core/number-format.js';
   import { button, card, focusRing } from '#lib/core/ui.js';
-  import { arrowHead, shaftEnd } from '#lib/domain/arrow.js';
+  import { arrowHead, shaftEnd } from '#lib/domain/physics/arrow.js';
   import {
     KIND_TEXT,
     V_MAX,

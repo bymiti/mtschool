@@ -1,5 +1,5 @@
-/** @typedef {import('$lib/algo-engine/two-sat.js').TwoSatFrame} TwoSatFrame */
-/** @typedef {import('$lib/algo-engine/two-sat.js').Clause} Clause */
+/** @typedef {import('#lib/dsa/algo-engine/two-sat.js').TwoSatFrame} TwoSatFrame */
+/** @typedef {import('#lib/dsa/algo-engine/two-sat.js').Clause} Clause */
 
 const SUB = '₀₁₂₃₄₅₆₇₈₉';
 /** Name of variable x (0-based): x₁, x₂, …. @param {number} x */
@@ -139,7 +139,7 @@ export const vi = {
     ],
   ],
   practiceTitle: 'Tự kiểm tra',
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'choice',

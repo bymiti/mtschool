@@ -10,7 +10,7 @@
  *   each return pops one and hands its value to the caller below it.
  */
 
-import { formatRounded } from '$lib/components/number-format.js';
+import { formatRounded } from '#lib/dsa/components/number-format.js';
 
 export const MAX_CHARS = 24;
 export const MAX_TOKENS = 15;

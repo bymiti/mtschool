@@ -1,8 +1,8 @@
 <script>
   import LiveRichText from '#lib/components/live-rich-text.svelte';
   import Tex from '#lib/components/tex.svelte';
-  import ChemFormula from '#lib/domain/chem-formula.svelte';
-  import { moleculeMassAmu } from '#lib/domain/book-mass.js';
+  import ChemFormula from '#lib/domain/chemistry/chem-formula.svelte';
+  import { moleculeMassAmu } from '#lib/domain/chemistry/book-mass.js';
   import { formatNumber, numTex } from '#lib/core/number-format.js';
   import { focusRing } from '#lib/core/ui.js';
   import { COMPOUNDS, NUTRIENT_TEX, nutrientGrams, theoreticalGrade } from './engine.js';

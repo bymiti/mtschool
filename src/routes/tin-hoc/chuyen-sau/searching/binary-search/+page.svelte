@@ -1,8 +1,8 @@
 <script>
-  import CodePanel from '$lib/components/code-panel.svelte';
-  import LessonLayout from '$lib/components/lesson-layout.svelte';
-  import SegmentedControl from '$lib/components/segmented-control.svelte';
-  import StepControls from '$lib/components/step-controls.svelte';
+  import CodePanel from '#lib/dsa/components/code-panel.svelte';
+  import LessonLayout from '#lib/dsa/components/lesson-layout.svelte';
+  import SegmentedControl from '#lib/dsa/components/segmented-control.svelte';
+  import StepControls from '#lib/dsa/components/step-controls.svelte';
   import {
     binaryPseudocode,
     binarySearchTrace,
@@ -10,9 +10,9 @@
     linearSearchComparisons,
     makeSortedArray,
     midpoint,
-  } from '$lib/algo-engine/searching.js';
-  import { vi as m } from '$lib/lessons/binary-search/copy.vi.js';
-  import { createPlayer } from '$lib/player/player.svelte.js';
+  } from '#lib/dsa/algo-engine/searching.js';
+  import { vi as m } from '#lib/dsa/lessons/binary-search/copy.vi.js';
+  import { createPlayer } from '#lib/dsa/player/player.svelte.js';
 
   /** @typedef {'watch'|'drive'} Mode */
   const MODES = /** @type {Mode[]} */ (['watch', 'drive']);

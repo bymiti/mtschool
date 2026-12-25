@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { vi as m } from '$lib/lessons/rabin-karp/copy.vi.js';
+import { vi as m } from '#lib/dsa/lessons/rabin-karp/copy.vi.js';
 import {
   MAX_MOD,
   MAX_PATTERN,
@@ -10,7 +10,7 @@ import {
   rabinKarpPseudocode,
   rabinKarpTrace,
 } from './rabin-karp.js';
-import { naiveComparisons } from '$lib/algo-engine/text-match.js';
+import { naiveComparisons } from '#lib/dsa/algo-engine/text-match.js';
 
 /** Deterministic LCG so random texts are reproducible. */
 function seeded(seed = 1) {

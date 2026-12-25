@@ -5,7 +5,7 @@
   import LiveRichText from '#lib/components/live-rich-text.svelte';
   import { formatFixed, formatNumber, sup, texNumber } from '#lib/core/number-format.js';
   import { button } from '#lib/core/ui.js';
-  import { element, formatMass } from '#lib/domain/elements.js';
+  import { element, formatMass } from '#lib/domain/chemistry/elements.js';
   import { PRESETS, averageMass, averageNote } from './engine.js';
 
   const OPTIONS = PRESETS.map((p, i) => ({ value: i, label: `${p.symbol} (${p.name})` }));
@@ -18,7 +18,9 @@
   const avg = $derived(averageMass([a1, a2], [share, 100 - share]));
   const note = $derived(averageNote(preset, share));
   const tableMass = $derived(
-    formatMass(/** @type {import('#lib/domain/elements.js').Element} */ (element(preset.z))),
+    formatMass(
+      /** @type {import('#lib/domain/chemistry/elements.js').Element} */ (element(preset.z)),
+    ),
   );
   const iso = (/** @type {number} */ a) => `${sup(a)}${preset.symbol}`;
 

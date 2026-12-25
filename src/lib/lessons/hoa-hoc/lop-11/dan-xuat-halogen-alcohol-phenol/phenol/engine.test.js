@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { isBalancedText } from '#lib/domain/reaction.js';
+import { isBalancedText } from '#lib/domain/chemistry/reaction.js';
 import { ACID_CHOICES, ACIDS, BASES, REACTING_PAIRS, react, spread } from './engine.js';
 
 describe('acid strength on the pKa scale', () => {

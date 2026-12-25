@@ -1,6 +1,6 @@
-/** @typedef {import('$lib/algo-engine/practice-mst.js').BottleneckFrame} BottleneckFrame */
-/** @typedef {import('$lib/algo-engine/practice-mst.js').SecondBestFrame} SecondBestFrame */
-/** @typedef {import('$lib/algo-engine/practice-mst.js').TreeVerdict} TreeVerdict */
+/** @typedef {import('#lib/dsa/algo-engine/practice-mst.js').BottleneckFrame} BottleneckFrame */
+/** @typedef {import('#lib/dsa/algo-engine/practice-mst.js').SecondBestFrame} SecondBestFrame */
+/** @typedef {import('#lib/dsa/algo-engine/practice-mst.js').TreeVerdict} TreeVerdict */
 /** @typedef {{u: number, v: number, w: number}} EdgeInfo */
 
 /** @param {EdgeInfo | undefined} e @param {string[]} names */
@@ -177,7 +177,7 @@ export const vi = {
     ['Bộ nhớ', 'O(V + E)', 'Danh sách cạnh, các mảng của DSU và danh sách kề của cây.'],
   ],
   practiceTitle: 'Bài tập',
-  /** @type {import('$lib/components/answer-check.js').Exercise[]} */
+  /** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
   practice: [
     {
       type: 'number',

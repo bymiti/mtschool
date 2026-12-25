@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { rng } from '#lib/core/drill.js';
-import { moleculeMassAmu } from '#lib/domain/book-mass.js';
+import { moleculeMassAmu } from '#lib/domain/chemistry/book-mass.js';
 import { REVIEW_SKILLS, burningSkill, carbonSkill, factorSkill, isomerSkill } from './skills.js';
 
 const SEEDS = Array.from({ length: 40 }, (_, i) => i + 1);

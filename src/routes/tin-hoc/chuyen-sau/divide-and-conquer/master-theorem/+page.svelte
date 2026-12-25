@@ -1,10 +1,10 @@
 <script>
-  import CodePanel from '$lib/components/code-panel.svelte';
-  import LessonLayout from '$lib/components/lesson-layout.svelte';
-  import PracticeBlock from '$lib/components/practice-block.svelte';
-  import StepControls from '$lib/components/step-controls.svelte';
-  import TreeView from '$lib/components/tree-view.svelte';
-  import { STATE_BG } from '$lib/components/visual-state.js';
+  import CodePanel from '#lib/dsa/components/code-panel.svelte';
+  import LessonLayout from '#lib/dsa/components/lesson-layout.svelte';
+  import PracticeBlock from '#lib/dsa/components/practice-block.svelte';
+  import StepControls from '#lib/dsa/components/step-controls.svelte';
+  import TreeView from '#lib/dsa/components/tree-view.svelte';
+  import { STATE_BG } from '#lib/dsa/components/visual-state.js';
   import {
     D_VALUES,
     MAX_A,
@@ -19,13 +19,13 @@
     nodeCount,
     validRecurrence,
     work,
-  } from '$lib/algo-engine/master-theorem.js';
-  import { vi as m } from '$lib/lessons/master-theorem/copy.vi.js';
-  import { createPlayer } from '$lib/player/player.svelte.js';
+  } from '#lib/dsa/algo-engine/master-theorem.js';
+  import { vi as m } from '#lib/dsa/lessons/master-theorem/copy.vi.js';
+  import { createPlayer } from '#lib/dsa/player/player.svelte.js';
 
-  /** @typedef {import('$lib/algo-engine/master-theorem.js').Recurrence} Recurrence */
-  /** @typedef {import('$lib/algo-engine/master-theorem.js').MasterFrame} MasterFrame */
-  /** @typedef {import('$lib/components/tree-layout.js').TreeNode} TreeNode */
+  /** @typedef {import('#lib/dsa/algo-engine/master-theorem.js').Recurrence} Recurrence */
+  /** @typedef {import('#lib/dsa/algo-engine/master-theorem.js').MasterFrame} MasterFrame */
+  /** @typedef {import('#lib/dsa/components/tree-layout.js').TreeNode} TreeNode */
   /** @typedef {'a' | 'b' | 'k'} WholeField */
   /** @typedef {keyof typeof m.presets} PresetKey */
 

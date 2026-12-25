@@ -1,12 +1,12 @@
 <script>
-  import { createFieldGuard, enterField } from '$lib/components/numeric-field.js';
-  import ChipList from '$lib/components/chip-list.svelte';
-  import CodePanel from '$lib/components/code-panel.svelte';
-  import LessonLayout from '$lib/components/lesson-layout.svelte';
-  import PracticeBlock from '$lib/components/practice-block.svelte';
-  import StepControls from '$lib/components/step-controls.svelte';
-  import TreeView from '$lib/components/tree-view.svelte';
-  import { STATE_BG } from '$lib/components/visual-state.js';
+  import { createFieldGuard, enterField } from '#lib/dsa/components/numeric-field.js';
+  import ChipList from '#lib/dsa/components/chip-list.svelte';
+  import CodePanel from '#lib/dsa/components/code-panel.svelte';
+  import LessonLayout from '#lib/dsa/components/lesson-layout.svelte';
+  import PracticeBlock from '#lib/dsa/components/practice-block.svelte';
+  import StepControls from '#lib/dsa/components/step-controls.svelte';
+  import TreeView from '#lib/dsa/components/tree-view.svelte';
+  import { STATE_BG } from '#lib/dsa/components/visual-state.js';
   import {
     MAX_KEY,
     MAX_NODES,
@@ -17,17 +17,17 @@
     balanceOf,
     inorderKeys,
     makeOps,
-  } from '$lib/algo-engine/avl-trees.js';
-  import { vi as m } from '$lib/lessons/avl-trees/copy.vi.js';
-  import { createPlayer } from '$lib/player/player.svelte.js';
+  } from '#lib/dsa/algo-engine/avl-trees.js';
+  import { vi as m } from '#lib/dsa/lessons/avl-trees/copy.vi.js';
+  import { createPlayer } from '#lib/dsa/player/player.svelte.js';
 
-  /** @typedef {import('$lib/algo-engine/avl-trees.js').AvlOp} AvlOp */
-  /** @typedef {import('$lib/components/tree-layout.js').TreeNode} TreeNode */
+  /** @typedef {import('#lib/dsa/algo-engine/avl-trees.js').AvlOp} AvlOp */
+  /** @typedef {import('#lib/dsa/components/tree-layout.js').TreeNode} TreeNode */
   /** @typedef {'compare'|'path'|'added'|'retrace'|'unbalanced'|'up'|'down'|'successor'} Role */
 
   const PRESETS = /** @type {const} */ (['ll', 'rr', 'lr', 'rl', 'sorted', 'cascade', 'random']);
   const CASES = /** @type {const} */ (['LL', 'LR', 'RR', 'RL']);
-  /** @type {Record<Role, import('$lib/components/visual-state.js').VisualState>} */
+  /** @type {Record<Role, import('#lib/dsa/components/visual-state.js').VisualState>} */
   const ROLE_STATE = {
     compare: 'compare',
     path: 'visited',

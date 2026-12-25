@@ -6,7 +6,7 @@
   import { frameLoop, reducedMotion } from '#lib/core/motion.js';
   import { formatFixed, formatNumber, numTex } from '#lib/core/number-format.js';
   import { button, card } from '#lib/core/ui.js';
-  import { arrowHead, shaftEnd } from '#lib/domain/arrow.js';
+  import { arrowHead, shaftEnd } from '#lib/domain/physics/arrow.js';
   import {
     HIT_MARGIN,
     TARGETS,

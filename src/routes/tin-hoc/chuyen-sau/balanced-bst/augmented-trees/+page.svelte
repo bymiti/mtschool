@@ -1,16 +1,16 @@
 <script>
-  import LessonLayout from '$lib/components/lesson-layout.svelte';
-  import PracticeBlock from '$lib/components/practice-block.svelte';
-  import SegmentedControl from '$lib/components/segmented-control.svelte';
-  import StepControls from '$lib/components/step-controls.svelte';
+  import LessonLayout from '#lib/dsa/components/lesson-layout.svelte';
+  import PracticeBlock from '#lib/dsa/components/practice-block.svelte';
+  import SegmentedControl from '#lib/dsa/components/segmented-control.svelte';
+  import StepControls from '#lib/dsa/components/step-controls.svelte';
   import {
     intervalTrace,
     makeIntervalOps,
     makeOrderOps,
     orderTrace,
-  } from '$lib/algo-engine/augmented-trees.js';
-  import { vi as m } from '$lib/lessons/augmented-trees/copy.vi.js';
-  import { createPlayer } from '$lib/player/player.svelte.js';
+  } from '#lib/dsa/algo-engine/augmented-trees.js';
+  import { vi as m } from '#lib/dsa/lessons/augmented-trees/copy.vi.js';
+  import { createPlayer } from '#lib/dsa/player/player.svelte.js';
   import IntervalPanel from './interval-panel.svelte';
   import { QUERY_TYPES } from './node-roles.js';
   import OrderPanel from './order-panel.svelte';
@@ -29,7 +29,7 @@
     { value: 'interval', label: m.modes.interval },
   ];
 
-  /** @param {{ frames: import('$lib/algo-engine/augmented-trees.js').AugFrame[], seek: (i: number) => void }} player */
+  /** @param {{ frames: import('#lib/dsa/algo-engine/augmented-trees.js').AugFrame[], seek: (i: number) => void }} player */
   function seekFirstQuery(player) {
     player.seek(player.frames.findIndex((f) => f.op !== null && QUERY_TYPES.has(f.op.type)));
   }

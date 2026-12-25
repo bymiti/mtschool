@@ -1,9 +1,9 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it } from 'vitest';
 import { flushSync, mount, unmount } from 'svelte';
-import { exerciseProblems } from '$lib/components/answer-check.js';
-import { MAX_N, sieveTrace } from '$lib/algo-engine/sieve-factorisation.js';
-import { vi as m } from '$lib/lessons/sieve-factorisation/copy.vi.js';
+import { exerciseProblems } from '#lib/dsa/components/answer-check.js';
+import { MAX_N, sieveTrace } from '#lib/dsa/algo-engine/sieve-factorisation.js';
+import { vi as m } from '#lib/dsa/lessons/sieve-factorisation/copy.vi.js';
 import Page from './+page.svelte';
 
 /** @type {Record<string, any> | null} */
@@ -186,7 +186,7 @@ describe('sieve lesson', () => {
   it('stores practice answers the engine agrees with', () => {
     /** @param {number} n @param {number} x */
     const end = (n, x) =>
-      /** @type {import('$lib/algo-engine/sieve-factorisation.js').SieveFrame} */ (
+      /** @type {import('#lib/dsa/algo-engine/sieve-factorisation.js').SieveFrame} */ (
         sieveTrace(n, x).at(-1)
       );
     const q = m.practice.map((ex) => /** @type {any} */ (ex));

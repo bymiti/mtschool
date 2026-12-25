@@ -1,12 +1,17 @@
 <script>
-  import CodePanel from '$lib/components/code-panel.svelte';
-  import DpTable from '$lib/components/dp-table.svelte';
-  import LessonLayout from '$lib/components/lesson-layout.svelte';
-  import PracticeBlock from '$lib/components/practice-block.svelte';
-  import ScrollFrame from '$lib/components/scroll-frame.svelte';
-  import SegmentedControl from '$lib/components/segmented-control.svelte';
-  import StepControls from '$lib/components/step-controls.svelte';
-  import { STATE_BG, STATE_FILL, STATE_TEXT, stateStroke } from '$lib/components/visual-state.js';
+  import CodePanel from '#lib/dsa/components/code-panel.svelte';
+  import DpTable from '#lib/dsa/components/dp-table.svelte';
+  import LessonLayout from '#lib/dsa/components/lesson-layout.svelte';
+  import PracticeBlock from '#lib/dsa/components/practice-block.svelte';
+  import ScrollFrame from '#lib/dsa/components/scroll-frame.svelte';
+  import SegmentedControl from '#lib/dsa/components/segmented-control.svelte';
+  import StepControls from '#lib/dsa/components/step-controls.svelte';
+  import {
+    STATE_BG,
+    STATE_FILL,
+    STATE_TEXT,
+    stateStroke,
+  } from '#lib/dsa/components/visual-state.js';
   import {
     MAX_CAPACITY,
     bestJobProfit,
@@ -19,15 +24,15 @@
     parseItems,
     parseJobs,
     zeroOne,
-  } from '$lib/algo-engine/fractional-knapsack.js';
-  import { vi as m } from '$lib/lessons/fractional-knapsack/copy.vi.js';
-  import { createPlayer } from '$lib/player/player.svelte.js';
+  } from '#lib/dsa/algo-engine/fractional-knapsack.js';
+  import { vi as m } from '#lib/dsa/lessons/fractional-knapsack/copy.vi.js';
+  import { createPlayer } from '#lib/dsa/player/player.svelte.js';
 
-  /** @typedef {import('$lib/algo-engine/fractional-knapsack.js').Item} Item */
-  /** @typedef {import('$lib/algo-engine/fractional-knapsack.js').Job} Job */
-  /** @typedef {import('$lib/algo-engine/fractional-knapsack.js').KnapFrame} KnapFrame */
-  /** @typedef {import('$lib/algo-engine/fractional-knapsack.js').JobFrame} JobFrame */
-  /** @typedef {import('$lib/components/visual-state.js').VisualState} VisualState */
+  /** @typedef {import('#lib/dsa/algo-engine/fractional-knapsack.js').Item} Item */
+  /** @typedef {import('#lib/dsa/algo-engine/fractional-knapsack.js').Job} Job */
+  /** @typedef {import('#lib/dsa/algo-engine/fractional-knapsack.js').KnapFrame} KnapFrame */
+  /** @typedef {import('#lib/dsa/algo-engine/fractional-knapsack.js').JobFrame} JobFrame */
+  /** @typedef {import('#lib/dsa/components/visual-state.js').VisualState} VisualState */
   /** @typedef {'knapsack' | 'jobs'} Problem */
   /** @typedef {keyof typeof m.legend} Kind */
 

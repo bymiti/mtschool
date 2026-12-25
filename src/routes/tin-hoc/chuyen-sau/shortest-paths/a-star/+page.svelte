@@ -1,23 +1,23 @@
 <script>
-  import ChipList from '$lib/components/chip-list.svelte';
-  import CodePanel from '$lib/components/code-panel.svelte';
-  import GridBoard from '$lib/components/grid-board.svelte';
-  import LessonLayout from '$lib/components/lesson-layout.svelte';
-  import PracticeBlock from '$lib/components/practice-block.svelte';
-  import SegmentedControl from '$lib/components/segmented-control.svelte';
-  import StepControls from '$lib/components/step-controls.svelte';
+  import ChipList from '#lib/dsa/components/chip-list.svelte';
+  import CodePanel from '#lib/dsa/components/code-panel.svelte';
+  import GridBoard from '#lib/dsa/components/grid-board.svelte';
+  import LessonLayout from '#lib/dsa/components/lesson-layout.svelte';
+  import PracticeBlock from '#lib/dsa/components/practice-block.svelte';
+  import SegmentedControl from '#lib/dsa/components/segmented-control.svelte';
+  import StepControls from '#lib/dsa/components/step-controls.svelte';
   import {
     HEURISTICS,
     aStarPseudocode,
     aStarTrace,
     compareHeuristics,
     heuristic,
-  } from '$lib/algo-engine/a-star.js';
-  import { vi as m } from '$lib/lessons/a-star/copy.vi.js';
-  import { createGridEditor } from '$lib/player/grid-editor.svelte.js';
+  } from '#lib/dsa/algo-engine/a-star.js';
+  import { vi as m } from '#lib/dsa/lessons/a-star/copy.vi.js';
+  import { createGridEditor } from '#lib/dsa/player/grid-editor.svelte.js';
 
-  /** @typedef {import('$lib/player/grid-editor.svelte.js').GridInput} GridInput */
-  /** @typedef {import('$lib/algo-engine/a-star.js').Heuristic} Heuristic */
+  /** @typedef {import('#lib/dsa/player/grid-editor.svelte.js').GridInput} GridInput */
+  /** @typedef {import('#lib/dsa/algo-engine/a-star.js').Heuristic} Heuristic */
   /** @typedef {keyof typeof m.numbers} NumberKind */
 
   const TOOLS = /** @type {(keyof typeof m.tools)[]} */ (Object.keys(m.tools));
