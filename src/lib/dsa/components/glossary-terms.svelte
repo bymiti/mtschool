@@ -2,12 +2,13 @@
   import { resolve } from '$app/paths';
   import { t } from '#lib/dsa/i18n/index.js';
   import { termsForLesson } from '#lib/dsa/glossary/index.js';
+  import { glossaryPath } from '#lib/dsa/lessons/paths.js';
 
   /** @type {{ topic: string, slug: string }} */
   let { topic, slug } = $props();
 
   const g = t().glossary;
-  const page = resolve(/** @type {'/'} */ ('/thuat-ngu/'));
+  const page = resolve(/** @type {'/'} */ (glossaryPath()));
   const terms = $derived(termsForLesson(topic, slug));
 </script>
 

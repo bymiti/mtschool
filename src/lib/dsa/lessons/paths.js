@@ -8,8 +8,13 @@ export function hubPath() {
   return `${ROOT}/`;
 }
 
+/** Path of the glossary page that holds the extension's terms, each at the anchor `#<id>`. */
+export function glossaryPath() {
+  return '/thuat-ngu/tin-hoc/';
+}
+
 /**
- * Path of a lesson page, written or not.
+ * Path of a lesson page.
  * @param {{ topic: string, slug: string }} lesson
  */
 export function lessonPath(lesson) {
@@ -17,9 +22,9 @@ export function lessonPath(lesson) {
 }
 
 /**
- * The lessons before and after `slug` in curriculum order, written or still a stub, as
- * `{ title, path }`; undefined at either end of the curriculum. Lesson pages and stub pages
- * both link these, so the "next lesson" link always names the lesson `nextTeaser` describes.
+ * The lessons before and after `slug` in curriculum order, as `{ title, path }`; undefined at
+ * either end of the curriculum. Lesson pages link these, so the "next lesson" link always names
+ * the lesson `nextTeaser` describes.
  * @param {string} slug
  */
 export function lessonNeighbors(slug) {

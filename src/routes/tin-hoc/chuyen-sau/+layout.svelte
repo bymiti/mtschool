@@ -6,17 +6,22 @@
   import '@fontsource/inter/600.css';
   import '@fontsource/inter/700.css';
   import '@fontsource/jetbrains-mono/400.css';
-  import { asset, resolve } from '$app/paths';
+  import { resolve } from '$app/paths';
   import { page } from '$app/state';
+  import { nav } from '#lib/core/copy.vi.js';
+  import { SUBJECTS, subjectName } from '#lib/core/subjects.js';
+  import { subjectPath } from '#lib/curriculum/index.js';
+  import { extension, site } from '#lib/i18n/site.vi.js';
   import { t } from '#lib/dsa/i18n/index.js';
   import { levels } from '#lib/dsa/curriculum/index.js';
-  import { topicPath } from '#lib/dsa/lessons/paths.js';
-  import { sisterHref, sisterSites } from '#lib/dsa/site/sister-sites.js';
+  import { glossaryPath, hubPath, topicPath } from '#lib/dsa/lessons/paths.js';
 
   let { children } = $props();
   const copy = t();
+  const subject = 'tin-hoc';
+  const others = SUBJECTS.filter((s) => s.slug !== subject);
 
-  // One link per level, to its section of the home page; 34 topics would not fit a header.
+  // One link per level, to its section of the extension's home; 34 topics would not fit a header.
   const sections = levels.map((l) => ({
     level: l.level,
     title: l.title,
@@ -31,94 +36,109 @@
     const path = page.url.pathname;
     return topicHrefs.some((href) => path.startsWith(href)) ? 'true' : undefined;
   }
+
+  const siteLink =
+    'focus-ring inline-flex min-h-11 items-center rounded px-2 text-sm whitespace-nowrap text-slate-600 hover:text-teal-700';
+  const footerLink = 'focus-ring rounded text-teal-700 hover:underline';
 </script>
 
-<!-- mtinformatics has no grades: its readers are THPT students and older, so the whole site takes
-     the focused THPT band. -->
+<!-- The extension has no grades: its readers are THPT students and older, so all of it takes the
+     focused THPT band. `data-dsa` turns on its own fonts and focus ring (app.css). -->
 <div
+  data-dsa
+  data-subject={subject}
   data-band="thpt"
   class="flex min-h-screen flex-col bg-[var(--page-bg)] font-sans text-slate-900"
 >
   <a
     href="#main"
     class="btn-primary sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50"
-    >{copy.lessonChrome.skipLink}</a
+    >{nav.skip}</a
   >
   <header class="border-b border-slate-200 bg-white">
-    <div
-      class="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-4 py-4"
-    >
+    <div class="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-2 px-4 pt-2">
       <a
         href={resolve('/')}
-        class="focus-ring flex items-center gap-2 rounded text-xl font-bold tracking-tight text-teal-700"
+        class="focus-ring rounded text-xl font-bold tracking-tight text-teal-700">{site.title}</a
       >
-        <img src={asset('/favicon.svg')} alt="" class="size-7" />
-        {copy.site.title}
-      </a>
-      <nav aria-label={copy.lessonChrome.navLabel}>
-        <ul class="flex flex-wrap gap-4 text-sm font-medium text-slate-600">
-          {#each sections as section (section.level)}
-            <li>
-              <a
-                href="{resolve('/')}#level-{section.level}"
-                class="focus-ring rounded hover:text-teal-700 aria-[current]:font-semibold aria-[current]:text-teal-700 aria-[current]:underline aria-[current]:decoration-2 aria-[current]:underline-offset-4"
-                aria-current={current(section.topics)}
-                ><span class="text-slate-500">{copy.hub.levelLabel(section.level)}:</span>
-                {section.title}</a
-              >
-            </li>
-          {/each}
-          <li>
-            <a
-              href={resolve(/** @type {'/'} */ ('/thuat-ngu/'))}
-              class="focus-ring rounded hover:text-teal-700 aria-[current]:font-semibold aria-[current]:text-teal-700 aria-[current]:underline aria-[current]:decoration-2 aria-[current]:underline-offset-4"
-              aria-current={page.url.pathname.endsWith('/thuat-ngu/') ? 'page' : undefined}
-              >{copy.glossary.title}</a
-            >
-          </li>
-        </ul>
+      <nav aria-label={nav.main} class="-mx-2 flex">
+        <a href={resolve('/')} class={siteLink}>{nav.home}</a>
+        <a href={resolve(/** @type {'/'} */ ('/tim-bai/'))} class={siteLink}>{nav.search}</a>
+        <a href={resolve(/** @type {'/'} */ (glossaryPath()))} class={siteLink}>{nav.glossary}</a>
       </nav>
     </div>
+    <nav
+      aria-label={extension.title}
+      class="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-4 pt-1 pb-3 text-sm font-medium text-slate-600"
+    >
+      <p class="flex flex-wrap items-center gap-x-1">
+        <a
+          href={resolve(/** @type {'/'} */ (subjectPath(subject)))}
+          class="focus-ring rounded hover:text-teal-700">{subjectName(subject)}</a
+        >
+        <span aria-hidden="true">›</span>
+        <a
+          href={resolve(/** @type {'/'} */ (hubPath()))}
+          class="focus-ring rounded font-semibold text-teal-700 hover:underline"
+          >{extension.title}</a
+        >
+      </p>
+      <ul class="flex flex-wrap gap-x-4 gap-y-2">
+        {#each sections as section (section.level)}
+          <li>
+            <a
+              href="{resolve(/** @type {'/'} */ (hubPath()))}#level-{section.level}"
+              class="focus-ring rounded hover:text-teal-700 aria-[current]:font-semibold aria-[current]:text-teal-700 aria-[current]:underline aria-[current]:decoration-2 aria-[current]:underline-offset-4"
+              aria-current={current(section.topics)}
+              ><span class="text-slate-500">{copy.hub.levelLabel(section.level)}:</span>
+              {section.title}</a
+            >
+          </li>
+        {/each}
+      </ul>
+    </nav>
   </header>
 
   <div class="decor-ribbon" aria-hidden="true"></div>
 
-  <main id="main" tabindex="-1" class="decor-main flex-1 outline-none">
+  <main id="main" tabindex="-1" class="decor-surface flex-1 outline-none">
     <div class="decor-layer" aria-hidden="true"></div>
     {@render children()}
   </main>
 
-  <footer class="border-t border-slate-200 bg-white py-6 text-sm text-slate-500">
-    <p class="mx-auto mb-2 flex max-w-5xl flex-wrap items-center justify-center px-4">
-      {copy.lessonChrome.sisterSites}
-      {#each sisterSites as s (s.site)}
-        <!-- eslint-disable svelte/no-navigation-without-resolve -- another site, outside this app's base -->
-        <a
-          href={sisterHref(s.site)}
-          rel="external"
-          class="focus-ring inline-flex min-h-11 items-center rounded px-2 text-teal-700 hover:underline"
-          >{s.subject}</a
-        >
-        <!-- eslint-enable svelte/no-navigation-without-resolve -->
-      {/each}
-    </p>
-    <div class="mx-auto flex max-w-5xl flex-wrap items-center justify-center gap-x-4 gap-y-2 px-4">
-      <span
-        >© 2026 <a
+  <footer class="border-t border-slate-200 bg-white">
+    <div class="mx-auto max-w-5xl px-4 py-6 text-center text-sm text-slate-500">
+      <p class="mb-2 flex flex-wrap items-center justify-center">
+        {nav.otherSubjects}:
+        {#each others as s (s.slug)}
+          <a
+            href={resolve(/** @type {'/'} */ (subjectPath(s.slug)))}
+            class="focus-ring inline-flex min-h-11 items-center rounded px-2 text-teal-700 hover:underline"
+            >{s.name}</a
+          >
+        {/each}
+      </p>
+      <!-- eslint-disable svelte/no-navigation-without-resolve -- external URLs -->
+      © {new Date().getFullYear()} ·
+      <a
+        href="{site.repo}/blob/main/LICENSE"
+        class={footerLink}
+        target="_blank"
+        rel="noopener noreferrer">Apache-2.0</a
+      >
+      ·
+      <a href={site.repo} class={footerLink} target="_blank" rel="noopener noreferrer"
+        >{nav.source}</a
+      >
+      <p class="mt-1">
+        Made by <a
           href="https://miti99.com"
-          class="focus-ring rounded text-teal-700 hover:underline">miti99</a
-        ></span
-      >
-      <span aria-hidden="true">·</span>
-      <a
-        href="https://github.com/bymiti/mtinformatics/blob/main/LICENSE"
-        class="focus-ring rounded text-teal-700 hover:underline">Apache-2.0</a
-      >
-      <span aria-hidden="true">·</span>
-      <a
-        href="https://github.com/bymiti/mtinformatics"
-        class="focus-ring rounded text-teal-700 hover:underline">{copy.lessonChrome.sourceLink}</a
-      >
+          class={footerLink}
+          target="_blank"
+          rel="noopener noreferrer">miti99</a
+        > with ❤️
+      </p>
+      <!-- eslint-enable svelte/no-navigation-without-resolve -->
     </div>
   </footer>
 </div>

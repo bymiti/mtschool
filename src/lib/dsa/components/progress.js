@@ -5,7 +5,11 @@
  * match the prerendered HTML.
  */
 
-/** @param {string} id The practice block's id, which is its lesson's slug. */
+/**
+ * The prefix is the name of the separate site these lessons came from. Both are served from one
+ * origin, so keeping it keeps the progress learners saved there; do not rename it.
+ * @param {string} id The practice block's id, which is its lesson's slug.
+ */
 const storageKey = (id) => `mtinformatics:practice:${id}`;
 
 /**

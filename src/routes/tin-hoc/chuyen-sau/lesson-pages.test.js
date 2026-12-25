@@ -10,9 +10,16 @@ import Layout from './+layout.svelte';
 import { entries, load } from './[topic]/+page.server.js';
 import { load as homeLoad } from './+page.server.js';
 import { page } from '$app/state';
+import { site } from '#lib/i18n/site.vi.js';
 import { t } from '#lib/dsa/i18n/index.js';
-import { lessonNeighbors, lessonPath, lessons } from '#lib/dsa/lessons/registry.js';
-import { findLesson, lessonOrder, levels } from '#lib/dsa/curriculum/index.js';
+import {
+  glossaryPath,
+  hubPath,
+  lessonNeighbors,
+  lessonPath,
+  lessons,
+} from '#lib/dsa/lessons/registry.js';
+import { chapters, findLesson, lessonOrder, levels } from '#lib/dsa/curriculum/index.js';
 
 // Lesson pages load on demand, so the path tests can render whichever lessons are first and last.
 const lessonPages =
@@ -20,9 +27,15 @@ const lessonPages =
     import.meta.glob('./*/*/+page.svelte')
   );
 
+/**
+ * The key of a lesson page in the relative globs of this file: its path below the extension's home.
+ * @param {{ topic: string, slug: string }} lesson
+ */
+const pageFile = (lesson) => `./${lessonPath(lesson).slice(hubPath().length)}+page.svelte`;
+
 /** @param {{ topic: string, slug: string }} lesson */
 async function pageOf(lesson) {
-  return (await lessonPages[`.${lessonPath(lesson)}+page.svelte`]()).default;
+  return (await lessonPages[pageFile(lesson)]()).default;
 }
 
 /** @param {string} topic */
@@ -350,8 +363,15 @@ describe('routing', () => {
   it('every registered lesson has a route', () => {
     const routeFiles = import.meta.glob('./**/+page.svelte');
     for (const lesson of lessons) {
-      expect(Object.keys(routeFiles)).toContain(`.${lessonPath(lesson)}+page.svelte`);
+      expect(Object.keys(routeFiles)).toContain(pageFile(lesson));
     }
+  });
+
+  it('every curriculum lesson has its own static route', () => {
+    const missing = chapters
+      .flatMap((c) => c.lessons.map((l) => pageFile({ topic: c.slug, slug: l.slug })))
+      .filter((file) => !Object.hasOwn(lessonPages, file));
+    expect(missing).toEqual([]);
   });
 
   it('every lesson route is a curriculum lesson under its own topic, with registered copy', () => {
@@ -370,55 +390,91 @@ describe('routing', () => {
 
 describe('site chrome', () => {
   const children = createRawSnippet(() => ({ render: () => '<p>content</p>' }));
-  /** @param {string} pathname */
+  const levelNav = 'nav[aria-label="Chuyên sâu: thuật toán"]';
+  /** The link of each level and its `aria-current` on a page. @param {string} pathname */
   const currentTopics = (pathname) => {
     // The test stub holds a plain URL; SvelteKit's type narrows pathname to known routes.
     page.url = /** @type {any} */ (new URL(pathname, 'http://localhost/'));
     render(Layout, { children });
-    return [...document.querySelectorAll('nav a')].map((a) => [
+    return [...document.querySelectorAll(`${levelNav} li a`)].map((a) => [
       a.textContent?.trim(),
       a.getAttribute('aria-current'),
     ]);
   };
+  /** @param {string} selector */
+  const linksIn = (selector) =>
+    [...document.querySelectorAll(`${selector} a`)].map((a) => [
+      a.textContent?.trim(),
+      a.getAttribute('href'),
+    ]);
 
   it('links each level to its home section and marks the level of the open topic', () => {
-    expect(currentTopics('/sorting/')).toEqual([
+    expect(currentTopics('/tin-hoc/chuyen-sau/sorting/')).toEqual([
       ['Phần 1: Nền tảng', 'true'],
       ['Phần 2: Thuật toán cốt lõi', null],
       ['Phần 3: Chủ đề nâng cao', null],
-      ['Thuật ngữ', null],
     ]);
-    const hrefs = [...document.querySelectorAll('nav a')].map((a) => a.getAttribute('href'));
-    expect(hrefs).toEqual(['/#level-1', '/#level-2', '/#level-3', '/thuat-ngu/']);
+    expect(linksIn(levelNav).map(([, href]) => href)).toEqual([
+      '/tin-hoc/',
+      '/tin-hoc/chuyen-sau/',
+      '/tin-hoc/chuyen-sau/#level-1',
+      '/tin-hoc/chuyen-sau/#level-2',
+      '/tin-hoc/chuyen-sau/#level-3',
+    ]);
   });
 
-  it('links the other four subjects in the footer, outside this site', () => {
+  it('links the pages of the whole site, and the glossary page with its own terms', () => {
     render(Layout, { children });
-    const links = [...document.querySelectorAll('footer a[rel="external"]')];
-    expect(links.map((a) => [a.textContent, a.getAttribute('href')])).toEqual([
-      ['Toán', '/mtmath/'],
-      ['Vật lí', '/mtphysics/'],
-      ['Hoá học', '/mtchemistry/'],
-      ['Sinh học', '/mtbiology/'],
+    expect(document.querySelector('header a')?.textContent).toBe('mtschool');
+    expect(document.querySelector('header a')?.getAttribute('href')).toBe('/');
+    expect(linksIn('nav[aria-label="Điều hướng chính"]')).toEqual([
+      ['Trang chủ', '/'],
+      ['Tìm bài', '/tim-bai/'],
+      ['Thuật ngữ', '/thuat-ngu/tin-hoc/'],
     ]);
   });
 
-  it('marks the glossary link while the glossary is open', () => {
-    expect(currentTopics('/thuat-ngu/').at(-1)).toEqual(['Thuật ngữ', 'page']);
+  it('links the other five subjects in the footer, inside this site', () => {
+    render(Layout, { children });
+    expect(linksIn('footer p:first-child')).toEqual([
+      ['Toán', '/toan/'],
+      ['Khoa học tự nhiên', '/khoa-hoc-tu-nhien/'],
+      ['Vật lí', '/vat-li/'],
+      ['Hoá học', '/hoa-hoc/'],
+      ['Sinh học', '/sinh-hoc/'],
+    ]);
+  });
+
+  it('names the source, the licence and the author in the footer', () => {
+    render(Layout, { children });
+    expect(linksIn('footer').slice(5)).toEqual([
+      ['Apache-2.0', `${site.repo}/blob/main/LICENSE`],
+      ['Mã nguồn', site.repo],
+      ['miti99', 'https://miti99.com'],
+    ]);
+  });
+
+  it('carries the marks that turn on its fonts, art and band on one element', () => {
+    render(Layout, { children });
+    const root = /** @type {HTMLElement} */ (document.querySelector('[data-dsa]'));
+    expect(root.dataset.subject).toBe('tin-hoc');
+    expect(root.dataset.band).toBe('thpt');
+    expect(root.querySelector('main')?.classList.contains('decor-surface')).toBe(true);
   });
 
   it('marks the level of an open lesson and nothing on the home page', () => {
-    expect(currentTopics('/shortest-paths/dijkstra-grid/')[1]).toEqual([
+    expect(currentTopics('/tin-hoc/chuyen-sau/shortest-paths/dijkstra-grid/')[1]).toEqual([
       'Phần 2: Thuật toán cốt lõi',
       'true',
     ]);
     unmount(/** @type {Record<string, any>} */ (app));
     app = null;
-    expect(currentTopics('/').every(([, current]) => current === null)).toBe(true);
+    expect(currentTopics('/tin-hoc/chuyen-sau/')).toHaveLength(3);
+    expect(document.querySelector('[aria-current]')).toBeNull();
   });
 
   it('marks the current level with more than colour', () => {
-    currentTopics('/sorting/bubble-insertion-sort/');
+    currentTopics('/tin-hoc/chuyen-sau/sorting/bubble-insertion-sort/');
     const link = /** @type {HTMLElement} */ (document.querySelector('nav a[aria-current]'));
     expect(link.className).toContain('aria-[current]:font-semibold');
     expect(link.className).toContain('aria-[current]:underline');
@@ -429,7 +485,7 @@ describe('site chrome', () => {
     const hrefs = () =>
       [...(nav()?.querySelectorAll('a') ?? [])].map((a) => a.getAttribute('href'));
 
-    it('links the next lesson in curriculum order, stub or not, as the teaser does', async () => {
+    it('links the next lesson in curriculum order, as the teaser does', async () => {
       const first = lessons[0];
       render(await pageOf(first));
       const links = hrefs();
@@ -448,19 +504,15 @@ describe('site chrome', () => {
       expect(links[1]).toMatch(new RegExp(`/${lessonOrder[at + 1]}/$`));
     });
 
-    it('sends the last written lesson on to the next curriculum lesson, even a stub', async () => {
+    it('sends the last lesson back to the list of topics', async () => {
       const last = lessons[lessons.length - 1];
       render(await pageOf(last));
       const links = hrefs();
-      const { next } = lessonNeighbors(last.slug);
+      expect(last.slug).toBe(lessonOrder.at(-1));
+      expect(lessonNeighbors(last.slug).next).toBeUndefined();
       expect(nav()?.textContent).toContain(last.nextTeaser);
-      if (next) {
-        expect(links.at(-1)).toMatch(new RegExp(`${next.path}$`));
-        expect(nav()?.textContent).toContain('Bài sau');
-      } else {
-        expect(links.at(-1)).toMatch(/\/$/);
-        expect(nav()?.textContent).toContain('Tất cả chủ đề');
-      }
+      expect(links.at(-1)).toBe('/tin-hoc/chuyen-sau/');
+      expect(nav()?.textContent).toContain('Tất cả chủ đề');
     });
 
     it('names the back link after the topic and leads the banner with "Thử xem:"', () => {
@@ -494,22 +546,35 @@ describe('site chrome', () => {
     );
   });
 
-  it('lists every planned lesson of a topic in book order and marks the unwritten ones', () => {
+  it('lists every planned lesson of every topic in book order, each linking to its page', () => {
+    for (const chapter of chapters) {
+      render(HubPage, { data: hubData(chapter.slug) });
+      const cards = [...document.querySelectorAll('section > ul > li')].map((li) => [
+        li.querySelector('h2')?.textContent?.trim(),
+        li.querySelector('a')?.getAttribute('href'),
+      ]);
+      expect(cards, chapter.slug).toEqual(
+        chapter.lessons.map((l) => [l.title, `/tin-hoc/chuyen-sau/${chapter.slug}/${l.slug}/`]),
+      );
+      if (app) unmount(app);
+      app = null;
+    }
+  });
+
+  it('sends a topic page back to the list of topics', () => {
     render(HubPage, { data: hubData('trees') });
-    const cards = [...document.querySelectorAll('section > ul > li')].map((li) => ({
-      title: li.querySelector('h2')?.textContent?.trim(),
-      href: li.querySelector('a')?.getAttribute('href'),
-      soon: li.textContent?.includes('Sắp ra mắt') ?? false,
-    }));
-    const plan = levels[0].chapters.find((c) => c.slug === 'trees')?.lessons ?? [];
-    expect(cards.map((c) => c.title)).toEqual(plan.map((l) => l.title));
-    // Every card links to its page; unwritten lessons open their stub page.
-    expect(cards.map((c) => c.href)).toEqual(plan.map((l) => `/trees/${l.slug}/`));
-    const written = plan.filter((p) => lessons.some((l) => l.slug === p.slug));
-    expect(cards.filter((c) => !c.soon).map((c) => c.title)).toEqual(
-      written.map((p) => lessons.find((l) => l.slug === p.slug)?.title),
+    expect(document.querySelector('nav a')?.getAttribute('href')).toBe('/tin-hoc/chuyen-sau/');
+  });
+
+  it('links the terms of a lesson to their entries on the Tin học glossary page', async () => {
+    const stacks = /** @type {import('#lib/dsa/lessons/registry.js').LessonCopy} */ (
+      lessons.find((l) => l.slug === 'stacks')
     );
-    expect(cards.filter((c) => !c.soon).map((c) => c.title)).toContain('Cây nhị phân tìm kiếm');
+    render(await pageOf(stacks));
+    const hrefs = [...document.querySelectorAll('.glossary-terms a')].map((a) =>
+      a.getAttribute('href'),
+    );
+    expect(hrefs).toEqual(['/thuat-ngu/tin-hoc/#stack', '/thuat-ngu/tin-hoc/']);
   });
 });
 
@@ -540,8 +605,8 @@ describe('progress marks', () => {
     save('practice-greedy', [0]);
     render(Page, props());
     expect(marks()).toEqual([
-      ['/greedy/huffman-coding/', '✓ Xong', `Đã giải ${huffman}/${huffman}`],
-      ['/greedy/practice-greedy/', `1/${greedy}`, `Đã giải 1/${greedy}`],
+      ['/tin-hoc/chuyen-sau/greedy/huffman-coding/', '✓ Xong', `Đã giải ${huffman}/${huffman}`],
+      ['/tin-hoc/chuyen-sau/greedy/practice-greedy/', `1/${greedy}`, `Đã giải 1/${greedy}`],
     ]);
   });
 
@@ -613,7 +678,13 @@ describe('home page', () => {
     expect(sorting.textContent).toContain(`${written.length}/${planned} bài đã sẵn sàng`);
     const links = [...sorting.querySelectorAll(':scope ul a')].map((a) => a.getAttribute('href'));
     expect(links).toEqual(written.map(lessonPath));
-    expect(links).toContain('/sorting/bubble-insertion-sort/');
+    expect(links).toContain('/tin-hoc/chuyen-sau/sorting/bubble-insertion-sort/');
+  });
+
+  it('links the glossary page with its own terms', () => {
+    render(HomePage, { data: homeLoad(/** @type {any} */ ({})) });
+    const link = document.querySelector(`a[href="${glossaryPath()}"]`);
+    expect(link?.textContent).toContain('Thuật ngữ');
   });
 
   it('starts the path at the first written lesson', () => {

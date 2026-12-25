@@ -4,7 +4,7 @@
  * order; `glossary.test.js` checks the shape, links and sizes.
  *
  * @typedef {object} GlossaryEntry
- * @property {string} id  Kebab ASCII, unique across the site; also the anchor on `/thuat-ngu/`.
+ * @property {string} id  Kebab ASCII, unique across the extension; also the anchor on `/thuat-ngu/tin-hoc/`.
  * @property {string} term  As the lessons write it: English for the terms kept in English.
  * @property {string} [vi]  The Vietnamese meaning, when `term` is English.
  * @property {string} [en]  The English name, when `term` is Vietnamese.

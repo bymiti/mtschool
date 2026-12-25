@@ -1,8 +1,9 @@
 <script>
   import { t } from '#lib/dsa/i18n/index.js';
   import { resolve } from '$app/paths';
+  import { extension } from '#lib/i18n/site.vi.js';
   import { levels } from '#lib/dsa/curriculum/index.js';
-  import { lessonPath, topicPath } from '#lib/dsa/lessons/paths.js';
+  import { glossaryPath, lessonPath, topicPath } from '#lib/dsa/lessons/paths.js';
   import ProgressMark from '#lib/dsa/components/progress-mark.svelte';
 
   let { data } = $props();
@@ -21,7 +22,7 @@
 </script>
 
 <svelte:head>
-  <title>{copy.site.title} — {copy.site.tagline}</title>
+  <title>{extension.title} — {copy.site.title}</title>
   <meta name="description" content={copy.site.description} />
 </svelte:head>
 
@@ -102,7 +103,7 @@
 
 <section class="decor-column mx-auto max-w-5xl px-4 pb-20">
   <a
-    href={resolve(/** @type {'/'} */ ('/thuat-ngu/'))}
+    href={resolve(/** @type {'/'} */ (glossaryPath()))}
     class="focus-ring block rounded-[var(--card-radius)] border border-teal-200 bg-teal-50 p-5 text-teal-900 hover:border-teal-600"
   >
     <h2 class="mb-1 text-xl font-bold text-teal-800 underline underline-offset-4">

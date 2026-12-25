@@ -250,10 +250,10 @@
       {#if routes}
         <div class="rounded-xl border border-slate-200 bg-white p-3">
           <h2 class="mb-2 text-xs text-slate-500">{m.compareTitle}</h2>
-          <p class="text-sm text-slate-800" class:font-semibold={routes.cheaper === 'bfs'}>
+          <p class={['text-sm text-slate-800', routes.cheaper === 'bfs' && 'font-semibold']}>
             {routes.bfs}
           </p>
-          <p class="text-sm text-slate-800" class:font-semibold={routes.cheaper === 'dijkstra'}>
+          <p class={['text-sm text-slate-800', routes.cheaper === 'dijkstra' && 'font-semibold']}>
             {routes.dijkstra}
           </p>
         </div>

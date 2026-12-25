@@ -1,7 +1,7 @@
 import { findLesson, lessonOrder } from '#lib/dsa/curriculum/index.js';
 
 // Path helpers live apart so pages can link lessons without bundling every lesson's copy.
-export { hubPath, lessonNeighbors, lessonPath, topicPath } from './paths.js';
+export { glossaryPath, hubPath, lessonNeighbors, lessonPath, topicPath } from './paths.js';
 
 /**
  * Fields every lesson copy module provides to the shared layout and hubs.

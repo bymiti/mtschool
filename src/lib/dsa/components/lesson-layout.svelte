@@ -1,7 +1,7 @@
 <script>
   import { t } from '#lib/dsa/i18n/index.js';
   import { resolve } from '$app/paths';
-  import { lessonNeighbors, topicPath } from '#lib/dsa/lessons/paths.js';
+  import { hubPath, lessonNeighbors, topicPath } from '#lib/dsa/lessons/paths.js';
   import { scrollRegions } from './scroll-regions.js';
   import GlossaryTerms from './glossary-terms.svelte';
 
@@ -16,8 +16,8 @@
   const copy = t();
   const topic = $derived(copy.topics[lesson.topic]);
   const complexityHead = $derived(lesson.complexityHead ?? copy.lessonChrome.complexityHead);
-  // Previous and next follow the curriculum order, stubs included, so the next link is the
-  // lesson `nextTeaser` names and the lessons form one path with the stub pages.
+  // Previous and next follow the curriculum order, so the next link is the lesson `nextTeaser`
+  // names.
   const neighbors = $derived(lessonNeighbors(lesson.slug));
   const prev = $derived(neighbors.prev);
   const next = $derived(neighbors.next);
@@ -128,8 +128,9 @@
     {:else}
       <p class="text-sm text-slate-500 sm:col-start-2 sm:text-right">
         {lesson.nextTeaser}
-        <a href={resolve('/')} class="focus-ring rounded text-teal-700 hover:underline"
-          >{copy.lessonChrome.backToHub}</a
+        <a
+          href={resolve(/** @type {'/'} */ (hubPath()))}
+          class="focus-ring rounded text-teal-700 hover:underline">{copy.lessonChrome.backToHub}</a
         >
       </p>
     {/if}

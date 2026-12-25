@@ -1,8 +1,11 @@
+import { site as wholeSite } from '#lib/i18n/site.vi.js';
+
+/** The extension's own tagline and description, under the name of the whole site. */
 export const site = {
-  title: 'mtinformatics',
+  title: wholeSite.title,
   tagline: 'Học cấu trúc dữ liệu và thuật toán bằng cách chạy từng bước',
   description:
-    'mtinformatics là chuyến tham quan có tương tác qua các cấu trúc dữ liệu và thuật toán. Mỗi bài chạy thuật toán thật trên đầu vào do em chọn: tiến từng bước, lùi lại và xem chi phí tăng dần.',
+    'Phần chuyên sâu của Tin học là chuyến tham quan có tương tác qua các cấu trúc dữ liệu và thuật toán. Mỗi bài chạy thuật toán thật trên đầu vào do em chọn: tiến từng bước, lùi lại và xem chi phí tăng dần.',
 };
 
 export const hub = {
@@ -29,50 +32,14 @@ export const hub = {
   levelLabel: (level) => `Phần ${level}`,
   /** @param {number} ready @param {number} planned */
   lessonCount: (ready, planned) => `${ready}/${planned} bài đã sẵn sàng`,
-  comingSoon: 'Sắp ra mắt',
 };
 
 export const glossary = {
   title: 'Thuật ngữ',
-  lead: 'Nghĩa tiếng Việt và giải thích ngắn gọn của các thuật ngữ trong bài học.',
-  searchLabel: 'Tìm thuật ngữ',
-  /** @param {number} n */
-  found: (n) => (n === 0 ? 'Không tìm thấy thuật ngữ nào.' : `Tìm thấy ${n} thuật ngữ`),
-  jumpLabel: 'Đến chữ cái',
-  /** @param {number} n */
-  count: (n) => `${n} thuật ngữ`,
-  learnedIn: 'Học ở:',
-  seeAlso: 'Xem thêm:',
-  aka: 'Tên khác, từ liên quan:',
   lessonTitle: 'Thuật ngữ trong bài',
   viewAll: 'Xem tất cả thuật ngữ',
   homeBody:
     'Tra nghĩa tiếng Việt của stack, queue, hash table, BFS và các thuật ngữ khác, kèm bài học giải thích từng thuật ngữ.',
-  empty: 'Thuật ngữ đang được cập nhật.',
-};
-
-export const stub = {
-  /** @type {Record<import('#lib/dsa/curriculum/index.js').LessonKind, string>} */
-  kinds: { theory: 'Lý thuyết', practice: 'Luyện tập', review: 'Ôn tập' },
-  /** @param {string} title */
-  metaDescription: (title) => `${title} là bài học mtinformatics đã lên kế hoạch nhưng chưa viết.`,
-  notice: 'Bài này đã có trong kế hoạch nhưng chưa được viết. Dưới đây là những gì bài sẽ có.',
-  keyIdeasTitle: 'Bài này sẽ có',
-  interactiveTitle: 'Phần tương tác dự kiến',
-};
-
-export const moved = {
-  title: 'Bài học đã chuyển chỗ',
-  body: 'Bài học giờ nằm ở địa chỉ mới. Trình duyệt sẽ tự đưa em đến đó.',
-  link: 'Đến bài học',
-};
-
-export const notFound = {
-  title: 'Không tìm thấy trang',
-  body: 'Đường dẫn có thể đã cũ hoặc bị gõ sai. Mọi bài học đều cách trang chủ một cú nhấp chuột.',
-  home: 'Về trang chủ mtinformatics',
-  /** @param {number} status */
-  other: (status) => `Đã có lỗi xảy ra (mã ${status}). Hãy thử tải lại trang.`,
 };
 
 export const lessonChrome = {
@@ -88,10 +55,6 @@ export const lessonChrome = {
   previous: 'Bài trước',
   next: 'Bài sau',
   complexityHead: ['Trường hợp', 'Chi phí', 'Vì sao'],
-  navLabel: 'Điều hướng chính',
-  skipLink: 'Bỏ qua đến nội dung',
-  sisterSites: 'Các môn khác:',
-  sourceLink: 'Mã nguồn',
 };
 
 /** Lesson difficulty within a topic, as the hubs and the lesson header show it. */

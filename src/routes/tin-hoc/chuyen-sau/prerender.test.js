@@ -15,7 +15,7 @@ describe('prerendered progress marks', () => {
     const getItem = vi.fn(() => '[0]');
     vi.stubGlobal('localStorage', { getItem });
     const { body } = render(/** @type {any} */ (Page), { props: { data } });
-    expect(body).toContain('/greedy/practice-greedy/');
+    expect(body).toContain('/tin-hoc/chuyen-sau/greedy/practice-greedy/');
     expect(body).not.toContain('progress-mark');
     expect(getItem).not.toHaveBeenCalled();
   });

@@ -3,6 +3,7 @@ import { t } from '#lib/dsa/i18n/index.js';
 import { chapters, lessonOrder } from '#lib/dsa/curriculum/index.js';
 import { hasStaticRoute } from './static-routes.js';
 import {
+  glossaryPath,
   hubPath,
   lessonNeighbors,
   lessonPath,
@@ -78,6 +79,7 @@ describe('registry', () => {
     );
     expect(topicPath('graphs')).toBe('/tin-hoc/chuyen-sau/graphs/');
     expect(hubPath()).toBe('/tin-hoc/chuyen-sau/');
+    expect(glossaryPath()).toBe('/thuat-ngu/tin-hoc/');
   });
 
   it('gives every lesson the fields the layout renders', () => {
@@ -88,7 +90,7 @@ describe('registry', () => {
     }
   });
 
-  it('links each lesson to its curriculum neighbours, stubs included', () => {
+  it('links each lesson to its curriculum neighbours', () => {
     for (let i = 1; i < lessonOrder.length - 1; i++) {
       const { prev, next } = lessonNeighbors(lessonOrder[i]);
       expect(prev?.path).toMatch(new RegExp(`/${lessonOrder[i - 1]}/$`));
@@ -97,14 +99,5 @@ describe('registry', () => {
     expect(lessonNeighbors(lessonOrder[0]).prev).toBeUndefined();
     expect(lessonNeighbors(/** @type {string} */ (lessonOrder.at(-1))).next).toBeUndefined();
     expect(lessonNeighbors('no-such-lesson')).toEqual({ prev: undefined, next: undefined });
-    const written = new Set(lessons.map((l) => l.slug));
-    const beforeStub = lessonOrder.findIndex(
-      (s, i) => written.has(s) && i + 1 < lessonOrder.length && !written.has(lessonOrder[i + 1]),
-    );
-    if (beforeStub !== -1) {
-      expect(lessonNeighbors(lessonOrder[beforeStub]).next?.path).toContain(
-        lessonOrder[beforeStub + 1],
-      );
-    }
   });
 });
