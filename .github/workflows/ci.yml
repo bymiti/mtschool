@@ -14,9 +14,8 @@ concurrency:
 jobs:
   ci:
     runs-on: ubuntu-latest
-    # Six subjects type-check, test and build as one project, so the time and the heap below
-    # are generous. Lower both once a few runs show what they need.
-    timeout-minutes: 45
+    # The steps take about 7 minutes on 4 local cores; hosted cores are slower.
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v7
 
@@ -39,21 +38,15 @@ jobs:
 
       - name: Type check
         run: npm run check
-        env:
-          NODE_OPTIONS: --max-old-space-size=8192
 
       - name: Test
         run: npm test
-        env:
-          NODE_OPTIONS: --max-old-space-size=8192
 
       - name: Lesson stubs match the allowed list
         run: npm run stubs -- --strict
 
       - name: Build
         run: npm run build
-        env:
-          NODE_OPTIONS: --max-old-space-size=8192
 
       - name: Chunk sizes
         run: npm run size-report
