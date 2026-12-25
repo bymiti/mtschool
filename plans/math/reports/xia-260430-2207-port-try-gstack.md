@@ -1,7 +1,7 @@
 # Xia Report — Port try-gstack → mathmax
 
-- Source: `/config/workspace/tiennm99/try-gstack` (commit: workdir, v0.0.4.0)
-- Target: `/config/workspace/tiennm99/mathmax` (workdir, v0.0.1.0)
+- Source: `tiennm99/try-gstack` (commit: workdir, v0.0.4.0)
+- Target: `tiennm99/mathmax` (workdir, v0.0.1.0)
 - Mode: `--port` (rewrite idiomatically). Stop at report; brainstorm next.
 - Date: 2026-04-30
 
