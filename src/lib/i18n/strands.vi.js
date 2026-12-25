@@ -6,7 +6,10 @@
 
 /** @typedef {{ title: string, blurb: string }} StrandLabel */
 
-/** Khoa học tự nhiên 6-9. Most of its strands go on in the subjects of lớp 10-12. */
+/**
+ * Khoa học tự nhiên 6-9. Most of its strands go on in the subjects of lớp 10-12,
+ * under the same title but with other lessons, so each subject has its own blurb.
+ */
 const khoaHocTuNhien = {
   'mo-dau-do-luong': {
     title: 'Mở đầu và đo lường',
@@ -23,7 +26,7 @@ const khoaHocTuNhien = {
   'te-bao': {
     title: 'Tế bào',
     blurb:
-      'Tế bào là đơn vị của sự sống: thành phần hoá học, cấu trúc, trao đổi chất qua màng, chuyển hoá năng lượng và phân bào.',
+      'Cấu tạo và chức năng của tế bào, sự lớn lên và sinh sản của tế bào, từ tế bào đến cơ thể.',
   },
   'da-dang-the-gioi-song': {
     title: 'Đa dạng thế giới sống',
@@ -32,26 +35,31 @@ const khoaHocTuNhien = {
   },
   'co-hoc': {
     title: 'Cơ học',
-    blurb: 'Chuyển động, lực, định luật Newton, động lượng, áp suất và biến dạng.',
+    blurb:
+      'Lực, tốc độ, khối lượng riêng, áp suất, moment lực, đòn bẩy, cơ năng, công và công suất.',
   },
   'nang-luong': {
     title: 'Năng lượng',
-    blurb: 'Các dạng năng lượng, công, công suất và bảo toàn năng lượng.',
+    blurb:
+      'Các dạng năng lượng, sự chuyển hoá, năng lượng hao phí, năng lượng tái tạo và tiết kiệm năng lượng.',
   },
   'thien-van': {
     title: 'Trái Đất và bầu trời',
-    blurb: 'Chuyển động nhìn thấy của Mặt Trời, Mặt Trăng và hệ Mặt Trời.',
+    blurb: 'Chuyển động nhìn thấy của Mặt Trời, Mặt Trăng, hệ Mặt Trời và Ngân Hà.',
   },
   'cau-tao-chat': {
     title: 'Cấu tạo chất',
-    blurb: 'Nguyên tử, nguyên tố, bảng tuần hoàn, phân tử và liên kết hoá học.',
+    blurb: 'Nguyên tử, nguyên tố, bảng tuần hoàn, phân tử, liên kết hoá học và hoá trị.',
   },
   'am-hoc': { title: 'Âm học', blurb: 'Sự truyền âm, độ cao, độ to và phản xạ âm.' },
   'quang-hoc': {
     title: 'Quang học',
     blurb: 'Ánh sáng, phản xạ, khúc xạ, gương, lăng kính và thấu kính.',
   },
-  'tu-hoc': { title: 'Từ học', blurb: 'Nam châm, từ trường, cảm ứng điện từ và lực từ.' },
+  'tu-hoc': {
+    title: 'Từ học',
+    blurb: 'Nam châm, từ trường, nam châm điện, cảm ứng điện từ và dòng điện xoay chiều.',
+  },
   'trao-doi-chat': {
     title: 'Trao đổi chất và chuyển hoá năng lượng',
     blurb:
@@ -59,30 +67,34 @@ const khoaHocTuNhien = {
   },
   'cam-ung': {
     title: 'Cảm ứng ở sinh vật',
-    blurb: 'Hướng động, ứng động, phản xạ, hệ thần kinh và tập tính của động vật.',
+    blurb: 'Cảm ứng ở thực vật và động vật, tập tính của động vật và vận dụng vào thực tiễn.',
   },
   'sinh-truong-phat-trien': {
     title: 'Sinh trưởng và phát triển',
-    blurb: 'Mô phân sinh, hormone thực vật và động vật, vòng đời và các yếu tố ảnh hưởng.',
+    blurb: 'Mô phân sinh, vòng đời, các yếu tố ảnh hưởng và ứng dụng trong trồng trọt, chăn nuôi.',
   },
   'sinh-san': {
     title: 'Sinh sản ở sinh vật',
-    blurb: 'Sinh sản vô tính, hữu tính ở thực vật và động vật, điều hoà sinh sản và ứng dụng.',
+    blurb:
+      'Sinh sản vô tính, sinh sản hữu tính, các yếu tố ảnh hưởng và điều khiển sinh sản ở sinh vật.',
   },
   'phan-ung-hoa-hoc': {
     title: 'Phản ứng hoá học',
-    blurb:
-      'Phương trình hoá học, mol, oxi hoá – khử, năng lượng, tốc độ phản ứng, cân bằng và điện hoá.',
+    blurb: 'Mol, dung dịch và nồng độ, phương trình hoá học, tốc độ phản ứng và chất xúc tác.',
   },
   'hoa-vo-co': {
     title: 'Hoá vô cơ',
-    blurb: 'Acid, base, muối, oxide, phân bón, halogen, nitrogen và sulfur.',
+    blurb: 'Acid, base, thang pH, oxide, muối và phân bón hoá học.',
   },
   'dien-hoc': {
     title: 'Điện học',
-    blurb: 'Điện tích, điện trường, dòng điện, mạch điện và định luật Ohm.',
+    blurb:
+      'Nhiễm điện do cọ xát, dòng điện, mạch điện, định luật Ohm, năng lượng và công suất điện.',
   },
-  'nhiet-hoc': { title: 'Nhiệt học', blurb: 'Nhiệt độ, nội năng, truyền nhiệt và khí lí tưởng.' },
+  'nhiet-hoc': {
+    title: 'Nhiệt học',
+    blurb: 'Năng lượng nhiệt, nội năng, sự truyền nhiệt và sự nở vì nhiệt.',
+  },
   'co-the-nguoi': {
     title: 'Sinh học cơ thể người',
     blurb:
@@ -91,26 +103,25 @@ const khoaHocTuNhien = {
   'sinh-thai': {
     title: 'Sinh thái học',
     blurb:
-      'Môi trường, quần thể, quần xã, hệ sinh thái, chuỗi và lưới thức ăn, bảo tồn và phát triển bền vững.',
+      'Môi trường, quần thể, quần xã, hệ sinh thái, sinh quyển, cân bằng tự nhiên và bảo vệ môi trường.',
   },
   'kim-loai': {
     title: 'Kim loại',
-    blurb: 'Tính chất kim loại, dãy hoạt động, nhóm IA, IIA, kim loại chuyển tiếp và phức chất.',
+    blurb:
+      'Tính chất chung của kim loại, dãy hoạt động hoá học, tách kim loại, hợp kim và so sánh với phi kim.',
   },
   'hoa-huu-co': {
     title: 'Hoá hữu cơ',
-    blurb:
-      'Hydrocarbon, alcohol, carboxylic acid, ester, lipid, carbohydrate, hợp chất chứa nitrogen và polymer.',
+    blurb: 'Alkane, alkene, ethylic alcohol, acetic acid, lipid, carbohydrate, protein và polymer.',
   },
   'di-truyen': {
     title: 'Di truyền học',
-    blurb:
-      'Gene, DNA, mã di truyền, quy luật Mendel, nhiễm sắc thể, đột biến, phả hệ và di truyền quần thể.',
+    blurb: 'Quy luật Mendel, DNA, gene, nhiễm sắc thể, đột biến và ứng dụng công nghệ di truyền.',
   },
   'tien-hoa': {
     title: 'Tiến hoá',
     blurb:
-      'Bằng chứng tiến hoá, chọn lọc tự nhiên, các học thuyết tiến hoá và sự phát sinh sự sống.',
+      'Chọn lọc nhân tạo, chọn lọc tự nhiên, cơ chế tiến hoá và sự phát sinh, phát triển sự sống trên Trái Đất.',
   },
 };
 
@@ -149,8 +160,15 @@ export const strands = {
       title: 'Mở đầu và đo lường',
       blurb: 'Phương pháp học vật lí, an toàn thí nghiệm, đo lường và sai số.',
     },
-    'co-hoc': khoaHocTuNhien['co-hoc'],
-    'nang-luong': khoaHocTuNhien['nang-luong'],
+    'co-hoc': {
+      title: 'Cơ học',
+      blurb:
+        'Chuyển động, lực, định luật Newton, động lượng, chuyển động tròn, áp suất và biến dạng.',
+    },
+    'nang-luong': {
+      title: 'Năng lượng',
+      blurb: 'Công, công suất, động năng, thế năng, bảo toàn cơ năng và hiệu suất.',
+    },
     'chuyen-de': {
       title: 'Chuyên đề học tập',
       blurb: 'Các chuyên đề Vật lí 10, 11, 12 mở rộng theo hướng nghề nghiệp và ứng dụng.',
@@ -159,9 +177,18 @@ export const strands = {
       title: 'Dao động và sóng',
       blurb: 'Dao động điều hoà, sóng cơ, sóng dừng và sóng điện từ.',
     },
-    'dien-hoc': khoaHocTuNhien['dien-hoc'],
-    'nhiet-hoc': khoaHocTuNhien['nhiet-hoc'],
-    'tu-hoc': khoaHocTuNhien['tu-hoc'],
+    'dien-hoc': {
+      title: 'Điện học',
+      blurb: 'Điện tích, điện trường, điện thế, tụ điện, dòng điện, nguồn điện và định luật Ohm.',
+    },
+    'nhiet-hoc': {
+      title: 'Nhiệt học',
+      blurb: 'Sự chuyển thể, nội năng, nhiệt độ, nhiệt dung riêng và khí lí tưởng.',
+    },
+    'tu-hoc': {
+      title: 'Từ học',
+      blurb: 'Từ trường, lực từ, cảm ứng điện từ, máy phát điện xoay chiều và sóng điện từ.',
+    },
     'vat-li-hat-nhan': {
       title: 'Vật lí hạt nhân',
       blurb: 'Cấu trúc hạt nhân, phóng xạ, phân hạch và nhiệt hạch.',
@@ -170,24 +197,47 @@ export const strands = {
   'hoa-hoc': {
     'mo-dau': {
       title: 'Mở đầu',
-      blurb: 'Khoa học tự nhiên, an toàn phòng thí nghiệm, dụng cụ đo và phương pháp học hoá học.',
+      blurb: 'Đối tượng nghiên cứu, vai trò của hoá học và phương pháp học tập môn Hoá học.',
     },
-    'cau-tao-chat': khoaHocTuNhien['cau-tao-chat'],
-    'phan-ung-hoa-hoc': khoaHocTuNhien['phan-ung-hoa-hoc'],
-    'hoa-vo-co': khoaHocTuNhien['hoa-vo-co'],
+    'cau-tao-chat': {
+      title: 'Cấu tạo chất',
+      blurb:
+        'Cấu tạo nguyên tử, lớp vỏ electron, bảng tuần hoàn, định luật tuần hoàn và liên kết hoá học.',
+    },
+    'phan-ung-hoa-hoc': {
+      title: 'Phản ứng hoá học',
+      blurb:
+        'Phản ứng oxi hoá – khử, năng lượng hoá học, tốc độ phản ứng, cân bằng hoá học, pin điện và điện phân.',
+    },
+    'hoa-vo-co': {
+      title: 'Hoá vô cơ',
+      blurb: 'Nhóm halogen, hydrogen halide, nitrogen, ammonia, sulfur và sulfuric acid.',
+    },
     'chuyen-de': {
       title: 'Chuyên đề học tập',
       blurb: 'Các chuyên đề Hoá học 10, 11, 12 mở rộng theo hướng thực hành và ứng dụng.',
     },
-    'hoa-huu-co': khoaHocTuNhien['hoa-huu-co'],
-    'kim-loai': khoaHocTuNhien['kim-loai'],
+    'hoa-huu-co': {
+      title: 'Hoá hữu cơ',
+      blurb:
+        'Hydrocarbon, alcohol, phenol, carboxylic acid, ester, lipid, carbohydrate, hợp chất chứa nitrogen và polymer.',
+    },
+    'kim-loai': {
+      title: 'Kim loại',
+      blurb:
+        'Cấu tạo, tính chất và ăn mòn kim loại, hợp kim, nhóm IA, IIA, kim loại chuyển tiếp và phức chất.',
+    },
   },
   'sinh-hoc': {
     'mo-dau': {
       title: 'Mở đầu',
       blurb: 'Môn Sinh học, phương pháp nghiên cứu và các cấp độ tổ chức của thế giới sống.',
     },
-    'te-bao': khoaHocTuNhien['te-bao'],
+    'te-bao': {
+      title: 'Tế bào',
+      blurb:
+        'Thành phần hoá học và cấu trúc tế bào, trao đổi chất qua màng, chuyển hoá năng lượng và phân bào.',
+    },
     'vi-sinh-vat-virus': {
       title: 'Vi sinh vật và virus',
       blurb:
@@ -202,12 +252,33 @@ export const strands = {
       blurb:
         'Trao đổi chất ở thực vật và động vật, mối quan hệ giữa các quá trình sinh lí và ngành nghề liên quan.',
     },
-    'cam-ung': khoaHocTuNhien['cam-ung'],
-    'sinh-truong-phat-trien': khoaHocTuNhien['sinh-truong-phat-trien'],
-    'sinh-san': khoaHocTuNhien['sinh-san'],
-    'di-truyen': khoaHocTuNhien['di-truyen'],
-    'tien-hoa': khoaHocTuNhien['tien-hoa'],
-    'sinh-thai': khoaHocTuNhien['sinh-thai'],
+    'cam-ung': {
+      title: 'Cảm ứng ở sinh vật',
+      blurb: 'Hướng động, ứng động, phản xạ, hệ thần kinh và tập tính của động vật.',
+    },
+    'sinh-truong-phat-trien': {
+      title: 'Sinh trưởng và phát triển',
+      blurb: 'Mô phân sinh, hormone thực vật và động vật, biến thái và các yếu tố ảnh hưởng.',
+    },
+    'sinh-san': {
+      title: 'Sinh sản ở sinh vật',
+      blurb: 'Sinh sản vô tính, hữu tính ở thực vật và động vật, điều hoà sinh sản và nhân giống.',
+    },
+    'di-truyen': {
+      title: 'Di truyền học',
+      blurb:
+        'Gene, DNA, mã di truyền, quy luật Mendel, nhiễm sắc thể, đột biến, phả hệ và di truyền quần thể.',
+    },
+    'tien-hoa': {
+      title: 'Tiến hoá',
+      blurb:
+        'Bằng chứng tiến hoá, chọn lọc tự nhiên, các học thuyết tiến hoá và quá trình phát sinh chủng loại.',
+    },
+    'sinh-thai': {
+      title: 'Sinh thái học',
+      blurb:
+        'Quần thể, quần xã, hệ sinh thái, diễn thế, chu trình vật chất, phục hồi, bảo tồn và phát triển bền vững.',
+    },
   },
   'tin-hoc': {
     'may-tinh-va-xa-hoi': { title: 'Máy tính và xã hội', blurb: '' },

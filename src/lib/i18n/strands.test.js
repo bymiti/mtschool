@@ -9,4 +9,12 @@ describe('strand labels', () => {
     expect(Object.keys(strands[subject]).sort()).toEqual([...used].sort());
     for (const slug of used) expect(strands[subject][slug].title.trim(), slug).not.toBe('');
   });
+
+  it('describes a strand of Khoa học tự nhiên apart from the one in lớp 10-12', () => {
+    for (const subject of ['vat-li', 'hoa-hoc', 'sinh-hoc']) {
+      for (const [slug, { blurb }] of Object.entries(strands[subject])) {
+        expect(blurb, `${subject}/${slug}`).not.toBe(strands['khoa-hoc-tu-nhien'][slug]?.blurb);
+      }
+    }
+  });
 });
