@@ -24,7 +24,7 @@ If the workflow itself is broken (e.g., bad `deploy.yml` change), use the GitHub
 
 - A push to `main` is gated by `.github/workflows/deploy.yml` alone: version files agree, lint, format:check, check, test, `stubs -- --strict` (every unwritten lesson is on `scripts/allowed-stubs.json`), build, size-report. Any failure stops the deploy, so the live site keeps the previous version.
 - `.github/workflows/ci.yml` runs the same steps on pull requests only.
-- The type check needs more than Node's default 4 GB heap, so the `check` script sets 6 GB (peak about 5.5 GB of memory in all); tests and build fit the default. The steps take about 7 minutes on 4 cores, and the job has 25.
+- The type check needs more than Node's default 4 GB heap, so the `check` script sets 6 GB (peak about 5.5 GB of memory in all); tests and build fit the default. The steps took 7 to 10 minutes on 4 local cores, and the job has 30.
 - Local equivalent: `npm ci`, then `npm run lint && npm run format:check && npm run check && npm test && npm run stubs -- --strict && npm run build && npm run size-report`
 
 ## Domain migration trigger

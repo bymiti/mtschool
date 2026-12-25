@@ -14,8 +14,8 @@ concurrency:
 jobs:
   ci:
     runs-on: ubuntu-latest
-    # The steps take about 7 minutes on 4 local cores; hosted cores are slower.
-    timeout-minutes: 25
+    # The steps took 7 to 10 minutes on 4 local cores; hosted cores are slower.
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7
 
