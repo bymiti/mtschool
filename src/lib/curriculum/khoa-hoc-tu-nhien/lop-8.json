@@ -5,28 +5,156 @@
     {
       "no": 0,
       "label": "Mở đầu",
-      "title": "Bài mở đầu",
-      "slug": "bai-mo-dau",
+      "title": "Mở đầu",
+      "slug": "mo-dau",
       "strand": "mo-dau-do-luong",
       "volume": "Sách giáo khoa (1 tập)",
       "lessons": [
         {
           "no": 1,
           "title": "Bài 1. Sử dụng một số hoá chất, thiết bị cơ bản trong phòng thí nghiệm",
-          "slug": "bai-1-su-dung-mot-so-hoa-chat-thiet-bi-co-ban-trong-phong-thi-nghiem",
+          "slug": "su-dung-mot-so-hoa-chat-thiet-bi-co-ban-trong-phong-thi-nghiem",
+          "kind": "practice",
+          "keyIdeas": [
+            "Hoá chất và cách sử dụng an toàn",
+            "Dụng cụ thí nghiệm cơ bản",
+            "Thiết bị điện trong phòng thí nghiệm"
+          ],
+          "interactiveIdea": "Kệ dụng cụ ảo: bấm từng dụng cụ để xem tên, công dụng và thao tác đúng."
+        }
+      ]
+    },
+    {
+      "no": 1,
+      "label": "Chương I",
+      "title": "Phản ứng hoá học",
+      "slug": "phan-ung-hoa-hoc",
+      "strand": "phan-ung-hoa-hoc",
+      "volume": "Sách giáo khoa (1 tập)",
+      "lessons": [
+        {
+          "no": 2,
+          "title": "Bài 2. Phản ứng hoá học",
+          "slug": "phan-ung-hoa-hoc",
           "kind": "theory",
           "keyIdeas": [
-            "Hoá chất và dụng cụ thí nghiệm",
-            "Thiết bị điện: biến áp nguồn, ampe kế, vôn kế, joulemeter",
-            "Quy tắc sử dụng an toàn"
+            "Biến đổi vật lí và biến đổi hoá học",
+            "Diễn biến phản ứng hoá học",
+            "Phản ứng toả nhiệt và thu nhiệt"
           ],
-          "interactiveIdea": "Bàn thí nghiệm ảo: chọn đúng thiết bị cho từng phép đo và mắc vào mạch theo hướng dẫn."
+          "interactiveIdea": "Hoạt cảnh phân tử tách và ghép lại nguyên tử khi H2 cháy trong O2."
+        },
+        {
+          "no": 3,
+          "title": "Bài 3. Mol và tỉ khối chất khí",
+          "slug": "mol-va-ti-khoi-chat-khi",
+          "kind": "theory",
+          "keyIdeas": ["Mol và số Avogadro", "Khối lượng mol", "Thể tích mol chất khí, tỉ khối"],
+          "interactiveIdea": "Bộ đổi n – m – V – số hạt với hình minh hoạ đống hạt và bóng khí."
+        },
+        {
+          "no": 4,
+          "title": "Bài 4. Dung dịch và nồng độ",
+          "slug": "dung-dich-va-nong-do",
+          "kind": "theory",
+          "keyIdeas": [
+            "Dung dịch, chất tan, dung môi",
+            "Độ tan",
+            "Nồng độ phần trăm và nồng độ mol"
+          ],
+          "interactiveIdea": "Cốc pha dung dịch: kéo lượng chất tan và nước, màu đậm dần và hiện C% và CM."
+        },
+        {
+          "no": 5,
+          "title": "Bài 5. Định luật bảo toàn khối lượng và phương trình hoá học",
+          "slug": "dinh-luat-bao-toan-khoi-luong-va-phuong-trinh-hoa-hoc",
+          "kind": "theory",
+          "keyIdeas": [
+            "Định luật bảo toàn khối lượng",
+            "Lập phương trình hoá học",
+            "Ý nghĩa phương trình hoá học"
+          ],
+          "interactiveIdea": "Cân hai đĩa ảo trước và sau phản ứng, kèm trò chơi cân bằng hệ số phương trình."
+        },
+        {
+          "no": 6,
+          "title": "Bài 6. Tính theo phương trình hoá học",
+          "slug": "tinh-theo-phuong-trinh-hoa-hoc",
+          "kind": "theory",
+          "keyIdeas": [
+            "Tính lượng chất theo phương trình",
+            "Chất phản ứng hết, chất dư",
+            "Hiệu suất phản ứng"
+          ],
+          "interactiveIdea": "Mô phỏng chất hạn chế: chọn số phân tử ban đầu, xem chất nào hết và sản phẩm tạo ra."
+        },
+        {
+          "no": 7,
+          "title": "Bài 7. Tốc độ phản ứng và chất xúc tác",
+          "slug": "toc-do-phan-ung-va-chat-xuc-tac",
+          "kind": "theory",
+          "keyIdeas": ["Khái niệm tốc độ phản ứng", "Yếu tố ảnh hưởng tốc độ", "Chất xúc tác"],
+          "interactiveIdea": "Thanh trượt nhiệt độ, nồng độ, diện tích tiếp xúc và xúc tác điều khiển tốc độ sủi bọt khí."
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "label": "Chương II",
+      "title": "Một số hợp chất thông dụng",
+      "slug": "mot-so-hop-chat-thong-dung",
+      "strand": "hoa-vo-co",
+      "volume": "Sách giáo khoa (1 tập)",
+      "lessons": [
+        {
+          "no": 8,
+          "title": "Bài 8. Acid",
+          "slug": "acid",
+          "kind": "theory",
+          "keyIdeas": ["Khái niệm acid", "Tính chất hoá học của acid", "Một số acid thông dụng"],
+          "interactiveIdea": "Ống nghiệm ảo: nhỏ acid vào kim loại, quỳ tím, base và quan sát hiện tượng."
+        },
+        {
+          "no": 9,
+          "title": "Bài 9. Base. Thang pH",
+          "slug": "base-thang-ph",
+          "kind": "theory",
+          "keyIdeas": ["Khái niệm base, kiềm", "Tính chất hoá học của base", "Thang pH"],
+          "interactiveIdea": "Thang pH tương tác: kéo các dung dịch đời sống vào đúng vị trí và xem màu chất chỉ thị."
+        },
+        {
+          "no": 10,
+          "title": "Bài 10. Oxide",
+          "slug": "oxide",
+          "kind": "theory",
+          "keyIdeas": [
+            "Khái niệm oxide",
+            "Oxide acid, oxide base, lưỡng tính, trung tính",
+            "Tính chất hoá học của oxide"
+          ],
+          "interactiveIdea": "Bảng phân loại oxide kéo thả kèm phản ứng mẫu với nước, acid, base."
+        },
+        {
+          "no": 11,
+          "title": "Bài 11. Muối",
+          "slug": "muoi",
+          "kind": "theory",
+          "keyIdeas": ["Khái niệm và tên gọi muối", "Tính chất hoá học của muối", "Điều chế muối"],
+          "interactiveIdea": "Bảng tính tan và trò chơi dự đoán có kết tủa hay không khi trộn hai dung dịch."
+        },
+        {
+          "no": 12,
+          "title": "Bài 12. Phân bón hoá học",
+          "slug": "phan-bon-hoa-hoc",
+          "kind": "theory",
+          "keyIdeas": ["Vai trò của N, P, K", "Phân đơn, phân phức hợp", "Sử dụng phân bón hợp lí"],
+          "interactiveIdea": "Mô phỏng ruộng cây: chọn loại và lượng phân bón, xem cây phát triển và ô nhiễm môi trường."
         }
       ]
     },
     {
       "no": 3,
-      "label": "Chương 3",
+      "label": "Chương III",
       "title": "Khối lượng riêng và áp suất",
       "slug": "khoi-luong-rieng-va-ap-suat",
       "strand": "co-hoc",
@@ -88,7 +216,7 @@
     },
     {
       "no": 4,
-      "label": "Chương 4",
+      "label": "Chương IV",
       "title": "Tác dụng làm quay của lực",
       "slug": "tac-dung-lam-quay-cua-luc",
       "strand": "co-hoc",
@@ -118,7 +246,7 @@
     },
     {
       "no": 5,
-      "label": "Chương 5",
+      "label": "Chương V",
       "title": "Điện",
       "slug": "dien",
       "strand": "dien-hoc",
@@ -192,7 +320,7 @@
     },
     {
       "no": 6,
-      "label": "Chương 6",
+      "label": "Chương VI",
       "title": "Nhiệt",
       "slug": "nhiet",
       "strand": "nhiet-hoc",
@@ -241,6 +369,181 @@
             "Ứng dụng và phòng tránh"
           ],
           "interactiveIdea": "Thanh ray và băng kép ảo theo thanh nhiệt độ, thấy khe hở co giãn và băng kép uốn cong."
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "label": "Chương VII",
+      "title": "Sinh học cơ thể người",
+      "slug": "sinh-hoc-co-the-nguoi",
+      "strand": "co-the-nguoi",
+      "volume": "Sách giáo khoa (1 tập)",
+      "lessons": [
+        {
+          "no": 30,
+          "title": "Bài 30. Khái quát về cơ thể người",
+          "slug": "bai-30-khai-quat-ve-co-the-nguoi",
+          "kind": "theory",
+          "keyIdeas": ["Các phần cơ thể", "Các hệ cơ quan và chức năng"],
+          "interactiveIdea": "Hình người tương tác bật/tắt từng hệ cơ quan để xem vị trí và chức năng."
+        },
+        {
+          "no": 31,
+          "title": "Bài 31. Hệ vận động ở người",
+          "slug": "bai-31-he-van-dong-o-nguoi",
+          "kind": "theory",
+          "keyIdeas": ["Xương, khớp, cơ", "Cơ chế vận động", "Bảo vệ hệ vận động"],
+          "interactiveIdea": "Bộ xương người bấm từng xương; mô hình khuỷu tay cơ co duỗi như đòn bẩy."
+        },
+        {
+          "no": 32,
+          "title": "Bài 32. Dinh dưỡng và tiêu hoá ở người",
+          "slug": "bai-32-dinh-duong-va-tieu-hoa-o-nguoi",
+          "kind": "theory",
+          "keyIdeas": ["Chất dinh dưỡng và khẩu phần", "Các cơ quan tiêu hoá", "An toàn thực phẩm"],
+          "interactiveIdea": "Công cụ lập khẩu phần ăn tính năng lượng và nhóm chất; hoạt hình đường đi thức ăn."
+        },
+        {
+          "no": 33,
+          "title": "Bài 33. Máu và hệ tuần hoàn của cơ thể người",
+          "slug": "bai-33-mau-va-he-tuan-hoan-cua-co-the-nguoi",
+          "kind": "theory",
+          "keyIdeas": ["Thành phần máu", "Nhóm máu và truyền máu", "Tim và vòng tuần hoàn"],
+          "interactiveIdea": "Trò chơi truyền máu ABO: chọn người cho và nhận; sơ đồ tim với dòng máu chạy trong hai vòng tuần hoàn."
+        },
+        {
+          "no": 34,
+          "title": "Bài 34. Hệ hô hấp ở người",
+          "slug": "bai-34-he-ho-hap-o-nguoi",
+          "kind": "theory",
+          "keyIdeas": ["Các cơ quan hô hấp", "Trao đổi khí ở phổi và tế bào", "Bệnh hô hấp"],
+          "interactiveIdea": "Mô hình phổi phồng xẹp theo cơ hoành, phóng to phế nang thấy O₂/CO₂ khuếch tán."
+        },
+        {
+          "no": 35,
+          "title": "Bài 35. Hệ bài tiết ở người",
+          "slug": "bai-35-he-bai-tiet-o-nguoi",
+          "kind": "theory",
+          "keyIdeas": ["Cấu tạo thận", "Quá trình tạo nước tiểu", "Bảo vệ hệ bài tiết"],
+          "interactiveIdea": "Sơ đồ nephron hoạt hình lọc, hấp thụ lại và bài tiết, theo dõi từng chất."
+        },
+        {
+          "no": 36,
+          "title": "Bài 36. Điều hoà môi trường trong của cơ thể người",
+          "slug": "bai-36-dieu-hoa-moi-truong-trong-cua-co-the-nguoi",
+          "kind": "theory",
+          "keyIdeas": [
+            "Môi trường trong và cân bằng",
+            "Chỉ số sinh lí: đường huyết, pH, thân nhiệt"
+          ],
+          "interactiveIdea": "Đồng hồ chỉ số sinh lí: chỉnh đường huyết hoặc nhiệt độ và xem cơ thể phản hồi đưa về ngưỡng."
+        },
+        {
+          "no": 37,
+          "title": "Bài 37. Hệ thần kinh và các giác quan ở người",
+          "slug": "bai-37-he-than-kinh-va-cac-giac-quan-o-nguoi",
+          "kind": "theory",
+          "keyIdeas": ["Cấu tạo hệ thần kinh", "Mắt và tai", "Bệnh và bảo vệ giác quan"],
+          "interactiveIdea": "Mô phỏng mắt: điều chỉnh khoảng cách vật để thấy ảnh trên võng mạc và tật cận/viễn."
+        },
+        {
+          "no": 38,
+          "title": "Bài 38. Hệ nội tiết ở người",
+          "slug": "bai-38-he-noi-tiet-o-nguoi",
+          "kind": "theory",
+          "keyIdeas": ["Các tuyến nội tiết", "Hormone và vai trò", "Bệnh nội tiết"],
+          "interactiveIdea": "Bản đồ tuyến nội tiết trên cơ thể, bấm để xem hormone tiết ra và cơ quan đích."
+        },
+        {
+          "no": 39,
+          "title": "Bài 39. Da và điều hoà thân nhiệt ở người",
+          "slug": "bai-39-da-va-dieu-hoa-than-nhiet-o-nguoi",
+          "kind": "theory",
+          "keyIdeas": ["Cấu tạo da", "Cơ chế điều hoà thân nhiệt", "Bảo vệ da"],
+          "interactiveIdea": "Lát cắt da tương tác; thanh trượt nhiệt độ môi trường làm mạch máu giãn/co và tiết mồ hôi."
+        },
+        {
+          "no": 40,
+          "title": "Bài 40. Sinh sản ở người",
+          "slug": "bai-40-sinh-san-o-nguoi",
+          "kind": "theory",
+          "keyIdeas": ["Cơ quan sinh dục", "Thụ tinh và thụ thai", "Bảo vệ sức khoẻ sinh sản"],
+          "interactiveIdea": "Lịch chu kì kinh nguyệt tương tác thể hiện các giai đoạn và hormone."
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "label": "Chương VIII",
+      "title": "Sinh vật và môi trường",
+      "slug": "sinh-vat-va-moi-truong",
+      "strand": "sinh-thai",
+      "volume": "Sách giáo khoa (1 tập)",
+      "lessons": [
+        {
+          "no": 41,
+          "title": "Bài 41. Môi trường và các nhân tố sinh thái",
+          "slug": "bai-41-moi-truong-va-cac-nhan-to-sinh-thai",
+          "kind": "theory",
+          "keyIdeas": [
+            "Các loại môi trường sống",
+            "Nhân tố vô sinh và hữu sinh",
+            "Giới hạn sinh thái"
+          ],
+          "interactiveIdea": "Đồ thị giới hạn sinh thái: kéo nhiệt độ để thấy vùng thuận lợi, chống chịu và chết."
+        },
+        {
+          "no": 42,
+          "title": "Bài 42. Quần thể sinh vật",
+          "slug": "bai-42-quan-the-sinh-vat",
+          "kind": "theory",
+          "keyIdeas": [
+            "Khái niệm quần thể",
+            "Mật độ, tỉ lệ giới tính, nhóm tuổi",
+            "Bảo vệ quần thể"
+          ],
+          "interactiveIdea": "Tháp tuổi tương tác chỉnh tỉ lệ nhóm tuổi để thấy quần thể phát triển, ổn định hay suy giảm."
+        },
+        {
+          "no": 43,
+          "title": "Bài 43. Quần xã sinh vật",
+          "slug": "bai-43-quan-xa-sinh-vat",
+          "kind": "theory",
+          "keyIdeas": ["Đặc trưng quần xã", "Quan hệ giữa các loài", "Loài ưu thế, đặc trưng"],
+          "interactiveIdea": "Thẻ ghép cặp loài với kiểu quan hệ (cộng sinh, kí sinh, cạnh tranh, sinh vật ăn sinh vật)."
+        },
+        {
+          "no": 44,
+          "title": "Bài 44. Hệ sinh thái",
+          "slug": "bai-44-he-sinh-thai",
+          "kind": "theory",
+          "keyIdeas": ["Thành phần hệ sinh thái", "Chuỗi và lưới thức ăn", "Các kiểu hệ sinh thái"],
+          "interactiveIdea": "Trình dựng lưới thức ăn kéo thả sinh vật và nối mũi tên; loại bỏ một loài để xem ảnh hưởng."
+        },
+        {
+          "no": 45,
+          "title": "Bài 45. Sinh quyển",
+          "slug": "bai-45-sinh-quyen",
+          "kind": "theory",
+          "keyIdeas": ["Khái niệm sinh quyển", "Các khu sinh học chính"],
+          "interactiveIdea": "Bản đồ thế giới các khu sinh học bấm vào để xem khí hậu và sinh vật đặc trưng."
+        },
+        {
+          "no": 46,
+          "title": "Bài 46. Cân bằng tự nhiên",
+          "slug": "bai-46-can-bang-tu-nhien",
+          "kind": "theory",
+          "keyIdeas": ["Trạng thái cân bằng", "Nguyên nhân mất cân bằng", "Biện pháp duy trì"],
+          "interactiveIdea": "Mô phỏng thỏ–cáo: thay đổi số lượng ban đầu, săn bắt để thấy dao động và mất cân bằng."
+        },
+        {
+          "no": 47,
+          "title": "Bài 47. Bảo vệ môi trường",
+          "slug": "bai-47-bao-ve-moi-truong",
+          "kind": "theory",
+          "keyIdeas": ["Ô nhiễm môi trường", "Biến đổi khí hậu", "Bảo vệ động vật hoang dã"],
+          "interactiveIdea": "Bảng điều khiển hành động của mỗi người và tác động ước tính lên lượng rác, khí thải."
         }
       ]
     }

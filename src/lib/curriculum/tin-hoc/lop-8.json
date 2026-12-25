@@ -1,0 +1,318 @@
+{
+  "grade": 8,
+  "volumes": ["Sách giáo khoa (1 tập)"],
+  "chapters": [
+    {
+      "no": 1,
+      "label": "Chủ đề 1",
+      "title": "Máy tính và cộng đồng",
+      "slug": "may-tinh-va-cong-dong",
+      "strand": "may-tinh-va-xa-hoi",
+      "volume": "Sách giáo khoa (1 tập)",
+      "lessons": [
+        {
+          "no": 1,
+          "title": "Bài 1. Lược sử công cụ tính toán",
+          "slug": "bai-1-luoc-su-cong-cu-tinh-toan",
+          "kind": "theory",
+          "keyIdeas": [
+            "Máy tính cơ khí",
+            "Các thế hệ máy tính điện tử",
+            "Máy tính làm thay đổi thế giới"
+          ],
+          "interactiveIdea": "Dòng thời gian từ máy tính cơ khí đến máy tính ngày nay, kéo các mốc vào đúng thứ tự và so sánh kích thước, tốc độ."
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "label": "Chủ đề 2",
+      "title": "Tổ chức lưu trữ, tìm kiếm và trao đổi thông tin",
+      "slug": "to-chuc-luu-tru-tim-kiem-va-trao-doi-thong-tin",
+      "strand": "du-lieu",
+      "volume": "Sách giáo khoa (1 tập)",
+      "lessons": [
+        {
+          "no": 2,
+          "title": "Bài 2. Thông tin trong môi trường số",
+          "slug": "bai-2-thong-tin-trong-moi-truong-so",
+          "kind": "theory",
+          "keyIdeas": [
+            "Đặc điểm của thông tin số",
+            "Thông tin đáng tin cậy",
+            "Vai trò của việc khai thác nguồn tin cậy"
+          ],
+          "interactiveIdea": "Xếp các nguồn tin trên thang độ tin cậy, mở từng nguồn để xem tác giả, thời gian và căn cứ."
+        },
+        {
+          "no": 3,
+          "title": "Bài 3. Thực hành: Khai thác thông tin số",
+          "slug": "bai-3-thuc-hanh-khai-thac-thong-tin-so",
+          "kind": "practice",
+          "keyIdeas": [
+            "Tìm kiếm thông tin về một chủ đề",
+            "Đánh giá và chọn lọc nguồn",
+            "Tổng hợp thành bài trình chiếu"
+          ],
+          "interactiveIdea": "Trang kết quả tìm kiếm mô phỏng về năng lượng tái tạo: chọn nguồn phù hợp để ghép thành bài trình chiếu và nhận phản hồi."
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "label": "Chủ đề 3",
+      "title": "Đạo đức, pháp luật và văn hoá trong môi trường số",
+      "slug": "dao-duc-phap-luat-va-van-hoa-trong-moi-truong-so",
+      "strand": "dao-duc-phap-luat",
+      "volume": "Sách giáo khoa (1 tập)",
+      "lessons": [
+        {
+          "no": 4,
+          "title": "Bài 4. Đạo đức và văn hoá trong sử dụng công nghệ kĩ thuật số",
+          "slug": "bai-4-dao-duc-va-van-hoa-trong-su-dung-cong-nghe-ki-thuat-so",
+          "kind": "theory",
+          "keyIdeas": [
+            "Biểu hiện vi phạm khi sử dụng công nghệ kĩ thuật số",
+            "Quy định khi tạo ra sản phẩm số",
+            "Tôn trọng bản quyền và quyền riêng tư"
+          ],
+          "interactiveIdea": "Bộ thẻ tình huống: phân loại hành vi vi phạm đạo đức, văn hoá hay pháp luật và xem lời giải thích."
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "label": "Chủ đề 4",
+      "title": "Ứng dụng tin học",
+      "slug": "ung-dung-tin-hoc",
+      "strand": "ung-dung",
+      "volume": "Sách giáo khoa (1 tập)",
+      "lessons": [
+        {
+          "no": 5,
+          "title": "Bài 5. Sử dụng bảng tính giải quyết bài toán thực tế",
+          "slug": "bai-5-su-dung-bang-tinh-giai-quyet-bai-toan-thuc-te",
+          "kind": "theory",
+          "keyIdeas": [
+            "Địa chỉ tương đối",
+            "Địa chỉ tuyệt đối",
+            "Sao chép dữ liệu từ văn bản, trang trình chiếu sang trang tính"
+          ],
+          "interactiveIdea": "Bật tắt dấu $ trong công thức rồi kéo sao chép để thấy ô nào giữ nguyên, ô nào dịch chuyển."
+        },
+        {
+          "no": 6,
+          "title": "Bài 6. Sắp xếp và lọc dữ liệu",
+          "slug": "bai-6-sap-xep-va-loc-du-lieu",
+          "kind": "theory",
+          "keyIdeas": [
+            "Sắp xếp dữ liệu theo tiêu chí",
+            "Lọc dữ liệu theo điều kiện",
+            "Dùng bảng tính trợ giúp bài toán thực tế"
+          ],
+          "interactiveIdea": "Bảng dữ liệu tương tác: đặt tiêu chí sắp xếp, lọc và quan sát các hàng di chuyển hoặc bị ẩn."
+        },
+        {
+          "no": 7,
+          "title": "Bài 7. Trực quan hoá dữ liệu",
+          "slug": "bai-7-truc-quan-hoa-du-lieu",
+          "kind": "theory",
+          "keyIdeas": [
+            "Các loại biểu đồ cột, đoạn thẳng, hình quạt tròn",
+            "Chọn biểu đồ phù hợp với mục đích",
+            "Tạo và chỉnh sửa biểu đồ"
+          ],
+          "interactiveIdea": "Đổi loại biểu đồ trên cùng một bộ số liệu và chọn biểu đồ trả lời rõ nhất câu hỏi được nêu."
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "label": "Chủ đề 4a",
+      "title": "Soạn thảo văn bản và trình chiếu nâng cao",
+      "slug": "soan-thao-van-ban-va-trinh-chieu-nang-cao",
+      "strand": "ung-dung",
+      "volume": "Sách giáo khoa (1 tập)",
+      "lessons": [
+        {
+          "no": 8,
+          "title": "Bài 8a. Làm việc với danh sách dạng liệt kê và hình ảnh trong văn bản",
+          "slug": "bai-8a-lam-viec-voi-danh-sach-dang-liet-ke-va-hinh-anh-trong-van-ban",
+          "kind": "theory",
+          "keyIdeas": [
+            "Danh sách dấu đầu dòng và danh sách đánh số",
+            "Chèn và bố trí ảnh minh hoạ",
+            "Vẽ hình đồ hoạ trong văn bản"
+          ],
+          "interactiveIdea": "Trang văn bản thu nhỏ: chuyển kiểu danh sách và kiểu bao văn bản quanh ảnh để thấy bố cục thay đổi."
+        },
+        {
+          "no": 9,
+          "title": "Bài 9a. Tạo đầu trang, chân trang cho văn bản",
+          "slug": "bai-9a-tao-dau-trang-chan-trang-cho-van-ban",
+          "kind": "theory",
+          "keyIdeas": [
+            "Đầu trang và chân trang",
+            "Đánh số trang",
+            "Thông tin lặp lại trên mọi trang"
+          ],
+          "interactiveIdea": "Sửa đầu trang, chân trang ở một trang và quan sát thay đổi trên toàn bộ các trang của văn bản mô phỏng."
+        },
+        {
+          "no": 10,
+          "title": "Bài 10a. Định dạng nâng cao cho trang chiếu",
+          "slug": "bai-10a-dinh-dang-nang-cao-cho-trang-chieu",
+          "kind": "theory",
+          "keyIdeas": [
+            "Phối màu văn bản và nền trang chiếu",
+            "Số trang, đầu trang và chân trang",
+            "Tạo bài trình chiếu ra mắt câu lạc bộ"
+          ],
+          "interactiveIdea": "Bảng phối màu tương tác: chọn màu chữ và màu nền, xem độ tương phản và mức dễ đọc từ xa."
+        },
+        {
+          "no": 11,
+          "title": "Bài 11a. Sử dụng bản mẫu tạo bài trình chiếu",
+          "slug": "bai-11a-su-dung-ban-mau-tao-bai-trinh-chieu",
+          "kind": "theory",
+          "keyIdeas": [
+            "Bản mẫu trong phần mềm trình chiếu",
+            "Áp dụng bản mẫu cho cả bài",
+            "Tạo sản phẩm số phục vụ học tập và giao lưu"
+          ],
+          "interactiveIdea": "Đổi bản mẫu cho cùng một nội dung và chọn bản mẫu hợp nhất với từng mục đích trình bày."
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "label": "Chủ đề 4b",
+      "title": "Làm quen với phần mềm chỉnh sửa ảnh",
+      "slug": "lam-quen-voi-phan-mem-chinh-sua-anh",
+      "strand": "ung-dung",
+      "volume": "Sách giáo khoa (1 tập)",
+      "lessons": [
+        {
+          "no": 8,
+          "title": "Bài 8b. Phần mềm chỉnh sửa ảnh",
+          "slug": "bai-8b-phan-mem-chinh-sua-anh",
+          "kind": "theory",
+          "keyIdeas": [
+            "Chức năng của phần mềm chỉnh sửa ảnh",
+            "Đối tượng và lớp trong ảnh",
+            "Đọc thông tin ảnh"
+          ],
+          "interactiveIdea": "Tách ảnh thành các lớp xếp chồng: bật tắt và đổi thứ tự lớp để thấy ảnh ghép thay đổi."
+        },
+        {
+          "no": 9,
+          "title": "Bài 9b. Thay đổi khung hình, kích thước ảnh",
+          "slug": "bai-9b-thay-doi-khung-hinh-kich-thuoc-anh",
+          "kind": "theory",
+          "keyIdeas": ["Công cụ cắt ảnh", "Công cụ xoay ảnh", "Thay đổi kích thước và giữ tỉ lệ"],
+          "interactiveIdea": "Khung cắt, xoay kéo được trên một bức ảnh, hiển thị số điểm ảnh và cảnh báo khi ảnh bị méo."
+        },
+        {
+          "no": 10,
+          "title": "Bài 10b. Thêm văn bản, tạo hiệu ứng cho ảnh",
+          "slug": "bai-10b-them-van-ban-tao-hieu-ung-cho-anh",
+          "kind": "theory",
+          "keyIdeas": ["Thêm văn bản vào ảnh", "Định dạng lớp văn bản", "Tạo hiệu ứng cho ảnh"],
+          "interactiveIdea": "Đặt chữ lên ảnh và chỉnh thanh trượt hiệu ứng, so sánh ảnh trước và sau bằng vạch kéo."
+        },
+        {
+          "no": 11,
+          "title": "Bài 11b. Thực hành tổng hợp",
+          "slug": "bai-11b-thuc-hanh-tong-hop",
+          "kind": "practice",
+          "keyIdeas": [
+            "Phối hợp các công cụ chỉnh sửa ảnh",
+            "Ghép nhiều tệp ảnh thành một sản phẩm",
+            "Dùng ảnh đã chỉnh sửa trong phần mềm khác"
+          ],
+          "interactiveIdea": "Dựng một tấm thiệp từ các ảnh cho sẵn bằng cắt, xoay, xếp lớp, thêm chữ rồi đối chiếu với danh sách yêu cầu."
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "label": "Chủ đề 5",
+      "title": "Giải quyết vấn đề với sự trợ giúp của máy tính",
+      "slug": "giai-quyet-van-de-voi-su-tro-giup-cua-may-tinh",
+      "strand": "lap-trinh",
+      "volume": "Sách giáo khoa (1 tập)",
+      "lessons": [
+        {
+          "no": 12,
+          "title": "Bài 12. Từ thuật toán đến chương trình",
+          "slug": "bai-12-tu-thuat-toan-den-chuong-trinh",
+          "kind": "theory",
+          "keyIdeas": [
+            "Mô tả thuật toán và kịch bản",
+            "Chương trình là dãy lệnh điều khiển máy tính",
+            "Chuyển thuật toán thành chương trình trực quan"
+          ],
+          "interactiveIdea": "Nối từng bước của sơ đồ khối với khối lệnh tương ứng rồi chạy chương trình để kiểm tra."
+        },
+        {
+          "no": 13,
+          "title": "Bài 13. Biểu diễn dữ liệu",
+          "slug": "bai-13-bieu-dien-du-lieu",
+          "kind": "theory",
+          "keyIdeas": [
+            "Kiểu dữ liệu số, xâu kí tự, lôgic",
+            "Hằng và biến",
+            "Biểu thức trong chương trình"
+          ],
+          "interactiveIdea": "Hộp biến trực quan: chạy từng lệnh gán để thấy giá trị và kiểu dữ liệu của biến thay đổi."
+        },
+        {
+          "no": 14,
+          "title": "Bài 14. Cấu trúc điều khiển",
+          "slug": "bai-14-cau-truc-dieu-khien",
+          "kind": "theory",
+          "keyIdeas": [
+            "Cấu trúc tuần tự, rẽ nhánh và lặp",
+            "Biểu thức điều kiện",
+            "Xây dựng trò chơi đoán số"
+          ],
+          "interactiveIdea": "Trò chơi đoán số chạy song song với khối lệnh, nhánh và vòng lặp đang thực hiện được tô sáng."
+        },
+        {
+          "no": 15,
+          "title": "Bài 15. Gỡ lỗi",
+          "slug": "bai-15-go-loi",
+          "kind": "theory",
+          "keyIdeas": [
+            "Lỗi cú pháp và lỗi lôgic",
+            "Kiểm thử với bộ dữ liệu thử",
+            "Phát hiện và sửa lỗi lôgic"
+          ],
+          "interactiveIdea": "Chương trình cài sẵn lỗi: nhập bộ dữ liệu thử, theo dõi biến theo từng bước và chọn lệnh cần sửa."
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "label": "Chủ đề 6",
+      "title": "Hướng nghiệp với tin học",
+      "slug": "huong-nghiep-voi-tin-hoc",
+      "strand": "huong-nghiep",
+      "volume": "Sách giáo khoa (1 tập)",
+      "lessons": [
+        {
+          "no": 16,
+          "title": "Bài 16. Tin học với nghề nghiệp",
+          "slug": "bai-16-tin-hoc-voi-nghe-nghiep",
+          "kind": "theory",
+          "keyIdeas": [
+            "Tin học giúp nâng cao hiệu quả công việc",
+            "Ứng dụng tin học trong các nghề",
+            "Bình đẳng giới trong sử dụng máy tính và ứng dụng tin học"
+          ],
+          "interactiveIdea": "Ghép nghề với ứng dụng tin học hỗ trợ và so sánh cách làm việc trước và sau khi có ứng dụng."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,898 @@
+{
+  "grade": 12,
+  "volumes": [
+    "Phần chung (cả hai định hướng)",
+    "Định hướng Khoa học máy tính",
+    "Định hướng Tin học ứng dụng",
+    "Chuyên đề học tập Tin học 12 – Định hướng Khoa học máy tính",
+    "Chuyên đề học tập Tin học 12 – Định hướng Tin học ứng dụng"
+  ],
+  "chapters": [
+    {
+      "no": 1,
+      "label": "Chủ đề 1",
+      "title": "Máy tính và xã hội tri thức",
+      "slug": "may-tinh-va-xa-hoi-tri-thuc",
+      "strand": "tri-tue-nhan-tao",
+      "volume": "Phần chung (cả hai định hướng)",
+      "lessons": [
+        {
+          "no": 1,
+          "title": "Bài 1. Làm quen với Trí tuệ nhân tạo",
+          "slug": "bai-1-lam-quen-voi-tri-tue-nhan-tao",
+          "kind": "theory",
+          "keyIdeas": [
+            "Khái niệm trí tuệ nhân tạo",
+            "Các khả năng đặc trưng của AI",
+            "Một số ứng dụng điển hình"
+          ],
+          "interactiveIdea": "Phân loại các hệ thống quen thuộc xem đâu là AI và chỉ ra khả năng mà nó thể hiện."
+        },
+        {
+          "no": 2,
+          "title": "Bài 2. Trí tuệ nhân tạo trong khoa học và đời sống",
+          "slug": "bai-2-tri-tue-nhan-tao-trong-khoa-hoc-va-doi-song",
+          "kind": "theory",
+          "keyIdeas": [
+            "AI trong y tế, giáo dục, sản xuất",
+            "Lợi ích và triển vọng",
+            "Nguy cơ và cảnh báo khi phát triển AI"
+          ],
+          "interactiveIdea": "Bản đồ các lĩnh vực ứng dụng AI kèm thẻ lợi ích và rủi ro để người học cân nhắc."
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "label": "Chủ đề 2",
+      "title": "Mạng máy tính và Internet",
+      "slug": "mang-may-tinh-va-internet",
+      "strand": "mang-va-internet",
+      "volume": "Phần chung (cả hai định hướng)",
+      "lessons": [
+        {
+          "no": 3,
+          "title": "Bài 3. Một số thiết bị mạng thông dụng",
+          "slug": "bai-3-mot-so-thiet-bi-mang-thong-dung",
+          "kind": "theory",
+          "keyIdeas": [
+            "Hub, switch, router, access point, modem",
+            "Chức năng của từng thiết bị",
+            "Kết nối máy tính vào mạng"
+          ],
+          "interactiveIdea": "Gửi gói tin qua hub và switch để thấy cách chuyển dữ liệu khác nhau."
+        },
+        {
+          "no": 4,
+          "title": "Bài 4. Giao thức mạng",
+          "slug": "bai-4-giao-thuc-mang",
+          "kind": "theory",
+          "keyIdeas": ["Khái niệm giao thức", "Bộ giao thức TCP/IP", "Địa chỉ IP và tên miền"],
+          "interactiveIdea": "Theo dõi một thông điệp được chia gói, gắn địa chỉ, định tuyến và ghép lại ở nơi nhận."
+        },
+        {
+          "no": 5,
+          "title": "Bài 5. Thực hành chia sẻ tài nguyên trên mạng",
+          "slug": "bai-5-thuc-hanh-chia-se-tai-nguyen-tren-mang",
+          "kind": "activity",
+          "keyIdeas": ["Chia sẻ thư mục", "Chia sẻ máy in", "Thiết lập quyền truy cập"],
+          "interactiveIdea": "Mạng LAN ảo: chia sẻ thư mục, máy in và kiểm tra quyền từ máy khác."
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "label": "Chủ đề 3",
+      "title": "Đạo đức, pháp luật và văn hoá trong môi trường số",
+      "slug": "dao-duc-phap-luat-va-van-hoa-trong-moi-truong-so",
+      "strand": "dao-duc-phap-luat",
+      "volume": "Phần chung (cả hai định hướng)",
+      "lessons": [
+        {
+          "no": 6,
+          "title": "Bài 6. Giao tiếp và ứng xử trong không gian mạng",
+          "slug": "bai-6-giao-tiep-va-ung-xu-trong-khong-gian-mang",
+          "kind": "theory",
+          "keyIdeas": [
+            "Ưu điểm và hạn chế của giao tiếp qua mạng",
+            "Tính nhân văn trong ứng xử",
+            "Giải quyết tình huống trên mạng"
+          ],
+          "interactiveIdea": "Tình huống mạng xã hội phân nhánh, mỗi cách ứng xử dẫn tới một hệ quả khác nhau."
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "label": "Chủ đề 4",
+      "title": "Giải quyết vấn đề với sự trợ giúp của máy tính",
+      "slug": "giai-quyet-van-de-voi-su-tro-giup-cua-may-tinh",
+      "strand": "lap-trinh",
+      "volume": "Phần chung (cả hai định hướng)",
+      "lessons": [
+        {
+          "no": 7,
+          "title": "Bài 7. HTML và cấu trúc trang web",
+          "slug": "bai-7-html-va-cau-truc-trang-web",
+          "kind": "theory",
+          "keyIdeas": [
+            "Thẻ, phần tử và thuộc tính HTML",
+            "Cấu trúc tệp HTML",
+            "Phần mềm soạn thảo HTML"
+          ],
+          "interactiveIdea": "Soạn mã HTML bên trái và xem trang web cùng cây phần tử bên phải."
+        },
+        {
+          "no": 8,
+          "title": "Bài 8. Định dạng văn bản",
+          "slug": "bai-8-dinh-dang-van-ban",
+          "kind": "theory",
+          "keyIdeas": [
+            "Thẻ tiêu đề và đoạn văn",
+            "Các thẻ định dạng chữ",
+            "Định dạng phông bằng thuộc tính style"
+          ],
+          "interactiveIdea": "Bôi đen đoạn chữ, chọn định dạng và xem thẻ HTML được thêm vào."
+        },
+        {
+          "no": 9,
+          "title": "Bài 9. Tạo danh sách, bảng",
+          "slug": "bai-9-tao-danh-sach-bang",
+          "kind": "theory",
+          "keyIdeas": [
+            "Danh sách có và không có thứ tự",
+            "Danh sách mô tả",
+            "Bảng với hàng, cột, ô gộp"
+          ],
+          "interactiveIdea": "Trình dựng bảng: gộp ô, thêm hàng cột và quan sát rowspan, colspan thay đổi."
+        },
+        {
+          "no": 10,
+          "title": "Bài 10. Tạo liên kết",
+          "slug": "bai-10-tao-lien-ket",
+          "kind": "theory",
+          "keyIdeas": [
+            "Siêu văn bản và thẻ a",
+            "Đường dẫn tuyệt đối và tương đối",
+            "Liên kết trong cùng trang"
+          ],
+          "interactiveIdea": "Cây thư mục trang web ảo: viết đường dẫn đúng để liên kết mở được trang đích."
+        },
+        {
+          "no": 11,
+          "title": "Bài 11. Chèn tệp tin đa phương tiện và khung nội tuyến vào trang web",
+          "slug": "bai-11-chen-tep-tin-da-phuong-tien-va-khung-noi-tuyen-vao-trang-web",
+          "kind": "theory",
+          "keyIdeas": ["Chèn ảnh với thẻ img", "Chèn âm thanh, video", "Khung nội tuyến iframe"],
+          "interactiveIdea": "Bật tắt các thuộc tính của ảnh, video, iframe và xem kết quả hiển thị."
+        },
+        {
+          "no": 12,
+          "title": "Bài 12. Tạo biểu mẫu",
+          "slug": "bai-12-tao-bieu-mau",
+          "kind": "theory",
+          "keyIdeas": ["Thẻ form và các phần tử nhập", "Các kiểu input", "Nhãn và nút gửi"],
+          "interactiveIdea": "Kéo thả các trường nhập để dựng biểu mẫu và xem dữ liệu được gửi đi."
+        },
+        {
+          "no": 13,
+          "title": "Bài 13. Khái niệm, vai trò của CSS",
+          "slug": "bai-13-khai-niem-vai-tro-cua-css",
+          "kind": "theory",
+          "keyIdeas": [
+            "CSS và mẫu định dạng",
+            "Cấu trúc bộ chọn và khai báo",
+            "CSS trong, ngoài và nội tuyến"
+          ],
+          "interactiveIdea": "Bật tắt CSS trên cùng một trang HTML để thấy vai trò tách nội dung và trình bày."
+        },
+        {
+          "no": 14,
+          "title": "Bài 14. Định dạng văn bản bằng CSS",
+          "slug": "bai-14-dinh-dang-van-ban-bang-css",
+          "kind": "theory",
+          "keyIdeas": ["Thuộc tính phông chữ", "Định dạng dòng và đoạn", "Tính kế thừa của CSS"],
+          "interactiveIdea": "Thanh trượt cỡ chữ, giãn dòng, căn lề sinh ra mã CSS tương ứng."
+        },
+        {
+          "no": 15,
+          "title": "Bài 15. Tạo màu cho chữ và nền",
+          "slug": "bai-15-tao-mau-cho-chu-va-nen",
+          "kind": "theory",
+          "keyIdeas": ["Hệ màu RGB và HSL", "Màu chữ, màu nền, màu khung", "Bộ chọn tổ hợp"],
+          "interactiveIdea": "Bộ trộn màu RGB, HSL cho xem mã màu và độ tương phản giữa chữ và nền."
+        },
+        {
+          "no": 16,
+          "title": "Bài 16. Định dạng khung",
+          "slug": "bai-16-dinh-dang-khung",
+          "kind": "theory",
+          "keyIdeas": [
+            "Phần tử khối và nội tuyến",
+            "Lề, vùng đệm, đường viền",
+            "Bộ chọn lớp và định danh"
+          ],
+          "interactiveIdea": "Mô hình hộp tương tác: kéo để đổi margin, border, padding và kích thước."
+        },
+        {
+          "no": 17,
+          "title": "Bài 17. Các mức ưu tiên của bộ chọn",
+          "slug": "bai-17-cac-muc-uu-tien-cua-bo-chon",
+          "kind": "theory",
+          "keyIdeas": [
+            "Bộ chọn giả lớp và giả phần tử",
+            "Trọng số của bộ chọn",
+            "Thứ tự ưu tiên khi nhiều mẫu áp dụng"
+          ],
+          "interactiveIdea": "Đấu trường bộ chọn: đoán quy tắc CSS nào thắng rồi xem điểm trọng số."
+        },
+        {
+          "no": 18,
+          "title": "Bài 18. Thực hành tổng hợp thiết kế trang web",
+          "slug": "bai-18-thuc-hanh-tong-hop-thiet-ke-trang-web",
+          "kind": "activity",
+          "keyIdeas": ["Thiết kế bố cục trang web", "Kết hợp HTML và CSS", "Hoàn thiện sản phẩm"],
+          "interactiveIdea": "Dựng lại một trang web mẫu theo danh sách yêu cầu và tự so sánh kết quả."
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "label": "Chủ đề 5",
+      "title": "Hướng nghiệp với tin học",
+      "slug": "huong-nghiep-voi-tin-hoc",
+      "strand": "huong-nghiep",
+      "volume": "Phần chung (cả hai định hướng)",
+      "lessons": [
+        {
+          "no": 19,
+          "title": "Bài 19. Dịch vụ sửa chữa và bảo trì máy tính",
+          "slug": "bai-19-dich-vu-sua-chua-va-bao-tri-may-tinh",
+          "kind": "theory",
+          "keyIdeas": [
+            "Công việc sửa chữa, bảo trì",
+            "Kiến thức và kĩ năng cần có",
+            "Ngành học và nhu cầu nhân lực"
+          ],
+          "interactiveIdea": "Vào vai kĩ thuật viên: đọc triệu chứng máy hỏng và chọn bước kiểm tra phù hợp."
+        },
+        {
+          "no": 20,
+          "title": "Bài 20. Nhóm nghề quản trị thuộc ngành Công nghệ thông tin",
+          "slug": "bai-20-nhom-nghe-quan-tri-thuoc-nganh-cong-nghe-thong-tin",
+          "kind": "theory",
+          "keyIdeas": [
+            "Quản trị mạng, hệ thống, bảo mật",
+            "Yêu cầu kiến thức, kĩ năng",
+            "Học ngành gì và cơ hội việc làm"
+          ],
+          "interactiveIdea": "Ghép nhiệm vụ thực tế với nghề quản trị tương ứng và xem lộ trình học."
+        },
+        {
+          "no": 21,
+          "title": "Bài 21. Hội thảo hướng nghiệp",
+          "slug": "bai-21-hoi-thao-huong-nghiep",
+          "kind": "activity",
+          "keyIdeas": [
+            "Tìm hiểu thông tin nghề nghiệp",
+            "Chuẩn bị và tổ chức hội thảo",
+            "Trình bày và trao đổi"
+          ],
+          "interactiveIdea": "Trình lập kế hoạch hội thảo: phân công, chọn chủ đề nghề và chuẩn bị câu hỏi."
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "label": "Chủ đề 6",
+      "title": "Mạng máy tính và Internet",
+      "slug": "mang-may-tinh-va-internet-khmt",
+      "strand": "mang-va-internet",
+      "volume": "Định hướng Khoa học máy tính",
+      "lessons": [
+        {
+          "no": 22,
+          "title": "Bài 22. Tìm hiểu thiết bị mạng",
+          "slug": "bai-22-tim-hieu-thiet-bi-mang",
+          "kind": "theory",
+          "keyIdeas": [
+            "Bộ chia, bộ chuyển mạch, bộ định tuyến",
+            "Bộ thu phát không dây, bộ chuyển đổi tín hiệu",
+            "Thiết lập thông số thiết bị"
+          ],
+          "interactiveIdea": "Cấu hình bộ định tuyến và điểm truy cập ảo để các máy vào được mạng."
+        },
+        {
+          "no": 23,
+          "title": "Bài 23. Đường truyền mạng và ứng dụng",
+          "slug": "bai-23-duong-truyen-mang-va-ung-dung",
+          "kind": "theory",
+          "keyIdeas": [
+            "Đường truyền hữu tuyến: cáp đồng, cáp quang",
+            "Đường truyền vô tuyến",
+            "Chọn đường truyền theo nhu cầu"
+          ],
+          "interactiveIdea": "So sánh tốc độ, khoảng cách và nhiễu của các loại đường truyền trong từng tình huống."
+        },
+        {
+          "no": 24,
+          "title": "Bài 24. Sơ bộ về thiết kế mạng",
+          "slug": "bai-24-so-bo-ve-thiet-ke-mang",
+          "kind": "theory",
+          "keyIdeas": ["Các bước thiết kế mạng", "Khảo sát yêu cầu", "Sơ đồ và lựa chọn thiết bị"],
+          "interactiveIdea": "Vẽ mạng LAN cho một trường học trên mặt bằng ảo với giới hạn kinh phí."
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "label": "Chủ đề 7",
+      "title": "Giải quyết vấn đề với sự trợ giúp của máy tính",
+      "slug": "giai-quyet-van-de-voi-su-tro-giup-cua-may-tinh-khmt",
+      "strand": "tri-tue-nhan-tao",
+      "volume": "Định hướng Khoa học máy tính",
+      "lessons": [
+        {
+          "no": 25,
+          "title": "Bài 25. Làm quen với Học máy",
+          "slug": "bai-25-lam-quen-voi-hoc-may",
+          "kind": "theory",
+          "keyIdeas": [
+            "Khái niệm học máy",
+            "Học có giám sát và không giám sát",
+            "Ứng dụng của học máy"
+          ],
+          "interactiveIdea": "Dạy một bộ phân loại đơn giản bằng cách gán nhãn dữ liệu rồi thử với mẫu mới."
+        },
+        {
+          "no": 26,
+          "title": "Bài 26. Làm quen với Khoa học dữ liệu",
+          "slug": "bai-26-lam-quen-voi-khoa-hoc-du-lieu",
+          "kind": "theory",
+          "keyIdeas": [
+            "Mục tiêu của khoa học dữ liệu",
+            "Các giai đoạn của dự án",
+            "Một số thành tựu"
+          ],
+          "interactiveIdea": "Đi qua từng giai đoạn của một dự án dữ liệu nhỏ, từ thu thập tới kết luận."
+        },
+        {
+          "no": 27,
+          "title": "Bài 27. Máy tính và Khoa học dữ liệu",
+          "slug": "bai-27-may-tinh-va-khoa-hoc-du-lieu",
+          "kind": "theory",
+          "keyIdeas": [
+            "Dữ liệu lớn",
+            "Vai trò của máy tính và thuật toán",
+            "Xử lí dữ liệu song song"
+          ],
+          "interactiveIdea": "Tăng kích thước dữ liệu và số máy xử lí để thấy thời gian tính thay đổi."
+        },
+        {
+          "no": 28,
+          "title": "Bài 28. Thực hành trải nghiệm trích rút thông tin và tri thức",
+          "slug": "bai-28-thuc-hanh-trai-nghiem-trich-rut-thong-tin-va-tri-thuc",
+          "kind": "activity",
+          "keyIdeas": [
+            "Chuẩn bị dữ liệu",
+            "Phân tích và trực quan hoá",
+            "Rút ra thông tin, tri thức"
+          ],
+          "interactiveIdea": "Lọc và vẽ biểu đồ trên một bộ dữ liệu mẫu để trả lời các câu hỏi cho trước."
+        },
+        {
+          "no": 29,
+          "title": "Bài 29. Mô phỏng trong giải quyết vấn đề",
+          "slug": "bai-29-mo-phong-trong-giai-quyet-van-de",
+          "kind": "theory",
+          "keyIdeas": ["Khái niệm mô phỏng", "Lợi ích của mô phỏng", "Các lĩnh vực ứng dụng"],
+          "interactiveIdea": "Mô phỏng hàng chờ hoặc lây lan với tham số chỉnh được để rút ra nhận xét."
+        },
+        {
+          "no": 30,
+          "title": "Bài 30. Ứng dụng mô phỏng trong giáo dục",
+          "slug": "bai-30-ung-dung-mo-phong-trong-giao-duc",
+          "kind": "theory",
+          "keyIdeas": [
+            "Phần mềm mô phỏng trong dạy học",
+            "Sử dụng phần mềm mô phỏng",
+            "Đánh giá lợi ích"
+          ],
+          "interactiveIdea": "Thí nghiệm ảo cho phép đổi tham số, ghi kết quả và so với lí thuyết."
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "label": "Chủ đề 6",
+      "title": "Máy tính và xã hội tri thức",
+      "slug": "may-tinh-va-xa-hoi-tri-thuc-thud",
+      "strand": "may-tinh-va-xa-hoi",
+      "volume": "Định hướng Tin học ứng dụng",
+      "lessons": [
+        {
+          "no": 22,
+          "title": "Bài 22. Thực hành kết nối các thiết bị số",
+          "slug": "bai-22-thuc-hanh-ket-noi-cac-thiet-bi-so",
+          "kind": "activity",
+          "keyIdeas": [
+            "Kết nối PC với thiết bị số",
+            "Kết nối qua Bluetooth, Wi-Fi, cáp",
+            "Kết nối thiết bị thông minh"
+          ],
+          "interactiveIdea": "Ghép nối điện thoại, loa, máy tính trong phòng ảo và xử lí khi kết nối thất bại."
+        }
+      ]
+    },
+    {
+      "no": 9,
+      "label": "Chủ đề 7",
+      "title": "Ứng dụng tin học",
+      "slug": "ung-dung-tin-hoc",
+      "strand": "ung-dung",
+      "volume": "Định hướng Tin học ứng dụng",
+      "lessons": [
+        {
+          "no": 23,
+          "title": "Bài 23. Chuẩn bị xây dựng trang web",
+          "slug": "bai-23-chuan-bi-xay-dung-trang-web",
+          "kind": "theory",
+          "keyIdeas": [
+            "Xác định mục đích, đối tượng",
+            "Lập kế hoạch nội dung và cấu trúc",
+            "Chọn phần mềm tạo trang web"
+          ],
+          "interactiveIdea": "Vẽ sơ đồ trang web bằng cách kéo các trang vào cây cấu trúc."
+        },
+        {
+          "no": 24,
+          "title": "Bài 24. Xây dựng phần đầu trang web",
+          "slug": "bai-24-xay-dung-phan-dau-trang-web",
+          "kind": "theory",
+          "keyIdeas": [
+            "Thành phần của phần đầu trang",
+            "Tên, biểu trưng và ảnh nền",
+            "Kiểu tiêu đề"
+          ],
+          "interactiveIdea": "Thử các kiểu tiêu đề, ảnh nền, biểu trưng trên trang mẫu và xem trước."
+        },
+        {
+          "no": 25,
+          "title": "Bài 25. Xây dựng phần thân và chân trang web",
+          "slug": "bai-25-xay-dung-phan-than-va-chan-trang-web",
+          "kind": "theory",
+          "keyIdeas": [
+            "Bố cục phần thân",
+            "Chèn văn bản, ảnh và nội dung",
+            "Thông tin ở chân trang"
+          ],
+          "interactiveIdea": "Kéo các khối nội dung vào thân và chân trang, xem trước trên máy tính và điện thoại."
+        },
+        {
+          "no": 26,
+          "title": "Bài 26. Liên kết và thanh điều hướng",
+          "slug": "bai-26-lien-ket-va-thanh-dieu-huong",
+          "kind": "theory",
+          "keyIdeas": ["Tạo trang con", "Liên kết giữa các trang", "Thanh điều hướng"],
+          "interactiveIdea": "Sắp xếp thanh điều hướng rồi thử tìm một thông tin với ít lần bấm nhất."
+        },
+        {
+          "no": 27,
+          "title": "Bài 27. Biểu mẫu trên trang web",
+          "slug": "bai-27-bieu-mau-tren-trang-web",
+          "kind": "theory",
+          "keyIdeas": [
+            "Mục đích của biểu mẫu",
+            "Tạo câu hỏi thu thập thông tin",
+            "Nhúng biểu mẫu và xem kết quả"
+          ],
+          "interactiveIdea": "Dựng biểu mẫu khảo sát, trả lời thử và xem biểu đồ tổng hợp."
+        },
+        {
+          "no": 28,
+          "title": "Bài 28. Thực hành tổng hợp",
+          "slug": "bai-28-thuc-hanh-tong-hop",
+          "kind": "activity",
+          "keyIdeas": ["Hoàn thiện trang web", "Kiểm tra và xuất bản", "Trình bày sản phẩm"],
+          "interactiveIdea": "Danh sách kiểm tra trước khi xuất bản giúp tìm lỗi trên một trang web mẫu."
+        }
+      ]
+    },
+    {
+      "no": 10,
+      "label": "Chuyên đề 1",
+      "title": "Tìm hiểu một vài kiểu dữ liệu tuyến tính",
+      "slug": "cd-tim-hieu-mot-vai-kieu-du-lieu-tuyen-tinh",
+      "strand": "chuyen-de",
+      "volume": "Chuyên đề học tập Tin học 12 – Định hướng Khoa học máy tính",
+      "lessons": [
+        {
+          "no": 1,
+          "title": "Bài 1. Mô hình dữ liệu ngăn xếp và hàng đợi",
+          "slug": "cd-bai-1-mo-hinh-du-lieu-ngan-xep-va-hang-doi",
+          "kind": "chuyen-de",
+          "keyIdeas": [
+            "Nguyên tắc vào sau ra trước (LIFO)",
+            "Nguyên tắc vào trước ra trước (FIFO)",
+            "Ví dụ thực tế"
+          ],
+          "interactiveIdea": "Chồng đĩa và hàng người chờ: thêm, lấy phần tử để so sánh LIFO với FIFO."
+        },
+        {
+          "no": 2,
+          "title": "Bài 2. Kiểu dữ liệu ngăn xếp",
+          "slug": "cd-bai-2-kieu-du-lieu-ngan-xep",
+          "kind": "chuyen-de",
+          "keyIdeas": [
+            "Các thao tác push, pop, top",
+            "Cài đặt ngăn xếp bằng danh sách",
+            "Kiểm tra ngăn xếp rỗng"
+          ],
+          "interactiveIdea": "Chạy từng thao tác push, pop trên ngăn xếp và xem trạng thái danh sách bên dưới."
+        },
+        {
+          "no": 3,
+          "title": "Bài 3. Thực hành với dữ liệu ngăn xếp",
+          "slug": "cd-bai-3-thuc-hanh-voi-du-lieu-ngan-xep",
+          "kind": "chuyen-de",
+          "keyIdeas": ["Kiểm tra dãy ngoặc", "Đảo ngược dãy bằng ngăn xếp", "Cài đặt và kiểm thử"],
+          "interactiveIdea": "Nhập biểu thức có ngoặc và theo dõi ngăn xếp phát hiện ngoặc không khớp."
+        },
+        {
+          "no": 4,
+          "title": "Bài 4. Kiểu dữ liệu hàng đợi",
+          "slug": "cd-bai-4-kieu-du-lieu-hang-doi",
+          "kind": "chuyen-de",
+          "keyIdeas": [
+            "Các thao tác enqueue, dequeue",
+            "Cài đặt hàng đợi",
+            "Kiểm tra hàng đợi rỗng"
+          ],
+          "interactiveIdea": "Quầy phục vụ ảo: khách vào cuối hàng, ra đầu hàng cùng mã lệnh tương ứng."
+        },
+        {
+          "no": 5,
+          "title": "Bài 5. Thực hành kiểu dữ liệu ngăn xếp và hàng đợi",
+          "slug": "cd-bai-5-thuc-hanh-kieu-du-lieu-ngan-xep-va-hang-doi",
+          "kind": "chuyen-de",
+          "keyIdeas": [
+            "Chọn kiểu dữ liệu phù hợp",
+            "Phối hợp ngăn xếp và hàng đợi",
+            "Giải bài toán ứng dụng"
+          ],
+          "interactiveIdea": "Chọn ngăn xếp hoặc hàng đợi cho từng bài toán rồi hoàn thiện chương trình."
+        }
+      ]
+    },
+    {
+      "no": 11,
+      "label": "Chuyên đề 2",
+      "title": "Tìm hiểu cây tìm kiếm nhị phân trong sắp xếp và tìm kiếm",
+      "slug": "cd-tim-hieu-cay-tim-kiem-nhi-phan-trong-sap-xep-va-tim-kiem",
+      "strand": "chuyen-de",
+      "volume": "Chuyên đề học tập Tin học 12 – Định hướng Khoa học máy tính",
+      "lessons": [
+        {
+          "no": 6,
+          "title": "Bài 6. Cây nhị phân",
+          "slug": "cd-bai-6-cay-nhi-phan",
+          "kind": "chuyen-de",
+          "keyIdeas": ["Nút, gốc, lá, cây con", "Độ sâu và chiều cao", "Biểu diễn cây nhị phân"],
+          "interactiveIdea": "Thêm nút trái, phải để dựng cây và xem chiều cao, số lá cập nhật."
+        },
+        {
+          "no": 7,
+          "title": "Bài 7. Cây tìm kiếm nhị phân",
+          "slug": "cd-bai-7-cay-tim-kiem-nhi-phan",
+          "kind": "chuyen-de",
+          "keyIdeas": [
+            "Tính chất của cây tìm kiếm nhị phân",
+            "Tìm kiếm khoá trên cây",
+            "Chèn khoá vào cây"
+          ],
+          "interactiveIdea": "Nhập dãy số để chèn từng khoá và xem đường đi so sánh từ gốc."
+        },
+        {
+          "no": 8,
+          "title": "Bài 8. Thực hành cây tìm kiếm nhị phân",
+          "slug": "cd-bai-8-thuc-hanh-cay-tim-kiem-nhi-phan",
+          "kind": "chuyen-de",
+          "keyIdeas": ["Cài đặt nút và cây", "Cài đặt chèn và tìm kiếm", "Kiểm thử chương trình"],
+          "interactiveIdea": "Hoàn thiện hàm chèn, tìm kiếm và xem cây do chương trình tạo ra."
+        },
+        {
+          "no": 9,
+          "title": "Bài 9. Các thuật toán duyệt trên cây tìm kiếm nhị phân",
+          "slug": "cd-bai-9-cac-thuat-toan-duyet-tren-cay-tim-kiem-nhi-phan",
+          "kind": "chuyen-de",
+          "keyIdeas": [
+            "Duyệt trước, duyệt giữa, duyệt sau",
+            "Duyệt giữa cho dãy tăng dần",
+            "Cài đặt đệ quy"
+          ],
+          "interactiveIdea": "Chọn kiểu duyệt và xem các nút sáng lên theo thứ tự thăm."
+        },
+        {
+          "no": 10,
+          "title": "Bài 10. Thực hành tổng hợp với cây tìm kiếm nhị phân",
+          "slug": "cd-bai-10-thuc-hanh-tong-hop-voi-cay-tim-kiem-nhi-phan",
+          "kind": "chuyen-de",
+          "keyIdeas": [
+            "Sắp xếp bằng cây tìm kiếm nhị phân",
+            "Ứng dụng tra cứu",
+            "So sánh hiệu quả"
+          ],
+          "interactiveIdea": "So số bước tra cứu trên cây với danh sách khi thay đổi thứ tự chèn dữ liệu."
+        }
+      ]
+    },
+    {
+      "no": 12,
+      "label": "Chuyên đề 3",
+      "title": "Tìm hiểu kĩ thuật duyệt đồ thị và ứng dụng",
+      "slug": "cd-tim-hieu-ki-thuat-duyet-do-thi-va-ung-dung",
+      "strand": "chuyen-de",
+      "volume": "Chuyên đề học tập Tin học 12 – Định hướng Khoa học máy tính",
+      "lessons": [
+        {
+          "no": 11,
+          "title": "Bài 11. Khái niệm đồ thị",
+          "slug": "cd-bai-11-khai-niem-do-thi",
+          "kind": "chuyen-de",
+          "keyIdeas": [
+            "Đỉnh và cạnh",
+            "Đồ thị có hướng, vô hướng",
+            "Bậc, đường đi, tính liên thông"
+          ],
+          "interactiveIdea": "Vẽ đồ thị bằng cách thêm đỉnh, nối cạnh và xem bậc của từng đỉnh."
+        },
+        {
+          "no": 12,
+          "title": "Bài 12. Biểu diễn đồ thị",
+          "slug": "cd-bai-12-bieu-dien-do-thi",
+          "kind": "chuyen-de",
+          "keyIdeas": ["Ma trận kề", "Danh sách kề", "So sánh hai cách biểu diễn"],
+          "interactiveIdea": "Sửa đồ thị và thấy ma trận kề, danh sách kề cập nhật đồng thời."
+        },
+        {
+          "no": 13,
+          "title": "Bài 13. Thực hành thiết lập đồ thị",
+          "slug": "cd-bai-13-thuc-hanh-thiet-lap-do-thi",
+          "kind": "chuyen-de",
+          "keyIdeas": [
+            "Nhập đồ thị từ dữ liệu",
+            "Cài đặt ma trận kề, danh sách kề",
+            "Các thao tác cơ bản"
+          ],
+          "interactiveIdea": "Viết hàm đọc danh sách cạnh và xem đồ thị được vẽ ra để kiểm tra."
+        },
+        {
+          "no": 14,
+          "title": "Bài 14. Kĩ thuật duyệt đồ thị theo chiều sâu",
+          "slug": "cd-bai-14-ki-thuat-duyet-do-thi-theo-chieu-sau",
+          "kind": "chuyen-de",
+          "keyIdeas": [
+            "Ý tưởng duyệt theo chiều sâu (DFS)",
+            "Đánh dấu đỉnh đã thăm",
+            "Đệ quy hoặc ngăn xếp"
+          ],
+          "interactiveIdea": "Chạy DFS từng bước trên đồ thị tự vẽ cùng trạng thái ngăn xếp."
+        },
+        {
+          "no": 15,
+          "title": "Bài 15. Thực hành duyệt đồ thị theo chiều sâu",
+          "slug": "cd-bai-15-thuc-hanh-duyet-do-thi-theo-chieu-sau",
+          "kind": "chuyen-de",
+          "keyIdeas": ["Cài đặt DFS", "Tìm đường đi", "Kiểm tra tính liên thông"],
+          "interactiveIdea": "Dùng DFS tự viết để tìm đường ra khỏi một mê cung."
+        },
+        {
+          "no": 16,
+          "title": "Bài 16. Kĩ thuật duyệt đồ thị theo chiều rộng",
+          "slug": "cd-bai-16-ki-thuat-duyet-do-thi-theo-chieu-rong",
+          "kind": "chuyen-de",
+          "keyIdeas": [
+            "Ý tưởng duyệt theo chiều rộng (BFS)",
+            "Sử dụng hàng đợi",
+            "Đường đi ít cạnh nhất"
+          ],
+          "interactiveIdea": "BFS lan theo từng lớp, hiện hàng đợi và khoảng cách từ đỉnh xuất phát."
+        },
+        {
+          "no": 17,
+          "title": "Bài 17. Thực hành duyệt đồ thị tổng hợp",
+          "slug": "cd-bai-17-thuc-hanh-duyet-do-thi-tong-hop",
+          "kind": "chuyen-de",
+          "keyIdeas": ["Kết hợp DFS và BFS", "Lựa chọn kĩ thuật phù hợp", "Giải bài toán ứng dụng"],
+          "interactiveIdea": "So sánh DFS và BFS trên cùng một bản đồ rồi chọn cách phù hợp cho từng nhiệm vụ."
+        }
+      ]
+    },
+    {
+      "no": 13,
+      "label": "Chuyên đề 1",
+      "title": "Thực hành sử dụng phần mềm quản lí dự án",
+      "slug": "cd-thuc-hanh-su-dung-phan-mem-quan-li-du-an",
+      "strand": "chuyen-de",
+      "volume": "Chuyên đề học tập Tin học 12 – Định hướng Tin học ứng dụng",
+      "lessons": [
+        {
+          "no": 1,
+          "title": "Bài 1. Quản lí dự án và phần mềm quản lí dự án",
+          "slug": "cd-bai-1-quan-li-du-an-va-phan-mem-quan-li-du-an",
+          "kind": "chuyen-de",
+          "keyIdeas": [
+            "Dự án và quản lí dự án",
+            "Chức năng của phần mềm quản lí dự án",
+            "Giao diện phần mềm"
+          ],
+          "interactiveIdea": "Chia một dự án của lớp thành danh sách công việc và xem biểu đồ Gantt ban đầu."
+        },
+        {
+          "no": 2,
+          "title": "Bài 2. Thiết lập tiến độ dự án",
+          "slug": "cd-bai-2-thiet-lap-tien-do-du-an",
+          "kind": "chuyen-de",
+          "keyIdeas": ["Công việc và thời lượng", "Quan hệ phụ thuộc", "Biểu đồ Gantt"],
+          "interactiveIdea": "Kéo thanh công việc và nối phụ thuộc để thấy ngày kết thúc dự án thay đổi."
+        },
+        {
+          "no": 3,
+          "title": "Bài 3. Phân bổ nhân lực và kinh phí dự án",
+          "slug": "cd-bai-3-phan-bo-nhan-luc-va-kinh-phi-du-an",
+          "kind": "chuyen-de",
+          "keyIdeas": ["Khai báo nguồn lực", "Phân công công việc", "Tính kinh phí"],
+          "interactiveIdea": "Phân công người vào từng việc và theo dõi mức quá tải cùng tổng kinh phí."
+        },
+        {
+          "no": 4,
+          "title": "Bài 4. Quản lí tiến độ dự án",
+          "slug": "cd-bai-4-quan-li-tien-do-du-an",
+          "kind": "chuyen-de",
+          "keyIdeas": [
+            "Cập nhật mức độ hoàn thành",
+            "So sánh kế hoạch và thực tế",
+            "Điều chỉnh khi chậm tiến độ"
+          ],
+          "interactiveIdea": "Nhận các sự cố bất ngờ và điều chỉnh kế hoạch để dự án kịp hạn."
+        },
+        {
+          "no": 5,
+          "title": "Bài 5. Tăng năng suất làm việc với phần mềm quản lí dự án",
+          "slug": "cd-bai-5-tang-nang-suat-lam-viec-voi-phan-mem-quan-li-du-an",
+          "kind": "chuyen-de",
+          "keyIdeas": ["Tuỳ chỉnh hiển thị thông tin", "Báo cáo và chia sẻ dự án", "Phối hợp nhóm"],
+          "interactiveIdea": "Chọn báo cáo phù hợp cho từng người nhận từ cùng một dữ liệu dự án."
+        }
+      ]
+    },
+    {
+      "no": 14,
+      "label": "Chuyên đề 2",
+      "title": "Thực hành cài đặt, gỡ bỏ phần mềm và bảo vệ dữ liệu",
+      "slug": "cd-thuc-hanh-cai-dat-go-bo-phan-mem-va-bao-ve-du-lieu",
+      "strand": "chuyen-de",
+      "volume": "Chuyên đề học tập Tin học 12 – Định hướng Tin học ứng dụng",
+      "lessons": [
+        {
+          "no": 6,
+          "title": "Bài 6. Cài đặt và gỡ bỏ phần mềm",
+          "slug": "cd-bai-6-cai-dat-va-go-bo-phan-mem",
+          "kind": "chuyen-de",
+          "keyIdeas": ["Nguồn cài đặt tin cậy", "Các bước cài đặt", "Gỡ bỏ phần mềm đúng cách"],
+          "interactiveIdea": "Trình cài đặt mô phỏng có các tuỳ chọn bẫy để người học nhận ra phần mềm kèm theo."
+        },
+        {
+          "no": 7,
+          "title": "Bài 7. Cài đặt hệ điều hành máy tính",
+          "slug": "cd-bai-7-cai-dat-he-dieu-hanh-may-tinh",
+          "kind": "chuyen-de",
+          "keyIdeas": ["Chuẩn bị và sao lưu trước khi cài", "Tạo bộ cài đặt", "Các bước cài đặt"],
+          "interactiveIdea": "Mô phỏng quá trình cài hệ điều hành, sắp xếp đúng thứ tự các bước."
+        },
+        {
+          "no": 8,
+          "title": "Bài 8. Bảo đảm an toàn dữ liệu",
+          "slug": "cd-bai-8-bao-dam-an-toan-du-lieu",
+          "kind": "chuyen-de",
+          "keyIdeas": [
+            "Các nguy cơ mất dữ liệu",
+            "Sao lưu và phục hồi",
+            "Phòng chống phần mềm độc hại"
+          ],
+          "interactiveIdea": "Lập phương án sao lưu rồi thử các sự cố để xem dữ liệu nào còn giữ được."
+        },
+        {
+          "no": 9,
+          "title": "Bài 9. Thực hành bảo vệ dữ liệu",
+          "slug": "cd-bai-9-thuc-hanh-bao-ve-du-lieu",
+          "kind": "chuyen-de",
+          "keyIdeas": [
+            "Thực hiện sao lưu, phục hồi",
+            "Đặt mật khẩu, mã hoá dữ liệu",
+            "Quét phần mềm độc hại"
+          ],
+          "interactiveIdea": "Máy tính ảo với danh sách việc cần làm để bảo vệ dữ liệu và chấm điểm an toàn."
+        }
+      ]
+    },
+    {
+      "no": 15,
+      "label": "Chuyên đề 3",
+      "title": "Thực hành phân tích dữ liệu với phần mềm bảng tính",
+      "slug": "cd-thuc-hanh-phan-tich-du-lieu-voi-phan-mem-bang-tinh",
+      "strand": "chuyen-de",
+      "volume": "Chuyên đề học tập Tin học 12 – Định hướng Tin học ứng dụng",
+      "lessons": [
+        {
+          "no": 10,
+          "title": "Bài 10. Tính xác suất và chọn số liệu ngẫu nhiên",
+          "slug": "cd-bai-10-tinh-xac-suat-va-chon-so-lieu-ngau-nhien",
+          "kind": "chuyen-de",
+          "keyIdeas": [
+            "Tính xác suất bằng hàm bảng tính",
+            "Sinh số ngẫu nhiên",
+            "Chọn mẫu ngẫu nhiên"
+          ],
+          "interactiveIdea": "Rút mẫu ngẫu nhiên nhiều lần từ một tổng thể và quan sát kết quả dao động."
+        },
+        {
+          "no": 11,
+          "title": "Bài 11. Xác định các đặc trưng đo xu thế trung tâm và độ phân tán dữ liệu",
+          "slug": "cd-bai-11-xac-dinh-cac-dac-trung-do-xu-the-trung-tam-va-do-phan-tan-du-lieu",
+          "kind": "chuyen-de",
+          "keyIdeas": [
+            "Trung bình, trung vị, mốt",
+            "Phương sai, độ lệch chuẩn",
+            "Hàm thống kê trong bảng tính"
+          ],
+          "interactiveIdea": "Kéo các điểm dữ liệu để thấy trung bình, trung vị và độ lệch chuẩn thay đổi."
+        },
+        {
+          "no": 12,
+          "title": "Bài 12. Mô tả số liệu bằng PivotTable",
+          "slug": "cd-bai-12-mo-ta-so-lieu-bang-pivottable",
+          "kind": "chuyen-de",
+          "keyIdeas": [
+            "Khái niệm bảng tổng hợp",
+            "Chọn trường hàng, cột, giá trị",
+            "Lọc và nhóm dữ liệu"
+          ],
+          "interactiveIdea": "Kéo các trường vào hàng, cột, giá trị để tạo bảng tổng hợp tức thì."
+        },
+        {
+          "no": 13,
+          "title": "Bài 13. Mô tả thống kê bằng biểu đồ",
+          "slug": "cd-bai-13-mo-ta-thong-ke-bang-bieu-do",
+          "kind": "chuyen-de",
+          "keyIdeas": [
+            "Chọn loại biểu đồ phù hợp",
+            "Biểu đồ phân bố dữ liệu",
+            "Đọc và nhận xét biểu đồ"
+          ],
+          "interactiveIdea": "Đổi loại biểu đồ trên cùng dữ liệu và đánh giá biểu đồ nào thể hiện rõ nhất."
+        },
+        {
+          "no": 14,
+          "title": "Bài 14. Phân tích tương quan",
+          "slug": "cd-bai-14-phan-tich-tuong-quan",
+          "kind": "chuyen-de",
+          "keyIdeas": ["Biểu đồ phân tán", "Hệ số tương quan", "Diễn giải mức độ tương quan"],
+          "interactiveIdea": "Kéo các điểm trên biểu đồ phân tán để xem hệ số tương quan thay đổi."
+        },
+        {
+          "no": 15,
+          "title": "Bài 15. Kiểm định giả thuyết thống kê",
+          "slug": "cd-bai-15-kiem-dinh-gia-thuyet-thong-ke",
+          "kind": "chuyen-de",
+          "keyIdeas": [
+            "Giả thuyết không và đối thuyết",
+            "Mức ý nghĩa và giá trị p",
+            "Kết luận kiểm định bằng bảng tính"
+          ],
+          "interactiveIdea": "Chỉnh cỡ mẫu và chênh lệch trung bình để thấy khi nào bác bỏ giả thuyết không."
+        }
+      ]
+    }
+  ]
+}

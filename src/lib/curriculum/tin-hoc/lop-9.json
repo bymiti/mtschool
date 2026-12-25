@@ -1,0 +1,342 @@
+{
+  "grade": 9,
+  "volumes": ["Sách giáo khoa (1 tập)"],
+  "chapters": [
+    {
+      "no": 1,
+      "label": "Chủ đề 1",
+      "title": "Máy tính và cộng đồng",
+      "slug": "may-tinh-va-cong-dong",
+      "strand": "may-tinh-va-xa-hoi",
+      "volume": "Sách giáo khoa (1 tập)",
+      "lessons": [
+        {
+          "no": 1,
+          "title": "Bài 1. Thế giới kĩ thuật số",
+          "slug": "bai-1-the-gioi-ki-thuat-so",
+          "kind": "theory",
+          "keyIdeas": [
+            "Thiết bị có bộ xử lí ở khắp nơi",
+            "Ứng dụng của máy tính trong khoa học kĩ thuật và đời sống",
+            "Tác động của công nghệ thông tin lên giáo dục và xã hội"
+          ],
+          "interactiveIdea": "Ngôi nhà và thành phố tương tác: tìm các thiết bị có bộ xử lí thông tin và xem chúng xử lí dữ liệu gì."
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "label": "Chủ đề 2",
+      "title": "Tổ chức lưu trữ, tìm kiếm và trao đổi thông tin",
+      "slug": "to-chuc-luu-tru-tim-kiem-va-trao-doi-thong-tin",
+      "strand": "du-lieu",
+      "volume": "Sách giáo khoa (1 tập)",
+      "lessons": [
+        {
+          "no": 2,
+          "title": "Bài 2. Thông tin trong giải quyết vấn đề",
+          "slug": "bai-2-thong-tin-trong-giai-quyet-van-de",
+          "kind": "theory",
+          "keyIdeas": [
+            "Vai trò của chất lượng thông tin trong giải quyết vấn đề",
+            "Tính mới, chính xác, đầy đủ và sử dụng được",
+            "Thông tin hữu ích"
+          ],
+          "interactiveIdea": "Chọn trường trung học phổ thông từ các mẩu tin có chất lượng khác nhau và xem quyết định sai lệch khi thiếu từng tiêu chí."
+        },
+        {
+          "no": 3,
+          "title": "Bài 3. Thực hành: Đánh giá chất lượng thông tin",
+          "slug": "bai-3-thuc-hanh-danh-gia-chat-luong-thong-tin",
+          "kind": "practice",
+          "keyIdeas": [
+            "Tìm kiếm thông tin để giải quyết vấn đề",
+            "Đánh giá thông tin theo các tiêu chí",
+            "Tạo bài trình chiếu chọn môi trường học tập"
+          ],
+          "interactiveIdea": "Phiếu chấm điểm nguồn tin theo từng tiêu chí, tự tổng hợp thành biểu đồ so sánh các nguồn."
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "label": "Chủ đề 3",
+      "title": "Đạo đức, pháp luật và văn hoá trong môi trường số",
+      "slug": "dao-duc-phap-luat-va-van-hoa-trong-moi-truong-so",
+      "strand": "dao-duc-phap-luat",
+      "volume": "Sách giáo khoa (1 tập)",
+      "lessons": [
+        {
+          "no": 4,
+          "title": "Bài 4. Một số vấn đề pháp lí về sử dụng dịch vụ Internet",
+          "slug": "bai-4-mot-so-van-de-phap-li-ve-su-dung-dich-vu-internet",
+          "kind": "theory",
+          "keyIdeas": [
+            "Tác động tiêu cực của công nghệ kĩ thuật số",
+            "Quy định pháp luật về dịch vụ Internet",
+            "Hành vi vi phạm và cách sử dụng đúng luật"
+          ],
+          "interactiveIdea": "Phiên xét tình huống: đọc một hành vi trên mạng, chọn hợp pháp hay vi phạm và xem lời giải thích."
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "label": "Chủ đề 4",
+      "title": "Ứng dụng tin học",
+      "slug": "ung-dung-tin-hoc",
+      "strand": "ung-dung",
+      "volume": "Sách giáo khoa (1 tập)",
+      "lessons": [
+        {
+          "no": 5,
+          "title": "Bài 5. Tìm hiểu phần mềm mô phỏng",
+          "slug": "bai-5-tim-hieu-phan-mem-mo-phong",
+          "kind": "theory",
+          "keyIdeas": [
+            "Khái niệm phần mềm mô phỏng",
+            "Ví dụ về phần mềm mô phỏng",
+            "Lợi ích của phần mềm mô phỏng"
+          ],
+          "interactiveIdea": "Mô phỏng pha màu: thay đổi lượng từng màu bằng thanh trượt và ghi nhận kết quả mà không tốn vật liệu thật."
+        },
+        {
+          "no": 6,
+          "title": "Bài 6. Thực hành: Khai thác phần mềm mô phỏng",
+          "slug": "bai-6-thuc-hanh-khai-thac-phan-mem-mo-phong",
+          "kind": "practice",
+          "keyIdeas": [
+            "Mô phỏng chuyển hoá năng lượng",
+            "Đo cường độ dòng điện trên mạch điện ảo",
+            "Đo đạc tỉ lệ vàng trong ngôi sao năm cánh"
+          ],
+          "interactiveIdea": "Lắp mạch điện ảo có ampe kế, đổi điện trở và nguồn rồi đọc số đo cường độ dòng điện."
+        },
+        {
+          "no": 7,
+          "title": "Bài 7. Trình bày thông tin trong trao đổi và hợp tác",
+          "slug": "bai-7-trinh-bay-thong-tin-trong-trao-doi-va-hop-tac",
+          "kind": "theory",
+          "keyIdeas": [
+            "Chọn hình thức trình bày thông tin phù hợp",
+            "Sơ đồ tư duy và bài trình chiếu",
+            "Đính kèm văn bản, ảnh, video, trang tính vào sơ đồ tư duy"
+          ],
+          "interactiveIdea": "Sơ đồ tư duy mở rộng được, mỗi nhánh gắn thêm ảnh, video hoặc trang tính để so sánh hiệu quả truyền đạt."
+        },
+        {
+          "no": 8,
+          "title": "Bài 8. Thực hành: Sử dụng công cụ trực quan trình bày thông tin trong trao đổi và hợp tác",
+          "slug": "bai-8-thuc-hanh-su-dung-cong-cu-truc-quan-trinh-bay-thong-tin-trong-trao-doi",
+          "kind": "practice",
+          "keyIdeas": [
+            "Tạo sơ đồ tư duy có đính kèm dữ liệu",
+            "Trình bày sơ đồ tư duy trước nhóm",
+            "Tạo bài trình chiếu có hình ảnh, sơ đồ, video hợp lí"
+          ],
+          "interactiveIdea": "Trình tạo sơ đồ tư duy đơn giản: thêm nhánh, đính kèm tệp mẫu và chạy chế độ thuyết trình theo từng nhánh."
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "label": "Chủ đề 4a",
+      "title": "Sử dụng bảng tính điện tử nâng cao",
+      "slug": "su-dung-bang-tinh-dien-tu-nang-cao",
+      "strand": "ung-dung",
+      "volume": "Sách giáo khoa (1 tập)",
+      "lessons": [
+        {
+          "no": 9,
+          "title": "Bài 9a. Sử dụng công cụ xác thực dữ liệu",
+          "slug": "bai-9a-su-dung-cong-cu-xac-thuc-du-lieu",
+          "kind": "theory",
+          "keyIdeas": [
+            "Cấu trúc bảng tính quản lí tài chính gia đình",
+            "Mục đích của xác thực dữ liệu",
+            "Giới hạn giá trị nhập và danh sách chọn"
+          ],
+          "interactiveIdea": "Đặt quy tắc xác thực cho một cột rồi thử nhập giá trị sai để xem thông báo lỗi."
+        },
+        {
+          "no": 10,
+          "title": "Bài 10a. Sử dụng hàm COUNTIF",
+          "slug": "bai-10a-su-dung-ham-countif",
+          "kind": "theory",
+          "keyIdeas": [
+            "Đếm theo điều kiện",
+            "Cú pháp COUNTIF(range, criteria)",
+            "Đếm số lần thu, chi theo từng khoản"
+          ],
+          "interactiveIdea": "Chọn vùng và điều kiện, các ô thoả mãn sáng lên và bộ đếm tăng dần từng ô."
+        },
+        {
+          "no": 11,
+          "title": "Bài 11a. Sử dụng hàm SUMIF",
+          "slug": "bai-11a-su-dung-ham-sumif",
+          "kind": "theory",
+          "keyIdeas": [
+            "Tính tổng theo điều kiện",
+            "Cú pháp SUMIF(range, criteria, sum_range)",
+            "Tính tổng thu, chi theo từng khoản"
+          ],
+          "interactiveIdea": "Hai cột nối với nhau: ô thoả điều kiện ở cột khoản chi làm giá trị tương ứng cộng dồn vào tổng."
+        },
+        {
+          "no": 12,
+          "title": "Bài 12a. Sử dụng hàm IF",
+          "slug": "bai-12a-su-dung-ham-if",
+          "kind": "theory",
+          "keyIdeas": [
+            "Hàm điều kiện",
+            "Cú pháp IF với hai trường hợp đúng, sai",
+            "Nhận xét chi tiêu dựa trên điều kiện"
+          ],
+          "interactiveIdea": "Sơ đồ rẽ nhánh gắn với công thức IF: thay giá trị ô để thấy công thức đi theo nhánh nào."
+        },
+        {
+          "no": 13,
+          "title": "Bài 13a. Hoàn thiện bảng tính quản lí tài chính gia đình",
+          "slug": "bai-13a-hoan-thien-bang-tinh-quan-li-tai-chinh-gia-dinh",
+          "kind": "theory",
+          "keyIdeas": [
+            "Trang tính tổng hợp dữ liệu",
+            "Tham chiếu ô ở trang tính khác",
+            "Cân đối thu và chi"
+          ],
+          "interactiveIdea": "Bảng tính ba trang Thu nhập, Chi tiêu, Tổng hợp: sửa một khoản và theo dõi số liệu cập nhật qua các trang."
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "label": "Chủ đề 4b",
+      "title": "Làm quen với phần mềm làm video",
+      "slug": "lam-quen-voi-phan-mem-lam-video",
+      "strand": "ung-dung",
+      "volume": "Sách giáo khoa (1 tập)",
+      "lessons": [
+        {
+          "no": 9,
+          "title": "Bài 9b. Các chức năng chính của phần mềm làm video",
+          "slug": "bai-9b-cac-chuc-nang-chinh-cua-phan-mem-lam-video",
+          "kind": "theory",
+          "keyIdeas": [
+            "Phần mềm làm video và chức năng chính",
+            "Giao diện phần mềm Video Editor",
+            "Làm quen với thao tác cơ bản"
+          ],
+          "interactiveIdea": "Giao diện phần mềm dựng video thu nhỏ: bấm từng vùng để xem chức năng rồi ghép nhãn với vùng đúng."
+        },
+        {
+          "no": 10,
+          "title": "Bài 10b. Chuẩn bị dữ liệu và dựng video",
+          "slug": "bai-10b-chuan-bi-du-lieu-va-dung-video",
+          "kind": "theory",
+          "keyIdeas": [
+            "Các bước làm một video",
+            "Xây dựng kịch bản và chuẩn bị tư liệu",
+            "Dựng video giới thiệu sản phẩm học tập"
+          ],
+          "interactiveIdea": "Bảng phân cảnh kéo thả: xếp ảnh, đoạn phim theo kịch bản và đặt thời lượng cho từng cảnh."
+        },
+        {
+          "no": 11,
+          "title": "Bài 11b. Thực hành: Dựng video theo kịch bản",
+          "slug": "bai-11b-thuc-hanh-dung-video-theo-kich-ban",
+          "kind": "practice",
+          "keyIdeas": ["Thêm hiệu ứng ba chiều và bộ lọc", "Thêm nhạc nền có sẵn", "Thêm phụ đề"],
+          "interactiveIdea": "Dòng thời gian video: đặt bộ lọc, nhạc nền và phụ đề vào đúng khoảng thời gian theo kịch bản cho trước."
+        },
+        {
+          "no": 12,
+          "title": "Bài 12b. Hoàn thành việc dựng video",
+          "slug": "bai-12b-hoan-thanh-viec-dung-video",
+          "kind": "theory",
+          "keyIdeas": ["Đưa âm thanh riêng vào video", "Phân chia video", "Xoay hướng video"],
+          "interactiveIdea": "Kéo điểm cắt trên dòng thời gian để chia đoạn phim và dịch rãnh âm thanh cho khớp với hình."
+        },
+        {
+          "no": 13,
+          "title": "Bài 13b. Biên tập và xuất video",
+          "slug": "bai-13b-bien-tap-va-xuat-video",
+          "kind": "theory",
+          "keyIdeas": [
+            "Công việc trong bước biên tập video",
+            "Rà soát và chỉnh sửa video",
+            "Xuất video thành tệp"
+          ],
+          "interactiveIdea": "Danh sách kiểm tra trước khi xuất và thanh chọn độ phân giải cho thấy ước lượng dung lượng, độ nét."
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "label": "Chủ đề 5",
+      "title": "Giải quyết vấn đề với sự trợ giúp của máy tính",
+      "slug": "giai-quyet-van-de-voi-su-tro-giup-cua-may-tinh",
+      "strand": "thuat-toan",
+      "volume": "Sách giáo khoa (1 tập)",
+      "lessons": [
+        {
+          "no": 14,
+          "title": "Bài 14. Giải quyết vấn đề",
+          "slug": "bai-14-giai-quyet-van-de",
+          "kind": "theory",
+          "keyIdeas": [
+            "Các bước giải quyết vấn đề",
+            "Mô tả giải pháp dưới dạng thuật toán",
+            "Thuật toán bám tường thoát mê cung"
+          ],
+          "interactiveIdea": "Mê cung tương tác: chạy thuật toán bám tường từng bước để đưa nhân vật ra lối thoát."
+        },
+        {
+          "no": 15,
+          "title": "Bài 15. Bài toán tin học",
+          "slug": "bai-15-bai-toan-tin-hoc",
+          "kind": "theory",
+          "keyIdeas": [
+            "Bài toán tin học là nhiệm vụ giao cho máy tính",
+            "Xác định đầu vào và đầu ra",
+            "Các bước giải bài toán tin học"
+          ],
+          "interactiveIdea": "Máy tính lương: khai báo đầu vào, đầu ra, sắp xếp các bước xử lí rồi chạy thử với số liệu tự nhập."
+        },
+        {
+          "no": 16,
+          "title": "Bài 16. Thực hành: Lập chương trình máy tính",
+          "slug": "bai-16-thuc-hanh-lap-chuong-trinh-may-tinh",
+          "kind": "practice",
+          "keyIdeas": [
+            "Chương trình tính lương",
+            "Chương trình tìm giá trị lớn nhất",
+            "Kiểm thử với các bộ giá trị đầu vào"
+          ],
+          "interactiveIdea": "Chạy chương trình khối lệnh tính lương với bảng bộ dữ liệu thử, đánh dấu tình huống có đầu vào chưa hợp lí."
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "label": "Chủ đề 6",
+      "title": "Hướng nghiệp với tin học",
+      "slug": "huong-nghiep-voi-tin-hoc",
+      "strand": "huong-nghiep",
+      "volume": "Sách giáo khoa (1 tập)",
+      "lessons": [
+        {
+          "no": 17,
+          "title": "Bài 17. Tin học và thế giới nghề nghiệp",
+          "slug": "bai-17-tin-hoc-va-the-gioi-nghe-nghiep",
+          "kind": "theory",
+          "keyIdeas": [
+            "Công việc đặc thù của người làm tin học",
+            "Nhóm nghề trong lĩnh vực tin học",
+            "Nữ giới và tin học"
+          ],
+          "interactiveIdea": "Trắc nghiệm sở thích ngắn dẫn tới các nghề tin học phù hợp, bấm mỗi nghề để xem công việc hằng ngày."
+        }
+      ]
+    }
+  ]
+}

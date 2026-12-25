@@ -1,16 +1,48 @@
+export { strands } from './strands.vi.js';
+
 export const site = {
-  title: 'mtmath',
-  repo: 'https://github.com/bymiti/mtmath',
-  tagline: 'Toán tương tác cho học sinh lớp 1-12',
+  title: 'mtschool',
+  repo: 'https://github.com/bymiti/mtschool',
+  tagline: 'Học tương tác cho học sinh lớp 1-12',
   description:
-    'mtmath giúp học sinh lớp 1-12 học toán theo sách Kết nối tri thức với cuộc sống qua tương tác: kéo, thử nghiệm và minh hoạ trực quan.',
+    'mtschool giúp học sinh lớp 1-12 học Toán, Khoa học tự nhiên, Vật lí, Hoá học, Sinh học và Tin học theo sách Kết nối tri thức với cuộc sống qua tương tác: kéo, thử nghiệm và minh hoạ trực quan.',
 };
 
+/** Hub pages: the home page, one page per class and one page per subject. */
 export const home = {
   gradesTitle: 'Chọn lớp',
+  subjectsTitle: 'Môn học',
   strandsTitle: 'Học theo mạch kiến thức',
   /** @param {number} chapters @param {number} lessons */
   gradeSummary: (chapters, lessons) => `${chapters} chương · ${lessons} bài`,
+  /** The grades a subject covers. @param {number} from @param {number} to */
+  gradeRange: (from, to) => `Lớp ${from}-${to}`,
+};
+
+/** The page of one class, `/lop-N/`. `grade` is the grade's label, "Lớp N". */
+export const classPage = {
+  /** @param {string} grade */
+  title: (grade) => `Các môn học ${grade.toLowerCase()}`,
+  /** @param {string} grade @param {string[]} subjects */
+  description: (grade, subjects) =>
+    `Bài học tương tác ${grade.toLowerCase()} theo sách Kết nối tri thức với cuộc sống: ${subjects.join(', ')}.`,
+};
+
+/** The page of one subject, `/<mon>/`, and the hubs under it. */
+export const subjectPage = {
+  /** @param {string} subject @param {number} from @param {number} to */
+  title: (subject, from, to) => `${subject} lớp ${from}-${to}`,
+  /** @param {string} subject @param {number} from @param {number} to */
+  description: (subject, from, to) =>
+    `Bài học ${subject} tương tác cho học sinh lớp ${from}-${to} theo sách Kết nối tri thức với cuộc sống.`,
+  /** One grade of the subject. @param {string} subject @param {string} grade "Lớp N" */
+  gradeTitle: (subject, grade) => `${subject} ${grade.toLowerCase()}`,
+};
+
+/** The algorithm lessons under `/tin-hoc/chuyen-sau/`, as the textbook pages name them. */
+export const extension = {
+  title: 'Chuyên sâu: thuật toán',
+  blurb: 'Cấu trúc dữ liệu và thuật toán, chạy từng bước trên đầu vào em chọn.',
 };
 
 /** School levels on the home page, each with its grade range. */
@@ -32,33 +64,4 @@ export const kinds = {
   review: 'Ôn tập',
   activity: 'Hoạt động',
   'chuyen-de': 'Chuyên đề',
-};
-
-/**
- * Strand hubs across grades, keyed by the curriculum `strand` slug.
- * @type {Record<string, { title: string, blurb: string }>}
- */
-export const strands = {
-  'so-hoc': {
-    title: 'Số học',
-    blurb: 'Số tự nhiên, phân số, số thập phân, số nguyên và phép tính.',
-  },
-  'dai-so': { title: 'Đại số', blurb: 'Biểu thức, phương trình, bất phương trình và hàm số.' },
-  'hinh-hoc': { title: 'Hình học', blurb: 'Hình phẳng, hình khối, tam giác, đường tròn và vectơ.' },
-  'do-luong': { title: 'Đo lường', blurb: 'Độ dài, khối lượng, thời gian, tiền và diện tích.' },
-  'thong-ke-xac-suat': {
-    title: 'Thống kê và xác suất',
-    blurb: 'Thu thập, biểu diễn dữ liệu và tính khả năng xảy ra.',
-  },
-  'giai-tich': { title: 'Giải tích', blurb: 'Dãy số, giới hạn, đạo hàm và tích phân.' },
-  'roi-rac': { title: 'Toán rời rạc', blurb: 'Đếm, tổ hợp và đồ thị.' },
-  'tai-chinh': {
-    title: 'Toán tài chính',
-    blurb: 'Lãi suất, tiết kiệm và tính toán trong đời sống.',
-  },
-  'on-tap': { title: 'Ôn tập', blurb: 'Các chương ôn tập tổng hợp theo từng lớp.' },
-  'hoat-dong': {
-    title: 'Hoạt động trải nghiệm',
-    blurb: 'Hoạt động thực hành và trải nghiệm toán học.',
-  },
 };

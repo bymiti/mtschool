@@ -1,0 +1,258 @@
+{
+  "grade": 3,
+  "volumes": ["Sách giáo khoa (1 tập)"],
+  "chapters": [
+    {
+      "no": 1,
+      "label": "Chủ đề 1",
+      "title": "Máy tính và em",
+      "slug": "may-tinh-va-em",
+      "strand": "may-tinh-va-xa-hoi",
+      "volume": "Sách giáo khoa (1 tập)",
+      "lessons": [
+        {
+          "no": 1,
+          "title": "Bài 1. Thông tin và quyết định",
+          "slug": "bai-1-thong-tin-va-quyet-dinh",
+          "kind": "theory",
+          "keyIdeas": [
+            "Thông tin giúp đưa ra quyết định",
+            "Vai trò của thông tin trong quyết định",
+            "Ba dạng thông tin: chữ, hình ảnh, âm thanh"
+          ],
+          "interactiveIdea": "Kéo thả các tình huống quanh cổng trường vào ba nhóm chữ, hình ảnh, âm thanh rồi chọn quyết định phù hợp."
+        },
+        {
+          "no": 2,
+          "title": "Bài 2. Xử lí thông tin",
+          "slug": "bai-2-xu-li-thong-tin",
+          "kind": "theory",
+          "keyIdeas": [
+            "Bộ não tiếp nhận và xử lí thông tin",
+            "Máy tiếp nhận thông tin để quyết định hành động",
+            "Thông tin vào và kết quả ra"
+          ],
+          "interactiveIdea": "Bấm nút điều khiển ti vi, máy giặt ảo để xem thông tin nào đi vào và hành động nào là kết quả."
+        },
+        {
+          "no": 3,
+          "title": "Bài 3. Máy tính và em",
+          "slug": "bai-3-may-tinh-va-em",
+          "kind": "theory",
+          "keyIdeas": [
+            "Thân máy, màn hình, bàn phím, chuột",
+            "Máy tính xách tay, máy tính bảng, điện thoại thông minh",
+            "An toàn về điện khi dùng máy tính"
+          ],
+          "interactiveIdea": "Lắp các bộ phận vào đúng vị trí của máy tính để bàn và nghe chức năng của từng bộ phận."
+        },
+        {
+          "no": 4,
+          "title": "Bài 4. Làm việc với máy tính",
+          "slug": "bai-4-lam-viec-voi-may-tinh",
+          "kind": "theory",
+          "keyIdeas": [
+            "Tư thế ngồi đúng khi dùng máy tính",
+            "Cách cầm chuột và các thao tác với chuột",
+            "Khởi động và tắt máy tính đúng cách"
+          ],
+          "interactiveIdea": "Chỉnh tư thế một nhân vật ngồi trước máy tính cho đến khi khoảng cách và dáng ngồi đều đúng."
+        },
+        {
+          "no": 5,
+          "title": "Bài 5. Sử dụng bàn phím",
+          "slug": "bai-5-su-dung-ban-phim",
+          "kind": "theory",
+          "keyIdeas": [
+            "Các hàng phím ở khu vực chính",
+            "Vị trí xuất phát trên hàng phím cơ sở",
+            "Phím do từng ngón tay phụ trách"
+          ],
+          "interactiveIdea": "Bàn phím ảo tô màu theo ngón tay, học sinh gõ từng phím và được báo đúng hay sai ngón."
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "label": "Chủ đề 2",
+      "title": "Mạng máy tính và Internet",
+      "slug": "mang-may-tinh-va-internet",
+      "strand": "mang-va-internet",
+      "volume": "Sách giáo khoa (1 tập)",
+      "lessons": [
+        {
+          "no": 6,
+          "title": "Bài 6. Khám phá thông tin trên Internet",
+          "slug": "bai-6-kham-pha-thong-tin-tren-internet",
+          "kind": "theory",
+          "keyIdeas": [
+            "Tin tức và giải trí trên Internet",
+            "Internet là kho thông tin khổng lồ",
+            "Thông tin phù hợp và không phù hợp với lứa tuổi"
+          ],
+          "interactiveIdea": "Phân loại các thẻ trang web mô phỏng thành nên xem, không nên xem và cần hỏi người lớn."
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "label": "Chủ đề 3",
+      "title": "Tổ chức lưu trữ, tìm kiếm và trao đổi thông tin",
+      "slug": "to-chuc-luu-tru-tim-kiem-va-trao-doi-thong-tin",
+      "strand": "du-lieu",
+      "volume": "Sách giáo khoa (1 tập)",
+      "lessons": [
+        {
+          "no": 7,
+          "title": "Bài 7. Sắp xếp để dễ tìm",
+          "slug": "bai-7-sap-xep-de-de-tim",
+          "kind": "theory",
+          "keyIdeas": [
+            "Sắp xếp hợp lí giúp tìm nhanh hơn",
+            "Phân loại theo đặc điểm chung",
+            "Sắp xếp theo yêu cầu cho trước"
+          ],
+          "interactiveIdea": "Tìm một quyển sách trên giá lộn xộn và trên giá đã sắp xếp rồi so sánh thời gian tìm."
+        },
+        {
+          "no": 8,
+          "title": "Bài 8. Sơ đồ hình cây. Tổ chức thông tin trong máy tính",
+          "slug": "bai-8-so-do-hinh-cay-to-chuc-thong-tin-trong-may-tinh",
+          "kind": "theory",
+          "keyIdeas": [
+            "Biểu diễn cách sắp xếp bằng sơ đồ hình cây",
+            "Tệp, thư mục và ổ đĩa",
+            "Cây thư mục trong máy tính"
+          ],
+          "interactiveIdea": "Kéo đồ vật vào các nhánh của sơ đồ hình cây rồi xem sơ đồ đó chuyển thành cây thư mục."
+        },
+        {
+          "no": 9,
+          "title": "Bài 9. Thực hành với tệp và thư mục trong máy tính",
+          "slug": "bai-9-thuc-hanh-voi-tep-va-thu-muc-trong-may-tinh",
+          "kind": "practice",
+          "keyIdeas": [
+            "Mở thư mục và xem nội dung bên trong",
+            "Tạo thư mục mới",
+            "Đổi tên và xoá thư mục"
+          ],
+          "interactiveIdea": "Cửa sổ quản lí tệp mô phỏng để tạo, đổi tên và xoá thư mục theo nhiệm vụ được giao."
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "label": "Chủ đề 4",
+      "title": "Đạo đức, pháp luật và văn hoá trong môi trường số",
+      "slug": "dao-duc-phap-luat-va-van-hoa-trong-moi-truong-so",
+      "strand": "dao-duc-phap-luat",
+      "volume": "Sách giáo khoa (1 tập)",
+      "lessons": [
+        {
+          "no": 10,
+          "title": "Bài 10. Bảo vệ thông tin khi dùng máy tính",
+          "slug": "bai-10-bao-ve-thong-tin-khi-dung-may-tinh",
+          "kind": "theory",
+          "keyIdeas": [
+            "Lưu trữ và trao đổi thông tin nhờ máy tính",
+            "Bảo vệ thông tin cá nhân và gia đình",
+            "Nguy cơ khi để lộ thông tin"
+          ],
+          "interactiveIdea": "Trò chuyện với người lạ mô phỏng, học sinh chọn câu trả lời không làm lộ thông tin cá nhân."
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "label": "Chủ đề 5",
+      "title": "Ứng dụng tin học",
+      "slug": "ung-dung-tin-hoc",
+      "strand": "ung-dung",
+      "volume": "Sách giáo khoa (1 tập)",
+      "lessons": [
+        {
+          "no": 11,
+          "title": "Bài 11. Bài trình chiếu của em",
+          "slug": "bai-11-bai-trinh-chieu-cua-em",
+          "kind": "theory",
+          "keyIdeas": [
+            "Khởi động phần mềm trình chiếu",
+            "Tạo trang chiếu có chữ và hình ảnh",
+            "Lưu tệp và thoát khỏi phần mềm"
+          ],
+          "interactiveIdea": "Trình tạo trang chiếu nhỏ cho phép thêm chữ, chèn ảnh có sẵn và chiếu thử."
+        },
+        {
+          "no": 12,
+          "title": "Bài 12. Tìm hiểu về thế giới tự nhiên",
+          "slug": "bai-12-tim-hieu-ve-the-gioi-tu-nhien",
+          "kind": "practice",
+          "keyIdeas": [
+            "Dùng phần mềm để quan sát thế giới tự nhiên",
+            "Khám phá kiến thức qua hình ảnh, âm thanh",
+            "Kể lại điều đã biết thêm nhờ máy tính"
+          ],
+          "interactiveIdea": "Bản đồ thiên nhiên tương tác, nháy vào từng con vật hoặc cảnh vật để tìm hiểu và trả lời câu đố."
+        },
+        {
+          "no": 13,
+          "title": "Bài 13. Luyện tập sử dụng chuột",
+          "slug": "bai-13-luyen-tap-su-dung-chuot",
+          "kind": "practice",
+          "keyIdeas": [
+            "Di chuyển chuột, nháy chuột",
+            "Nháy đúp chuột và nháy nút phải chuột",
+            "Kéo thả chuột qua các mức độ luyện tập"
+          ],
+          "interactiveIdea": "Trò chơi năm mức luyện lần lượt di chuyển, nháy, nháy đúp, nháy nút phải và kéo thả chuột."
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "label": "Chủ đề 6",
+      "title": "Giải quyết vấn đề với sự trợ giúp của máy tính",
+      "slug": "giai-quyet-van-de-voi-su-tro-giup-cua-may-tinh",
+      "strand": "thuat-toan",
+      "volume": "Sách giáo khoa (1 tập)",
+      "lessons": [
+        {
+          "no": 14,
+          "title": "Bài 14. Em thực hiện công việc như thế nào?",
+          "slug": "bai-14-em-thuc-hien-cong-viec-nhu-the-nao",
+          "kind": "theory",
+          "keyIdeas": [
+            "Thực hiện công việc theo từng bước",
+            "Thứ tự các bước",
+            "Chia một việc thành những việc nhỏ hơn"
+          ],
+          "interactiveIdea": "Sắp xếp các thẻ bước của một việc hằng ngày rồi chạy thử để xem kết quả khi sai thứ tự."
+        },
+        {
+          "no": 15,
+          "title": "Bài 15. Công việc được thực hiện theo điều kiện",
+          "slug": "bai-15-cong-viec-duoc-thuc-hien-theo-dieu-kien",
+          "kind": "theory",
+          "keyIdeas": [
+            "Công việc tuỳ thuộc vào điều kiện",
+            "Cách nói \"Nếu… thì…\"",
+            "Xác định điều kiện và việc cần làm"
+          ],
+          "interactiveIdea": "Ghép thẻ điều kiện với thẻ hành động để tạo câu \"Nếu… thì…\" rồi đổi thời tiết để xem nhân vật phản ứng."
+        },
+        {
+          "no": 16,
+          "title": "Bài 16. Công việc của em và sự trợ giúp của máy tính",
+          "slug": "bai-16-cong-viec-cua-em-va-su-tro-giup-cua-may-tinh",
+          "kind": "theory",
+          "keyIdeas": [
+            "Xác định nhiệm vụ cần làm",
+            "Chia nhiệm vụ thành các việc nhỏ",
+            "Việc nào có thể nhờ máy tính trợ giúp"
+          ],
+          "interactiveIdea": "Lập kế hoạch cho một nhiệm vụ, chia thành việc nhỏ và đánh dấu việc máy tính giúp được."
+        }
+      ]
+    }
+  ]
+}

@@ -1,174 +1,145 @@
 /**
- * Curriculum accessors over the generated `lop-N.json` files. Array order is book
- * order (activity and review chapters sit between numbered ones), so nothing here
- * sorts by `no`. The global lesson order is grade → chapter → lesson.
+ * Curriculum accessors over the generated `<mon>/lop-N.json` files. Server only:
+ * all subjects together are far larger than a page may load, so pages get the
+ * slim views at the end of this file. Array order is book order (activity and
+ * review chapters sit between numbered ones), so nothing here sorts by `no`. The
+ * lesson order of a subject is grade → chapter → lesson. An unknown subject,
+ * grade, chapter or lesson gives an empty list or `undefined`, never a throw.
  */
 
-/** @typedef {'theory' | 'practice' | 'review' | 'activity' | 'chuyen-de'} LessonKind */
+import { SUBJECTS } from '#lib/core/subjects.js';
+import { chapterPath, gradeNumber, gradeSlug, lessonPath } from './index.js';
 
-/**
- * `keyIdeas` and `interactiveIdea` are authoring notes. The browser build leaves
- * them out (`slimCurriculum` in vite.config.js), so read them only in server
- * code; a stub page gets them as a `LessonPlan` from its server load.
- * @typedef {object} Lesson
- * @property {number} no
- * @property {string} title
- * @property {string} slug
- * @property {LessonKind} kind
- * @property {string[]} keyIdeas
- * @property {string} interactiveIdea
- */
-
-/**
- * What a stub page announces about a lesson that is not written yet.
- * @typedef {object} LessonPlan
- * @property {string[]} ideas
- * @property {string} preview
- */
-
-/**
- * @typedef {object} Chapter
- * @property {number} no
- * @property {string} label
- * @property {string} title
- * @property {string} slug
- * @property {string} strand
- * @property {string} volume
- * @property {Lesson[]} lessons
- */
-
-/**
- * @typedef {object} Grade
- * @property {number} grade
- * @property {string[]} volumes
- * @property {Chapter[]} chapters
- */
-
-/**
- * @typedef {object} LessonRef
- * @property {Grade} grade
- * @property {Chapter} chapter
- * @property {Lesson} lesson
- * @property {string} path
- */
-
-/** @typedef {number | string} GradeKey A grade number or its `lop-N` route slug. */
-
-/** @typedef {{ slug: string, chapters: Array<{ grade: Grade, chapter: Chapter }> }} Strand */
+/** @typedef {import('./index.js').GradeKey} GradeKey */
+/** @typedef {import('./index.js').Grade} Grade */
+/** @typedef {import('./index.js').Chapter} Chapter */
+/** @typedef {import('./index.js').Lesson} Lesson */
+/** @typedef {import('./index.js').LessonRef} LessonRef */
+/** @typedef {import('./index.js').Strand} Strand */
+/** @typedef {import('./index.js').RefView} RefView */
+/** @typedef {import('./index.js').ChapterCardView} ChapterCardView */
+/** @typedef {import('./index.js').GradeView} GradeView */
+/** @typedef {import('./index.js').ChapterView} ChapterView */
+/** @typedef {import('./index.js').LessonView} LessonView */
+/** @typedef {import('./index.js').StrandView} StrandView */
 
 const gradeModules = /** @type {Record<string, Grade>} */ (
-  import.meta.glob('./lop-*.json', { eager: true, import: 'default' })
+  import.meta.glob('./*/lop-*.json', { eager: true, import: 'default' })
 );
 
-/** @type {Grade[]} */
-const allGrades = Object.values(gradeModules).sort((a, b) => a.grade - b.grade);
+/** Grades of each subject, in ascending order. @type {Map<string, Grade[]>} */
+const bySubject = new Map(
+  SUBJECTS.map(({ slug }) => [
+    slug,
+    Object.entries(gradeModules)
+      .filter(([path]) => path.startsWith(`./${slug}/`))
+      .map(([, g]) => g)
+      .sort((a, b) => a.grade - b.grade),
+  ]),
+);
 
 /**
- * Lesson modules that exist on disk. Not eager: only the keys are read, so hubs
- * never load lesson code.
+ * Lesson modules that exist on disk, as `<mon>/lop-N/<chuong>/<bai>`. Not eager:
+ * only the keys are read, so nothing here loads lesson code.
  */
 const contentKeys = new Set(
-  Object.keys(import.meta.glob('/src/lib/lessons/*/*/*/content.vi.js')).map((key) =>
+  Object.keys(import.meta.glob('/src/lib/lessons/*/*/*/*/content.vi.js')).map((key) =>
     key.replace(/^\/src\/lib\/lessons\//, '').replace(/\/content\.vi\.js$/, ''),
   ),
 );
 
-/** @param {number} n */
-export function gradeSlug(n) {
-  return `lop-${n}`;
-}
-
-/**
- * @param {GradeKey} key
- * @returns {number}
- */
-function gradeNumber(key) {
-  if (typeof key === 'number') return key;
-  const m = /^lop-(\d+)$/.exec(key);
-  return m ? Number(m[1]) : NaN;
-}
-
-/** @type {LessonRef[]} */
-const ordered = allGrades.flatMap((g) =>
-  g.chapters.flatMap((c) =>
-    c.lessons.map((l) => ({
-      grade: g,
-      chapter: c,
-      lesson: l,
-      path: `/${gradeSlug(g.grade)}/${c.slug}/${l.slug}/`,
-    })),
-  ),
+/** Lessons of each subject in reading order. @type {Map<string, LessonRef[]>} */
+const ordered = new Map(
+  [...bySubject].map(([s, list]) => [
+    s,
+    list.flatMap((g) =>
+      g.chapters.flatMap((c) =>
+        c.lessons.map((l) => ({
+          grade: g,
+          chapter: c,
+          lesson: l,
+          path: lessonPath(s, g.grade, c.slug, l.slug),
+        })),
+      ),
+    ),
+  ]),
 );
 
-/** All grades this site covers, in ascending order. */
-export function grades() {
-  return allGrades;
+/** Place of each lesson path in its subject's reading order. */
+const positions = new Map(
+  [...ordered.values()].flatMap((refs) => refs.map((ref, i) => [ref.path, i])),
+);
+
+/**
+ * All grades of a subject, in ascending order.
+ * @param {string} s subject slug
+ * @returns {Grade[]}
+ */
+export function grades(s) {
+  return bySubject.get(s) ?? [];
 }
 
 /**
+ * @param {string} s subject slug
  * @param {GradeKey} key
  * @returns {Grade | undefined}
  */
-export function grade(key) {
+export function grade(s, key) {
   const n = gradeNumber(key);
-  return allGrades.find((g) => g.grade === n);
+  return grades(s).find((g) => g.grade === n);
 }
 
 /**
+ * @param {string} s subject slug
  * @param {GradeKey} g
  * @param {string} c chapter slug
  * @returns {Chapter | undefined}
  */
-export function chapter(g, c) {
-  return grade(g)?.chapters.find((ch) => ch.slug === c);
+export function chapter(s, g, c) {
+  return grade(s, g)?.chapters.find((ch) => ch.slug === c);
 }
 
 /**
+ * @param {string} s subject slug
  * @param {GradeKey} g
  * @param {string} c chapter slug
  * @param {string} b lesson slug
  * @returns {Lesson | undefined}
  */
-export function lesson(g, c, b) {
-  return chapter(g, c)?.lessons.find((l) => l.slug === b);
+export function lesson(s, g, c, b) {
+  return chapter(s, g, c)?.lessons.find((l) => l.slug === b);
 }
 
 /**
- * Root-relative lesson path with a trailing slash, ready for `resolve()`.
- * @param {GradeKey} g
- * @param {string} c chapter slug
- * @param {string} b lesson slug
- */
-export function lessonPath(g, c, b) {
-  return `/${gradeSlug(gradeNumber(g))}/${c}/${b}/`;
-}
-
-/**
- * Neighbours in the global order, crossing chapter and grade boundaries.
+ * Neighbours in the subject's order, crossing chapter and grade boundaries but
+ * never into another subject.
+ * @param {string} s subject slug
  * @param {GradeKey} g
  * @param {string} c chapter slug
  * @param {string} b lesson slug
  * @returns {{ prev: LessonRef | null, next: LessonRef | null }}
  */
-export function prevNext(g, c, b) {
-  const path = lessonPath(g, c, b);
-  const i = ordered.findIndex((ref) => ref.path === path);
-  if (i === -1) return { prev: null, next: null };
-  return { prev: ordered[i - 1] ?? null, next: ordered[i + 1] ?? null };
+export function prevNext(s, g, c, b) {
+  const i = positions.get(lessonPath(s, g, c, b));
+  const refs = ordered.get(s);
+  if (i === undefined || !refs) return { prev: null, next: null };
+  return { prev: refs[i - 1] ?? null, next: refs[i + 1] ?? null };
 }
 
 /**
- * Strands in order of first appearance, each with its chapters across grades.
+ * Strands of a subject in order of first appearance, each with its chapters
+ * across grades.
+ * @param {string} s subject slug
  * @returns {Strand[]}
  */
-export function strands() {
+export function strands(s) {
   /** @type {Map<string, Strand>} */
   const bySlug = new Map();
-  for (const g of allGrades) {
+  for (const g of grades(s)) {
     for (const c of g.chapters) {
-      let s = bySlug.get(c.strand);
-      if (!s) bySlug.set(c.strand, (s = { slug: c.strand, chapters: [] }));
-      s.chapters.push({ grade: g, chapter: c });
+      let strand = bySlug.get(c.strand);
+      if (!strand) bySlug.set(c.strand, (strand = { slug: c.strand, chapters: [] }));
+      strand.chapters.push({ grade: g, chapter: c });
     }
   }
   return [...bySlug.values()];
@@ -176,11 +147,131 @@ export function strands() {
 
 /**
  * `live` once the lesson's `content.vi.js` exists, otherwise `stub`.
+ * @param {string} s subject slug
  * @param {GradeKey} g
  * @param {string} c chapter slug
  * @param {string} b lesson slug
  * @returns {'live' | 'stub'}
  */
-export function lessonStatus(g, c, b) {
-  return contentKeys.has(`${gradeSlug(gradeNumber(g))}/${c}/${b}`) ? 'live' : 'stub';
+export function lessonStatus(s, g, c, b) {
+  return contentKeys.has(`${s}/${gradeSlug(gradeNumber(g))}/${c}/${b}`) ? 'live' : 'stub';
+}
+
+// The slim views that pages receive as data. They leave out the authoring notes
+// and everything else a page does not show.
+
+/**
+ * @param {string} s
+ * @param {number} g
+ * @param {Chapter} c
+ * @returns {ChapterCardView}
+ */
+function cardOf(s, g, c) {
+  return {
+    grade: g,
+    path: chapterPath(s, g, c.slug),
+    label: c.label,
+    title: c.title,
+    volume: c.volume,
+    live: c.lessons.filter((l) => lessonStatus(s, g, c.slug, l.slug) === 'live').length,
+    lessons: c.lessons.map((l) => lessonPath(s, g, c.slug, l.slug)),
+  };
+}
+
+/**
+ * @param {string} s subject slug
+ * @param {GradeKey} g
+ * @param {string} c chapter slug
+ * @returns {ChapterCardView | undefined}
+ */
+export function chapterCard(s, g, c) {
+  const found = chapter(s, g, c);
+  return found && cardOf(s, gradeNumber(g), found);
+}
+
+/**
+ * @param {string} s subject slug
+ * @param {GradeKey} key
+ * @returns {GradeView | undefined}
+ */
+export function gradeView(s, key) {
+  const g = grade(s, key);
+  return (
+    g && {
+      subject: s,
+      grade: g.grade,
+      volumes: g.volumes,
+      chapters: g.chapters.map((c) => cardOf(s, g.grade, c)),
+    }
+  );
+}
+
+/**
+ * @param {string} s subject slug
+ * @param {GradeKey} g
+ * @param {string} c chapter slug
+ * @returns {ChapterView | undefined}
+ */
+export function chapterView(s, g, c) {
+  const found = chapter(s, g, c);
+  return (
+    found && {
+      subject: s,
+      grade: gradeNumber(g),
+      slug: found.slug,
+      label: found.label,
+      title: found.title,
+      lessons: found.lessons.map((l) => ({
+        slug: l.slug,
+        title: l.title,
+        kind: l.kind,
+        live: lessonStatus(s, g, c, l.slug) === 'live',
+        path: lessonPath(s, g, c, l.slug),
+      })),
+    }
+  );
+}
+
+/**
+ * @param {LessonRef | null} ref
+ * @returns {RefView | null}
+ */
+const refView = (ref) => ref && { path: ref.path, lesson: { title: ref.lesson.title } };
+
+/**
+ * @param {string} s subject slug
+ * @param {GradeKey} g
+ * @param {string} c chapter slug
+ * @param {string} b lesson slug
+ * @returns {LessonView | undefined}
+ */
+export function lessonView(s, g, c, b) {
+  const ch = chapter(s, g, c);
+  const l = lesson(s, g, c, b);
+  if (!ch || !l) return undefined;
+  const { prev, next } = prevNext(s, g, c, b);
+  return {
+    subject: s,
+    grade: { grade: gradeNumber(g) },
+    chapter: { slug: ch.slug, label: ch.label, title: ch.title },
+    lesson: { slug: l.slug, title: l.title, kind: l.kind },
+    prev: refView(prev),
+    next: refView(next),
+  };
+}
+
+/**
+ * @param {string} s subject slug
+ * @param {string} slug strand slug
+ * @returns {StrandView | undefined}
+ */
+export function strandView(s, slug) {
+  const strand = strands(s).find((x) => x.slug === slug);
+  return (
+    strand && {
+      subject: s,
+      slug,
+      chapters: strand.chapters.map(({ grade: g, chapter: c }) => cardOf(s, g.grade, c)),
+    }
+  );
 }

@@ -1,0 +1,822 @@
+{
+  "grade": 10,
+  "volumes": [
+    "Sách giáo khoa (1 tập)",
+    "Chuyên đề học tập Tin học 10 – Định hướng Khoa học máy tính",
+    "Chuyên đề học tập Tin học 10 – Định hướng Tin học ứng dụng"
+  ],
+  "chapters": [
+    {
+      "no": 1,
+      "label": "Chủ đề 1",
+      "title": "Máy tính và xã hội tri thức",
+      "slug": "may-tinh-va-xa-hoi-tri-thuc",
+      "strand": "may-tinh-va-xa-hoi",
+      "volume": "Sách giáo khoa (1 tập)",
+      "lessons": [
+        {
+          "no": 1,
+          "title": "Bài 1. Thông tin và xử lí thông tin",
+          "slug": "bai-1-thong-tin-va-xu-li-thong-tin",
+          "kind": "theory",
+          "keyIdeas": [
+            "Phân biệt thông tin và dữ liệu",
+            "Các bước xử lí thông tin của máy tính",
+            "Đơn vị lưu trữ dữ liệu"
+          ],
+          "interactiveIdea": "Kéo thanh trượt dung lượng để đổi giữa byte, KB, MB, GB và xem lưu được bao nhiêu ảnh, bài hát."
+        },
+        {
+          "no": 2,
+          "title": "Bài 2. Vai trò của thiết bị thông minh và tin học đối với xã hội",
+          "slug": "bai-2-vai-tro-cua-thiet-bi-thong-minh-va-tin-hoc-doi-voi-xa-hoi",
+          "kind": "theory",
+          "keyIdeas": [
+            "Đặc điểm của thiết bị thông minh",
+            "Thiết bị thông minh trong Cách mạng công nghiệp 4.0",
+            "Đóng góp của tin học cho xã hội"
+          ],
+          "interactiveIdea": "Ngôi nhà thông minh ảo: bật từng cảm biến và luật điều khiển để xem các thiết bị phối hợp với nhau."
+        },
+        {
+          "no": 3,
+          "title": "Bài 3. Một số kiểu dữ liệu và dữ liệu văn bản",
+          "slug": "bai-3-mot-so-kieu-du-lieu-va-du-lieu-van-ban",
+          "kind": "theory",
+          "keyIdeas": ["Phân loại và biểu diễn dữ liệu", "Bảng mã ASCII", "Unicode và tiếng Việt"],
+          "interactiveIdea": "Gõ một đoạn văn bản bất kì để xem mã ASCII hoặc Unicode và dãy bit của từng kí tự."
+        },
+        {
+          "no": 4,
+          "title": "Bài 4. Hệ nhị phân và dữ liệu số nguyên",
+          "slug": "bai-4-he-nhi-phan-va-du-lieu-so-nguyen",
+          "kind": "theory",
+          "keyIdeas": [
+            "Hệ nhị phân và đổi cơ số",
+            "Biểu diễn số nguyên",
+            "Cộng và nhân trong hệ nhị phân"
+          ],
+          "interactiveIdea": "Bật tắt từng bit để thấy giá trị thập phân thay đổi và thực hiện phép cộng nhị phân có nhớ từng cột."
+        },
+        {
+          "no": 5,
+          "title": "Bài 5. Dữ liệu lôgic",
+          "slug": "bai-5-du-lieu-logic",
+          "kind": "theory",
+          "keyIdeas": [
+            "Giá trị đúng và sai",
+            "Các phép toán AND, OR, NOT, XOR",
+            "Biểu diễn dữ liệu lôgic"
+          ],
+          "interactiveIdea": "Mạch công tắc và bóng đèn mô phỏng các phép toán lôgic, tự sinh bảng chân trị."
+        },
+        {
+          "no": 6,
+          "title": "Bài 6. Dữ liệu âm thanh và hình ảnh",
+          "slug": "bai-6-du-lieu-am-thanh-va-hinh-anh",
+          "kind": "theory",
+          "keyIdeas": [
+            "Số hoá âm thanh và tốc độ bit",
+            "Biểu diễn ảnh bằng điểm ảnh",
+            "Độ sâu màu và định dạng tệp"
+          ],
+          "interactiveIdea": "Chỉnh tần số lấy mẫu của sóng âm và độ sâu màu của ảnh để so sánh chất lượng với kích thước tệp."
+        },
+        {
+          "no": 7,
+          "title": "Bài 7. Thực hành sử dụng thiết bị số thông dụng",
+          "slug": "bai-7-thuc-hanh-su-dung-thiet-bi-so-thong-dung",
+          "kind": "activity",
+          "keyIdeas": [
+            "Trợ thủ số cá nhân và điện thoại thông minh",
+            "Các chức năng, ứng dụng cơ bản",
+            "Trao đổi dữ liệu giữa thiết bị và máy tính"
+          ],
+          "interactiveIdea": "Điện thoại ảo với nhiệm vụ từng bước: chỉnh cài đặt, quản lí tệp và chuyển ảnh sang máy tính."
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "label": "Chủ đề 2",
+      "title": "Mạng máy tính và Internet",
+      "slug": "mang-may-tinh-va-internet",
+      "strand": "mang-va-internet",
+      "volume": "Sách giáo khoa (1 tập)",
+      "lessons": [
+        {
+          "no": 8,
+          "title": "Bài 8. Mạng máy tính trong cuộc sống hiện đại",
+          "slug": "bai-8-mang-may-tinh-trong-cuoc-song-hien-dai",
+          "kind": "theory",
+          "keyIdeas": [
+            "Phân biệt mạng LAN và Internet",
+            "Dịch vụ điện toán đám mây",
+            "Internet vạn vật (IoT)"
+          ],
+          "interactiveIdea": "Sơ đồ mạng tương tác: phóng từ mạng LAN gia đình ra Internet, bật dịch vụ đám mây và thiết bị IoT để xem dữ liệu đi đâu."
+        },
+        {
+          "no": 9,
+          "title": "Bài 9. An toàn trên không gian mạng",
+          "slug": "bai-9-an-toan-tren-khong-gian-mang",
+          "kind": "theory",
+          "keyIdeas": [
+            "Các nguy cơ khi tham gia mạng",
+            "Phần mềm độc hại: virus, worm, trojan",
+            "Cách phòng chống và tự bảo vệ"
+          ],
+          "interactiveIdea": "Trò chơi tình huống: phân loại tin nhắn, tệp và liên kết là an toàn hay nguy hiểm rồi chọn cách xử lí."
+        },
+        {
+          "no": 10,
+          "title": "Bài 10. Thực hành khai thác tài nguyên trên Internet",
+          "slug": "bai-10-thuc-hanh-khai-thac-tai-nguyen-tren-internet",
+          "kind": "activity",
+          "keyIdeas": [
+            "Tìm và khai thác nguồn học liệu mở",
+            "Sử dụng phần mềm dịch trực tuyến",
+            "Đánh giá nguồn thông tin"
+          ],
+          "interactiveIdea": "Nhiệm vụ săn học liệu: chọn từ khoá, bộ lọc và đánh giá độ tin cậy của từng kết quả."
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "label": "Chủ đề 3",
+      "title": "Đạo đức, pháp luật và văn hoá trong môi trường số",
+      "slug": "dao-duc-phap-luat-va-van-hoa-trong-moi-truong-so",
+      "strand": "dao-duc-phap-luat",
+      "volume": "Sách giáo khoa (1 tập)",
+      "lessons": [
+        {
+          "no": 11,
+          "title": "Bài 11. Ứng xử trên môi trường số. Nghĩa vụ tôn trọng bản quyền",
+          "slug": "bai-11-ung-xu-tren-moi-truong-so-nghia-vu-ton-trong-ban-quyen",
+          "kind": "theory",
+          "keyIdeas": [
+            "Những vấn đề nảy sinh khi giao tiếp qua mạng",
+            "Quy định pháp luật về đưa tin trên mạng",
+            "Quyền tác giả và bản quyền phần mềm"
+          ],
+          "interactiveIdea": "Phiên toà giả định: đọc tình huống đăng tin hoặc dùng phần mềm, chọn hành vi vi phạm và xem giải thích."
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "label": "Chủ đề 4",
+      "title": "Ứng dụng tin học",
+      "slug": "ung-dung-tin-hoc",
+      "strand": "ung-dung",
+      "volume": "Sách giáo khoa (1 tập)",
+      "lessons": [
+        {
+          "no": 12,
+          "title": "Bài 12. Phần mềm thiết kế đồ hoạ",
+          "slug": "bai-12-phan-mem-thiet-ke-do-hoa",
+          "kind": "theory",
+          "keyIdeas": [
+            "Đồ hoạ vectơ và đồ hoạ điểm ảnh",
+            "Làm quen với phần mềm đồ hoạ vectơ",
+            "Vẽ và chỉnh hình khối đơn giản"
+          ],
+          "interactiveIdea": "Phóng to cùng một hình ở dạng điểm ảnh và dạng vectơ để thấy sự khác biệt."
+        },
+        {
+          "no": 13,
+          "title": "Bài 13. Bổ sung các đối tượng đồ hoạ",
+          "slug": "bai-13-bo-sung-cac-doi-tuong-do-hoa",
+          "kind": "theory",
+          "keyIdeas": [
+            "Các công cụ vẽ hình cơ bản",
+            "Màu tô và màu vẽ",
+            "Phép ghép các đối tượng đồ hoạ"
+          ],
+          "interactiveIdea": "Chồng hai hình rồi thử các phép hợp, giao, hiệu, loại trừ để tạo biểu tượng mới."
+        },
+        {
+          "no": 14,
+          "title": "Bài 14. Làm việc với đối tượng đường và văn bản",
+          "slug": "bai-14-lam-viec-voi-doi-tuong-duong-va-van-ban",
+          "kind": "theory",
+          "keyIdeas": [
+            "Đường cong và các loại điểm neo",
+            "Tinh chỉnh đường cong",
+            "Bổ sung và định dạng văn bản"
+          ],
+          "interactiveIdea": "Kéo điểm neo và tay cầm của đường Bézier để khớp với một hình mẫu."
+        },
+        {
+          "no": 15,
+          "title": "Bài 15. Hoàn thiện hình ảnh đồ hoạ",
+          "slug": "bai-15-hoan-thien-hinh-anh-do-hoa",
+          "kind": "theory",
+          "keyIdeas": [
+            "Căn chỉnh và sắp xếp đối tượng",
+            "Sắp xếp thứ tự các lớp",
+            "Hoàn thiện và xuất sản phẩm"
+          ],
+          "interactiveIdea": "Bàn thiết kế ảo: đổi thứ tự lớp, căn lề và phân bố đều các đối tượng để hoàn thiện một tấm thiệp."
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "label": "Chủ đề 5",
+      "title": "Giải quyết vấn đề với sự trợ giúp của máy tính",
+      "slug": "giai-quyet-van-de-voi-su-tro-giup-cua-may-tinh",
+      "strand": "lap-trinh",
+      "volume": "Sách giáo khoa (1 tập)",
+      "lessons": [
+        {
+          "no": 16,
+          "title": "Bài 16. Ngôn ngữ lập trình bậc cao và Python",
+          "slug": "bai-16-ngon-ngu-lap-trinh-bac-cao-va-python",
+          "kind": "theory",
+          "keyIdeas": [
+            "Ngôn ngữ lập trình bậc cao và ngôn ngữ máy",
+            "Môi trường lập trình Python",
+            "Các lệnh đầu tiên với print"
+          ],
+          "interactiveIdea": "Khung chạy Python ngay trên trang: gõ lệnh ở chế độ gõ trực tiếp và so với chế độ soạn thảo."
+        },
+        {
+          "no": 17,
+          "title": "Bài 17. Biến và lệnh gán",
+          "slug": "bai-17-bien-va-lenh-gan",
+          "kind": "theory",
+          "keyIdeas": ["Biến và quy tắc đặt tên", "Lệnh gán", "Các phép toán trên số và xâu"],
+          "interactiveIdea": "Mô phỏng ô nhớ: chạy từng lệnh gán và xem giá trị các biến thay đổi."
+        },
+        {
+          "no": 18,
+          "title": "Bài 18. Các lệnh vào ra đơn giản",
+          "slug": "bai-18-cac-lenh-vao-ra-don-gian",
+          "kind": "theory",
+          "keyIdeas": [
+            "Lệnh input và print",
+            "Kiểu dữ liệu và nhận biết kiểu",
+            "Chuyển đổi kiểu dữ liệu"
+          ],
+          "interactiveIdea": "Bảng điều khiển ảo: nhập dữ liệu, xem kiểu của giá trị và thử chuyển đổi bằng int, float, str."
+        },
+        {
+          "no": 19,
+          "title": "Bài 19. Câu lệnh rẽ nhánh if",
+          "slug": "bai-19-cau-lenh-re-nhanh-if",
+          "kind": "theory",
+          "keyIdeas": ["Biểu thức lôgic", "Câu lệnh if và if – else", "Thụt lề khối lệnh"],
+          "interactiveIdea": "Thay đổi giá trị đầu vào và xem luồng chạy đi theo nhánh nào trên sơ đồ khối."
+        },
+        {
+          "no": 20,
+          "title": "Bài 20. Câu lệnh lặp for",
+          "slug": "bai-20-cau-lenh-lap-for",
+          "kind": "theory",
+          "keyIdeas": ["Cú pháp lệnh for", "Hàm range", "Lặp với số lần biết trước"],
+          "interactiveIdea": "Chỉnh các tham số của range để xem dãy giá trị sinh ra và số lần thực hiện thân vòng lặp."
+        },
+        {
+          "no": 21,
+          "title": "Bài 21. Câu lệnh lặp while",
+          "slug": "bai-21-cau-lenh-lap-while",
+          "kind": "theory",
+          "keyIdeas": [
+            "Lặp với số lần không biết trước",
+            "Điều kiện dừng",
+            "Ba cấu trúc lập trình cơ bản"
+          ],
+          "interactiveIdea": "Chạy từng bước vòng lặp while với bảng theo dõi biến và cảnh báo khi lặp vô hạn."
+        },
+        {
+          "no": 22,
+          "title": "Bài 22. Kiểu dữ liệu danh sách",
+          "slug": "bai-22-kieu-du-lieu-danh-sach",
+          "kind": "theory",
+          "keyIdeas": [
+            "Tạo danh sách và truy cập qua chỉ số",
+            "Duyệt danh sách bằng for",
+            "Thêm phần tử bằng append"
+          ],
+          "interactiveIdea": "Dãy ô có chỉ số: bấm để đọc, sửa, xoá, thêm phần tử và xem lệnh Python tương ứng."
+        },
+        {
+          "no": 23,
+          "title": "Bài 23. Một số lệnh làm việc với dữ liệu danh sách",
+          "slug": "bai-23-mot-so-lenh-lam-viec-voi-du-lieu-danh-sach",
+          "kind": "theory",
+          "keyIdeas": [
+            "Duyệt danh sách với toán tử in",
+            "Các lệnh clear, remove, insert",
+            "Vị trí chèn và xoá"
+          ],
+          "interactiveIdea": "Kéo thẻ phần tử để chèn hoặc xoá và xem các phần tử còn lại dịch chuyển chỉ số."
+        },
+        {
+          "no": 24,
+          "title": "Bài 24. Xâu kí tự",
+          "slug": "bai-24-xau-ki-tu",
+          "kind": "theory",
+          "keyIdeas": [
+            "Xâu là dãy kí tự có chỉ số",
+            "Không thay đổi được từng kí tự",
+            "Duyệt xâu bằng for"
+          ],
+          "interactiveIdea": "Chọn chỉ số trên dải kí tự để trích phần tử và duyệt xâu từng bước để đếm một kí tự."
+        },
+        {
+          "no": 25,
+          "title": "Bài 25. Một số lệnh làm việc với xâu kí tự",
+          "slug": "bai-25-mot-so-lenh-lam-viec-voi-xau-ki-tu",
+          "kind": "theory",
+          "keyIdeas": [
+            "Xâu con và toán tử in",
+            "Tìm vị trí bằng find",
+            "Tách và nối xâu bằng split, join"
+          ],
+          "interactiveIdea": "Nhập một câu, chọn kí tự phân cách và xem split tách, join nối lại thành xâu mới."
+        },
+        {
+          "no": 26,
+          "title": "Bài 26. Hàm trong Python",
+          "slug": "bai-26-ham-trong-python",
+          "kind": "theory",
+          "keyIdeas": [
+            "Một số hàm thiết kế sẵn",
+            "Định nghĩa hàm bằng def",
+            "Hàm có và không có giá trị trả lại"
+          ],
+          "interactiveIdea": "Ghép khối để tạo hàm, truyền đầu vào và xem giá trị trả lại xuất hiện ở lời gọi."
+        },
+        {
+          "no": 27,
+          "title": "Bài 27. Tham số của hàm",
+          "slug": "bai-27-tham-so-cua-ham",
+          "kind": "theory",
+          "keyIdeas": [
+            "Phân biệt tham số và đối số",
+            "Cách truyền giá trị vào hàm",
+            "Lợi ích của chương trình con"
+          ],
+          "interactiveIdea": "Nối từng đối số với tham số tương ứng rồi chạy hàm để kiểm tra kết quả."
+        },
+        {
+          "no": 28,
+          "title": "Bài 28. Phạm vi của biến",
+          "slug": "bai-28-pham-vi-cua-bien",
+          "kind": "theory",
+          "keyIdeas": ["Biến khai báo trong hàm", "Biến khai báo ngoài hàm", "Từ khoá global"],
+          "interactiveIdea": "Hai khung bộ nhớ trong hàm và ngoài hàm cho thấy biến nào được đọc, biến nào bị thay đổi."
+        },
+        {
+          "no": 29,
+          "title": "Bài 29. Nhận biết lỗi chương trình",
+          "slug": "bai-29-nhan-biet-loi-chuong-trinh",
+          "kind": "theory",
+          "keyIdeas": [
+            "Lỗi cú pháp, lỗi ngoại lệ, lỗi ngữ nghĩa",
+            "Đọc thông báo và mã lỗi",
+            "Một số lỗi ngoại lệ thường gặp"
+          ],
+          "interactiveIdea": "Thám tử lỗi: chạy các đoạn chương trình hỏng rồi ghép mỗi đoạn với loại lỗi phù hợp."
+        },
+        {
+          "no": 30,
+          "title": "Bài 30. Kiểm thử và gỡ lỗi chương trình",
+          "slug": "bai-30-kiem-thu-va-go-loi-chuong-trinh",
+          "kind": "theory",
+          "keyIdeas": [
+            "Xây dựng bộ dữ liệu kiểm thử",
+            "In giá trị trung gian",
+            "Dùng điểm dừng để gỡ lỗi"
+          ],
+          "interactiveIdea": "Trình gỡ lỗi mini: đặt điểm dừng, chạy từng bước và quan sát biến để tìm dòng sai."
+        },
+        {
+          "no": 31,
+          "title": "Bài 31. Thực hành viết chương trình đơn giản",
+          "slug": "bai-31-thuc-hanh-viet-chuong-trinh-don-gian",
+          "kind": "activity",
+          "keyIdeas": [
+            "Phân tích yêu cầu bài toán",
+            "Viết chương trình hoàn chỉnh",
+            "Kiểm thử với nhiều bộ dữ liệu"
+          ],
+          "interactiveIdea": "Các bài lập trình nhỏ có bộ kiểm thử tự động báo đúng sai ngay trên trang."
+        },
+        {
+          "no": 32,
+          "title": "Bài 32. Ôn tập lập trình Python",
+          "slug": "bai-32-on-tap-lap-trinh-python",
+          "kind": "review",
+          "keyIdeas": [
+            "Hệ thống cấu trúc điều khiển",
+            "Ôn danh sách, xâu và hàm",
+            "Giải bài toán tổng hợp"
+          ],
+          "interactiveIdea": "Bộ câu hỏi đoán kết quả chương trình và sửa lỗi trộn ngẫu nhiên từ các bài đã học."
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "label": "Chủ đề 6",
+      "title": "Hướng nghiệp với tin học",
+      "slug": "huong-nghiep-voi-tin-hoc",
+      "strand": "huong-nghiep",
+      "volume": "Sách giáo khoa (1 tập)",
+      "lessons": [
+        {
+          "no": 33,
+          "title": "Bài 33. Nghề thiết kế đồ hoạ máy tính",
+          "slug": "bai-33-nghe-thiet-ke-do-hoa-may-tinh",
+          "kind": "theory",
+          "keyIdeas": [
+            "Công việc của người thiết kế đồ hoạ",
+            "Kiến thức và kĩ năng cần có",
+            "Ngành học và nhu cầu nhân lực"
+          ],
+          "interactiveIdea": "Thử một ngày làm nhà thiết kế: chọn bố cục, màu, chữ theo yêu cầu khách hàng và nhận phản hồi."
+        },
+        {
+          "no": 34,
+          "title": "Bài 34. Nghề phát triển phần mềm",
+          "slug": "bai-34-nghe-phat-trien-phan-mem",
+          "kind": "theory",
+          "keyIdeas": [
+            "Các công việc trong phát triển phần mềm",
+            "Kiến thức và kĩ năng cần có",
+            "Ngành học và cơ hội việc làm"
+          ],
+          "interactiveIdea": "Xếp các công đoạn làm phần mềm theo thứ tự và ghép mỗi công đoạn với vai trò phụ trách."
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "label": "Chuyên đề 1",
+      "title": "Thực hành với các bộ phận của robot giáo dục",
+      "slug": "cd-thuc-hanh-voi-cac-bo-phan-cua-robot-giao-duc",
+      "strand": "chuyen-de",
+      "volume": "Chuyên đề học tập Tin học 10 – Định hướng Khoa học máy tính",
+      "lessons": [
+        {
+          "no": 1,
+          "title": "Bài 1. Cấu tạo chung của robot giáo dục",
+          "slug": "cd-bai-1-cau-tao-chung-cua-robot-giao-duc",
+          "kind": "chuyen-de",
+          "keyIdeas": ["Robot giáo dục là gì", "Các bộ phận chính", "Chức năng từng bộ phận"],
+          "interactiveIdea": "Mô hình robot tách lớp: bấm vào từng bộ phận để xem tên và chức năng."
+        },
+        {
+          "no": 2,
+          "title": "Bài 2. Bảng mạch điều khiển và cơ cấu chấp hành",
+          "slug": "cd-bai-2-bang-mach-dieu-khien-va-co-cau-chap-hanh",
+          "kind": "chuyen-de",
+          "keyIdeas": [
+            "Bảng mạch và vi điều khiển",
+            "Các cổng kết nối",
+            "Động cơ và cơ cấu chấp hành"
+          ],
+          "interactiveIdea": "Cấp tín hiệu từ bảng mạch ảo và xem động cơ, đèn, còi phản ứng."
+        },
+        {
+          "no": 3,
+          "title": "Bài 3. Cảm biến và phụ kiện dùng trong robot",
+          "slug": "cd-bai-3-cam-bien-va-phu-kien-dung-trong-robot",
+          "kind": "chuyen-de",
+          "keyIdeas": [
+            "Vai trò của cảm biến",
+            "Một số loại cảm biến thường dùng",
+            "Các phụ kiện đi kèm"
+          ],
+          "interactiveIdea": "Đổi khoảng cách, ánh sáng hay vạch đen trước robot ảo để xem giá trị cảm biến trả về."
+        },
+        {
+          "no": 4,
+          "title": "Bài 4. Thực hành: Lắp ráp robot hoàn chỉnh",
+          "slug": "cd-bai-4-thuc-hanh-lap-rap-robot-hoan-chinh",
+          "kind": "chuyen-de",
+          "keyIdeas": ["Quy trình lắp ráp", "Nối dây với bảng mạch", "Kiểm tra sau khi lắp"],
+          "interactiveIdea": "Kéo thả linh kiện vào khung robot theo đúng thứ tự, hệ thống báo mối nối sai."
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "label": "Chuyên đề 2",
+      "title": "Kết nối robot với máy tính",
+      "slug": "cd-ket-noi-robot-voi-may-tinh",
+      "strand": "chuyen-de",
+      "volume": "Chuyên đề học tập Tin học 10 – Định hướng Khoa học máy tính",
+      "lessons": [
+        {
+          "no": 5,
+          "title": "Bài 5. Phần mềm lập trình điều khiển robot",
+          "slug": "cd-bai-5-phan-mem-lap-trinh-dieu-khien-robot",
+          "kind": "chuyen-de",
+          "keyIdeas": [
+            "Vai trò của phần mềm lập trình",
+            "Các vùng trên giao diện",
+            "Lập trình bằng khối lệnh hoặc dòng lệnh"
+          ],
+          "interactiveIdea": "Giao diện lập trình mô phỏng với chú thích cho từng vùng và nhóm lệnh."
+        },
+        {
+          "no": 6,
+          "title": "Bài 6. Chương trình điều khiển robot",
+          "slug": "cd-bai-6-chuong-trinh-dieu-khien-robot",
+          "kind": "chuyen-de",
+          "keyIdeas": [
+            "Cấu trúc chương trình điều khiển",
+            "Phần thiết lập và phần lặp",
+            "Biên dịch và nạp chương trình"
+          ],
+          "interactiveIdea": "Sắp xếp khối lệnh thành chương trình rồi chạy từng bước trên robot ảo."
+        },
+        {
+          "no": 7,
+          "title": "Bài 7. Thực hành: Cài đặt và kết nối robot",
+          "slug": "cd-bai-7-thuc-hanh-cai-dat-va-ket-noi-robot",
+          "kind": "chuyen-de",
+          "keyIdeas": [
+            "Cài đặt phần mềm lập trình",
+            "Kết nối robot với máy tính",
+            "Chọn cổng và loại bảng mạch"
+          ],
+          "interactiveIdea": "Mô phỏng các bước cài đặt và kết nối, chọn sai cổng sẽ nhận thông báo lỗi để khắc phục."
+        },
+        {
+          "no": 8,
+          "title": "Bài 8. Thực hành: Kiểm tra tình trạng hoạt động của robot",
+          "slug": "cd-bai-8-thuc-hanh-kiem-tra-tinh-trang-hoat-dong-cua-robot",
+          "kind": "chuyen-de",
+          "keyIdeas": [
+            "Chương trình kiểm tra động cơ",
+            "Chương trình kiểm tra cảm biến",
+            "Xử lí sự cố thường gặp"
+          ],
+          "interactiveIdea": "Bảng chẩn đoán: chạy từng phép thử để tìm bộ phận hỏng trên robot ảo."
+        }
+      ]
+    },
+    {
+      "no": 9,
+      "label": "Chuyên đề 3",
+      "title": "Lập trình điều khiển robot",
+      "slug": "cd-lap-trinh-dieu-khien-robot",
+      "strand": "chuyen-de",
+      "volume": "Chuyên đề học tập Tin học 10 – Định hướng Khoa học máy tính",
+      "lessons": [
+        {
+          "no": 9,
+          "title": "Bài 9. Điều khiển robot chuyển động",
+          "slug": "cd-bai-9-dieu-khien-robot-chuyen-dong",
+          "kind": "chuyen-de",
+          "keyIdeas": ["Điều khiển hai động cơ", "Tiến, lùi, rẽ và quay", "Tốc độ và thời gian"],
+          "interactiveIdea": "Chỉnh tốc độ hai bánh xe để thấy quỹ đạo của robot thay đổi."
+        },
+        {
+          "no": 10,
+          "title": "Bài 10. Điều khiển robot nhận biết vật cản",
+          "slug": "cd-bai-10-dieu-khien-robot-nhan-biet-vat-can",
+          "kind": "chuyen-de",
+          "keyIdeas": ["Đo khoảng cách bằng cảm biến", "Rẽ nhánh theo giá trị đo", "Tránh vật cản"],
+          "interactiveIdea": "Đặt vật cản trên sân ảo và chỉnh ngưỡng khoảng cách để robot tránh kịp."
+        },
+        {
+          "no": 11,
+          "title": "Bài 11. Dẫn đường tự động cho robot",
+          "slug": "cd-bai-11-dan-duong-tu-dong-cho-robot",
+          "kind": "chuyen-de",
+          "keyIdeas": ["Cảm biến dò đường", "Thuật toán bám vạch", "Điều chỉnh hướng đi"],
+          "interactiveIdea": "Vẽ một vạch đường và xem robot bám theo dựa trên trạng thái các mắt dò."
+        },
+        {
+          "no": 12,
+          "title": "Bài 12. Thực hành: Điều khiển robot trên sa bàn",
+          "slug": "cd-bai-12-thuc-hanh-dieu-khien-robot-tren-sa-ban",
+          "kind": "chuyen-de",
+          "keyIdeas": [
+            "Phân tích nhiệm vụ trên sa bàn",
+            "Kết hợp di chuyển và cảm biến",
+            "Thử nghiệm và hiệu chỉnh"
+          ],
+          "interactiveIdea": "Sa bàn ảo với điểm xuất phát, đích và chướng ngại, người học ghép lệnh để hoàn thành."
+        },
+        {
+          "no": 13,
+          "title": "Bài 13. Lập trình điều khiển một số phụ kiện",
+          "slug": "cd-bai-13-lap-trinh-dieu-khien-mot-so-phu-kien",
+          "kind": "chuyen-de",
+          "keyIdeas": [
+            "Điều khiển đèn và còi",
+            "Điều khiển thêm phụ kiện của robot",
+            "Phối hợp phụ kiện với chuyển động"
+          ],
+          "interactiveIdea": "Gắn phụ kiện vào robot ảo và viết lệnh để chúng hoạt động đúng lúc."
+        },
+        {
+          "no": 14,
+          "title": "Bài 14. Thực hành: Dự án điều khiển robot trên sa bàn",
+          "slug": "cd-bai-14-thuc-hanh-du-an-dieu-khien-robot-tren-sa-ban",
+          "kind": "chuyen-de",
+          "keyIdeas": [
+            "Lập kế hoạch dự án",
+            "Xây dựng chương trình tổng hợp",
+            "Trình diễn và đánh giá"
+          ],
+          "interactiveIdea": "Thiết kế nhiệm vụ sa bàn riêng, chạy thử robot ảo và chấm điểm theo tiêu chí."
+        }
+      ]
+    },
+    {
+      "no": 10,
+      "label": "Chuyên đề 1",
+      "title": "Thực hành làm việc với các tệp văn bản",
+      "slug": "cd-thuc-hanh-lam-viec-voi-cac-tep-van-ban",
+      "strand": "chuyen-de",
+      "volume": "Chuyên đề học tập Tin học 10 – Định hướng Tin học ứng dụng",
+      "lessons": [
+        {
+          "no": 1,
+          "title": "Bài 1. Lập dàn ý và định dạng với các công cụ nâng cao",
+          "slug": "cd-bai-1-lap-dan-y-va-dinh-dang-voi-cac-cong-cu-nang-cao",
+          "kind": "chuyen-de",
+          "keyIdeas": [
+            "Lập dàn ý cho văn bản dài",
+            "Dùng kiểu định dạng cho đề mục",
+            "Các công cụ định dạng nâng cao"
+          ],
+          "interactiveIdea": "Đổi cấp đề mục trong dàn ý và xem toàn bộ văn bản cập nhật định dạng theo kiểu."
+        },
+        {
+          "no": 2,
+          "title": "Bài 2. Trình bày văn bản với định dạng ảnh nâng cao",
+          "slug": "cd-bai-2-trinh-bay-van-ban-voi-dinh-dang-anh-nang-cao",
+          "kind": "chuyen-de",
+          "keyIdeas": ["Chèn và cắt ảnh", "Hiệu ứng, khung ảnh", "Cách bố trí ảnh với văn bản"],
+          "interactiveIdea": "Thử các kiểu cho chữ bao quanh ảnh và xem bố cục trang thay đổi tức thì."
+        },
+        {
+          "no": 3,
+          "title": "Bài 3. Trình bày văn bản với hình khối và hộp văn bản",
+          "slug": "cd-bai-3-trinh-bay-van-ban-voi-hinh-khoi-va-hop-van-ban",
+          "kind": "chuyen-de",
+          "keyIdeas": ["Chèn và định dạng hình khối", "Hộp văn bản", "Nhóm và sắp xếp đối tượng"],
+          "interactiveIdea": "Kéo thả hình khối và hộp văn bản để dựng lại một trang cẩm nang mẫu."
+        },
+        {
+          "no": 4,
+          "title": "Bài 4. Tạo mục lục và xuất bản văn bản",
+          "slug": "cd-bai-4-tao-muc-luc-va-xuat-ban-van-ban",
+          "kind": "chuyen-de",
+          "keyIdeas": ["Mục lục tự động từ đề mục", "Cập nhật mục lục", "Xuất bản dưới dạng PDF"],
+          "interactiveIdea": "Sửa đề mục và số trang của một tài liệu ảo rồi cập nhật để xem mục lục thay đổi."
+        }
+      ]
+    },
+    {
+      "no": 11,
+      "label": "Chuyên đề 2",
+      "title": "Thực hành sử dụng phần mềm bảng tính",
+      "slug": "cd-thuc-hanh-su-dung-phan-mem-bang-tinh",
+      "strand": "chuyen-de",
+      "volume": "Chuyên đề học tập Tin học 10 – Định hướng Tin học ứng dụng",
+      "lessons": [
+        {
+          "no": 1,
+          "title": "Bài 1. Tạo dữ liệu ban đầu với công cụ định dạng bảng",
+          "slug": "cd-bai-1-tao-du-lieu-ban-dau-voi-cong-cu-dinh-dang-bang",
+          "kind": "chuyen-de",
+          "keyIdeas": [
+            "Tổ chức dữ liệu thành bảng",
+            "Công cụ định dạng bảng",
+            "Sắp xếp và lọc dữ liệu"
+          ],
+          "interactiveIdea": "Biến một vùng dữ liệu thô thành bảng rồi lọc, sắp xếp ngay trên trang."
+        },
+        {
+          "no": 2,
+          "title": "Bài 2. Tạo biểu mẫu khách hàng với hộp kiểm",
+          "slug": "cd-bai-2-tao-bieu-mau-khach-hang-voi-hop-kiem",
+          "kind": "chuyen-de",
+          "keyIdeas": [
+            "Thiết kế biểu mẫu nhập liệu",
+            "Chèn hộp kiểm",
+            "Liên kết hộp kiểm với ô tính"
+          ],
+          "interactiveIdea": "Đánh dấu hộp kiểm trên biểu mẫu và xem ô liên kết chuyển giữa TRUE và FALSE."
+        },
+        {
+          "no": 3,
+          "title": "Bài 3. Xây dựng dự toán với hàm điều kiện",
+          "slug": "cd-bai-3-xay-dung-du-toan-voi-ham-dieu-kien",
+          "kind": "chuyen-de",
+          "keyIdeas": ["Hàm IF", "Điều kiện lồng nhau", "Tính chi phí theo lựa chọn"],
+          "interactiveIdea": "Đổi lựa chọn của khách hàng để thấy hàm IF tính lại từng khoản dự toán."
+        },
+        {
+          "no": 4,
+          "title": "Bài 4. Hoàn thiện dự toán với hàm tìm kiếm",
+          "slug": "cd-bai-4-hoan-thien-du-toan-voi-ham-tim-kiem",
+          "kind": "chuyen-de",
+          "keyIdeas": ["Hàm tìm kiếm trong bảng", "Bảng tra cứu đơn giá", "Địa chỉ tuyệt đối"],
+          "interactiveIdea": "Minh hoạ từng bước hàm tìm kiếm dò cột đầu tiên và trả về đơn giá."
+        },
+        {
+          "no": 5,
+          "title": "Bài 5. Thực hành tổng hợp và thống kê số liệu để quyết định báo giá",
+          "slug": "cd-bai-5-thuc-hanh-tong-hop-va-thong-ke-so-lieu-de-quyet-dinh-bao-gia",
+          "kind": "chuyen-de",
+          "keyIdeas": [
+            "Các hàm tổng hợp, thống kê",
+            "So sánh phương án chi phí",
+            "Quyết định giá bán"
+          ],
+          "interactiveIdea": "Chỉnh giá bán và số khách để xem lợi nhuận, từ đó chọn mức báo giá hợp lí."
+        },
+        {
+          "no": 6,
+          "title": "Bài 6. Tạo và xuất báo giá với hàm thời gian",
+          "slug": "cd-bai-6-tao-va-xuat-bao-gia-voi-ham-thoi-gian",
+          "kind": "chuyen-de",
+          "keyIdeas": ["Các hàm ngày tháng", "Tính thời hạn báo giá", "Trình bày và xuất báo giá"],
+          "interactiveIdea": "Chọn ngày lập để hệ thống tính ngày hết hạn và sinh bản báo giá mẫu."
+        },
+        {
+          "no": 7,
+          "title": "Bài 7. Kiểm thử, hoàn thiện và đóng gói sản phẩm",
+          "slug": "cd-bai-7-kiem-thu-hoan-thien-va-dong-goi-san-pham",
+          "kind": "chuyen-de",
+          "keyIdeas": [
+            "Kiểm thử với nhiều tình huống",
+            "Bảo vệ ô và trang tính",
+            "Đóng gói sản phẩm bàn giao"
+          ],
+          "interactiveIdea": "Danh sách kiểm thử: nhập các ca đặc biệt để tìm ô công thức sai trong bảng tính ảo."
+        }
+      ]
+    },
+    {
+      "no": 12,
+      "label": "Chuyên đề 3",
+      "title": "Thực hành sử dụng phần mềm trình chiếu",
+      "slug": "cd-thuc-hanh-su-dung-phan-mem-trinh-chieu",
+      "strand": "chuyen-de",
+      "volume": "Chuyên đề học tập Tin học 10 – Định hướng Tin học ứng dụng",
+      "lessons": [
+        {
+          "no": 1,
+          "title": "Bài 1. Xây dựng ý tưởng, cấu trúc bài trình chiếu",
+          "slug": "cd-bai-1-xay-dung-y-tuong-cau-truc-bai-trinh-chieu",
+          "kind": "chuyen-de",
+          "keyIdeas": [
+            "Xác định mục tiêu và người xem",
+            "Phác thảo cấu trúc các trang",
+            "Chọn mẫu và phong cách"
+          ],
+          "interactiveIdea": "Sắp xếp các thẻ nội dung thành kịch bản trình chiếu và nhận góp ý về mạch trình bày."
+        },
+        {
+          "no": 2,
+          "title": "Bài 2. Tạo ấn tượng với minh hoạ bằng video",
+          "slug": "cd-bai-2-tao-an-tuong-voi-minh-hoa-bang-video",
+          "kind": "chuyen-de",
+          "keyIdeas": [
+            "Chèn video vào trang chiếu",
+            "Cắt và định dạng video",
+            "Thiết lập cách phát"
+          ],
+          "interactiveIdea": "Chọn điểm đầu, điểm cuối và chế độ phát của một video trên trang chiếu mô phỏng."
+        },
+        {
+          "no": 3,
+          "title": "Bài 3. Thu hút khách hàng với trò chơi tương tác",
+          "slug": "cd-bai-3-thu-hut-khach-hang-voi-tro-choi-tuong-tac",
+          "kind": "chuyen-de",
+          "keyIdeas": [
+            "Ý tưởng trò chơi trên trang chiếu",
+            "Liên kết và nút điều khiển",
+            "Hiệu ứng có kích hoạt"
+          ],
+          "interactiveIdea": "Dựng trò chơi đố vui bằng cách nối các nút với trang trả lời đúng hoặc sai."
+        },
+        {
+          "no": 4,
+          "title": "Bài 4. Hoàn thiện và xuất bản sản phẩm truyền thông",
+          "slug": "cd-bai-4-hoan-thien-va-xuat-ban-san-pham-truyen-thong",
+          "kind": "chuyen-de",
+          "keyIdeas": [
+            "Rà soát và hoàn thiện nội dung",
+            "Thiết lập tự động trình chiếu",
+            "Xuất bản dưới dạng video"
+          ],
+          "interactiveIdea": "So sánh các tuỳ chọn xuất bản theo chất lượng, dung lượng và mục đích sử dụng."
+        }
+      ]
+    }
+  ]
+}

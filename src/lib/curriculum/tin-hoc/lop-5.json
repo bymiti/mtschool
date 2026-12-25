@@ -1,0 +1,282 @@
+{
+  "grade": 5,
+  "volumes": ["Sách giáo khoa (1 tập)"],
+  "chapters": [
+    {
+      "no": 1,
+      "label": "Chủ đề 1",
+      "title": "Máy tính và em",
+      "slug": "may-tinh-va-em",
+      "strand": "may-tinh-va-xa-hoi",
+      "volume": "Sách giáo khoa (1 tập)",
+      "lessons": [
+        {
+          "no": 1,
+          "title": "Bài 1. Em có thể làm gì với máy tính?",
+          "slug": "bai-1-em-co-the-lam-gi-voi-may-tinh",
+          "kind": "theory",
+          "keyIdeas": [
+            "Máy tính hỗ trợ học tập và giải trí",
+            "Tạo sản phẩm số bằng máy tính",
+            "Chọn phần mềm phù hợp với công việc"
+          ],
+          "interactiveIdea": "Ghép từng việc cần làm với phần mềm phù hợp và xem sản phẩm mẫu được tạo ra."
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "label": "Chủ đề 2",
+      "title": "Mạng máy tính và Internet",
+      "slug": "mang-may-tinh-va-internet",
+      "strand": "mang-va-internet",
+      "volume": "Sách giáo khoa (1 tập)",
+      "lessons": [
+        {
+          "no": 2,
+          "title": "Bài 2. Tìm kiếm thông tin trên website",
+          "slug": "bai-2-tim-kiem-thong-tin-tren-website",
+          "kind": "theory",
+          "keyIdeas": [
+            "Địa chỉ website và các chủ đề thông tin",
+            "Công cụ tìm kiếm của website",
+            "Hợp tác, chia sẻ thông tin"
+          ],
+          "interactiveIdea": "Website thời tiết mô phỏng, học sinh tìm thông tin theo chủ đề và bằng ô tìm kiếm rồi so sánh."
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "label": "Chủ đề 3",
+      "title": "Tổ chức lưu trữ, tìm kiếm và trao đổi thông tin",
+      "slug": "to-chuc-luu-tru-tim-kiem-va-trao-doi-thong-tin",
+      "strand": "du-lieu",
+      "volume": "Sách giáo khoa (1 tập)",
+      "lessons": [
+        {
+          "no": 3,
+          "title": "Bài 3. Tìm kiếm thông tin trong giải quyết vấn đề",
+          "slug": "bai-3-tim-kiem-thong-tin-trong-giai-quyet-van-de",
+          "kind": "theory",
+          "keyIdeas": [
+            "Sự cần thiết của thu thập và tìm kiếm thông tin",
+            "Xác định thông tin cần tìm",
+            "Dùng thông tin để giải quyết vấn đề"
+          ],
+          "interactiveIdea": "Chuẩn bị hành lí cho chuyến đi bằng cách tra cứu thời tiết nơi đến rồi xem chuyến đi diễn ra thế nào."
+        },
+        {
+          "no": 4,
+          "title": "Bài 4. Cây thư mục",
+          "slug": "bai-4-cay-thu-muc",
+          "kind": "theory",
+          "keyIdeas": [
+            "Tạo cây thư mục có cấu trúc hợp lí",
+            "Đặt tên thư mục dễ hiểu",
+            "Công cụ tìm kiếm tệp trên máy tính"
+          ],
+          "interactiveIdea": "Sắp xếp một đống tệp lộn xộn vào cây thư mục tự thiết kế rồi đo thời gian tìm lại một tệp."
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "label": "Chủ đề 4",
+      "title": "Đạo đức, pháp luật và văn hoá trong môi trường số",
+      "slug": "dao-duc-phap-luat-va-van-hoa-trong-moi-truong-so",
+      "strand": "dao-duc-phap-luat",
+      "volume": "Sách giáo khoa (1 tập)",
+      "lessons": [
+        {
+          "no": 5,
+          "title": "Bài 5. Bản quyền nội dung thông tin",
+          "slug": "bai-5-ban-quyen-noi-dung-thong-tin",
+          "kind": "theory",
+          "keyIdeas": [
+            "Quyền của tác giả với nội dung thông tin",
+            "Ghi rõ tên tác giả và nguồn",
+            "Tôn trọng thông tin riêng tư của người khác"
+          ],
+          "interactiveIdea": "Kiểm tra một tờ báo tường và bổ sung tên tác giả, nguồn cho những nội dung còn thiếu."
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "label": "Chủ đề 5",
+      "title": "Ứng dụng tin học",
+      "slug": "ung-dung-tin-hoc",
+      "strand": "ung-dung",
+      "volume": "Sách giáo khoa (1 tập)",
+      "lessons": [
+        {
+          "no": 6,
+          "title": "Bài 6. Định dạng kí tự và bố trí hình ảnh trong văn bản",
+          "slug": "bai-6-dinh-dang-ki-tu-va-bo-tri-hinh-anh-trong-van-ban",
+          "kind": "theory",
+          "keyIdeas": [
+            "Phông, cỡ, kiểu và màu chữ",
+            "Chèn và điều chỉnh hình ảnh",
+            "Bố trí ảnh cùng văn bản"
+          ],
+          "interactiveIdea": "Chỉnh kiểu chữ tiêu đề và kéo ảnh đến vị trí hợp lí trong lịch trình chuyến đi tham quan."
+        },
+        {
+          "no": 7,
+          "title": "Bài 7. Thực hành soạn thảo văn bản",
+          "slug": "bai-7-thuc-hanh-soan-thao-van-ban",
+          "kind": "practice",
+          "keyIdeas": [
+            "Gõ và sao chép phần văn bản giống nhau",
+            "Định dạng văn bản theo yêu cầu",
+            "Di chuyển văn bản, chèn ảnh có ghi nguồn"
+          ],
+          "interactiveIdea": "Hoàn thiện lời một bài hát theo danh sách nhiệm vụ gõ, sao chép, di chuyển và định dạng."
+        },
+        {
+          "no": 8,
+          "title": "Bài 8A. Làm quen với phần mềm đồ hoạ",
+          "slug": "bai-8a-lam-quen-voi-phan-mem-do-hoa",
+          "kind": "theory",
+          "keyIdeas": [
+            "Phần mềm đồ hoạ dùng để làm gì",
+            "Công cụ vẽ hình, viết chữ, tô màu",
+            "Thay đổi kích thước và chỉnh sửa hình"
+          ],
+          "interactiveIdea": "Bảng vẽ nhỏ với các công cụ vẽ hình, viết chữ, tô màu để vẽ lại một hình mẫu."
+        },
+        {
+          "no": 9,
+          "title": "Bài 9A. Sử dụng phần mềm đồ hoạ tạo sản phẩm số",
+          "slug": "bai-9a-su-dung-phan-mem-do-hoa-tao-san-pham-so",
+          "kind": "practice",
+          "keyIdeas": [
+            "Các thành phần của tấm thiệp",
+            "Kết hợp hình ảnh và chữ",
+            "Tạo và lưu tấm thiệp chúc mừng"
+          ],
+          "interactiveIdea": "Thiết kế thiệp chúc mừng từ hình nền, hình trang trí và lời chúc rồi tải về máy."
+        },
+        {
+          "no": 8,
+          "title": "Bài 8B. Làm sản phẩm thủ công theo video hướng dẫn",
+          "slug": "bai-8b-lam-san-pham-thu-cong-theo-video-huong-dan",
+          "kind": "theory",
+          "keyIdeas": [
+            "Tìm video hướng dẫn trên Internet",
+            "Dùng thanh điều khiển để tạm dừng, xem lại",
+            "Làm sản phẩm theo từng bước"
+          ],
+          "interactiveIdea": "Trình phát mô phỏng hướng dẫn gấp giấy từng bước, học sinh tạm dừng và sắp xếp lại các bước."
+        },
+        {
+          "no": 9,
+          "title": "Bài 9B. Thực hành tạo đồ dùng gia đình theo video hướng dẫn",
+          "slug": "bai-9b-thuc-hanh-tao-do-dung-gia-dinh-theo-video-huong-dan",
+          "kind": "practice",
+          "keyIdeas": [
+            "Lựa chọn video phù hợp",
+            "Chuẩn bị vật liệu và dụng cụ",
+            "Làm theo từng bước và giới thiệu sản phẩm"
+          ],
+          "interactiveIdea": "Lập bảng vật liệu và các bước từ một video hướng dẫn rồi đánh dấu tiến độ làm sản phẩm."
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "label": "Chủ đề 6",
+      "title": "Giải quyết vấn đề với sự trợ giúp của máy tính",
+      "slug": "giai-quyet-van-de-voi-su-tro-giup-cua-may-tinh",
+      "strand": "lap-trinh",
+      "volume": "Sách giáo khoa (1 tập)",
+      "lessons": [
+        {
+          "no": 10,
+          "title": "Bài 10. Cấu trúc tuần tự",
+          "slug": "bai-10-cau-truc-tuan-tu",
+          "kind": "theory",
+          "keyIdeas": [
+            "Các lệnh thực hiện lần lượt từ trên xuống",
+            "Nhận biết cấu trúc tuần tự",
+            "Viết chương trình tuần tự trong Scratch"
+          ],
+          "interactiveIdea": "Chạy từng bước một chương trình tuần tự và đổi thứ tự khối lệnh để thấy kết quả thay đổi."
+        },
+        {
+          "no": 11,
+          "title": "Bài 11. Cấu trúc lặp",
+          "slug": "bai-11-cau-truc-lap",
+          "kind": "theory",
+          "keyIdeas": [
+            "Khối lệnh được lặp lại",
+            "Lặp với số lần xác định và lặp liên tục",
+            "Lặp có điều kiện"
+          ],
+          "interactiveIdea": "Rút gọn một chương trình dài bằng khối lặp và xem số khối lệnh giảm đi."
+        },
+        {
+          "no": 12,
+          "title": "Bài 12. Thực hành sử dụng lệnh lặp",
+          "slug": "bai-12-thuc-hanh-su-dung-lenh-lap",
+          "kind": "practice",
+          "keyIdeas": [
+            "Mô tả hành động lặp lại của nhân vật",
+            "Ghép khối lệnh trong lệnh lặp",
+            "Chạy thử và kiểm tra chương trình"
+          ],
+          "interactiveIdea": "Lập trình chú vẹt vỗ cánh bay liên tục và bật lại khi chạm cạnh sân khấu."
+        },
+        {
+          "no": 13,
+          "title": "Bài 13. Cấu trúc rẽ nhánh",
+          "slug": "bai-13-cau-truc-re-nhanh",
+          "kind": "theory",
+          "keyIdeas": [
+            "Mô tả bằng \"nếu… thì…\"",
+            "Rẽ nhánh dạng thiếu và dạng đủ",
+            "Lệnh rẽ nhánh trong Scratch"
+          ],
+          "interactiveIdea": "Đổi điều kiện chạm chuột và quan sát nhân vật mèo đi theo nhánh nào."
+        },
+        {
+          "no": 14,
+          "title": "Bài 14. Sử dụng biến trong chương trình",
+          "slug": "bai-14-su-dung-bien-trong-chuong-trinh",
+          "kind": "theory",
+          "keyIdeas": [
+            "Biến \"trả lời\" trong Scratch",
+            "Tạo và đặt giá trị cho biến",
+            "Thay đổi giá trị của biến"
+          ],
+          "interactiveIdea": "Hộp biến trực quan cập nhật giá trị khi nhập tuổi và khi lệnh thay đổi biến được chạy."
+        },
+        {
+          "no": 15,
+          "title": "Bài 15. Sử dụng biểu thức trong chương trình",
+          "slug": "bai-15-su-dung-bieu-thuc-trong-chuong-trinh",
+          "kind": "theory",
+          "keyIdeas": [
+            "Biểu thức trong Scratch",
+            "Chuyển biểu thức toán học thành khối lệnh",
+            "Tính chu vi, diện tích bằng chương trình"
+          ],
+          "interactiveIdea": "Lắp khối phép tính thành biểu thức tính chu vi hoặc diện tích rồi thử với các số đo khác nhau."
+        },
+        {
+          "no": 16,
+          "title": "Bài 16. Từ kịch bản đến chương trình",
+          "slug": "bai-16-tu-kich-ban-den-chuong-trinh",
+          "kind": "theory",
+          "keyIdeas": [
+            "Viết kịch bản: nhân vật và hành động",
+            "Tạo chương trình theo kịch bản",
+            "Chạy thử và chỉnh sửa"
+          ],
+          "interactiveIdea": "Điền kịch bản trò chơi mèo bắt bóng rồi ghép khối lệnh tương ứng và chơi thử."
+        }
+      ]
+    }
+  ]
+}

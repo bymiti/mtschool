@@ -1,0 +1,270 @@
+{
+  "grade": 6,
+  "volumes": ["Sách giáo khoa (1 tập)"],
+  "chapters": [
+    {
+      "no": 1,
+      "label": "Chủ đề 1",
+      "title": "Máy tính và cộng đồng",
+      "slug": "may-tinh-va-cong-dong",
+      "strand": "may-tinh-va-xa-hoi",
+      "volume": "Sách giáo khoa (1 tập)",
+      "lessons": [
+        {
+          "no": 1,
+          "title": "Bài 1. Thông tin và dữ liệu",
+          "slug": "bai-1-thong-tin-va-du-lieu",
+          "kind": "theory",
+          "keyIdeas": [
+            "Phân biệt thông tin, dữ liệu, vật mang tin",
+            "Mối quan hệ giữa thông tin và dữ liệu",
+            "Tầm quan trọng của thông tin"
+          ],
+          "interactiveIdea": "Phân loại các thẻ tình huống thành thông tin, dữ liệu hoặc vật mang tin và nhận giải thích."
+        },
+        {
+          "no": 2,
+          "title": "Bài 2. Xử lí thông tin",
+          "slug": "bai-2-xu-li-thong-tin",
+          "kind": "theory",
+          "keyIdeas": [
+            "Thu nhận, lưu trữ, xử lí và truyền thông tin",
+            "Hoạt động thông tin của con người",
+            "Máy tính hỗ trợ xử lí thông tin"
+          ],
+          "interactiveIdea": "Theo dõi một cầu thủ sút phạt và gắn từng hành động vào bốn hoạt động xử lí thông tin."
+        },
+        {
+          "no": 3,
+          "title": "Bài 3. Thông tin trong máy tính",
+          "slug": "bai-3-thong-tin-trong-may-tinh",
+          "kind": "theory",
+          "keyIdeas": [
+            "Biểu diễn thông tin bằng dãy bit",
+            "Bit, byte và các đơn vị đo lớn hơn",
+            "Ước lượng dung lượng lưu trữ"
+          ],
+          "interactiveIdea": "Bật tắt các bit để mã hoá số hoặc hình đen trắng và đổi dung lượng giữa các đơn vị."
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "label": "Chủ đề 2",
+      "title": "Mạng máy tính và Internet",
+      "slug": "mang-may-tinh-va-internet",
+      "strand": "mang-va-internet",
+      "volume": "Sách giáo khoa (1 tập)",
+      "lessons": [
+        {
+          "no": 4,
+          "title": "Bài 4. Mạng máy tính",
+          "slug": "bai-4-mang-may-tinh",
+          "kind": "theory",
+          "keyIdeas": [
+            "Mạng máy tính là gì",
+            "Lợi ích của mạng máy tính",
+            "Các thành phần của mạng"
+          ],
+          "interactiveIdea": "Nối máy tính, bộ chuyển mạch và bộ định tuyến thành một mạng rồi gửi thử một thông điệp."
+        },
+        {
+          "no": 5,
+          "title": "Bài 5. Internet",
+          "slug": "bai-5-internet",
+          "kind": "theory",
+          "keyIdeas": [
+            "Internet là mạng của các mạng",
+            "Đặc điểm của Internet",
+            "Lợi ích của Internet"
+          ],
+          "interactiveIdea": "Bản đồ mạng cho thấy gói tin đi qua nhiều mạng để đến máy ở xa, có thể ngắt một đường để xem đường khác."
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "label": "Chủ đề 3",
+      "title": "Tổ chức lưu trữ, tìm kiếm và trao đổi thông tin",
+      "slug": "to-chuc-luu-tru-tim-kiem-va-trao-doi-thong-tin",
+      "strand": "du-lieu",
+      "volume": "Sách giáo khoa (1 tập)",
+      "lessons": [
+        {
+          "no": 6,
+          "title": "Bài 6. Mạng thông tin toàn cầu",
+          "slug": "bai-6-mang-thong-tin-toan-cau",
+          "kind": "theory",
+          "keyIdeas": [
+            "Website, trang web và địa chỉ website",
+            "Siêu văn bản và siêu liên kết",
+            "Trình duyệt web"
+          ],
+          "interactiveIdea": "Trình duyệt mô phỏng để lần theo các siêu liên kết và vẽ ra sơ đồ các trang đã đi qua."
+        },
+        {
+          "no": 7,
+          "title": "Bài 7. Tìm kiếm thông tin trên Internet",
+          "slug": "bai-7-tim-kiem-thong-tin-tren-internet",
+          "kind": "theory",
+          "keyIdeas": [
+            "Máy tìm kiếm và từ khoá",
+            "Các bước tìm kiếm thông tin",
+            "Thu hẹp kết quả bằng dấu ngoặc kép"
+          ],
+          "interactiveIdea": "Thử nhiều từ khoá, có và không có dấu ngoặc kép, để thấy số kết quả thay đổi."
+        },
+        {
+          "no": 8,
+          "title": "Bài 8. Thư điện tử",
+          "slug": "bai-8-thu-dien-tu",
+          "kind": "theory",
+          "keyIdeas": [
+            "Tài khoản và địa chỉ thư điện tử",
+            "Soạn, gửi, nhận và trả lời thư",
+            "Ưu điểm và hạn chế của thư điện tử"
+          ],
+          "interactiveIdea": "Hộp thư mô phỏng để soạn, gửi thư và nhận ra thư rác, thư có liên kết đáng ngờ."
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "label": "Chủ đề 4",
+      "title": "Đạo đức, pháp luật và văn hoá trong môi trường số",
+      "slug": "dao-duc-phap-luat-va-van-hoa-trong-moi-truong-so",
+      "strand": "dao-duc-phap-luat",
+      "volume": "Sách giáo khoa (1 tập)",
+      "lessons": [
+        {
+          "no": 9,
+          "title": "Bài 9. An toàn thông tin trên Internet",
+          "slug": "bai-9-an-toan-thong-tin-tren-internet",
+          "kind": "theory",
+          "keyIdeas": [
+            "Tác hại và nguy cơ khi dùng Internet",
+            "Quy tắc an toàn khi dùng Internet",
+            "Bảo vệ thông tin và tài khoản cá nhân"
+          ],
+          "interactiveIdea": "Trò chơi tình huống trên mạng, mỗi lựa chọn làm thay đổi mức an toàn của tài khoản."
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "label": "Chủ đề 5",
+      "title": "Ứng dụng tin học",
+      "slug": "ung-dung-tin-hoc",
+      "strand": "ung-dung",
+      "volume": "Sách giáo khoa (1 tập)",
+      "lessons": [
+        {
+          "no": 10,
+          "title": "Bài 10. Sơ đồ tư duy",
+          "slug": "bai-10-so-do-tu-duy",
+          "kind": "theory",
+          "keyIdeas": [
+            "Sơ đồ tư duy là gì",
+            "Chủ đề chính, chủ đề nhánh và đường nối",
+            "Tạo sơ đồ tư duy bằng tay và bằng phần mềm"
+          ],
+          "interactiveIdea": "Công cụ vẽ sơ đồ tư duy cho cuốn sổ lưu niệm với các nhánh thêm, bớt và đổi màu được."
+        },
+        {
+          "no": 11,
+          "title": "Bài 11. Định dạng văn bản",
+          "slug": "bai-11-dinh-dang-van-ban",
+          "kind": "theory",
+          "keyIdeas": [
+            "Chức năng của phần mềm soạn thảo",
+            "Định dạng đoạn văn bản",
+            "Định dạng trang và in"
+          ],
+          "interactiveIdea": "Chỉnh căn lề, thụt lề, giãn dòng và lề trang rồi xem trước bản in thay đổi ngay."
+        },
+        {
+          "no": 12,
+          "title": "Bài 12. Trình bày thông tin ở dạng bảng",
+          "slug": "bai-12-trinh-bay-thong-tin-o-dang-bang",
+          "kind": "theory",
+          "keyIdeas": [
+            "Ưu điểm của trình bày bằng bảng",
+            "Tạo bảng và nhập dữ liệu",
+            "Định dạng bảng, chèn và xoá hàng, cột"
+          ],
+          "interactiveIdea": "Chuyển một đoạn văn thành bảng bằng cách kéo dữ liệu vào đúng hàng, đúng cột."
+        },
+        {
+          "no": 13,
+          "title": "Bài 13. Thực hành: Tìm kiếm và thay thế",
+          "slug": "bai-13-thuc-hanh-tim-kiem-va-thay-the",
+          "kind": "practice",
+          "keyIdeas": [
+            "Công cụ tìm kiếm trong văn bản",
+            "Công cụ thay thế từng từ hoặc tất cả",
+            "Kiểm tra trước khi thay thế tất cả"
+          ],
+          "interactiveIdea": "Dùng tìm kiếm và thay thế trên một văn bản mẫu, xem lỗi phát sinh khi thay thế tất cả thiếu thận trọng."
+        },
+        {
+          "no": 14,
+          "title": "Bài 14. Thực hành tổng hợp: Hoàn thiện sổ lưu niệm",
+          "slug": "bai-14-thuc-hanh-tong-hop-hoan-thien-so-luu-niem",
+          "kind": "practice",
+          "keyIdeas": [
+            "Tập hợp nội dung của nhóm",
+            "Định dạng thống nhất cả cuốn sổ",
+            "Hoàn thiện và trình bày sản phẩm"
+          ],
+          "interactiveIdea": "Ghép các trang sổ lưu niệm của lớp theo danh sách tiêu chí và tự đánh giá sản phẩm."
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "label": "Chủ đề 6",
+      "title": "Giải quyết vấn đề với sự trợ giúp của máy tính",
+      "slug": "giai-quyet-van-de-voi-su-tro-giup-cua-may-tinh",
+      "strand": "thuat-toan",
+      "volume": "Sách giáo khoa (1 tập)",
+      "lessons": [
+        {
+          "no": 15,
+          "title": "Bài 15. Thuật toán",
+          "slug": "bai-15-thuat-toan",
+          "kind": "theory",
+          "keyIdeas": [
+            "Khái niệm thuật toán",
+            "Đầu vào và đầu ra",
+            "Mô tả bằng liệt kê các bước hoặc sơ đồ khối"
+          ],
+          "interactiveIdea": "Sắp xếp các bước của một công việc thành thuật toán và xem sơ đồ khối tương ứng tự vẽ ra."
+        },
+        {
+          "no": 16,
+          "title": "Bài 16. Các cấu trúc điều khiển",
+          "slug": "bai-16-cac-cau-truc-dieu-khien",
+          "kind": "theory",
+          "keyIdeas": [
+            "Cấu trúc tuần tự",
+            "Cấu trúc rẽ nhánh dạng thiếu và dạng đủ",
+            "Cấu trúc lặp"
+          ],
+          "interactiveIdea": "Chạy từng bước trên sơ đồ khối với điều kiện đúng hoặc sai để thấy đường đi của mỗi cấu trúc."
+        },
+        {
+          "no": 17,
+          "title": "Bài 17. Chương trình máy tính",
+          "slug": "bai-17-chuong-trinh-may-tinh",
+          "kind": "theory",
+          "keyIdeas": [
+            "Chương trình là mô tả thuật toán cho máy tính",
+            "Ngôn ngữ lập trình trực quan",
+            "Từ thuật toán đến chương trình Scratch"
+          ],
+          "interactiveIdea": "Ghép khối lệnh kiểu Scratch theo một sơ đồ khối cho trước rồi chạy thử với dữ liệu khác nhau."
+        }
+      ]
+    }
+  ]
+}

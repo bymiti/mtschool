@@ -5,28 +5,28 @@
     {
       "no": 0,
       "label": "Mở đầu",
-      "title": "Bài mở đầu",
-      "slug": "bai-mo-dau",
+      "title": "Mở đầu",
+      "slug": "mo-dau",
       "strand": "mo-dau-do-luong",
       "volume": "Sách giáo khoa (1 tập)",
       "lessons": [
         {
           "no": 1,
           "title": "Bài 1. Nhận biết một số dụng cụ, hoá chất. Thuyết trình một vấn đề khoa học",
-          "slug": "bai-1-nhan-biet-mot-so-dung-cu-hoa-chat-thuyet-trinh-mot-van-de-khoa-hoc",
-          "kind": "theory",
+          "slug": "nhan-biet-mot-so-dung-cu-hoa-chat-thuyet-trinh-mot-van-de-khoa-hoc",
+          "kind": "activity",
           "keyIdeas": [
-            "Dụng cụ quang học và điện",
-            "Hoá chất thường dùng",
+            "Dụng cụ đo và thí nghiệm",
+            "Hoá chất thông dụng và an toàn",
             "Kĩ năng thuyết trình khoa học"
           ],
-          "interactiveIdea": "Kho dụng cụ ảo: bấm vào từng dụng cụ để xem tên, công dụng và lưu ý an toàn, rồi ghép vào thí nghiệm phù hợp."
+          "interactiveIdea": "Trò chơi nhận biết dụng cụ và hoá chất theo hình ảnh, kèm khung dàn ý bài thuyết trình."
         }
       ]
     },
     {
       "no": 1,
-      "label": "Chương 1",
+      "label": "Chương I",
       "title": "Năng lượng cơ học",
       "slug": "nang-luong-co-hoc",
       "strand": "co-hoc",
@@ -68,7 +68,7 @@
     },
     {
       "no": 2,
-      "label": "Chương 2",
+      "label": "Chương II",
       "title": "Ánh sáng",
       "slug": "anh-sang",
       "strand": "quang-hoc",
@@ -134,7 +134,7 @@
     },
     {
       "no": 3,
-      "label": "Chương 3",
+      "label": "Chương III",
       "title": "Điện",
       "slug": "dien",
       "strand": "dien-hoc",
@@ -176,7 +176,7 @@
     },
     {
       "no": 4,
-      "label": "Chương 4",
+      "label": "Chương IV",
       "title": "Điện từ",
       "slug": "dien-tu",
       "strand": "tu-hoc",
@@ -210,7 +210,7 @@
     },
     {
       "no": 5,
-      "label": "Chương 5",
+      "label": "Chương V",
       "title": "Năng lượng với cuộc sống",
       "slug": "nang-luong-voi-cuoc-song",
       "strand": "nang-luong",
@@ -239,6 +239,443 @@
             "Ưu nhược điểm của từng nguồn"
           ],
           "interactiveIdea": "Trò chơi quy hoạch điện cho một tỉnh: chọn tổ hợp nguồn tái tạo theo địa hình và thời tiết."
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "label": "Chương VI",
+      "title": "Kim loại. Sự khác nhau cơ bản giữa phi kim và kim loại",
+      "slug": "kim-loai-su-khac-nhau-co-ban-giua-phi-kim-va-kim-loai",
+      "strand": "kim-loai",
+      "volume": "Sách giáo khoa (1 tập)",
+      "lessons": [
+        {
+          "no": 18,
+          "title": "Bài 18. Tính chất chung của kim loại",
+          "slug": "tinh-chat-chung-cua-kim-loai",
+          "kind": "theory",
+          "keyIdeas": [
+            "Tính chất vật lí của kim loại",
+            "Tác dụng với phi kim, acid, muối",
+            "Ứng dụng kim loại"
+          ],
+          "interactiveIdea": "Phòng thí nghiệm ảo cho các kim loại phản ứng với oxygen, acid, dung dịch muối."
+        },
+        {
+          "no": 19,
+          "title": "Bài 19. Dãy hoạt động hoá học",
+          "slug": "day-hoat-dong-hoa-hoc",
+          "kind": "theory",
+          "keyIdeas": [
+            "Thứ tự dãy hoạt động hoá học",
+            "Ý nghĩa dãy hoạt động",
+            "Dự đoán phản ứng kim loại – muối"
+          ],
+          "interactiveIdea": "Dãy kim loại kéo thả: chọn hai kim loại và dự đoán phản ứng đẩy kim loại."
+        },
+        {
+          "no": 20,
+          "title": "Bài 20. Tách kim loại và việc sử dụng hợp kim",
+          "slug": "tach-kim-loai-va-viec-su-dung-hop-kim",
+          "kind": "theory",
+          "keyIdeas": [
+            "Phương pháp tách kim loại",
+            "Luyện gang, thép, nhôm",
+            "Hợp kim và ứng dụng"
+          ],
+          "interactiveIdea": "Sơ đồ lò cao tương tác cho thấy dòng nguyên liệu, phản ứng và sản phẩm theo vùng nhiệt độ."
+        },
+        {
+          "no": 21,
+          "title": "Bài 21. Sự khác nhau cơ bản giữa phi kim và kim loại",
+          "slug": "su-khac-nhau-co-ban-giua-phi-kim-va-kim-loai",
+          "kind": "theory",
+          "keyIdeas": [
+            "Khác nhau về tính chất vật lí",
+            "Khác nhau về tính chất hoá học",
+            "Ion dương và ion âm"
+          ],
+          "interactiveIdea": "Bảng so sánh hai cột kim loại – phi kim với thẻ kéo thả tính chất."
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "label": "Chương VII",
+      "title": "Giới thiệu về chất hữu cơ. Hydrocarbon và nguồn nhiên liệu",
+      "slug": "gioi-thieu-ve-chat-huu-co-hydrocarbon-va-nguon-nhien-lieu",
+      "strand": "hoa-huu-co",
+      "volume": "Sách giáo khoa (1 tập)",
+      "lessons": [
+        {
+          "no": 22,
+          "title": "Bài 22. Giới thiệu về hợp chất hữu cơ",
+          "slug": "gioi-thieu-ve-hop-chat-huu-co",
+          "kind": "theory",
+          "keyIdeas": [
+            "Khái niệm hợp chất hữu cơ",
+            "Công thức cấu tạo",
+            "Phân loại hydrocarbon và dẫn xuất"
+          ],
+          "interactiveIdea": "Bộ dựng công thức cấu tạo: nối nguyên tử C, H, O theo đúng hoá trị."
+        },
+        {
+          "no": 23,
+          "title": "Bài 23. Alkane",
+          "slug": "alkane",
+          "kind": "theory",
+          "keyIdeas": ["Công thức chung và cấu tạo alkane", "Phản ứng cháy", "Ứng dụng của alkane"],
+          "interactiveIdea": "Mô hình 3D các alkane từ methane đến butane, xoay và xem phản ứng cháy."
+        },
+        {
+          "no": 24,
+          "title": "Bài 24. Alkene",
+          "slug": "alkene",
+          "kind": "theory",
+          "keyIdeas": ["Liên kết đôi C=C", "Phản ứng cộng bromine", "Phản ứng trùng hợp"],
+          "interactiveIdea": "Hoạt cảnh nước bromine mất màu khi sục ethylene và chuỗi trùng hợp polyethylene."
+        },
+        {
+          "no": 25,
+          "title": "Bài 25. Nguồn nhiên liệu",
+          "slug": "nguon-nhien-lieu",
+          "kind": "theory",
+          "keyIdeas": [
+            "Dầu mỏ và khí thiên nhiên",
+            "Nhiên liệu và sử dụng hiệu quả",
+            "Nhiên liệu sinh học"
+          ],
+          "interactiveIdea": "Tháp chưng cất dầu mỏ tương tác với các phân đoạn theo nhiệt độ sôi."
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "label": "Chương VIII",
+      "title": "Ethylic alcohol và acetic acid",
+      "slug": "ethylic-alcohol-va-acetic-acid",
+      "strand": "hoa-huu-co",
+      "volume": "Sách giáo khoa (1 tập)",
+      "lessons": [
+        {
+          "no": 26,
+          "title": "Bài 26. Ethylic alcohol",
+          "slug": "ethylic-alcohol",
+          "kind": "theory",
+          "keyIdeas": [
+            "Cấu tạo và nhóm -OH",
+            "Tính chất và độ cồn",
+            "Ứng dụng và tác hại của rượu bia"
+          ],
+          "interactiveIdea": "Thanh trượt độ cồn trộn ethanol với nước và mô hình phân tử phản ứng với Na."
+        },
+        {
+          "no": 27,
+          "title": "Bài 27. Acetic acid",
+          "slug": "acetic-acid",
+          "kind": "theory",
+          "keyIdeas": ["Cấu tạo và nhóm -COOH", "Tính chất acid", "Phản ứng ester hoá"],
+          "interactiveIdea": "Hoạt cảnh phản ứng ester hoá ghép nhóm -COOH và -OH tạo ester và nước."
+        }
+      ]
+    },
+    {
+      "no": 9,
+      "label": "Chương IX",
+      "title": "Lipid. Carbohydrate. Protein. Polymer",
+      "slug": "lipid-carbohydrate-protein-polymer",
+      "strand": "hoa-huu-co",
+      "volume": "Sách giáo khoa (1 tập)",
+      "lessons": [
+        {
+          "no": 28,
+          "title": "Bài 28. Lipid",
+          "slug": "lipid",
+          "kind": "theory",
+          "keyIdeas": [
+            "Khái niệm lipid và chất béo",
+            "Phản ứng xà phòng hoá",
+            "Vai trò của chất béo"
+          ],
+          "interactiveIdea": "Mô hình phân tử chất béo tách thành glycerol và muối acid béo khi xà phòng hoá."
+        },
+        {
+          "no": 29,
+          "title": "Bài 29. Carbohydrate. Glucose và saccharose",
+          "slug": "carbohydrate-glucose-va-saccharose",
+          "kind": "theory",
+          "keyIdeas": [
+            "Công thức chung carbohydrate",
+            "Tính chất glucose, phản ứng tráng bạc",
+            "Saccharose và ứng dụng"
+          ],
+          "interactiveIdea": "Ống nghiệm ảo thực hiện phản ứng tráng bạc và thuỷ phân saccharose."
+        },
+        {
+          "no": 30,
+          "title": "Bài 30. Tinh bột và cellulose",
+          "slug": "tinh-bot-va-cellulose",
+          "kind": "theory",
+          "keyIdeas": [
+            "Cấu tạo tinh bột và cellulose",
+            "Phản ứng thuỷ phân và với iodine",
+            "Sự tạo thành trong cây xanh"
+          ],
+          "interactiveIdea": "Nhỏ iodine ảo vào các thực phẩm, tinh bột chuyển xanh tím."
+        },
+        {
+          "no": 31,
+          "title": "Bài 31. Protein",
+          "slug": "protein",
+          "kind": "theory",
+          "keyIdeas": [
+            "Cấu tạo protein từ amino acid",
+            "Phản ứng thuỷ phân, sự đông tụ",
+            "Vai trò của protein"
+          ],
+          "interactiveIdea": "Chuỗi hạt amino acid kéo nối thành protein và hoạt cảnh đông tụ khi đun nóng."
+        },
+        {
+          "no": 32,
+          "title": "Bài 32. Polymer",
+          "slug": "polymer",
+          "kind": "theory",
+          "keyIdeas": [
+            "Khái niệm và cấu tạo polymer",
+            "Chất dẻo, tơ, cao su",
+            "Sử dụng và rác thải polymer"
+          ],
+          "interactiveIdea": "Bộ nối mắt xích monomer thành chuỗi polymer kèm thẻ phân loại vật liệu."
+        }
+      ]
+    },
+    {
+      "no": 10,
+      "label": "Chương X",
+      "title": "Khai thác tài nguyên từ vỏ Trái Đất",
+      "slug": "khai-thac-tai-nguyen-tu-vo-trai-dat",
+      "strand": "hoa-hoc-va-doi-song",
+      "volume": "Sách giáo khoa (1 tập)",
+      "lessons": [
+        {
+          "no": 33,
+          "title": "Bài 33. Sơ lược về hoá học vỏ Trái Đất và khai thác tài nguyên từ vỏ Trái Đất",
+          "slug": "so-luoc-ve-hoa-hoc-vo-trai-dat-va-khai-thac-tai-nguyen-tu-vo-trai-dat",
+          "kind": "theory",
+          "keyIdeas": [
+            "Thành phần hoá học vỏ Trái Đất",
+            "Tài nguyên khoáng sản",
+            "Khai thác bền vững"
+          ],
+          "interactiveIdea": "Biểu đồ tròn nguyên tố trong vỏ Trái Đất và bản đồ khoáng sản Việt Nam bấm xem."
+        },
+        {
+          "no": 34,
+          "title": "Bài 34. Khai thác đá vôi. Công nghiệp silicate",
+          "slug": "khai-thac-da-voi-cong-nghiep-silicate",
+          "kind": "theory",
+          "keyIdeas": [
+            "Đá vôi và ứng dụng",
+            "Sản xuất xi măng, gốm, thuỷ tinh",
+            "Ảnh hưởng môi trường"
+          ],
+          "interactiveIdea": "Sơ đồ dây chuyền sản xuất xi măng và thuỷ tinh bấm từng công đoạn."
+        },
+        {
+          "no": 35,
+          "title": "Bài 35. Khai thác nhiên liệu hoá thạch. Nguồn carbon. Chu trình carbon và sự ấm lên toàn cầu",
+          "slug": "khai-thac-nhien-lieu-hoa-thach-nguon-carbon-chu-trinh-carbon-va-su-am-len-toan",
+          "kind": "theory",
+          "keyIdeas": [
+            "Nhiên liệu hoá thạch",
+            "Chu trình carbon",
+            "Hiệu ứng nhà kính và ấm lên toàn cầu"
+          ],
+          "interactiveIdea": "Sơ đồ chu trình carbon động: tăng lượng đốt nhiên liệu và xem CO2 và nhiệt độ tăng."
+        }
+      ]
+    },
+    {
+      "no": 11,
+      "label": "Chương XI",
+      "title": "Di truyền học Mendel. Cơ sở phân tử của hiện tượng di truyền",
+      "slug": "di-truyen-hoc-mendel-co-so-phan-tu-cua-hien-tuong-di-truyen",
+      "strand": "di-truyen",
+      "volume": "Sách giáo khoa (1 tập)",
+      "lessons": [
+        {
+          "no": 36,
+          "title": "Bài 36. Khái quát về di truyền học",
+          "slug": "bai-36-khai-quat-ve-di-truyen-hoc",
+          "kind": "theory",
+          "keyIdeas": [
+            "Di truyền và biến dị",
+            "Thuật ngữ cơ bản: gene, allele, kiểu gene, kiểu hình"
+          ],
+          "interactiveIdea": "Thẻ thuật ngữ lật mặt kèm ví dụ hình ảnh đậu Hà Lan."
+        },
+        {
+          "no": 37,
+          "title": "Bài 37. Các quy luật di truyền của Mendel",
+          "slug": "bai-37-cac-quy-luat-di-truyen-cua-mendel",
+          "kind": "theory",
+          "keyIdeas": [
+            "Phép lai một cặp tính trạng",
+            "Quy luật phân li và phân li độc lập",
+            "Lai phân tích"
+          ],
+          "interactiveIdea": "Bảng Punnett tương tác: chọn kiểu gene bố mẹ và xem tỉ lệ kiểu gene, kiểu hình ở đời con."
+        },
+        {
+          "no": 38,
+          "title": "Bài 38. Nucleic acid và gene",
+          "slug": "bai-38-nucleic-acid-va-gene",
+          "kind": "theory",
+          "keyIdeas": ["Cấu trúc DNA và RNA", "Nguyên tắc bổ sung", "Gene là đoạn DNA"],
+          "interactiveIdea": "Mô hình xoắn kép DNA 3D, nhập một mạch để tự sinh mạch bổ sung."
+        },
+        {
+          "no": 39,
+          "title": "Bài 39. Tái bản DNA và phiên mã tạo RNA",
+          "slug": "bai-39-tai-ban-dna-va-phien-ma-tao-rna",
+          "kind": "theory",
+          "keyIdeas": ["Tái bản bán bảo toàn", "Phiên mã tạo mRNA"],
+          "interactiveIdea": "Hoạt hình tái bản và phiên mã từng bước, học sinh kéo nucleotide đúng vào vị trí."
+        },
+        {
+          "no": 40,
+          "title": "Bài 40. Dịch mã và mối quan hệ từ gene đến tính trạng",
+          "slug": "bai-40-dich-ma-va-moi-quan-he-tu-gene-den-tinh-trang",
+          "kind": "theory",
+          "keyIdeas": [
+            "Mã di truyền",
+            "Dịch mã tạo chuỗi amino acid",
+            "Gene → mRNA → protein → tính trạng"
+          ],
+          "interactiveIdea": "Bộ giải mã: nhập trình tự mRNA và tra bảng mã di truyền để dựng chuỗi polypeptide."
+        },
+        {
+          "no": 41,
+          "title": "Bài 41. Đột biến gene",
+          "slug": "bai-41-dot-bien-gene",
+          "kind": "theory",
+          "keyIdeas": ["Các dạng đột biến điểm", "Nguyên nhân và hậu quả"],
+          "interactiveIdea": "Trình soạn trình tự: thay, thêm, mất một nucleotide và xem chuỗi amino acid thay đổi."
+        }
+      ]
+    },
+    {
+      "no": 12,
+      "label": "Chương XII",
+      "title": "Di truyền nhiễm sắc thể",
+      "slug": "di-truyen-nhiem-sac-the",
+      "strand": "di-truyen",
+      "volume": "Sách giáo khoa (1 tập)",
+      "lessons": [
+        {
+          "no": 42,
+          "title": "Bài 42. Nhiễm sắc thể và bộ nhiễm sắc thể",
+          "slug": "bai-42-nhiem-sac-the-va-bo-nhiem-sac-the",
+          "kind": "theory",
+          "keyIdeas": [
+            "Cấu trúc nhiễm sắc thể",
+            "Bộ NST lưỡng bội, đơn bội",
+            "Bộ NST đặc trưng loài"
+          ],
+          "interactiveIdea": "Bộ NST người (karyotype) kéo thả xếp cặp tương đồng."
+        },
+        {
+          "no": 43,
+          "title": "Bài 43. Nguyên phân và giảm phân",
+          "slug": "bai-43-nguyen-phan-va-giam-phan",
+          "kind": "theory",
+          "keyIdeas": ["Các kì của nguyên phân", "Giảm phân tạo giao tử", "So sánh hai quá trình"],
+          "interactiveIdea": "Hoạt hình nguyên phân và giảm phân điều khiển từng kì, theo dõi số NST."
+        },
+        {
+          "no": 44,
+          "title": "Bài 44. Nhiễm sắc thể giới tính và cơ chế xác định giới tính",
+          "slug": "bai-44-nhiem-sac-the-gioi-tinh-va-co-che-xac-dinh-gioi-tinh",
+          "kind": "theory",
+          "keyIdeas": ["NST giới tính XX, XY", "Cơ chế xác định giới tính", "Tỉ lệ nam : nữ 1 : 1"],
+          "interactiveIdea": "Mô phỏng thụ tinh ngẫu nhiên nhiều lần đếm tỉ lệ con trai/con gái."
+        },
+        {
+          "no": 45,
+          "title": "Bài 45. Di truyền liên kết",
+          "slug": "bai-45-di-truyen-lien-ket",
+          "kind": "theory",
+          "keyIdeas": ["Gene liên kết trên một NST", "Thí nghiệm Morgan", "Ý nghĩa"],
+          "interactiveIdea": "So sánh kết quả lai khi gene phân li độc lập và liên kết qua bảng Punnett song song."
+        },
+        {
+          "no": 46,
+          "title": "Bài 46. Đột biến nhiễm sắc thể",
+          "slug": "bai-46-dot-bien-nhiem-sac-the",
+          "kind": "theory",
+          "keyIdeas": ["Đột biến cấu trúc NST", "Đột biến số lượng NST", "Hậu quả"],
+          "interactiveIdea": "Kéo thả đoạn NST để tạo mất, lặp, đảo, chuyển đoạn; thêm/bớt NST để tạo thể lệch bội."
+        }
+      ]
+    },
+    {
+      "no": 13,
+      "label": "Chương XIII",
+      "title": "Di truyền học với con người và đời sống",
+      "slug": "di-truyen-hoc-voi-con-nguoi-va-doi-song",
+      "strand": "di-truyen",
+      "volume": "Sách giáo khoa (1 tập)",
+      "lessons": [
+        {
+          "no": 47,
+          "title": "Bài 47. Di truyền học với con người",
+          "slug": "bai-47-di-truyen-hoc-voi-con-nguoi",
+          "kind": "theory",
+          "keyIdeas": ["Tính trạng và bệnh di truyền ở người", "Phả hệ", "Tư vấn di truyền"],
+          "interactiveIdea": "Trình vẽ phả hệ tương tác, suy luận kiểu gene từng thành viên."
+        },
+        {
+          "no": 48,
+          "title": "Bài 48. Ứng dụng công nghệ di truyền vào đời sống",
+          "slug": "bai-48-ung-dung-cong-nghe-di-truyen-vao-doi-song",
+          "kind": "theory",
+          "keyIdeas": ["Công nghệ DNA tái tổ hợp", "Sinh vật biến đổi gene", "Đạo đức sinh học"],
+          "interactiveIdea": "Phòng lab ảo cắt-nối gene bằng enzyme cắt giới hạn để tạo vi khuẩn sản xuất insulin."
+        }
+      ]
+    },
+    {
+      "no": 14,
+      "label": "Chương XIV",
+      "title": "Tiến hoá",
+      "slug": "tien-hoa",
+      "strand": "tien-hoa",
+      "volume": "Sách giáo khoa (1 tập)",
+      "lessons": [
+        {
+          "no": 49,
+          "title": "Bài 49. Khái niệm tiến hoá và các hình thức chọn lọc",
+          "slug": "bai-49-khai-niem-tien-hoa-va-cac-hinh-thuc-chon-loc",
+          "kind": "theory",
+          "keyIdeas": ["Khái niệm tiến hoá", "Chọn lọc nhân tạo", "Chọn lọc tự nhiên"],
+          "interactiveIdea": "Mô phỏng bướm sáng/tối trên thân cây: chọn lọc tự nhiên làm thay đổi tỉ lệ qua các thế hệ."
+        },
+        {
+          "no": 50,
+          "title": "Bài 50. Cơ chế tiến hoá",
+          "slug": "bai-50-co-che-tien-hoa",
+          "kind": "theory",
+          "keyIdeas": ["Quan điểm của Darwin", "Thuyết tiến hoá hiện đại"],
+          "interactiveIdea": "Mô phỏng quần thể với biến dị, chọn lọc và di truyền, đồ thị tần số đặc điểm theo thế hệ."
+        },
+        {
+          "no": 51,
+          "title": "Bài 51. Sự phát sinh và phát triển sự sống trên Trái Đất",
+          "slug": "bai-51-su-phat-sinh-va-phat-trien-cua-su-song-tren-trai-dat",
+          "kind": "theory",
+          "keyIdeas": ["Nguồn gốc sự sống", "Các đại địa chất", "Sự phát sinh loài người"],
+          "interactiveIdea": "Dòng thời gian địa chất cuộn được với các mốc xuất hiện nhóm sinh vật."
         }
       ]
     }

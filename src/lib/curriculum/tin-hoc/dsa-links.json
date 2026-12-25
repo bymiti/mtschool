@@ -1,0 +1,143 @@
+{
+  "lop-7/giai-quyet-van-de-voi-su-tro-giup-cua-may-tinh/bai-14-thuat-toan-tim-kiem-tuan-tu": [
+    "linear-search"
+  ],
+  "lop-7/giai-quyet-van-de-voi-su-tro-giup-cua-may-tinh/bai-15-thuat-toan-tim-kiem-nhi-phan": [
+    "binary-search"
+  ],
+  "lop-7/giai-quyet-van-de-voi-su-tro-giup-cua-may-tinh/bai-16-thuat-toan-sap-xep": [
+    "bubble-insertion-sort",
+    "selection-sort-stability"
+  ],
+  "lop-10/giai-quyet-van-de-voi-su-tro-giup-cua-may-tinh/bai-24-xau-ki-tu": ["string-basics"],
+  "lop-11/ki-thuat-lap-trinh/bai-17-du-lieu-mang-mot-chieu-va-hai-chieu": ["static-dynamic-arrays"],
+  "lop-11/ki-thuat-lap-trinh/bai-19-bai-toan-tim-kiem": ["linear-search", "binary-search"],
+  "lop-11/ki-thuat-lap-trinh/bai-20-thuc-hanh-bai-toan-tim-kiem": [
+    "linear-search",
+    "binary-search"
+  ],
+  "lop-11/ki-thuat-lap-trinh/bai-21-cac-thuat-toan-sap-xep-don-gian": [
+    "bubble-insertion-sort",
+    "selection-sort-stability"
+  ],
+  "lop-11/ki-thuat-lap-trinh/bai-22-thuc-hanh-bai-toan-sap-xep": [
+    "bubble-insertion-sort",
+    "selection-sort-stability"
+  ],
+  "lop-11/ki-thuat-lap-trinh/bai-23-kiem-thu-va-danh-gia-chuong-trinh": [
+    "algorithms-ram-model",
+    "recursion-induction"
+  ],
+  "lop-11/ki-thuat-lap-trinh/bai-24-danh-gia-do-phuc-tap-thoi-gian-thuat-toan": [
+    "algorithms-ram-model",
+    "asymptotic-notation",
+    "analysing-loops-recursion"
+  ],
+  "lop-11/ki-thuat-lap-trinh/bai-25-thuc-hanh-xac-dinh-do-phuc-tap-thoi-gian-thuat-toan": [
+    "analysing-loops-recursion",
+    "practice-complexity"
+  ],
+  "lop-11/cd-thuc-hanh-thiet-ke-thuat-toan-theo-ki-thuat-de-quy/cd-bai-1-de-quy-va-ham-de-quy": [
+    "recursion-basics"
+  ],
+  "lop-11/cd-thuc-hanh-thiet-ke-thuat-toan-theo-ki-thuat-de-quy/cd-bai-2-thiet-ke-thuat-toan-de-quy": [
+    "recursion-basics"
+  ],
+  "lop-11/cd-thuc-hanh-thiet-ke-thuat-toan-theo-ki-thuat-de-quy/cd-bai-3-thuc-hanh-giai-toan-theo-ki-thuat-de-quy": [
+    "gcd-extended-euclid"
+  ],
+  "lop-11/cd-thuc-hanh-thiet-ke-thuat-toan-theo-ki-thuat-de-quy/cd-bai-4-bai-toan-thap-ha-noi": [
+    "practice-recursion"
+  ],
+  "lop-11/cd-thuc-hanh-thiet-ke-thuat-toan-theo-ki-thuat-de-quy/cd-bai-5-thuc-hanh-thiet-ke-thuat-toan-theo-ki-thuat-de-quy": [
+    "recursion-basics"
+  ],
+  "lop-11/cd-thuc-hanh-thiet-ke-thuat-toan-theo-ki-thuat-chia-de-tri/cd-bai-6-y-tuong-va-ki-thuat-chia-de-tri": [
+    "master-theorem"
+  ],
+  "lop-11/cd-thuc-hanh-thiet-ke-thuat-toan-theo-ki-thuat-chia-de-tri/cd-bai-7-thiet-ke-thuat-toan-theo-ki-thuat-chia-de-tri": [
+    "modular-exponentiation",
+    "binary-search"
+  ],
+  "lop-11/cd-thuc-hanh-thiet-ke-thuat-toan-theo-ki-thuat-chia-de-tri/cd-bai-8-thuc-hanh-thiet-ke-thuat-toan-tim-kiem-theo-ki-thuat-chia-de-tri": [
+    "binary-search",
+    "lower-upper-bound"
+  ],
+  "lop-11/cd-thuc-hanh-thiet-ke-thuat-toan-theo-ki-thuat-chia-de-tri/cd-bai-9-sap-xep-tron": [
+    "merge-quick-sort"
+  ],
+  "lop-11/cd-thuc-hanh-thiet-ke-thuat-toan-theo-ki-thuat-chia-de-tri/cd-bai-10-thuc-hanh-giai-toan-bang-ki-thuat-chia-de-tri": [
+    "counting-inversions",
+    "practice-divide-and-conquer"
+  ],
+  "lop-11/cd-thuc-hanh-thiet-ke-thuat-toan-theo-ki-thuat-duyet/cd-bai-11-bai-toan-tim-kiem-va-ki-thuat-duyet": [
+    "linear-search"
+  ],
+  "lop-11/cd-thuc-hanh-thiet-ke-thuat-toan-theo-ki-thuat-duyet/cd-bai-13-ki-thuat-duyet-quay-lui": [
+    "backtracking-search-tree"
+  ],
+  "lop-11/cd-thuc-hanh-thiet-ke-thuat-toan-theo-ki-thuat-duyet/cd-bai-14-thuc-hanh-ki-thuat-duyet-quay-lui": [
+    "permutations-subsets"
+  ],
+  "lop-11/cd-thuc-hanh-thiet-ke-thuat-toan-theo-ki-thuat-duyet/cd-bai-15-bai-toan-xep-hau": [
+    "n-queens-sudoku"
+  ],
+  "lop-11/cd-thuc-hanh-thiet-ke-thuat-toan-theo-ki-thuat-duyet/cd-bai-16-thuc-hanh-thiet-ke-thuat-toan-theo-ki-thuat-duyet-quay-lui": [
+    "practice-backtracking",
+    "dfs-grid"
+  ],
+  "lop-12/cd-tim-hieu-mot-vai-kieu-du-lieu-tuyen-tinh/cd-bai-1-mo-hinh-du-lieu-ngan-xep-va-hang-doi": [
+    "stacks",
+    "queues-deques"
+  ],
+  "lop-12/cd-tim-hieu-mot-vai-kieu-du-lieu-tuyen-tinh/cd-bai-2-kieu-du-lieu-ngan-xep": ["stacks"],
+  "lop-12/cd-tim-hieu-mot-vai-kieu-du-lieu-tuyen-tinh/cd-bai-3-thuc-hanh-voi-du-lieu-ngan-xep": [
+    "stack-applications"
+  ],
+  "lop-12/cd-tim-hieu-mot-vai-kieu-du-lieu-tuyen-tinh/cd-bai-4-kieu-du-lieu-hang-doi": [
+    "queues-deques"
+  ],
+  "lop-12/cd-tim-hieu-mot-vai-kieu-du-lieu-tuyen-tinh/cd-bai-5-thuc-hanh-kieu-du-lieu-ngan-xep-va-hang-doi": [
+    "stacks",
+    "queues-deques"
+  ],
+  "lop-12/cd-tim-hieu-cay-tim-kiem-nhi-phan-trong-sap-xep-va-tim-kiem/cd-bai-6-cay-nhi-phan": [
+    "binary-trees"
+  ],
+  "lop-12/cd-tim-hieu-cay-tim-kiem-nhi-phan-trong-sap-xep-va-tim-kiem/cd-bai-7-cay-tim-kiem-nhi-phan": [
+    "bst"
+  ],
+  "lop-12/cd-tim-hieu-cay-tim-kiem-nhi-phan-trong-sap-xep-va-tim-kiem/cd-bai-8-thuc-hanh-cay-tim-kiem-nhi-phan": [
+    "bst"
+  ],
+  "lop-12/cd-tim-hieu-cay-tim-kiem-nhi-phan-trong-sap-xep-va-tim-kiem/cd-bai-9-cac-thuat-toan-duyet-tren-cay-tim-kiem-nhi-phan": [
+    "tree-traversals"
+  ],
+  "lop-12/cd-tim-hieu-cay-tim-kiem-nhi-phan-trong-sap-xep-va-tim-kiem/cd-bai-10-thuc-hanh-tong-hop-voi-cay-tim-kiem-nhi-phan": [
+    "bst",
+    "tree-traversals"
+  ],
+  "lop-12/cd-tim-hieu-ki-thuat-duyet-do-thi-va-ung-dung/cd-bai-11-khai-niem-do-thi": [
+    "graph-representations"
+  ],
+  "lop-12/cd-tim-hieu-ki-thuat-duyet-do-thi-va-ung-dung/cd-bai-12-bieu-dien-do-thi": [
+    "graph-representations"
+  ],
+  "lop-12/cd-tim-hieu-ki-thuat-duyet-do-thi-va-ung-dung/cd-bai-13-thuc-hanh-thiet-lap-do-thi": [
+    "graph-representations"
+  ],
+  "lop-12/cd-tim-hieu-ki-thuat-duyet-do-thi-va-ung-dung/cd-bai-14-ki-thuat-duyet-do-thi-theo-chieu-sau": [
+    "dfs-grid"
+  ],
+  "lop-12/cd-tim-hieu-ki-thuat-duyet-do-thi-va-ung-dung/cd-bai-15-thuc-hanh-duyet-do-thi-theo-chieu-sau": [
+    "dfs-grid",
+    "bipartite-cycles"
+  ],
+  "lop-12/cd-tim-hieu-ki-thuat-duyet-do-thi-va-ung-dung/cd-bai-16-ki-thuat-duyet-do-thi-theo-chieu-rong": [
+    "bfs-grid"
+  ],
+  "lop-12/cd-tim-hieu-ki-thuat-duyet-do-thi-va-ung-dung/cd-bai-17-thuc-hanh-duyet-do-thi-tong-hop": [
+    "bfs-grid",
+    "connected-components"
+  ]
+}

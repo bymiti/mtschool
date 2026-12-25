@@ -1,0 +1,249 @@
+{
+  "grade": 7,
+  "volumes": ["Sách giáo khoa (1 tập)"],
+  "chapters": [
+    {
+      "no": 1,
+      "label": "Chủ đề 1",
+      "title": "Máy tính và cộng đồng",
+      "slug": "may-tinh-va-cong-dong",
+      "strand": "may-tinh-va-xa-hoi",
+      "volume": "Sách giáo khoa (1 tập)",
+      "lessons": [
+        {
+          "no": 1,
+          "title": "Bài 1. Thiết bị vào – ra",
+          "slug": "bai-1-thiet-bi-vao-ra",
+          "kind": "theory",
+          "keyIdeas": [
+            "Chức năng của thiết bị vào và thiết bị ra",
+            "Thiết bị vừa vào vừa ra, có lưu trữ và xử lí dữ liệu",
+            "Nguyên tắc sử dụng thiết bị an toàn"
+          ],
+          "interactiveIdea": "Kéo thả thiết bị (bàn phím, loa thông minh, màn hình cảm ứng, máy chiếu) vào nhóm vào, ra hoặc cả hai rồi kiểm tra ngay."
+        },
+        {
+          "no": 2,
+          "title": "Bài 2. Phần mềm máy tính",
+          "slug": "bai-2-phan-mem-may-tinh",
+          "kind": "theory",
+          "keyIdeas": [
+            "Chức năng của hệ điều hành",
+            "Phần mềm ứng dụng",
+            "Phần mở rộng cho biết loại tệp"
+          ],
+          "interactiveIdea": "Mô phỏng màn hình máy tính: mở tệp theo phần mở rộng để thấy hệ điều hành gọi phần mềm ứng dụng nào."
+        },
+        {
+          "no": 3,
+          "title": "Bài 3. Quản lí dữ liệu trong máy tính",
+          "slug": "bai-3-quan-li-du-lieu-trong-may-tinh",
+          "kind": "theory",
+          "keyIdeas": [
+            "Đặt tên tệp và thư mục, cây thư mục",
+            "Sao lưu dữ liệu",
+            "Tài khoản, mật khẩu mạnh và phần mềm chống virus"
+          ],
+          "interactiveIdea": "Trình quản lí tệp ảo để tạo, đổi tên, di chuyển thư mục và thanh đo độ mạnh của mật khẩu tự nhập."
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "label": "Chủ đề 2",
+      "title": "Tổ chức lưu trữ, tìm kiếm và trao đổi thông tin",
+      "slug": "to-chuc-luu-tru-tim-kiem-va-trao-doi-thong-tin",
+      "strand": "mang-va-internet",
+      "volume": "Sách giáo khoa (1 tập)",
+      "lessons": [
+        {
+          "no": 4,
+          "title": "Bài 4. Mạng xã hội và một số kênh trao đổi thông tin trên Internet",
+          "slug": "bai-4-mang-xa-hoi-va-mot-so-kenh-trao-doi-thong-tin-tren-internet",
+          "kind": "theory",
+          "keyIdeas": [
+            "Các kênh trao đổi thông tin trên Internet",
+            "Chức năng cơ bản của mạng xã hội",
+            "Hậu quả của việc đưa thông tin sai sự thật"
+          ],
+          "interactiveIdea": "Mạng xã hội mô phỏng: chọn đăng, chia sẻ hoặc dừng lại và xem một tin sai lan truyền qua các nút bạn bè."
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "label": "Chủ đề 3",
+      "title": "Đạo đức, pháp luật và văn hoá trong môi trường số",
+      "slug": "dao-duc-phap-luat-va-van-hoa-trong-moi-truong-so",
+      "strand": "dao-duc-phap-luat",
+      "volume": "Sách giáo khoa (1 tập)",
+      "lessons": [
+        {
+          "no": 5,
+          "title": "Bài 5. Ứng xử trên mạng",
+          "slug": "bai-5-ung-xu-tren-mang",
+          "kind": "theory",
+          "keyIdeas": [
+            "Giao tiếp, ứng xử có văn hoá qua mạng",
+            "Cách xử lí khi gặp thông tin xấu",
+            "Tác hại và cách phòng tránh nghiện Internet"
+          ],
+          "interactiveIdea": "Tình huống rẽ nhánh trong khung trò chuyện: chọn cách trả lời và xem hậu quả của từng lựa chọn."
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "label": "Chủ đề 4",
+      "title": "Ứng dụng tin học",
+      "slug": "ung-dung-tin-hoc",
+      "strand": "ung-dung",
+      "volume": "Sách giáo khoa (1 tập)",
+      "lessons": [
+        {
+          "no": 6,
+          "title": "Bài 6. Làm quen với phần mềm bảng tính",
+          "slug": "bai-6-lam-quen-voi-phan-mem-bang-tinh",
+          "kind": "theory",
+          "keyIdeas": [
+            "Hàng, cột, ô và địa chỉ ô",
+            "Chọn ô, hàng, cột và vùng dữ liệu",
+            "Nhập, chỉnh sửa và định dạng dữ liệu"
+          ],
+          "interactiveIdea": "Bảng tính thu nhỏ: tìm và chọn đúng ô hoặc vùng theo địa chỉ được yêu cầu trong thời gian ngắn."
+        },
+        {
+          "no": 7,
+          "title": "Bài 7. Tính toán tự động trên bảng tính",
+          "slug": "bai-7-tinh-toan-tu-dong-tren-bang-tinh",
+          "kind": "theory",
+          "keyIdeas": [
+            "Kiểu dữ liệu trên bảng tính",
+            "Công thức bắt đầu bằng dấu bằng",
+            "Sao chép công thức và địa chỉ ô tự thay đổi"
+          ],
+          "interactiveIdea": "Kéo sao chép một công thức sang các ô khác và quan sát địa chỉ ô trong công thức thay đổi theo."
+        },
+        {
+          "no": 8,
+          "title": "Bài 8. Công cụ hỗ trợ tính toán",
+          "slug": "bai-8-cong-cu-ho-tro-tinh-toan",
+          "kind": "theory",
+          "keyIdeas": [
+            "Hàm và cú pháp nhập hàm",
+            "Các hàm SUM, AVERAGE, MIN, MAX, COUNT",
+            "Tính toán trên dữ liệu trồng cây thực tế"
+          ],
+          "interactiveIdea": "Chọn hàm và quét vùng dữ liệu trên bảng tính thu nhỏ để thấy các ô được dùng và kết quả tính tức thì."
+        },
+        {
+          "no": 9,
+          "title": "Bài 9. Trình bày bảng tính",
+          "slug": "bai-9-trinh-bay-bang-tinh",
+          "kind": "theory",
+          "keyIdeas": [
+            "Định dạng số, phần trăm và ngày tháng",
+            "Chèn, xoá, ẩn, hiện hàng và cột",
+            "Gộp ô",
+            "Tính chất của các hàm trên bảng tính"
+          ],
+          "interactiveIdea": "Bảng dữ liệu thô với các nút định dạng: biến đổi từng bước cho giống bảng mẫu, giá trị gốc của ô luôn hiển thị để so sánh."
+        },
+        {
+          "no": 10,
+          "title": "Bài 10. Hoàn thiện bảng tính",
+          "slug": "bai-10-hoan-thien-bang-tinh",
+          "kind": "theory",
+          "keyIdeas": [
+            "Tạo, xoá, đổi tên và sắp thứ tự trang tính",
+            "Kẻ đường viền và khung",
+            "In dữ liệu trong bảng tính"
+          ],
+          "interactiveIdea": "Xem trước trang in mô phỏng: chỉnh đường viền, vùng in, hướng giấy và thấy ngay bản in thay đổi."
+        },
+        {
+          "no": 11,
+          "title": "Bài 11. Tạo bài trình chiếu",
+          "slug": "bai-11-tao-bai-trinh-chieu",
+          "kind": "theory",
+          "keyIdeas": [
+            "Chức năng cơ bản của phần mềm trình chiếu",
+            "Trang tiêu đề và tiêu đề trang",
+            "Cấu trúc phân cấp"
+          ],
+          "interactiveIdea": "Kéo thả các ý để dựng cấu trúc phân cấp, trang chiếu tương ứng được tạo ngay bên cạnh."
+        },
+        {
+          "no": 12,
+          "title": "Bài 12. Định dạng đối tượng trên trang chiếu",
+          "slug": "bai-12-dinh-dang-doi-tuong-tren-trang-chieu",
+          "kind": "theory",
+          "keyIdeas": [
+            "Chọn ảnh minh hoạ phù hợp",
+            "Vị trí và kích thước ảnh",
+            "Định dạng văn bản thống nhất, cô đọng"
+          ],
+          "interactiveIdea": "Chỉnh cỡ chữ, màu nền và vị trí ảnh trên một trang chiếu mẫu, thanh đánh giá cho biết mức dễ đọc và độ tương phản."
+        },
+        {
+          "no": 13,
+          "title": "Bài 13. Thực hành tổng hợp: Hoàn thiện bài trình chiếu",
+          "slug": "bai-13-thuc-hanh-tong-hop-hoan-thien-bai-trinh-chieu",
+          "kind": "practice",
+          "keyIdeas": [
+            "Hiệu ứng cho đối tượng",
+            "Hiệu ứng chuyển trang",
+            "Hoàn thiện bài trình chiếu của dự án"
+          ],
+          "interactiveIdea": "Dòng thời gian hiệu ứng: sắp thứ tự xuất hiện của các đối tượng rồi bấm chạy để xem trang chiếu hoạt động."
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "label": "Chủ đề 5",
+      "title": "Giải quyết vấn đề với sự trợ giúp của máy tính",
+      "slug": "giai-quyet-van-de-voi-su-tro-giup-cua-may-tinh",
+      "strand": "thuat-toan",
+      "volume": "Sách giáo khoa (1 tập)",
+      "lessons": [
+        {
+          "no": 14,
+          "title": "Bài 14. Thuật toán tìm kiếm tuần tự",
+          "slug": "bai-14-thuat-toan-tim-kiem-tuan-tu",
+          "kind": "theory",
+          "keyIdeas": [
+            "Duyệt lần lượt từng phần tử",
+            "Điều kiện dừng vòng lặp",
+            "Đầu vào và đầu ra của bài toán tìm kiếm"
+          ],
+          "interactiveIdea": "Chạy từng bước trên một danh sách khách hàng, đếm số lần so sánh khi phần tử cần tìm ở đầu, cuối hoặc không có."
+        },
+        {
+          "no": 15,
+          "title": "Bài 15. Thuật toán tìm kiếm nhị phân",
+          "slug": "bai-15-thuat-toan-tim-kiem-nhi-phan",
+          "kind": "theory",
+          "keyIdeas": [
+            "Danh sách phải được sắp xếp trước",
+            "So sánh với phần tử ở giữa",
+            "Thu hẹp nửa danh sách sau mỗi bước"
+          ],
+          "interactiveIdea": "Trò chơi đoán vị trí: lật thẻ ở giữa, vùng tìm kiếm thu hẹp một nửa và so sánh số bước với tìm kiếm tuần tự."
+        },
+        {
+          "no": 16,
+          "title": "Bài 16. Thuật toán sắp xếp",
+          "slug": "bai-16-thuat-toan-sap-xep",
+          "kind": "theory",
+          "keyIdeas": [
+            "Sắp xếp nổi bọt",
+            "Sắp xếp chọn",
+            "Chia bài toán thành những bài toán nhỏ hơn"
+          ],
+          "interactiveIdea": "Các cột số đổi chỗ theo từng bước của sắp xếp nổi bọt và sắp xếp chọn, có thể tự nhập dãy số và điều chỉnh tốc độ."
+        }
+      ]
+    }
+  ]
+}

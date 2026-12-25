@@ -1,0 +1,980 @@
+{
+  "grade": 11,
+  "volumes": [
+    "Phần chung (cả hai định hướng)",
+    "Định hướng Khoa học máy tính",
+    "Định hướng Tin học ứng dụng",
+    "Chuyên đề học tập Tin học 11 – Định hướng Khoa học máy tính",
+    "Chuyên đề học tập Tin học 11 – Định hướng Tin học ứng dụng"
+  ],
+  "chapters": [
+    {
+      "no": 1,
+      "label": "Chủ đề 1",
+      "title": "Máy tính và xã hội tri thức",
+      "slug": "may-tinh-va-xa-hoi-tri-thuc",
+      "strand": "may-tinh-va-xa-hoi",
+      "volume": "Phần chung (cả hai định hướng)",
+      "lessons": [
+        {
+          "no": 1,
+          "title": "Bài 1. Hệ điều hành",
+          "slug": "bai-1-he-dieu-hanh",
+          "kind": "theory",
+          "keyIdeas": [
+            "Lịch sử phát triển hệ điều hành",
+            "Các nhóm chức năng của hệ điều hành",
+            "Hệ điều hành cho thiết bị di động"
+          ],
+          "interactiveIdea": "Dòng thời gian các hệ điều hành và sơ đồ cho thấy lệnh của người dùng đi qua hệ điều hành tới phần cứng."
+        },
+        {
+          "no": 2,
+          "title": "Bài 2. Thực hành sử dụng hệ điều hành",
+          "slug": "bai-2-thuc-hanh-su-dung-he-dieu-hanh",
+          "kind": "activity",
+          "keyIdeas": [
+            "Quản lí tệp và thư mục",
+            "Một số tiện ích của hệ điều hành",
+            "Thao tác trên hệ điều hành di động"
+          ],
+          "interactiveIdea": "Màn hình nền ảo với các nhiệm vụ tìm tệp, dọn ổ đĩa và cài đặt hệ thống."
+        },
+        {
+          "no": 3,
+          "title": "Bài 3. Phần mềm nguồn mở và phần mềm chạy trên Internet",
+          "slug": "bai-3-phan-mem-nguon-mo-va-phan-mem-chay-tren-internet",
+          "kind": "theory",
+          "keyIdeas": [
+            "Phần mềm thương mại và phần mềm nguồn mở",
+            "Giấy phép nguồn mở",
+            "Phần mềm chạy trên Internet"
+          ],
+          "interactiveIdea": "Bảng so sánh tương tác giúp chọn loại phần mềm theo chi phí, quyền sửa đổi và cách dùng."
+        },
+        {
+          "no": 4,
+          "title": "Bài 4. Bên trong máy tính",
+          "slug": "bai-4-ben-trong-may-tinh",
+          "kind": "theory",
+          "keyIdeas": [
+            "CPU, RAM, ROM và bộ nhớ ngoài",
+            "Thông số hiệu năng",
+            "Mạch lôgic AND, OR, NOT, XOR"
+          ],
+          "interactiveIdea": "Ghép các cổng lôgic thành mạch cộng nhị phân và bật tắt đầu vào để kiểm tra."
+        },
+        {
+          "no": 5,
+          "title": "Bài 5. Kết nối máy tính với các thiết bị số",
+          "slug": "bai-5-ket-noi-may-tinh-voi-cac-thiet-bi-so",
+          "kind": "theory",
+          "keyIdeas": [
+            "Các thông số của thiết bị vào ra",
+            "Cổng kết nối và kết nối không dây",
+            "Trình điều khiển và tuỳ chỉnh"
+          ],
+          "interactiveIdea": "Kéo đúng loại cáp vào đúng cổng để nối máy tính với màn hình, máy in, điện thoại."
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "label": "Chủ đề 2",
+      "title": "Tổ chức lưu trữ, tìm kiếm và trao đổi thông tin",
+      "slug": "to-chuc-luu-tru-tim-kiem-va-trao-doi-thong-tin",
+      "strand": "mang-va-internet",
+      "volume": "Phần chung (cả hai định hướng)",
+      "lessons": [
+        {
+          "no": 6,
+          "title": "Bài 6. Lưu trữ và chia sẻ tệp tin trên Internet",
+          "slug": "bai-6-luu-tru-va-chia-se-tep-tin-tren-internet",
+          "kind": "theory",
+          "keyIdeas": [
+            "Dịch vụ lưu trữ trực tuyến",
+            "Tải lên và quản lí thư mục",
+            "Phân quyền xem, nhận xét, chỉnh sửa"
+          ],
+          "interactiveIdea": "Đổi quyền chia sẻ một tệp ảo và nhập vai từng người nhận để xem họ làm được gì."
+        },
+        {
+          "no": 7,
+          "title": "Bài 7. Thực hành tìm kiếm thông tin trên Internet",
+          "slug": "bai-7-thuc-hanh-tim-kiem-thong-tin-tren-internet",
+          "kind": "activity",
+          "keyIdeas": [
+            "Máy tìm kiếm và từ khoá",
+            "Tìm kiếm bằng giọng nói",
+            "Thu hẹp phạm vi tìm kiếm"
+          ],
+          "interactiveIdea": "Thêm bớt từ khoá và toán tử tìm kiếm để xem tập kết quả mô phỏng thu hẹp."
+        },
+        {
+          "no": 8,
+          "title": "Bài 8. Thực hành nâng cao sử dụng thư điện tử và mạng xã hội",
+          "slug": "bai-8-thuc-hanh-nang-cao-su-dung-thu-dien-tu-va-mang-xa-hoi",
+          "kind": "activity",
+          "keyIdeas": [
+            "Đánh dấu và phân loại thư",
+            "Tạo bộ lọc và nhãn",
+            "Khai thác các chức năng của mạng xã hội"
+          ],
+          "interactiveIdea": "Hộp thư ảo: đặt nhãn, tạo bộ lọc và xem thư mới được phân loại tự động."
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "label": "Chủ đề 3",
+      "title": "Đạo đức, pháp luật và văn hoá trong môi trường số",
+      "slug": "dao-duc-phap-luat-va-van-hoa-trong-moi-truong-so",
+      "strand": "dao-duc-phap-luat",
+      "volume": "Phần chung (cả hai định hướng)",
+      "lessons": [
+        {
+          "no": 9,
+          "title": "Bài 9. Giao tiếp an toàn trên Internet",
+          "slug": "bai-9-giao-tiep-an-toan-tren-internet",
+          "kind": "theory",
+          "keyIdeas": [
+            "Các dạng lừa đảo phổ biến",
+            "Dấu hiệu nhận biết và cách phòng tránh",
+            "Ứng xử văn minh trên mạng"
+          ],
+          "interactiveIdea": "Hội thoại giả lập với kẻ lừa đảo, người học chọn câu trả lời và nhận giải thích dấu hiệu nguy hiểm."
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "label": "Chủ đề 4",
+      "title": "Giới thiệu các hệ cơ sở dữ liệu",
+      "slug": "gioi-thieu-cac-he-co-so-du-lieu",
+      "strand": "du-lieu",
+      "volume": "Phần chung (cả hai định hướng)",
+      "lessons": [
+        {
+          "no": 10,
+          "title": "Bài 10. Lưu trữ dữ liệu và khai thác thông tin phục vụ quản lí",
+          "slug": "bai-10-luu-tru-du-lieu-va-khai-thac-thong-tin-phuc-vu-quan-li",
+          "kind": "theory",
+          "keyIdeas": [
+            "Cập nhật dữ liệu",
+            "Truy xuất và khai thác thông tin",
+            "Thu thập dữ liệu tự động"
+          ],
+          "interactiveIdea": "Sổ điểm ảo: cập nhật dữ liệu rồi rút ra các thông tin phục vụ quản lí."
+        },
+        {
+          "no": 11,
+          "title": "Bài 11. Cơ sở dữ liệu",
+          "slug": "bai-11-co-so-du-lieu",
+          "kind": "theory",
+          "keyIdeas": [
+            "Yêu cầu tổ chức lưu trữ dữ liệu",
+            "Khái niệm cơ sở dữ liệu",
+            "Các thuộc tính: nhất quán, toàn vẹn, độc lập, an toàn"
+          ],
+          "interactiveIdea": "So sánh hai cách lưu trữ để thấy dư thừa và không nhất quán xuất hiện khi sửa dữ liệu."
+        },
+        {
+          "no": 12,
+          "title": "Bài 12. Hệ quản trị cơ sở dữ liệu và hệ cơ sở dữ liệu",
+          "slug": "bai-12-he-quan-tri-co-so-du-lieu-va-he-co-so-du-lieu",
+          "kind": "theory",
+          "keyIdeas": [
+            "Chức năng của hệ quản trị cơ sở dữ liệu",
+            "Các thành phần của hệ cơ sở dữ liệu",
+            "Hệ tập trung và hệ phân tán"
+          ],
+          "interactiveIdea": "Gửi yêu cầu từ ứng dụng và theo dõi nó đi qua hệ quản trị tới dữ liệu ở mô hình tập trung hoặc phân tán."
+        },
+        {
+          "no": 13,
+          "title": "Bài 13. Cơ sở dữ liệu quan hệ",
+          "slug": "bai-13-co-so-du-lieu-quan-he",
+          "kind": "theory",
+          "keyIdeas": [
+            "Bảng, bản ghi, trường",
+            "Khoá chính và khoá ngoài",
+            "Liên kết giữa các bảng"
+          ],
+          "interactiveIdea": "Kéo đường nối khoá ngoài với khoá chính giữa hai bảng để ghép các bản ghi liên quan."
+        },
+        {
+          "no": 14,
+          "title": "Bài 14. SQL – Ngôn ngữ truy vấn có cấu trúc",
+          "slug": "bai-14-sql-ngon-ngu-truy-van-co-cau-truc",
+          "kind": "theory",
+          "keyIdeas": [
+            "Khởi tạo cơ sở dữ liệu",
+            "Cập nhật và truy xuất với SELECT",
+            "Kiểm soát quyền truy cập"
+          ],
+          "interactiveIdea": "Ô gõ SQL chạy trên cơ sở dữ liệu mẫu, tô sáng các dòng và cột được chọn."
+        },
+        {
+          "no": 15,
+          "title": "Bài 15. Bảo mật và an toàn hệ cơ sở dữ liệu",
+          "slug": "bai-15-bao-mat-va-an-toan-he-co-so-du-lieu",
+          "kind": "theory",
+          "keyIdeas": [
+            "Phân nhóm và cấp quyền người dùng",
+            "Bảo mật hệ cơ sở dữ liệu",
+            "An toàn dữ liệu và sao lưu"
+          ],
+          "interactiveIdea": "Thiết lập quyền cho từng nhóm người dùng rồi thử truy cập để xem yêu cầu nào bị từ chối."
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "label": "Chủ đề 5",
+      "title": "Hướng nghiệp với tin học",
+      "slug": "huong-nghiep-voi-tin-hoc",
+      "strand": "huong-nghiep",
+      "volume": "Phần chung (cả hai định hướng)",
+      "lessons": [
+        {
+          "no": 16,
+          "title": "Bài 16. Công việc quản trị cơ sở dữ liệu",
+          "slug": "bai-16-cong-viec-quan-tri-co-so-du-lieu",
+          "kind": "theory",
+          "keyIdeas": [
+            "Các công việc của nhà quản trị cơ sở dữ liệu",
+            "Phẩm chất và năng lực cần có",
+            "Ngành học và cơ hội nghề nghiệp"
+          ],
+          "interactiveIdea": "Mô phỏng một ngày trực hệ thống: xử lí yêu cầu cấp quyền, sao lưu và sự cố."
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "label": "Chủ đề 6",
+      "title": "Kĩ thuật lập trình",
+      "slug": "ki-thuat-lap-trinh",
+      "strand": "thuat-toan",
+      "volume": "Định hướng Khoa học máy tính",
+      "lessons": [
+        {
+          "no": 17,
+          "title": "Bài 17. Dữ liệu mảng một chiều và hai chiều",
+          "slug": "bai-17-du-lieu-mang-mot-chieu-va-hai-chieu",
+          "kind": "theory",
+          "keyIdeas": [
+            "Mảng một chiều bằng danh sách Python",
+            "Mảng hai chiều",
+            "Truy cập và duyệt phần tử"
+          ],
+          "interactiveIdea": "Lưới ô hai chiều: chọn hàng, cột để xem chỉ số và chạy từng bước vòng lặp lồng nhau."
+        },
+        {
+          "no": 18,
+          "title": "Bài 18. Thực hành dữ liệu mảng một chiều và hai chiều",
+          "slug": "bai-18-thuc-hanh-du-lieu-mang-mot-chieu-va-hai-chieu",
+          "kind": "activity",
+          "keyIdeas": [
+            "Nhập và xử lí dữ liệu mảng",
+            "Tính toán theo hàng, cột",
+            "Bài toán bảng điểm"
+          ],
+          "interactiveIdea": "Bảng điểm ảo kèm khung lập trình có kiểm thử tự động cho các bài xử lí mảng."
+        },
+        {
+          "no": 19,
+          "title": "Bài 19. Bài toán tìm kiếm",
+          "slug": "bai-19-bai-toan-tim-kiem",
+          "kind": "theory",
+          "keyIdeas": [
+            "Phát biểu bài toán tìm kiếm",
+            "Tìm kiếm tuần tự",
+            "Tìm kiếm nhị phân trên dãy đã sắp xếp"
+          ],
+          "interactiveIdea": "Chạy song song tìm kiếm tuần tự và nhị phân trên cùng một dãy, đếm số lần so sánh."
+        },
+        {
+          "no": 20,
+          "title": "Bài 20. Thực hành bài toán tìm kiếm",
+          "slug": "bai-20-thuc-hanh-bai-toan-tim-kiem",
+          "kind": "activity",
+          "keyIdeas": [
+            "Cài đặt tìm kiếm tuần tự",
+            "Cài đặt tìm kiếm nhị phân",
+            "Đọc dữ liệu từ tệp"
+          ],
+          "interactiveIdea": "Hoàn thiện chương trình tìm kiếm còn khuyết rồi chạy với các bộ kiểm thử."
+        },
+        {
+          "no": 21,
+          "title": "Bài 21. Các thuật toán sắp xếp đơn giản",
+          "slug": "bai-21-cac-thuat-toan-sap-xep-don-gian",
+          "kind": "theory",
+          "keyIdeas": ["Sắp xếp chèn", "Sắp xếp chọn", "Sắp xếp nổi bọt"],
+          "interactiveIdea": "Các cột số chuyển động theo từng thuật toán, chạy từng bước và so số lần đổi chỗ."
+        },
+        {
+          "no": 22,
+          "title": "Bài 22. Thực hành bài toán sắp xếp",
+          "slug": "bai-22-thuc-hanh-bai-toan-sap-xep",
+          "kind": "activity",
+          "keyIdeas": [
+            "Cài đặt các thuật toán sắp xếp",
+            "Sắp xếp dữ liệu theo tiêu chí",
+            "Ứng dụng xếp hạng"
+          ],
+          "interactiveIdea": "Viết hàm sắp xếp cho bảng điểm và xem dữ liệu di chuyển theo chương trình của mình."
+        },
+        {
+          "no": 23,
+          "title": "Bài 23. Kiểm thử và đánh giá chương trình",
+          "slug": "bai-23-kiem-thu-va-danh-gia-chuong-trinh",
+          "kind": "theory",
+          "keyIdeas": [
+            "Vai trò của kiểm thử",
+            "Tính đúng của chương trình",
+            "Đánh giá hiệu quả qua thời gian và bộ nhớ"
+          ],
+          "interactiveIdea": "Chọn bộ dữ liệu kiểm thử sao cho phát hiện được lỗi ẩn trong nhiều chương trình."
+        },
+        {
+          "no": 24,
+          "title": "Bài 24. Đánh giá độ phức tạp thời gian thuật toán",
+          "slug": "bai-24-danh-gia-do-phuc-tap-thoi-gian-thuat-toan",
+          "kind": "theory",
+          "keyIdeas": [
+            "Phép toán cơ bản và phép toán tích cực",
+            "Kí hiệu O lớn",
+            "Các quy tắc tính độ phức tạp"
+          ],
+          "interactiveIdea": "Kéo kích thước n để so đồ thị tăng trưởng của O(1), O(log n), O(n), O(n²)."
+        },
+        {
+          "no": 25,
+          "title": "Bài 25. Thực hành xác định độ phức tạp thời gian thuật toán",
+          "slug": "bai-25-thuc-hanh-xac-dinh-do-phuc-tap-thoi-gian-thuat-toan",
+          "kind": "activity",
+          "keyIdeas": [
+            "Đếm số phép toán của chương trình",
+            "Áp dụng quy tắc cộng và nhân",
+            "So sánh các chương trình"
+          ],
+          "interactiveIdea": "Đọc đoạn chương trình, chọn độ phức tạp rồi đối chiếu với số phép toán đếm được khi chạy."
+        },
+        {
+          "no": 26,
+          "title": "Bài 26. Phương pháp làm mịn dần trong thiết kế chương trình",
+          "slug": "bai-26-phuong-phap-lam-min-dan-trong-thiet-ke-chuong-trinh",
+          "kind": "theory",
+          "keyIdeas": [
+            "Thiết kế từ khái quát đến chi tiết",
+            "Các bước làm mịn dần",
+            "Chuyển thiết kế thành chương trình"
+          ],
+          "interactiveIdea": "Mở rộng từng bước lớn thành các bước nhỏ cho đến khi thành dòng lệnh Python."
+        },
+        {
+          "no": 27,
+          "title": "Bài 27. Thực hành thiết kế chương trình theo phương pháp làm mịn dần",
+          "slug": "bai-27-thuc-hanh-thiet-ke-chuong-trinh-theo-phuong-phap-lam-min-dan",
+          "kind": "activity",
+          "keyIdeas": ["Phân tích bài toán cụ thể", "Làm mịn từng bước", "Hoàn thiện và kiểm thử"],
+          "interactiveIdea": "Sắp xếp các bước thiết kế theo mức độ chi tiết rồi hoàn thiện chương trình."
+        },
+        {
+          "no": 28,
+          "title": "Bài 28. Thiết kế chương trình theo mô đun",
+          "slug": "bai-28-thiet-ke-chuong-trinh-theo-mo-dun",
+          "kind": "theory",
+          "keyIdeas": [
+            "Chia bài toán thành các mô đun",
+            "Thiết kế hàm cho từng công việc",
+            "Lợi ích của mô đun hoá"
+          ],
+          "interactiveIdea": "Tách một chương trình dài thành các hàm bằng cách kéo khối lệnh vào từng mô đun."
+        },
+        {
+          "no": 29,
+          "title": "Bài 29. Thực hành thiết kế chương trình theo mô đun",
+          "slug": "bai-29-thuc-hanh-thiet-ke-chuong-trinh-theo-mo-dun",
+          "kind": "activity",
+          "keyIdeas": [
+            "Xác định các mô đun của bài toán",
+            "Cài đặt từng hàm",
+            "Ghép nối chương trình chính"
+          ],
+          "interactiveIdea": "Sơ đồ mô đun của một bài toán quản lí, mỗi mô đun có ô viết hàm và kiểm thử riêng."
+        },
+        {
+          "no": 30,
+          "title": "Bài 30. Thiết lập thư viện cho chương trình",
+          "slug": "bai-30-thiet-lap-thu-vien-cho-chuong-trinh",
+          "kind": "theory",
+          "keyIdeas": [
+            "Thư viện chương trình là gì",
+            "Tạo mô đun Python riêng",
+            "Gọi hàm bằng import"
+          ],
+          "interactiveIdea": "Chuyển các hàm sang tệp thư viện ảo và thử các cách viết import."
+        },
+        {
+          "no": 31,
+          "title": "Bài 31. Thực hành thiết lập thư viện chương trình",
+          "slug": "bai-31-thuc-hanh-thiet-lap-thu-vien-chuong-trinh",
+          "kind": "activity",
+          "keyIdeas": [
+            "Tổ chức hàm vào thư viện",
+            "Sử dụng thư viện trong chương trình",
+            "Kiểm tra và hoàn thiện"
+          ],
+          "interactiveIdea": "Dự án nhiều tệp ngay trên trang: viết thư viện, nhập vào chương trình chính và chạy."
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "label": "Chủ đề 6",
+      "title": "Thực hành tạo và khai thác cơ sở dữ liệu",
+      "slug": "thuc-hanh-tao-va-khai-thac-co-so-du-lieu",
+      "strand": "du-lieu",
+      "volume": "Định hướng Tin học ứng dụng",
+      "lessons": [
+        {
+          "no": 17,
+          "title": "Bài 17. Quản trị cơ sở dữ liệu trên máy tính",
+          "slug": "bai-17-quan-tri-co-so-du-lieu-tren-may-tinh",
+          "kind": "theory",
+          "keyIdeas": [
+            "Lợi ích của quản trị dữ liệu trên máy tính",
+            "Hệ quản trị cơ sở dữ liệu MySQL",
+            "Phần mềm giao diện quản trị"
+          ],
+          "interactiveIdea": "Giao diện quản trị mô phỏng, bấm vào từng vùng để biết chức năng."
+        },
+        {
+          "no": 18,
+          "title": "Bài 18. Thực hành xác định cấu trúc bảng và các trường khoá",
+          "slug": "bai-18-thuc-hanh-xac-dinh-cau-truc-bang-va-cac-truong-khoa",
+          "kind": "activity",
+          "keyIdeas": [
+            "Xác định dữ liệu cần quản lí",
+            "Tách bảng để tránh dư thừa",
+            "Chọn khoá chính, khoá ngoài"
+          ],
+          "interactiveIdea": "Kéo các trường của một bảng lớn vào các bảng nhỏ và chỉ định khoá."
+        },
+        {
+          "no": 19,
+          "title": "Bài 19. Thực hành tạo lập cơ sở dữ liệu và các bảng",
+          "slug": "bai-19-thuc-hanh-tao-lap-co-so-du-lieu-va-cac-bang",
+          "kind": "activity",
+          "keyIdeas": ["Tạo cơ sở dữ liệu", "Tạo bảng và chọn kiểu dữ liệu", "Khai báo khoá chính"],
+          "interactiveIdea": "Điền biểu mẫu tạo bảng và xem câu lệnh SQL tương ứng được sinh ra."
+        },
+        {
+          "no": 20,
+          "title": "Bài 20. Thực hành tạo lập các bảng có khoá ngoài",
+          "slug": "bai-20-thuc-hanh-tao-lap-cac-bang-co-khoa-ngoai",
+          "kind": "activity",
+          "keyIdeas": ["Tạo bảng có khoá ngoài", "Khai báo tham chiếu", "Khoá chống trùng lặp"],
+          "interactiveIdea": "Khai báo khoá ngoài trên sơ đồ bảng và thử nhập dữ liệu hợp lệ, không hợp lệ."
+        },
+        {
+          "no": 21,
+          "title": "Bài 21. Thực hành cập nhật và truy xuất dữ liệu các bảng",
+          "slug": "bai-21-thuc-hanh-cap-nhat-va-truy-xuat-du-lieu-cac-bang",
+          "kind": "activity",
+          "keyIdeas": ["Thêm, sửa, xoá bản ghi", "Truy xuất có điều kiện", "Sắp xếp kết quả"],
+          "interactiveIdea": "Thao tác trên bảng ảo và quan sát câu truy vấn cùng kết quả thay đổi."
+        },
+        {
+          "no": 22,
+          "title": "Bài 22. Thực hành cập nhật bảng dữ liệu có tham chiếu",
+          "slug": "bai-22-thuc-hanh-cap-nhat-bang-du-lieu-co-tham-chieu",
+          "kind": "activity",
+          "keyIdeas": [
+            "Nhập dữ liệu cho trường khoá ngoài",
+            "Ràng buộc tham chiếu",
+            "Xử lí khi sửa hoặc xoá"
+          ],
+          "interactiveIdea": "Thử xoá một bản ghi đang được tham chiếu để xem hệ quản trị ngăn lại thế nào."
+        },
+        {
+          "no": 23,
+          "title": "Bài 23. Thực hành truy xuất dữ liệu qua liên kết các bảng",
+          "slug": "bai-23-thuc-hanh-truy-xuat-du-lieu-qua-lien-ket-cac-bang",
+          "kind": "activity",
+          "keyIdeas": [
+            "Liên kết bảng bằng INNER JOIN",
+            "Chọn trường từ nhiều bảng",
+            "Kết hợp điều kiện lọc"
+          ],
+          "interactiveIdea": "Hoạt hình ghép dòng của hai bảng theo khoá để tạo bảng kết quả."
+        },
+        {
+          "no": 24,
+          "title": "Bài 24. Thực hành sao lưu dữ liệu",
+          "slug": "bai-24-thuc-hanh-sao-luu-du-lieu",
+          "kind": "activity",
+          "keyIdeas": [
+            "Sao lưu cơ sở dữ liệu ra tệp",
+            "Phục hồi từ bản sao lưu",
+            "Lập lịch sao lưu"
+          ],
+          "interactiveIdea": "Gây sự cố mất dữ liệu trên hệ thống ảo rồi phục hồi từ bản sao lưu phù hợp."
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "label": "Chủ đề 7",
+      "title": "Phần mềm chỉnh sửa ảnh và làm video",
+      "slug": "phan-mem-chinh-sua-anh-va-lam-video",
+      "strand": "ung-dung",
+      "volume": "Định hướng Tin học ứng dụng",
+      "lessons": [
+        {
+          "no": 25,
+          "title": "Bài 25. Phần mềm chỉnh sửa ảnh",
+          "slug": "bai-25-phan-mem-chinh-sua-anh",
+          "kind": "theory",
+          "keyIdeas": [
+            "Ảnh số và độ phân giải",
+            "Giao diện phần mềm chỉnh sửa ảnh",
+            "Phóng to, cắt và xoay ảnh"
+          ],
+          "interactiveIdea": "Cắt, xoay và đổi độ phân giải một ảnh mẫu để xem kích thước in và chất lượng thay đổi."
+        },
+        {
+          "no": 26,
+          "title": "Bài 26. Công cụ tinh chỉnh màu sắc và công cụ chọn",
+          "slug": "bai-26-cong-cu-tinh-chinh-mau-sac-va-cong-cu-chon",
+          "kind": "theory",
+          "keyIdeas": [
+            "Chỉnh độ sáng, độ tương phản",
+            "Cân bằng màu và sắc độ",
+            "Chọn vùng để chỉnh sửa"
+          ],
+          "interactiveIdea": "Chọn một vùng ảnh rồi kéo thanh trượt màu để thấy chỉ vùng đó thay đổi."
+        },
+        {
+          "no": 27,
+          "title": "Bài 27. Công cụ vẽ và một số ứng dụng",
+          "slug": "bai-27-cong-cu-ve-va-mot-so-ung-dung",
+          "kind": "theory",
+          "keyIdeas": ["Lớp ảnh", "Các công cụ vẽ và tô màu", "Tẩy, làm mờ khuyết điểm ảnh"],
+          "interactiveIdea": "Vẽ trên từng lớp ảnh, bật tắt lớp và xoá khuyết điểm bằng công cụ sao chép mẫu."
+        },
+        {
+          "no": 28,
+          "title": "Bài 28. Tạo ảnh động",
+          "slug": "bai-28-tao-anh-dong",
+          "kind": "theory",
+          "keyIdeas": [
+            "Khung hình của ảnh động",
+            "Hiệu ứng chuyển động từ lớp ảnh",
+            "Xuất ảnh động GIF"
+          ],
+          "interactiveIdea": "Sắp xếp khung hình và chỉnh thời gian hiển thị để tạo ảnh động ngay trên trang."
+        },
+        {
+          "no": 29,
+          "title": "Bài 29. Khám phá phần mềm làm phim",
+          "slug": "bai-29-kham-pha-phan-mem-lam-phim",
+          "kind": "theory",
+          "keyIdeas": [
+            "Giao diện phần mềm làm phim",
+            "Nhập tư liệu ảnh, video",
+            "Tạo phim từ ảnh và video có sẵn"
+          ],
+          "interactiveIdea": "Dòng thời gian ảo: kéo ảnh, video và âm thanh vào để dựng một đoạn phim ngắn."
+        },
+        {
+          "no": 30,
+          "title": "Bài 30. Biên tập phim",
+          "slug": "bai-30-bien-tap-phim",
+          "kind": "theory",
+          "keyIdeas": ["Chỉnh sửa hình ảnh và âm thanh", "Hiệu ứng chuyển cảnh", "Tạo phụ đề"],
+          "interactiveIdea": "Cắt đoạn phim, thêm chuyển cảnh và khớp phụ đề với lời thoại trên dòng thời gian."
+        },
+        {
+          "no": 31,
+          "title": "Bài 31. Thực hành tạo phim hoạt hình",
+          "slug": "bai-31-thuc-hanh-tao-phim-hoat-hinh",
+          "kind": "activity",
+          "keyIdeas": ["Xây dựng kịch bản", "Chuẩn bị nhân vật, bối cảnh", "Dựng và xuất phim"],
+          "interactiveIdea": "Lập bảng phân cảnh, đặt nhân vật và lời thoại rồi xem thử phim hoạt hình ngắn."
+        }
+      ]
+    },
+    {
+      "no": 9,
+      "label": "Chuyên đề 1",
+      "title": "Thực hành thiết kế thuật toán theo kĩ thuật đệ quy",
+      "slug": "cd-thuc-hanh-thiet-ke-thuat-toan-theo-ki-thuat-de-quy",
+      "strand": "chuyen-de",
+      "volume": "Chuyên đề học tập Tin học 11 – Định hướng Khoa học máy tính",
+      "lessons": [
+        {
+          "no": 1,
+          "title": "Bài 1. Đệ quy và hàm đệ quy",
+          "slug": "cd-bai-1-de-quy-va-ham-de-quy",
+          "kind": "chuyen-de",
+          "keyIdeas": ["Khái niệm đệ quy", "Phần cơ sở và phần đệ quy", "Lời gọi hàm đệ quy"],
+          "interactiveIdea": "Ngăn xếp lời gọi hiện ra từng tầng khi chạy hàm tính giai thừa."
+        },
+        {
+          "no": 2,
+          "title": "Bài 2. Thiết kế thuật toán đệ quy",
+          "slug": "cd-bai-2-thiet-ke-thuat-toan-de-quy",
+          "kind": "chuyen-de",
+          "keyIdeas": [
+            "Xác định phần cơ sở",
+            "Đưa bài toán về kích thước nhỏ hơn",
+            "So sánh đệ quy và lặp"
+          ],
+          "interactiveIdea": "Ghép phần cơ sở và phần đệ quy đúng cho từng bài toán rồi chạy thử."
+        },
+        {
+          "no": 3,
+          "title": "Bài 3. Thực hành giải toán theo kĩ thuật đệ quy",
+          "slug": "cd-bai-3-thuc-hanh-giai-toan-theo-ki-thuat-de-quy",
+          "kind": "chuyen-de",
+          "keyIdeas": [
+            "Bài toán số học bằng đệ quy",
+            "Bài toán trên dãy và xâu",
+            "Kiểm thử hàm đệ quy"
+          ],
+          "interactiveIdea": "Khung lập trình có cây lời gọi giúp tìm chỗ thiếu điều kiện dừng."
+        },
+        {
+          "no": 4,
+          "title": "Bài 4. Bài toán Tháp Hà Nội",
+          "slug": "cd-bai-4-bai-toan-thap-ha-noi",
+          "kind": "chuyen-de",
+          "keyIdeas": ["Phát biểu bài toán", "Lời giải đệ quy", "Số bước chuyển đĩa"],
+          "interactiveIdea": "Trò chơi Tháp Hà Nội, tự chơi rồi so với lời giải đệ quy từng bước."
+        },
+        {
+          "no": 5,
+          "title": "Bài 5. Thực hành thiết kế thuật toán theo kĩ thuật đệ quy",
+          "slug": "cd-bai-5-thuc-hanh-thiet-ke-thuat-toan-theo-ki-thuat-de-quy",
+          "kind": "chuyen-de",
+          "keyIdeas": [
+            "Phân tích bài toán tổng hợp",
+            "Cài đặt lời giải đệ quy",
+            "Đánh giá kết quả"
+          ],
+          "interactiveIdea": "Chuỗi bài tập đệ quy tăng dần độ khó có kiểm thử tự động."
+        }
+      ]
+    },
+    {
+      "no": 10,
+      "label": "Chuyên đề 2",
+      "title": "Thực hành thiết kế thuật toán theo kĩ thuật chia để trị",
+      "slug": "cd-thuc-hanh-thiet-ke-thuat-toan-theo-ki-thuat-chia-de-tri",
+      "strand": "chuyen-de",
+      "volume": "Chuyên đề học tập Tin học 11 – Định hướng Khoa học máy tính",
+      "lessons": [
+        {
+          "no": 6,
+          "title": "Bài 6. Ý tưởng và kĩ thuật chia để trị",
+          "slug": "cd-bai-6-y-tuong-va-ki-thuat-chia-de-tri",
+          "kind": "chuyen-de",
+          "keyIdeas": [
+            "Chia, trị và kết hợp",
+            "Tìm kiếm nhị phân theo chia để trị",
+            "Khi nào nên áp dụng"
+          ],
+          "interactiveIdea": "Cây chia bài toán: bấm để tách thành bài toán con rồi gộp kết quả."
+        },
+        {
+          "no": 7,
+          "title": "Bài 7. Thiết kế thuật toán theo kĩ thuật chia để trị",
+          "slug": "cd-bai-7-thiet-ke-thuat-toan-theo-ki-thuat-chia-de-tri",
+          "kind": "chuyen-de",
+          "keyIdeas": ["Các bước thiết kế", "Lời giải đệ quy tương ứng", "Đánh giá độ phức tạp"],
+          "interactiveIdea": "Điền ba bước chia, trị, kết hợp cho một bài toán và xem số phép toán so với cách trực tiếp."
+        },
+        {
+          "no": 8,
+          "title": "Bài 8. Thực hành thiết kế thuật toán tìm kiếm theo kĩ thuật chia để trị",
+          "slug": "cd-bai-8-thuc-hanh-thiet-ke-thuat-toan-tim-kiem-theo-ki-thuat-chia-de-tri",
+          "kind": "chuyen-de",
+          "keyIdeas": [
+            "Tìm vị trí đầu và cuối của phần tử",
+            "Đếm số lần xuất hiện trong dãy đã sắp xếp",
+            "Cài đặt với độ phức tạp O(log n)"
+          ],
+          "interactiveIdea": "Theo dõi hai lượt tìm kiếm nhị phân thu hẹp về vị trí đầu và vị trí cuối của một giá trị."
+        },
+        {
+          "no": 9,
+          "title": "Bài 9. Sắp xếp trộn",
+          "slug": "cd-bai-9-sap-xep-tron",
+          "kind": "chuyen-de",
+          "keyIdeas": [
+            "Trộn hai dãy đã sắp xếp",
+            "Thuật toán sắp xếp trộn",
+            "Độ phức tạp O(n log n)"
+          ],
+          "interactiveIdea": "Hoạt hình tách dãy và trộn lại, người học chọn phần tử tiếp theo khi trộn."
+        },
+        {
+          "no": 10,
+          "title": "Bài 10. Thực hành giải toán bằng kĩ thuật chia để trị",
+          "slug": "cd-bai-10-thuc-hanh-giai-toan-bang-ki-thuat-chia-de-tri",
+          "kind": "chuyen-de",
+          "keyIdeas": ["Nhận dạng bài toán phù hợp", "Cài đặt lời giải", "So sánh hiệu quả"],
+          "interactiveIdea": "Đấu tốc độ giữa lời giải trực tiếp và chia để trị khi tăng kích thước dữ liệu."
+        }
+      ]
+    },
+    {
+      "no": 11,
+      "label": "Chuyên đề 3",
+      "title": "Thực hành thiết kế thuật toán theo kĩ thuật duyệt",
+      "slug": "cd-thuc-hanh-thiet-ke-thuat-toan-theo-ki-thuat-duyet",
+      "strand": "chuyen-de",
+      "volume": "Chuyên đề học tập Tin học 11 – Định hướng Khoa học máy tính",
+      "lessons": [
+        {
+          "no": 11,
+          "title": "Bài 11. Bài toán tìm kiếm và kĩ thuật duyệt",
+          "slug": "cd-bai-11-bai-toan-tim-kiem-va-ki-thuat-duyet",
+          "kind": "chuyen-de",
+          "keyIdeas": [
+            "Không gian tìm kiếm",
+            "Duyệt toàn bộ các khả năng",
+            "Kiểm tra điều kiện nghiệm"
+          ],
+          "interactiveIdea": "Lưới các khả năng được duyệt lần lượt, tô màu khi gặp nghiệm."
+        },
+        {
+          "no": 12,
+          "title": "Bài 12. Thực hành kĩ thuật duyệt cho bài toán tìm kiếm",
+          "slug": "cd-bai-12-thuc-hanh-ki-thuat-duyet-cho-bai-toan-tim-kiem",
+          "kind": "chuyen-de",
+          "keyIdeas": [
+            "Duyệt bằng vòng lặp lồng nhau",
+            "Giảm số trường hợp cần xét",
+            "Cài đặt và kiểm thử"
+          ],
+          "interactiveIdea": "Chỉnh điều kiện lọc trong chương trình để giảm số trường hợp phải duyệt."
+        },
+        {
+          "no": 13,
+          "title": "Bài 13. Kĩ thuật duyệt quay lui",
+          "slug": "cd-bai-13-ki-thuat-duyet-quay-lui",
+          "kind": "chuyen-de",
+          "keyIdeas": ["Xây dựng nghiệm từng bước", "Quay lui khi gặp ngõ cụt", "Cây tìm kiếm"],
+          "interactiveIdea": "Cây tìm kiếm mở dần từng nhánh, thấy rõ lúc thuật toán quay lui."
+        },
+        {
+          "no": 14,
+          "title": "Bài 14. Thực hành kĩ thuật duyệt quay lui",
+          "slug": "cd-bai-14-thuc-hanh-ki-thuat-duyet-quay-lui",
+          "kind": "chuyen-de",
+          "keyIdeas": [
+            "Sinh các dãy, hoán vị",
+            "Mẫu chương trình quay lui",
+            "Kiểm tra điều kiện sớm"
+          ],
+          "interactiveIdea": "Hoàn thiện mẫu quay lui để liệt kê các cấu hình và xem cây duyệt tương ứng."
+        },
+        {
+          "no": 15,
+          "title": "Bài 15. Bài toán xếp hậu",
+          "slug": "cd-bai-15-bai-toan-xep-hau",
+          "kind": "chuyen-de",
+          "keyIdeas": [
+            "Điều kiện các quân hậu không ăn nhau",
+            "Biểu diễn lời giải",
+            "Lời giải quay lui"
+          ],
+          "interactiveIdea": "Bàn cờ tự xếp hậu, tô ô bị khống chế và chạy thuật toán quay lui từng bước."
+        },
+        {
+          "no": 16,
+          "title": "Bài 16. Thực hành thiết kế thuật toán theo kĩ thuật duyệt quay lui",
+          "slug": "cd-bai-16-thuc-hanh-thiet-ke-thuat-toan-theo-ki-thuat-duyet-quay-lui",
+          "kind": "chuyen-de",
+          "keyIdeas": ["Phân tích bài toán tổng hợp", "Cài đặt quay lui", "Đánh giá và cải tiến"],
+          "interactiveIdea": "Giải câu đố trên lưới bằng chương trình quay lui tự viết và đếm số bước thử."
+        }
+      ]
+    },
+    {
+      "no": 12,
+      "label": "Chuyên đề 1",
+      "title": "Thực hành sử dụng phần mềm vẽ trang trí",
+      "slug": "cd-thuc-hanh-su-dung-phan-mem-ve-trang-tri",
+      "strand": "chuyen-de",
+      "volume": "Chuyên đề học tập Tin học 11 – Định hướng Tin học ứng dụng",
+      "lessons": [
+        {
+          "no": 1,
+          "title": "Bài 1. Giới thiệu phần mềm vẽ trang trí",
+          "slug": "cd-bai-1-gioi-thieu-phan-mem-ve-trang-tri",
+          "kind": "chuyen-de",
+          "keyIdeas": [
+            "Chức năng của phần mềm vẽ trang trí",
+            "Giao diện và các công cụ",
+            "Tạo và lưu bản vẽ"
+          ],
+          "interactiveIdea": "Khám phá giao diện phần mềm vẽ mô phỏng qua các nhiệm vụ ngắn."
+        },
+        {
+          "no": 2,
+          "title": "Bài 2. Làm việc với đối tượng hình khối",
+          "slug": "cd-bai-2-lam-viec-voi-doi-tuong-hinh-khoi",
+          "kind": "chuyen-de",
+          "keyIdeas": ["Vẽ hình khối cơ bản", "Tô màu và viền", "Biến đổi, sao chép đối tượng"],
+          "interactiveIdea": "Tạo hoạ tiết đối xứng bằng cách sao chép và xoay một hình khối."
+        },
+        {
+          "no": 3,
+          "title": "Bài 3. Làm việc với đối tượng đường",
+          "slug": "cd-bai-3-lam-viec-voi-doi-tuong-duong",
+          "kind": "chuyen-de",
+          "keyIdeas": ["Vẽ đường thẳng, đường cong", "Chỉnh điểm neo", "Định dạng nét vẽ"],
+          "interactiveIdea": "Uốn đường cong theo hoạ tiết mẫu bằng cách kéo các điểm neo."
+        },
+        {
+          "no": 4,
+          "title": "Bài 4. Chỉnh sửa, ghép nối, kết nối các đối tượng đồ hoạ",
+          "slug": "cd-bai-4-chinh-sua-ghep-noi-ket-noi-cac-doi-tuong-do-hoa",
+          "kind": "chuyen-de",
+          "keyIdeas": ["Ghép và cắt đối tượng", "Kết nối các đường", "Nhóm và căn chỉnh"],
+          "interactiveIdea": "Lắp ghép các mảnh hình thành một hoạ tiết hoàn chỉnh bằng phép ghép và cắt."
+        },
+        {
+          "no": 5,
+          "title": "Bài 5. Thiết kế sản phẩm trang trí hoàn chỉnh",
+          "slug": "cd-bai-5-thiet-ke-san-pham-trang-tri-hoan-chinh",
+          "kind": "chuyen-de",
+          "keyIdeas": [
+            "Lên ý tưởng và phác thảo",
+            "Phối màu, bố cục",
+            "Hoàn thiện và xuất sản phẩm"
+          ],
+          "interactiveIdea": "Thiết kế tấm thiệp hoặc áp phích từ kho hoạ tiết và xem thử trên vật phẩm."
+        }
+      ]
+    },
+    {
+      "no": 13,
+      "label": "Chuyên đề 2",
+      "title": "Thực hành sử dụng phần mềm làm phim hoạt hình",
+      "slug": "cd-thuc-hanh-su-dung-phan-mem-lam-phim-hoat-hinh",
+      "strand": "chuyen-de",
+      "volume": "Chuyên đề học tập Tin học 11 – Định hướng Tin học ứng dụng",
+      "lessons": [
+        {
+          "no": 6,
+          "title": "Bài 6. Làm quen với phần mềm làm phim hoạt hình",
+          "slug": "cd-bai-6-lam-quen-voi-phan-mem-lam-phim-hoat-hinh",
+          "kind": "chuyen-de",
+          "keyIdeas": [
+            "Nguyên lí phim hoạt hình",
+            "Giao diện phần mềm",
+            "Khung hình và dòng thời gian"
+          ],
+          "interactiveIdea": "Kéo thanh dòng thời gian để thấy các khung hình nối nhau thành chuyển động."
+        },
+        {
+          "no": 7,
+          "title": "Bài 7. Thiết kế nhân vật hoạt hình",
+          "slug": "cd-bai-7-thiet-ke-nhan-vat-hoat-hinh",
+          "kind": "chuyen-de",
+          "keyIdeas": ["Tạo hình nhân vật", "Tư thế và biểu cảm", "Các bộ phận chuyển động"],
+          "interactiveIdea": "Ghép đầu, thân, tay chân và chỉnh khớp để tạo tư thế cho nhân vật."
+        },
+        {
+          "no": 8,
+          "title": "Bài 8. Thực hành sản xuất phim hoạt hình",
+          "slug": "cd-bai-8-thuc-hanh-san-xuat-phim-hoat-hinh",
+          "kind": "chuyen-de",
+          "keyIdeas": ["Kịch bản và phân cảnh", "Tạo chuyển động nhân vật", "Dựng cảnh phim"],
+          "interactiveIdea": "Đặt tư thế nhân vật ở các mốc thời gian và xem thử cảnh phim."
+        },
+        {
+          "no": 9,
+          "title": "Bài 9. Tạo các nguồn dữ liệu khác nhau cho phim hoạt hình",
+          "slug": "cd-bai-9-tao-cac-nguon-du-lieu-khac-nhau-cho-phim-hoat-hinh",
+          "kind": "chuyen-de",
+          "keyIdeas": ["Hình ảnh và bối cảnh", "Âm thanh, lời thoại", "Nhập dữ liệu vào phim"],
+          "interactiveIdea": "Gắn bối cảnh, nhạc nền và lời thoại từ kho tư liệu vào cảnh phim ảo."
+        },
+        {
+          "no": 10,
+          "title": "Bài 10. Ra mắt phim hoạt hình của em",
+          "slug": "cd-bai-10-ra-mat-phim-hoat-hinh-cua-em",
+          "kind": "chuyen-de",
+          "keyIdeas": ["Rà soát và hoàn thiện phim", "Xuất phim", "Giới thiệu và nhận góp ý"],
+          "interactiveIdea": "Chọn định dạng xuất phim và chấm sản phẩm theo bảng tiêu chí."
+        }
+      ]
+    },
+    {
+      "no": 14,
+      "label": "Chuyên đề 3",
+      "title": "Thực hành sử dụng phần mềm chỉnh sửa ảnh",
+      "slug": "cd-thuc-hanh-su-dung-phan-mem-chinh-sua-anh",
+      "strand": "chuyen-de",
+      "volume": "Chuyên đề học tập Tin học 11 – Định hướng Tin học ứng dụng",
+      "lessons": [
+        {
+          "no": 11,
+          "title": "Bài 11. Thao tác với các lớp ảnh",
+          "slug": "cd-bai-11-thao-tac-voi-cac-lop-anh",
+          "kind": "chuyen-de",
+          "keyIdeas": ["Khái niệm lớp ảnh", "Thứ tự và độ trong suốt", "Ghép ảnh từ nhiều lớp"],
+          "interactiveIdea": "Đổi thứ tự, ẩn hiện và chỉnh độ trong suốt các lớp để ghép ảnh theo mẫu."
+        },
+        {
+          "no": 12,
+          "title": "Bài 12. Tạo ảnh động",
+          "slug": "cd-bai-12-tao-anh-dong",
+          "kind": "chuyen-de",
+          "keyIdeas": [
+            "Mỗi lớp là một khung hình",
+            "Tạo chuỗi khung hình",
+            "Xem thử và xuất ảnh động"
+          ],
+          "interactiveIdea": "Biến các lớp ảnh thành khung hình và xem ảnh động chạy."
+        },
+        {
+          "no": 13,
+          "title": "Bài 13. Điều chỉnh thời gian trễ và tạo chữ động",
+          "slug": "cd-bai-13-dieu-chinh-thoi-gian-tre-va-tao-chu-dong",
+          "kind": "chuyen-de",
+          "keyIdeas": ["Thời gian trễ của khung hình", "Nhịp chuyển động", "Tạo chữ động"],
+          "interactiveIdea": "Chỉnh thời gian trễ từng khung và làm từng chữ cái xuất hiện lần lượt."
+        },
+        {
+          "no": 14,
+          "title": "Bài 14. Tạo hiệu ứng cho ảnh động",
+          "slug": "cd-bai-14-tao-hieu-ung-cho-anh-dong",
+          "kind": "chuyen-de",
+          "keyIdeas": ["Hiệu ứng có sẵn cho ảnh động", "Hiệu ứng chuyển ảnh", "Kết hợp hiệu ứng"],
+          "interactiveIdea": "Chọn hiệu ứng và số khung hình trung gian để so sánh độ mượt."
+        },
+        {
+          "no": 15,
+          "title": "Bài 15. Thực hành biên tập ảnh động",
+          "slug": "cd-bai-15-thuc-hanh-bien-tap-anh-dong",
+          "kind": "chuyen-de",
+          "keyIdeas": [
+            "Chỉnh sửa ảnh động có sẵn",
+            "Phối hợp ảnh, chữ và hiệu ứng",
+            "Tối ưu và xuất tệp"
+          ],
+          "interactiveIdea": "Biên tập một ảnh động mẫu sao cho đạt yêu cầu về thời lượng và dung lượng."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,270 @@
+{
+  "grade": 4,
+  "volumes": ["Sách giáo khoa (1 tập)"],
+  "chapters": [
+    {
+      "no": 1,
+      "label": "Chủ đề 1",
+      "title": "Máy tính và em",
+      "slug": "may-tinh-va-em",
+      "strand": "may-tinh-va-xa-hoi",
+      "volume": "Sách giáo khoa (1 tập)",
+      "lessons": [
+        {
+          "no": 1,
+          "title": "Bài 1. Phần cứng và phần mềm máy tính",
+          "slug": "bai-1-phan-cung-va-phan-mem-may-tinh",
+          "kind": "theory",
+          "keyIdeas": [
+            "Phân biệt phần cứng và phần mềm",
+            "Mối quan hệ giữa phần cứng và phần mềm",
+            "Sử dụng máy tính đúng cách"
+          ],
+          "interactiveIdea": "Phân loại các thẻ thiết bị và ứng dụng, rồi bỏ bớt một phần của điện thoại để xem còn chụp ảnh được không."
+        },
+        {
+          "no": 2,
+          "title": "Bài 2. Gõ bàn phím đúng cách",
+          "slug": "bai-2-go-ban-phim-dung-cach",
+          "kind": "theory",
+          "keyIdeas": [
+            "Vị trí xuất phát trên hàng phím cơ sở",
+            "Ngón tay phụ trách hàng phím số",
+            "Lợi ích của gõ đúng cách"
+          ],
+          "interactiveIdea": "Bài gõ hàng phím số có bàn tay minh hoạ chỉ ngón cần dùng và báo độ chính xác."
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "label": "Chủ đề 2",
+      "title": "Mạng máy tính và Internet",
+      "slug": "mang-may-tinh-va-internet",
+      "strand": "mang-va-internet",
+      "volume": "Sách giáo khoa (1 tập)",
+      "lessons": [
+        {
+          "no": 3,
+          "title": "Bài 3. Thông tin trên trang web",
+          "slug": "bai-3-thong-tin-tren-trang-web",
+          "kind": "theory",
+          "keyIdeas": [
+            "Các loại thông tin: văn bản, hình ảnh, âm thanh, video",
+            "Siêu liên kết trên trang web",
+            "Tác hại của trang web không phù hợp"
+          ],
+          "interactiveIdea": "Trang web mô phỏng để học sinh chỉ ra từng loại thông tin và tìm các siêu liên kết."
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "label": "Chủ đề 3",
+      "title": "Tổ chức lưu trữ, tìm kiếm và trao đổi thông tin",
+      "slug": "to-chuc-luu-tru-tim-kiem-va-trao-doi-thong-tin",
+      "strand": "du-lieu",
+      "volume": "Sách giáo khoa (1 tập)",
+      "lessons": [
+        {
+          "no": 4,
+          "title": "Bài 4. Tìm kiếm thông tin trên Internet",
+          "slug": "bai-4-tim-kiem-thong-tin-tren-internet",
+          "kind": "theory",
+          "keyIdeas": [
+            "Xác định từ khoá",
+            "Các bước dùng máy tìm kiếm",
+            "Nhận xét và chọn kết quả tìm được"
+          ],
+          "interactiveIdea": "Máy tìm kiếm mô phỏng cho thử nhiều từ khoá và so sánh danh sách kết quả nhận được."
+        },
+        {
+          "no": 5,
+          "title": "Bài 5. Thao tác với tệp và thư mục",
+          "slug": "bai-5-thao-tac-voi-tep-va-thu-muc",
+          "kind": "theory",
+          "keyIdeas": [
+            "Tạo, đổi tên, xoá tệp và thư mục",
+            "Sao chép và di chuyển",
+            "Tác hại khi thao tác nhầm"
+          ],
+          "interactiveIdea": "Biến cây thư mục ban đầu thành cây thư mục mẫu với ít thao tác sao chép, di chuyển nhất."
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "label": "Chủ đề 4",
+      "title": "Đạo đức, pháp luật và văn hoá trong môi trường số",
+      "slug": "dao-duc-phap-luat-va-van-hoa-trong-moi-truong-so",
+      "strand": "dao-duc-phap-luat",
+      "volume": "Sách giáo khoa (1 tập)",
+      "lessons": [
+        {
+          "no": 6,
+          "title": "Bài 6. Sử dụng phần mềm khi được phép",
+          "slug": "bai-6-su-dung-phan-mem-khi-duoc-phep",
+          "kind": "theory",
+          "keyIdeas": [
+            "Phần mềm miễn phí và không miễn phí",
+            "Phần mềm có bản quyền",
+            "Chỉ dùng phần mềm khi được phép"
+          ],
+          "interactiveIdea": "Xử lí các tình huống cài phần mềm và chọn cách làm đúng về bản quyền."
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "label": "Chủ đề 5",
+      "title": "Ứng dụng tin học",
+      "slug": "ung-dung-tin-hoc",
+      "strand": "ung-dung",
+      "volume": "Sách giáo khoa (1 tập)",
+      "lessons": [
+        {
+          "no": 7,
+          "title": "Bài 7. Tạo bài trình chiếu",
+          "slug": "bai-7-tao-bai-trinh-chieu",
+          "kind": "theory",
+          "keyIdeas": [
+            "Gõ chữ tiếng Việt",
+            "Tạo văn bản trên trang chiếu",
+            "Chèn hình ảnh và lưu tệp"
+          ],
+          "interactiveIdea": "Bộ gõ Telex mô phỏng hiện từng phím cần gõ để tạo ra chữ tiếng Việt có dấu trên trang chiếu."
+        },
+        {
+          "no": 8,
+          "title": "Bài 8. Định dạng văn bản trên trang chiếu",
+          "slug": "bai-8-dinh-dang-van-ban-tren-trang-chieu",
+          "kind": "theory",
+          "keyIdeas": [
+            "Phông chữ, kiểu chữ, cỡ chữ, màu chữ",
+            "Tạo gạch đầu dòng",
+            "Thực hành định dạng theo mẫu"
+          ],
+          "interactiveIdea": "Chỉnh phông, cỡ, kiểu và màu chữ của một trang chiếu cho đến khi giống trang mẫu."
+        },
+        {
+          "no": 9,
+          "title": "Bài 9. Hiệu ứng chuyển trang",
+          "slug": "bai-9-hieu-ung-chuyen-trang",
+          "kind": "theory",
+          "keyIdeas": [
+            "Hiệu ứng chuyển trang là gì",
+            "Chọn hiệu ứng cho từng trang chiếu",
+            "Dùng hiệu ứng hợp lí"
+          ],
+          "interactiveIdea": "Chọn hiệu ứng cho bốn trang chiếu mẫu rồi chiếu thử để so sánh cảm giác khi xem."
+        },
+        {
+          "no": 10,
+          "title": "Bài 10. Phần mềm soạn thảo văn bản",
+          "slug": "bai-10-phan-mem-soan-thao-van-ban",
+          "kind": "theory",
+          "keyIdeas": [
+            "Khởi động phần mềm và gõ văn bản",
+            "Xoá và sửa văn bản sau khi gõ",
+            "Mở và lưu tệp văn bản"
+          ],
+          "interactiveIdea": "Trình soạn thảo nhỏ yêu cầu gõ một khổ thơ rồi dùng phím Delete và Backspace để sửa lỗi."
+        },
+        {
+          "no": 11,
+          "title": "Bài 11. Chỉnh sửa văn bản",
+          "slug": "bai-11-chinh-sua-van-ban",
+          "kind": "theory",
+          "keyIdeas": [
+            "Chọn một phần văn bản",
+            "Sao chép và di chuyển văn bản",
+            "Chèn hình ảnh vào văn bản"
+          ],
+          "interactiveIdea": "Hoàn thành khổ thơ có từ lặp lại bằng cắt, sao chép, dán và đếm số phím tiết kiệm được."
+        },
+        {
+          "no": 12,
+          "title": "Bài 12A. Thực hành đa phương tiện",
+          "slug": "bai-12a-thuc-hanh-da-phuong-tien",
+          "kind": "practice",
+          "keyIdeas": [
+            "Xem video về lịch sử, văn hoá trên máy tính",
+            "Sản phẩm đa phương tiện kết hợp chữ, ảnh, âm thanh, video",
+            "Kể lại điều đã biết thêm"
+          ],
+          "interactiveIdea": "Dòng thời gian văn hoá, lịch sử với các đoạn đa phương tiện ngắn và câu hỏi sau mỗi đoạn."
+        },
+        {
+          "no": 12,
+          "title": "Bài 12B. Phần mềm luyện gõ bàn phím",
+          "slug": "bai-12b-phan-mem-luyen-go-ban-phim",
+          "kind": "practice",
+          "keyIdeas": [
+            "Chọn bài luyện trong phần mềm luyện gõ",
+            "Dùng phím Shift để gõ chữ hoa và kí tự trên",
+            "Luyện gõ từ và hàng phím số"
+          ],
+          "interactiveIdea": "Trò chơi gõ các từ chỉ màu sắc, có chữ hoa cần dùng phím Shift, đo tốc độ và độ chính xác."
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "label": "Chủ đề 6",
+      "title": "Giải quyết vấn đề với sự trợ giúp của máy tính",
+      "slug": "giai-quyet-van-de-voi-su-tro-giup-cua-may-tinh",
+      "strand": "lap-trinh",
+      "volume": "Sách giáo khoa (1 tập)",
+      "lessons": [
+        {
+          "no": 13,
+          "title": "Bài 13. Chơi với máy tính",
+          "slug": "bai-13-choi-voi-may-tinh",
+          "kind": "theory",
+          "keyIdeas": [
+            "Chương trình máy tính gồm các lệnh theo thứ tự",
+            "Làm quen với Scratch",
+            "Chạy và dừng chương trình"
+          ],
+          "interactiveIdea": "Chạy chương trình điều khiển rô-bốt có sẵn và theo dõi lệnh nào đang được thực hiện."
+        },
+        {
+          "no": 14,
+          "title": "Bài 14. Khám phá môi trường lập trình trực quan",
+          "slug": "bai-14-kham-pha-moi-truong-lap-trinh-truc-quan",
+          "kind": "theory",
+          "keyIdeas": [
+            "Lệnh và nhóm lệnh",
+            "Kéo thả, ghép và xoá lệnh",
+            "Điều khiển nhân vật di chuyển và quay"
+          ],
+          "interactiveIdea": "Ghép các khối lệnh di chuyển và quay để nhân vật vẽ một hình tam giác."
+        },
+        {
+          "no": 15,
+          "title": "Bài 15. Tạo chương trình máy tính để diễn tả ý tưởng",
+          "slug": "bai-15-tao-chuong-trinh-may-tinh-de-dien-ta-y-tuong",
+          "kind": "theory",
+          "keyIdeas": [
+            "Từ ý tưởng câu chuyện đến chương trình",
+            "Thay đổi nhân vật và phông nền sân khấu",
+            "Dùng lệnh diễn tả hành động"
+          ],
+          "interactiveIdea": "Chọn nhân vật, sân khấu và ghép lệnh để kể một câu chuyện ngắn về khu vườn hoặc bể cá."
+        },
+        {
+          "no": 16,
+          "title": "Bài 16. Chương trình của em",
+          "slug": "bai-16-chuong-trinh-cua-em",
+          "kind": "practice",
+          "keyIdeas": [
+            "Thêm và xoá nhân vật",
+            "Tạo chương trình cho từng nhân vật",
+            "Chạy, quan sát và hoàn thiện chương trình"
+          ],
+          "interactiveIdea": "Mở rộng bể cá cảnh bằng cách thêm nhiều nhân vật cá và viết lệnh riêng cho từng con."
+        }
+      ]
+    }
+  ]
+}
