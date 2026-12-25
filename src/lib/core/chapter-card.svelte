@@ -5,12 +5,12 @@
   import { chapterStatus, showsAuthoringStatus } from './chapter-status.js';
   import { progress, startedCount } from './progress.js';
   import { hub as copy } from './copy.vi.js';
-  import { hubCard } from './ui.js';
+  import { hubCard, stubCard } from './ui.js';
 
   /**
    * A chapter link with its live lesson count. The badge says `k/n bài`
    * when only some lessons are live and disappears once all are. Chapters with
-   * no lesson yet are dimmed but stay clickable. After mount, the count line of
+   * no lesson yet get a dashed border but stay clickable. After mount, the count line of
    * a chapter the viewer has worked on says how many of its lessons have a
    * solved exercise instead.
    * @type {{ chapter: import('#lib/curriculum/index.js').ChapterCardView }}
@@ -33,7 +33,7 @@
 
 <a
   href={resolve(/** @type {'/'} */ (chapter.path))}
-  class="flex h-full flex-col gap-2 {hubCard} {live ? '' : 'opacity-75'}"
+  class="flex h-full flex-col gap-2 {live ? hubCard : stubCard}"
 >
   <div class="flex items-start justify-between gap-3">
     <span class="text-xs font-semibold uppercase tracking-wide text-slate-500">

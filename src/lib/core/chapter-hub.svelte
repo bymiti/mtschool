@@ -12,11 +12,11 @@
   import { hub as copy, practice } from './copy.vi.js';
   import { bandOf } from './band.js';
   import { subjectName } from './subjects.js';
-  import { hubCard, pageTitle } from './ui.js';
+  import { hubCard, pageTitle, stubCard } from './ui.js';
 
   /**
    * A chapter's lessons with their kind and live / "Sắp ra mắt" status. Stub
-   * lessons are dimmed but stay clickable, so navigation is complete.
+   * lessons get a dashed border but stay clickable, so navigation is complete.
    * `practiceCounts` is the number of exercises per lesson slug; with it, each
    * lesson the viewer has worked on shows "k/n" or "Xong". That is read from
    * storage after mount, so the first render equals the prerendered page.
@@ -81,9 +81,9 @@
       <li>
         <a
           href={resolve(/** @type {'/'} */ (l.path))}
-          class="flex min-h-12 flex-col gap-1 sm:flex-row sm:items-center sm:justify-between {hubCard} {l.live
-            ? ''
-            : 'opacity-75'}"
+          class="flex min-h-12 flex-col gap-1 sm:flex-row sm:items-center sm:justify-between {l.live
+            ? hubCard
+            : stubCard}"
         >
           <span>
             <span class="block font-semibold text-slate-900">{l.title}</span>

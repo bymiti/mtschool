@@ -25,6 +25,9 @@ export const hubCardShape = `rounded-[var(--card-radius)] p-[var(--hub-pad)] tra
 /** A hub link card on white. */
 export const hubCard = `${hubCardShape} border border-slate-200 bg-white`;
 
+/** The same card for what is not written yet; its text keeps full contrast. */
+export const stubCard = `${hubCardShape} border border-dashed border-slate-400 bg-white`;
+
 /**
  * Class of a page's `h1`: bold and large up to grade 9, calmer in thpt.
  * @param {import('./band.js').Band} band
