@@ -4,4 +4,4 @@
   let { data } = $props();
 </script>
 
-<GlossaryPage sections={data.sections} />
+<GlossaryPage subject={data.subject} sections={data.sections} />

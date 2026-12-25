@@ -10,7 +10,7 @@ export default [
     term: 'ampe kế',
     en: 'ammeter',
     def: 'Dụng cụ đo cường độ dòng điện, mắc nối tiếp với dụng cụ cần đo, chốt (+) nối về phía cực dương của nguồn điện.',
-    lesson: 'bai-mo-dau/bai-1-su-dung-mot-so-hoa-chat-thiet-bi-co-ban-trong-phong-thi-nghiem',
+    lesson: 'mo-dau/su-dung-mot-so-hoa-chat-thiet-bi-co-ban-trong-phong-thi-nghiem',
     see: ['cuong-do-dong-dien', 'von-ke'],
   },
   {
@@ -18,7 +18,7 @@ export default [
     term: 'vôn kế',
     en: 'voltmeter',
     def: 'Dụng cụ đo hiệu điện thế, mắc song song với dụng cụ cần đo, chốt (+) nối về phía cực dương của nguồn điện.',
-    lesson: 'bai-mo-dau/bai-1-su-dung-mot-so-hoa-chat-thiet-bi-co-ban-trong-phong-thi-nghiem',
+    lesson: 'mo-dau/su-dung-mot-so-hoa-chat-thiet-bi-co-ban-trong-phong-thi-nghiem',
     see: ['hieu-dien-the', 'ampe-ke'],
   },
   {

@@ -253,7 +253,7 @@ export default [
     en: "Ohm's law for a closed circuit",
     def: 'Cường độ dòng điện trong mạch kín tỉ lệ thuận với suất điện động của nguồn và tỉ lệ nghịch với điện trở toàn phần của mạch: I = ℰ/(R + r).',
     lesson: 'dong-dien-mach-dien/bai-24-nguon-dien',
-    see: ['suat-dien-dong', 'dien-tro-trong', 'lop-9/dinh-luat-ohm'],
+    see: ['suat-dien-dong', 'dien-tro-trong', 'khoa-hoc-tu-nhien/lop-9/dinh-luat-ohm'],
   },
   {
     id: 'dinh-luat-joule-lenz',

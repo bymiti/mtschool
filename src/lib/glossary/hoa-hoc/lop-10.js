@@ -92,7 +92,7 @@ export default [
     en: 'group',
     def: 'Tập hợp các nguyên tố có cấu hình electron tương tự nhau nên tính chất hoá học gần giống nhau, xếp thành một cột.',
     lesson: CAU_TAO_BTH,
-    see: ['lop-7/chu-ki'],
+    see: ['khoa-hoc-tu-nhien/lop-7/chu-ki'],
   },
   {
     id: 'do-am-dien',
@@ -318,7 +318,7 @@ export default [
     en: 'activation energy',
     def: 'Năng lượng tối thiểu mà các hạt chất đầu cần có để va chạm giữa chúng gây ra phản ứng hoá học, kí hiệu Eₐ. Chất xúc tác làm giảm năng lượng này.',
     lesson: CD_HOAT_HOA,
-    see: ['lop-8/chat-xuc-tac'],
+    see: ['khoa-hoc-tu-nhien/lop-8/chat-xuc-tac'],
     aka: ['Ea'],
   },
   {

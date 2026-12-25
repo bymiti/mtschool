@@ -121,7 +121,7 @@ export default [
     en: 'force of gravity',
     def: 'Lực hấp dẫn do Trái Đất tác dụng lên vật, gây ra gia tốc rơi tự do. Trọng lực có phương thẳng đứng, chiều từ trên xuống, đặt tại trọng tâm và có độ lớn P = mg.',
     lesson: 'dong-luc-hoc/bai-17-trong-luc-va-luc-cang',
-    see: ['lop-6/trong-luong'],
+    see: ['khoa-hoc-tu-nhien/lop-6/trong-luong'],
     aka: ['P'],
   },
   {
@@ -138,7 +138,7 @@ export default [
     en: 'static friction',
     def: 'Lực xuất hiện ở mặt tiếp xúc khi có lực tác dụng lên vật mà vật vẫn đứng yên. Nó ngược chiều và có độ lớn bằng thành phần song song với mặt tiếp xúc của lực đó.',
     lesson: 'dong-luc-hoc/bai-18-luc-ma-sat',
-    see: ['luc-ma-sat-truot', 'lop-6/luc-ma-sat'],
+    see: ['luc-ma-sat-truot', 'khoa-hoc-tu-nhien/lop-6/luc-ma-sat'],
   },
   {
     id: 'luc-ma-sat-truot',
@@ -161,7 +161,7 @@ export default [
     en: 'couple',
     def: 'Hệ hai lực song song, ngược chiều, cùng độ lớn, cùng đặt vào một vật. Hợp lực bằng 0 nên ngẫu lực chỉ làm vật quay, với moment M = F.d, d là khoảng cách hai giá.',
     lesson: 'dong-luc-hoc/bai-21-moment-luc-can-bang-cua-vat-ran',
-    see: ['lop-8/moment-luc'],
+    see: ['khoa-hoc-tu-nhien/lop-8/moment-luc'],
   },
   {
     id: 'cong-co-hoc',
@@ -186,7 +186,7 @@ export default [
     en: 'kinetic energy',
     def: 'Năng lượng vật có do chuyển động: Wđ = ½mv². Theo định lí động năng, độ biến thiên động năng của vật bằng công của lực (hợp lực) tác dụng lên vật.',
     lesson: 'nang-luong-cong-cong-suat/bai-25-dong-nang-the-nang',
-    see: ['lop-6/dong-nang'],
+    see: ['khoa-hoc-tu-nhien/lop-6/dong-nang'],
     aka: ['Wđ'],
   },
   {
@@ -212,7 +212,7 @@ export default [
     en: 'efficiency',
     def: 'Tỉ số giữa năng lượng có ích và năng lượng toàn phần, thường tính theo phần trăm: H = Wci/Wtp · 100%, luôn nhỏ hơn 100%.',
     lesson: 'nang-luong-cong-cong-suat/bai-27-hieu-suat',
-    see: ['lop-6/nang-luong-hao-phi'],
+    see: ['khoa-hoc-tu-nhien/lop-6/nang-luong-hao-phi'],
     aka: ['H'],
   },
   {
@@ -296,7 +296,7 @@ export default [
     en: 'elastic limit',
     def: 'Giới hạn mà trong đó vật rắn còn giữ được tính đàn hồi. Lực vượt quá giới hạn này thì vật không lấy lại được hình dạng và kích thước ban đầu.',
     lesson: 'bien-dang-cua-vat-ran-ap-suat-chat-long/bai-33-bien-dang-cua-vat-ran',
-    see: ['lop-6/bien-dang-dan-hoi'],
+    see: ['khoa-hoc-tu-nhien/lop-6/bien-dang-dan-hoi'],
   },
   {
     id: 'dinh-luat-hooke',
@@ -312,7 +312,7 @@ export default [
     en: 'liquid pressure',
     def: 'Áp suất tại độ sâu h trong chất lỏng đứng yên: p = pa + ρgh, với pa là áp suất khí quyển trên mặt thoáng. Các điểm trên cùng mặt phẳng ngang có cùng áp suất.',
     lesson: 'bien-dang-cua-vat-ran-ap-suat-chat-long/bai-34-khoi-luong-rieng-ap-suat-chat-long',
-    see: ['lop-8/ap-suat'],
+    see: ['khoa-hoc-tu-nhien/lop-8/ap-suat'],
   },
   {
     id: 'dinh-luat-pascal',

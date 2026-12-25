@@ -1,46 +1,66 @@
-import { grades, lesson as findLesson, lessonPath, lessonStatus } from '#lib/curriculum/index.js';
-import { KID_MAX_GRADE } from './band.js';
+import { t } from '#lib/i18n/index.js';
+import { gradeNumber, gradeSlug, lessonPath } from '#lib/curriculum/index.js';
+import { grades, lesson as findLesson, lessonStatus } from '#lib/curriculum/index.server.js';
+import { KID_MAX_GRADE, bandOf } from './band.js';
 import { fold } from './fold.js';
+import { glossaryPath } from './glossary-search.js';
 import { oldToneMarks } from './tone-marks.js';
 
 export { fold };
 
 /**
- * The "Thuật ngữ" glossary: one site-owned data file per grade,
- * `src/lib/glossary/lop-<N>.js`, each a default-exported array of entries.
- * Only server code (the glossary page and lesson loads) imports this module,
- * so glossary data never ships in a client chunk.
+ * The "Thuật ngữ" glossary of the textbook subjects: one data file per grade,
+ * `src/lib/glossary/<mon>/lop-<N>.js`, or several parts of one grade,
+ * `lop-<N>.<part>.js`, each a default-exported array of entries. Only server code
+ * (the glossary pages and lesson loads) imports this module, so glossary data
+ * never ships in a client chunk. Subjects are given by slug.
  */
+
+/** @typedef {import('#lib/curriculum/index.js').GradeKey} GradeKey */
 
 /**
  * One glossary entry, as a data file writes it.
  * @typedef {object} GlossaryEntry
- * @property {string} id Kebab-case ASCII of the term, unique inside its file.
+ * @property {string} id Kebab-case ASCII of the term, unique in its grade.
  * @property {string} term The Vietnamese term, lower case unless a proper name.
  * @property {string} en The standard English name, singular.
  * @property {string} def Plain text, one or two sentences, ending with a full stop.
  * @property {string} lesson `<chapter slug>/<lesson slug>` of the grade's lesson that defines it.
- * @property {string[]} [see] Related entries: an `id` of the same grade, or `lop-N/<id>`.
+ * @property {string[]} [see] Related entries: an `id` of the same grade, `lop-N/<id>` of
+ *   the same subject, or `<mon>/lop-N/<id>`.
  * @property {string[]} [aka] Other names, symbols or abbreviations, searchable.
  */
 
-/** @typedef {{ grade: number, entries: GlossaryEntry[] }} GlossaryFile */
+/**
+ * One data file. `part` is set when the grade is split over several files.
+ * @typedef {{ subject: string, grade: number, part?: string, entries: GlossaryEntry[] }} GlossaryFile
+ */
+
+/**
+ * A link to another entry. `page` is the root-relative glossary page that holds
+ * it, set only when that is another subject's page. `english` as in `GlossaryItem`.
+ * @typedef {{ anchor: string, term: string, page?: string, english?: boolean }} SeeLink
+ */
 
 /**
  * An entry ready for the page, links resolved. It carries no search key: the
  * page derives one with `searchKey` (`glossary-search.js`), so the inline
  * hydration data holds each name once.
  * @typedef {object} GlossaryItem
- * @property {string} anchor `lop-N-<id>`, the element id on `/thuat-ngu/`.
+ * @property {string} anchor The element id on the subject's glossary page.
  * @property {string} term
- * @property {string} en
+ * @property {string} en The name in the other language: English, or Vietnamese when `english`.
+ * @property {boolean} [english] Set when `term` itself is English.
  * @property {string} def
  * @property {string[]} aka
  * @property {{ title: string, path: string }} lesson
- * @property {Array<{ anchor: string, term: string }>} see
+ * @property {SeeLink[]} see
  */
 
-/** @typedef {{ grade: number, entries: GlossaryItem[] }} GlossarySection */
+/**
+ * One section of a subject's glossary page. `id` is its element id.
+ * @typedef {{ id: string, label: string, band: import('./band.js').Band, entries: GlossaryItem[] }} GlossarySection
+ */
 
 /** @typedef {{ anchor: string, term: string }} LessonTerm */
 
@@ -48,8 +68,9 @@ export { fold };
 export const DEF_MAX = 240;
 export const KID_DEF_MAX = 140;
 
-/** Entries per grade file: the floor is `max(MIN_TERMS, ⌈theory lessons ÷ 3⌉)`. */
+/** Entries of a grade, all its files together: the floor is `max(MIN_TERMS, ⌈theory lessons ÷ 3⌉)`. */
 export const MIN_TERMS = 8;
+/** Entries of one file. */
 export const MAX_TERMS = 60;
 export const MAX_PER_LESSON = 4;
 
@@ -57,19 +78,23 @@ export const MAX_PER_LESSON = 4;
 const KEYS = { id: true, term: true, en: true, def: true, lesson: true, see: false, aka: false };
 
 const ID_RE = /^[a-z0-9]+(-[a-z0-9]+)*$/;
-const SEE_RE = /^(?:lop-(\d+)\/)?([a-z0-9]+(?:-[a-z0-9]+)*)$/;
+const SEE_RE = /^(?:(?:([a-z]+(?:-[a-z]+)*)\/)?lop-(\d+)\/)?([a-z0-9]+(?:-[a-z0-9]+)*)$/;
+const FILE_RE = /\/([^/]+)\/lop-(\d+)(?:\.([a-z-]+))?\.js$/;
 
 const collator = new Intl.Collator('vi');
 
 const modules = /** @type {Record<string, GlossaryEntry[]>} */ (
-  import.meta.glob('/src/lib/glossary/lop-*.js', { eager: true, import: 'default' })
+  import.meta.glob('/src/lib/glossary/*/lop-*.js', { eager: true, import: 'default' })
 );
 
-/** Every glossary file on disk, by ascending grade. */
+/** Every glossary file on disk, by subject, then by ascending grade. */
 export const glossaryFiles = /** @type {GlossaryFile[]} */ (
   Object.entries(modules)
-    .map(([path, entries]) => ({ grade: Number(/lop-(\d+)\.js$/.exec(path)?.[1]), entries }))
-    .sort((a, b) => a.grade - b.grade)
+    .map(([path, entries]) => {
+      const [, subject, grade, part] = FILE_RE.exec(path) ?? [];
+      return { subject, grade: Number(grade), part, entries };
+    })
+    .sort((a, b) => a.subject.localeCompare(b.subject) || a.grade - b.grade)
 );
 
 /**
@@ -81,69 +106,93 @@ export function anchorOf(grade, id) {
 }
 
 /**
- * The grade and id a `see` reference points at, from an entry of `grade`.
+ * The entry a `see` reference points at, from an entry of `subject` and `grade`.
+ * @param {string} subject
  * @param {number} grade
  * @param {string} ref
- * @returns {{ grade: number, id: string } | null}
+ * @returns {{ subject: string, grade: number, id: string } | null}
  */
-export function parseSee(grade, ref) {
+export function parseSee(subject, grade, ref) {
   const m = SEE_RE.exec(ref);
   if (!m) return null;
-  return { grade: m[1] ? Number(m[1]) : grade, id: m[2] };
+  return { subject: m[1] ?? subject, grade: m[2] ? Number(m[2]) : grade, id: m[3] };
 }
 
 /**
+ * Entries of one grade, its files joined.
  * @param {GlossaryFile[]} files
+ * @param {string} subject
  * @param {number} grade
- * @param {string} id
  */
-function findEntry(files, grade, id) {
-  return files.find((f) => f.grade === grade)?.entries.find((e) => e.id === id);
+function entriesOf(files, subject, grade) {
+  return files.filter((f) => f.subject === subject && f.grade === grade).flatMap((f) => f.entries);
 }
 
 /** @param {GlossaryEntry[]} entries */
 const sorted = (entries) => [...entries].sort((a, b) => collator.compare(a.term, b.term));
 
 /**
- * The page's sections: one per curriculum grade, in grade order, entries
- * sorted alphabetically in Vietnamese. A grade with no entries yet keeps its
- * (empty) section, so `/thuat-ngu/#lop-N` links from the grade hubs resolve.
+ * The sections of a subject's page: one per grade that has entries, in grade
+ * order, entries sorted alphabetically in Vietnamese. A grade without a section
+ * has no `#lop-N` on the page, so nothing may link to it.
+ * @param {string} subject
  * @param {GlossaryFile[]} [files]
  * @returns {GlossarySection[]}
  */
-export function termsByGrade(files = glossaryFiles) {
-  return grades().map(({ grade }) => ({
-    grade,
-    entries: sorted(files.find((f) => f.grade === grade)?.entries ?? []).map((e) => {
-      const [chapter, slug] = e.lesson.split('/');
-      const l = findLesson(grade, chapter, slug);
-      return {
-        anchor: anchorOf(grade, e.id),
-        term: e.term,
-        en: e.en,
-        def: e.def,
-        aka: e.aka ?? [],
-        lesson: { title: l?.title ?? e.lesson, path: lessonPath(grade, chapter, slug) },
-        see: (e.see ?? []).flatMap((ref) => {
-          const to = parseSee(grade, ref);
-          const target = to && findEntry(files, to.grade, to.id);
-          return to && target ? [{ anchor: anchorOf(to.grade, to.id), term: target.term }] : [];
-        }),
-      };
-    }),
-  }));
+export function termsByGrade(subject, files = glossaryFiles) {
+  return grades(subject).flatMap(({ grade }) => {
+    const entries = entriesOf(files, subject, grade);
+    if (!entries.length) return [];
+    const id = gradeSlug(grade);
+    return {
+      id,
+      label: t().grades[id],
+      band: bandOf(grade),
+      entries: sorted(entries).map((e) => {
+        const [chapter, slug] = e.lesson.split('/');
+        const l = findLesson(subject, grade, chapter, slug);
+        return {
+          anchor: anchorOf(grade, e.id),
+          term: e.term,
+          en: e.en,
+          def: e.def,
+          aka: e.aka ?? [],
+          lesson: { title: l?.title ?? e.lesson, path: lessonPath(subject, grade, chapter, slug) },
+          see: (e.see ?? []).flatMap((ref) => seeLink(files, subject, grade, ref)),
+        };
+      }),
+    };
+  });
+}
+
+/**
+ * The link of one `see` reference, or nothing when it has no entry.
+ * @param {GlossaryFile[]} files
+ * @param {string} subject
+ * @param {number} grade
+ * @param {string} ref
+ * @returns {SeeLink[]}
+ */
+function seeLink(files, subject, grade, ref) {
+  const to = parseSee(subject, grade, ref);
+  const target = to && entriesOf(files, to.subject, to.grade).find((e) => e.id === to.id);
+  if (!to || !target) return [];
+  const link = { anchor: anchorOf(to.grade, to.id), term: target.term };
+  return [to.subject === subject ? link : { ...link, page: glossaryPath(to.subject) }];
 }
 
 /**
  * Entries a lesson defines, for its "Thuật ngữ trong bài" block.
- * @param {number} grade
+ * @param {string} subject
+ * @param {GradeKey} g
  * @param {string} chapter chapter slug
  * @param {string} lesson lesson slug
  * @param {GlossaryFile[]} [files]
  * @returns {LessonTerm[]}
  */
-export function termsForLesson(grade, chapter, lesson, files = glossaryFiles) {
-  const entries = files.find((f) => f.grade === grade)?.entries ?? [];
+export function termsForLesson(subject, g, chapter, lesson, files = glossaryFiles) {
+  const grade = gradeNumber(g);
+  const entries = entriesOf(files, subject, grade);
   return sorted(entries.filter((e) => e.lesson === `${chapter}/${lesson}`)).map((e) => ({
     anchor: anchorOf(grade, e.id),
     term: e.term,
@@ -174,22 +223,37 @@ function defError(def, term, grade) {
 }
 
 /**
- * Every rule a set of glossary files breaks, as `lop-N/<id>: message` lines.
- * An empty file is allowed (its grade is not written yet); a written file must
- * meet the per-grade count.
- * @param {GlossaryFile[]} [files]
+ * Every rule a subject's glossary files break, as `lop-N/<id>: message` lines
+ * (`lop-N.<part>/<id>` for a grade in parts). Ids, terms and the entries per
+ * lesson are counted over all parts of a grade. An empty grade is allowed (it is
+ * not written yet); a written one must meet the per-grade count.
+ * @param {string} subject
+ * @param {GlossaryFile[]} [files] files of any subject; the others only answer `see`
  * @returns {string[]}
  */
-export function glossaryErrors(files = glossaryFiles) {
+export function glossaryErrors(subject, files = glossaryFiles) {
   /** @type {string[]} */
   const errors = [];
-  const byGrade = new Map(grades().map((g) => [g.grade, g]));
+  const byGrade = new Map(
+    grades(subject).map((g) => [
+      g.grade,
+      {
+        theory: g.chapters.flatMap((c) => c.lessons).filter((l) => l.kind === 'theory').length,
+        count: 0,
+        ids: new Set(),
+        terms: new Set(),
+        /** @type {Map<string, number>} */
+        perLesson: new Map(),
+      },
+    ]),
+  );
   /** @type {Map<string, Array<{ grade: number, def: string }>>} */
   const defsByTerm = new Map();
 
-  for (const { grade, entries } of files) {
+  for (const { grade, part, entries } of files.filter((f) => f.subject === subject)) {
+    const name = part ? `lop-${grade}.${part}` : `lop-${grade}`;
     const at = (/** @type {string} */ where, /** @type {string} */ msg) =>
-      errors.push(`lop-${grade}${where ? `/${where}` : ''}: ${msg}`);
+      errors.push(`${name}${where ? `/${where}` : ''}: ${msg}`);
     const g = byGrade.get(grade);
     if (!g) {
       at('', 'this grade is not in the curriculum');
@@ -200,10 +264,9 @@ export function glossaryErrors(files = glossaryFiles) {
       continue;
     }
 
-    const ids = new Set();
-    const terms = new Set();
-    /** @type {Map<string, number>} */
-    const perLesson = new Map();
+    const { ids, terms, perLesson } = g;
+    g.count += entries.length;
+    if (entries.length > MAX_TERMS) at('', `${entries.length} entries, at most ${MAX_TERMS}`);
 
     entries.forEach((e, i) => {
       const where = typeof e?.id === 'string' ? e.id : `#${i}`;
@@ -226,11 +289,11 @@ export function glossaryErrors(files = glossaryFiles) {
       if (!isText(e.def) || !isText(e.lesson)) return;
 
       if (!ID_RE.test(e.id)) at(where, 'id must be kebab-case ASCII');
-      if (ids.has(e.id)) at(where, 'id is used twice in this file');
+      if (ids.has(e.id)) at(where, 'id is used twice in this grade');
       ids.add(e.id);
 
       const folded = fold(e.term);
-      if (terms.has(folded)) at(where, `term "${e.term}" appears twice in this file`);
+      if (terms.has(folded)) at(where, `term "${e.term}" appears twice in this grade`);
       terms.add(folded);
       const sameTerm = defsByTerm.get(folded) ?? [];
       sameTerm.push({ grade, def: e.def });
@@ -251,29 +314,34 @@ export function glossaryErrors(files = glossaryFiles) {
       if (bad) at(where, bad);
 
       const [chapter, slug, extra] = e.lesson.split('/');
-      if (extra !== undefined || !slug || !findLesson(grade, chapter, slug)) {
-        at(where, `lesson "${e.lesson}" is not a lesson of lop-${grade}`);
-      } else if (lessonStatus(grade, chapter, slug) !== 'live') {
+      if (extra !== undefined || !slug || !findLesson(subject, grade, chapter, slug)) {
+        at(where, `lesson "${e.lesson}" is not a lesson of ${subject}/lop-${grade}`);
+      } else if (lessonStatus(subject, grade, chapter, slug) !== 'live') {
         at(where, `lesson "${e.lesson}" is not live`);
       }
       perLesson.set(e.lesson, (perLesson.get(e.lesson) ?? 0) + 1);
 
       for (const ref of e.see ?? []) {
-        const to = parseSee(grade, ref);
-        if (!to) at(where, `see "${ref}" must be an id or lop-N/<id>`);
-        else if (!findEntry(files, to.grade, to.id)) at(where, `see "${ref}" has no entry`);
-        else if (to.grade === grade && to.id === e.id) at(where, 'see points at itself');
+        const to = parseSee(subject, grade, ref);
+        if (!to) at(where, `see "${ref}" must be an id, lop-N/<id> or <mon>/lop-N/<id>`);
+        else if (!seeLink(files, subject, grade, ref).length)
+          at(where, `see "${ref}" has no entry`);
+        else if (to.subject === subject && to.grade === grade && to.id === e.id) {
+          at(where, 'see points at itself');
+        }
       }
     });
+  }
 
-    for (const [lessonRef, n] of perLesson) {
-      if (n > MAX_PER_LESSON) at('', `${n} entries for ${lessonRef}, at most ${MAX_PER_LESSON}`);
+  for (const [grade, { theory, count, perLesson }] of byGrade) {
+    for (const [ref, n] of perLesson) {
+      if (n > MAX_PER_LESSON) {
+        errors.push(`lop-${grade}: ${n} entries for ${ref}, at most ${MAX_PER_LESSON}`);
+      }
     }
-    if (entries.length > 0) {
-      const theory = g.chapters.flatMap((c) => c.lessons).filter((l) => l.kind === 'theory');
-      const floor = Math.max(MIN_TERMS, Math.ceil(theory.length / 3));
-      if (entries.length < floor) at('', `${entries.length} entries, at least ${floor}`);
-      if (entries.length > MAX_TERMS) at('', `${entries.length} entries, at most ${MAX_TERMS}`);
+    const floor = Math.max(MIN_TERMS, Math.ceil(theory / 3));
+    if (count > 0 && count < floor) {
+      errors.push(`lop-${grade}: ${count} entries, at least ${floor}`);
     }
   }
 

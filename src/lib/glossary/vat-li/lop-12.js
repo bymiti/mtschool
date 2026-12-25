@@ -32,7 +32,7 @@ export default [
     en: 'internal energy',
     def: 'Tổng động năng và thế năng của các phân tử cấu tạo nên vật, kí hiệu U, đơn vị J. Nó đổi được bằng thực hiện công hoặc truyền nhiệt.',
     lesson: 'vat-li-nhiet/bai-2-noi-nang-dinh-luat-i-cua-nhiet-dong-luc-hoc',
-    see: ['lop-8/noi-nang'],
+    see: ['khoa-hoc-tu-nhien/lop-8/noi-nang'],
   },
   {
     id: 'nhiet-luong',
@@ -127,7 +127,7 @@ export default [
     en: 'magnetic field',
     def: 'Trường lực gây ra bởi dòng điện hoặc nam châm, biểu hiện qua lực từ lên dòng điện hay nam châm khác đặt trong nó.',
     lesson: 'tu-truong/bai-14-tu-truong',
-    see: ['lop-7/tu-truong'],
+    see: ['khoa-hoc-tu-nhien/lop-7/tu-truong'],
   },
   {
     id: 'cam-ung-tu',
@@ -158,7 +158,7 @@ export default [
     en: 'electromagnetic induction',
     def: 'Hiện tượng xuất hiện dòng điện cảm ứng trong mạch kín khi từ thông qua mạch biến thiên.',
     lesson: 'tu-truong/bai-16-tu-thong-hien-tuong-cam-ung-dien-tu',
-    see: ['tu-thong', 'lop-9/cam-ung-dien-tu'],
+    see: ['tu-thong', 'khoa-hoc-tu-nhien/lop-9/cam-ung-dien-tu'],
   },
   {
     id: 'dinh-luat-lenz',

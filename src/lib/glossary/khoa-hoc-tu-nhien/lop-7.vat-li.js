@@ -10,14 +10,14 @@ export default [
     term: 'phương pháp tìm hiểu tự nhiên',
     en: 'scientific method',
     def: 'Cách thức tìm hiểu sự vật, hiện tượng trong tự nhiên qua năm bước: đề xuất vấn đề, đưa ra dự đoán, lập kế hoạch kiểm tra, thực hiện kế hoạch, viết báo cáo và trình bày. Dự đoán sai thì quay lại bước 2.',
-    lesson: 'mo-dau/bai-1-phuong-phap-va-ki-nang-hoc-tap-mon-khoa-hoc-tu-nhien',
+    lesson: 'mo-dau/phuong-phap-va-ki-nang-hoc-tap-mon-khoa-hoc-tu-nhien',
   },
   {
     id: 'cong-quang-dien',
     term: 'cổng quang điện',
     en: 'photogate',
     def: 'Bộ phận gồm một đầu phát tia hồng ngoại và một đầu thu đặt đối diện nhau. Khi vật đi qua và chắn tia, cổng gửi tín hiệu điện tới đồng hồ đo thời gian hiện số để bật hoặc tắt đồng hồ.',
-    lesson: 'mo-dau/bai-1-phuong-phap-va-ki-nang-hoc-tap-mon-khoa-hoc-tu-nhien',
+    lesson: 'mo-dau/phuong-phap-va-ki-nang-hoc-tap-mon-khoa-hoc-tu-nhien',
   },
   {
     id: 'toc-do',

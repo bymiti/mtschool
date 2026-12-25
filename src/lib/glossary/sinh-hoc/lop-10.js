@@ -77,7 +77,7 @@ export default [
     en: 'prokaryotic cell',
     def: 'Tế bào nhỏ (khoảng 1 - 5 µm), chưa có màng nhân bao bọc vật chất di truyền, chưa có hệ thống nội màng, bào quan có màng và khung xương tế bào. Ví dụ: vi khuẩn.',
     lesson: BAI_7,
-    see: ['lop-6/te-bao-nhan-so', 'te-bao-nhan-thuc'],
+    see: ['khoa-hoc-tu-nhien/lop-6/te-bao-nhan-so', 'te-bao-nhan-thuc'],
   },
   {
     id: 'plasmid',
@@ -100,7 +100,7 @@ export default [
     en: 'eukaryotic cell',
     def: 'Tế bào lớn (khoảng 10 - 100 µm), có nhân hoàn chỉnh với màng nhân, có hệ thống nội màng chia tế bào chất thành các xoang riêng, có nhiều bào quan và khung xương tế bào.',
     lesson: BAI_8,
-    see: ['lop-6/te-bao-nhan-thuc', 'he-thong-noi-mang'],
+    see: ['khoa-hoc-tu-nhien/lop-6/te-bao-nhan-thuc', 'he-thong-noi-mang'],
   },
   {
     id: 'he-thong-noi-mang',
@@ -267,7 +267,7 @@ export default [
     en: 'microorganism',
     def: 'Những sinh vật có kích thước rất nhỏ, thường chỉ quan sát được bằng kính hiển vi, gồm nhóm nhân sơ (vi khuẩn, Archaea) và nhóm nhân thực (vi nấm, vi tảo, động vật nguyên sinh).',
     lesson: BAI_20,
-    see: ['lop-6/vi-khuan'],
+    see: ['khoa-hoc-tu-nhien/lop-6/vi-khuan'],
   },
   {
     id: 'khuan-lac',
@@ -312,7 +312,7 @@ export default [
     en: 'virus',
     def: 'Thực thể không có cấu tạo tế bào, kích thước khoảng 20 đến 300 nm, chỉ nhân lên được trong tế bào sống. Virus gồm lõi nucleic acid và vỏ capsid bằng protein, một số có thêm vỏ ngoài.',
     lesson: BAI_24,
-    see: ['lop-6/virus', 'chu-ki-sinh-tan'],
+    see: ['khoa-hoc-tu-nhien/lop-6/virus', 'chu-ki-sinh-tan'],
   },
   {
     id: 'chu-ki-sinh-tan',

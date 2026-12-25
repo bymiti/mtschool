@@ -118,7 +118,7 @@ export default [
     en: 'addition polymerization',
     def: 'Quá trình kết hợp nhiều monomer giống hoặc tương tự nhau thành polymer; monomer có liên kết bội hoặc vòng kém bền.',
     lesson: `${P}dai-cuong-ve-polymer`,
-    see: ['lop-9/polymer'],
+    see: ['khoa-hoc-tu-nhien/lop-9/polymer'],
   },
   {
     id: 'trung-ngung',

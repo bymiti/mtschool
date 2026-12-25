@@ -6,14 +6,6 @@
 /** @type {import('#lib/core/glossary.js').GlossaryEntry[]} */
 export default [
   {
-    id: 'khoa-hoc-tu-nhien',
-    term: 'khoa học tự nhiên',
-    en: 'natural science',
-    def: 'Nhánh của khoa học nghiên cứu các hiện tượng tự nhiên, tìm ra các tính chất và quy luật của chúng.',
-    lesson: 'mo-dau-ve-khoa-hoc-tu-nhien/bai-1-gioi-thieu-ve-khoa-hoc-tu-nhien',
-    aka: ['KHTN'],
-  },
-  {
     id: 'kinh-hien-vi-quang-hoc',
     term: 'kính hiển vi quang học',
     en: 'optical microscope',
@@ -43,7 +35,7 @@ export default [
     term: 'khối lượng',
     en: 'mass',
     def: 'Số đo lượng chất của một vật; mọi vật đều có khối lượng. Đơn vị cơ bản là kilôgam (kg), đo bằng cân.',
-    lesson: 'mo-dau-ve-khoa-hoc-tu-nhien/bai-6-do-khoi-luong',
+    lesson: 'mo-dau-ve-khoa-hoc-tu-nhien/do-khoi-luong',
     see: ['trong-luong'],
     aka: ['kilôgam', 'kg'],
   },

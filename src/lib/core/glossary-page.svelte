@@ -2,32 +2,40 @@
   import { flushSync } from 'svelte';
   import { resolve } from '$app/paths';
   import { t } from '#lib/i18n/index.js';
-  import { gradeSlug } from '#lib/curriculum/index.js';
   import SiteShell from './site-shell.svelte';
-  import { bandOf } from './band.js';
-  import { glossary as copy } from './copy.vi.js';
+  import Breadcrumbs from './breadcrumbs.svelte';
+  import { glossary as copy, nav } from './copy.vi.js';
   import { searchFold } from './fold.js';
-  import { filterSections, searchKey, showsEnglish } from './glossary-search.js';
+  import { filterSections, glossaryPath, searchKey, showsEnglish } from './glossary-search.js';
+  import { subjectName } from './subjects.js';
   import { card, focusRing, pageTitle, textInput } from './ui.js';
 
   /**
-   * The "Thuật ngữ" page: one section per grade, each with its own band, terms
-   * in Vietnamese alphabetical order. The search field filters on the folded
+   * The "Thuật ngữ" page of one subject: one section per grade, each with its own
+   * band, terms in Vietnamese alphabetical order; the algorithm extension is one
+   * more section, on the Tin học page. The search field filters on the folded
    * term, English name and other names; without JavaScript the full list shows.
    * The entry list carries almost no classes: the style block below styles it
-   * from the `gl` class on each grade's list, with band differences on the
+   * from the `gl` class on each section's list, with band differences on the
    * section's `data-band`, so the prerendered page stays small.
-   * @type {{ sections: import('./glossary.js').GlossarySection[] }}
+   * @type {{ subject: import('./subjects.js').SubjectSlug, sections: import('./glossary.js').GlossarySection[] }}
    */
-  let { sections } = $props();
+  let { subject, sections } = $props();
 
   const site = t();
+  const title = $derived(copy.ofSubject(subjectName(subject)));
+  const trail = $derived([
+    { label: nav.home, href: '/' },
+    { label: copy.title, href: '/thuat-ngu/' },
+    { label: subjectName(subject), href: glossaryPath(subject) },
+  ]);
   let query = $state('');
   const needle = $derived(searchFold(query));
   const keys = $derived(
     new Map(sections.flatMap((s) => s.entries.map((e) => [e.anchor, searchKey(e)]))),
   );
-  const english = $derived(
+  /** Entries whose other-language name says more than the term. */
+  const named = $derived(
     new Set(sections.flatMap((s) => s.entries.filter(showsEnglish).map((e) => e.anchor))),
   );
   const visible = $derived(filterSections(sections, keys, needle));
@@ -35,24 +43,20 @@
   const total = $derived(sections.reduce((n, s) => n + s.entries.length, 0));
 
   /**
-   * Clears the search before an in-page link is followed, so the grade or
+   * Clears the search before an in-page link is followed, so the section or
    * term it points at is on the page when the browser scrolls to it.
    */
   function showAll() {
     if (query) flushSync(() => (query = ''));
   }
 
-  /** @param {number} grade */
-  const label = (grade) => site.grades[gradeSlug(grade)];
-
   /**
-   * Type size and line height of a grade's band, and the height of its jump
+   * Type size and line height of a band, and the height of its jump
    * link: large in tiểu học, compact in thpt. The rest of the band's density
    * is in the style block below, keyed on `data-band`.
-   * @param {number} grade
+   * @param {import('./band.js').Band} band
    */
-  function look(grade) {
-    const band = bandOf(grade);
+  function look(band) {
     if (band === 'tieu-hoc') return { text: 'text-[20px] leading-relaxed', target: 'min-h-12' };
     if (band === 'thpt') return { text: 'text-[15px] leading-snug', target: 'min-h-11' };
     return { text: 'text-base leading-relaxed', target: 'min-h-11' };
@@ -60,30 +64,33 @@
 </script>
 
 <svelte:head>
-  <title>{copy.title} — {site.site.title}</title>
+  <title>{title} — {site.site.title}</title>
   <meta name="description" content={copy.lead} />
 </svelte:head>
 
-<SiteShell width="wide" spot>
-  <h1 class="mb-3 {pageTitle('chung')}">{copy.title}</h1>
+<SiteShell width="wide" spot {subject}>
+  <Breadcrumbs items={trail} />
+  <h1 class="mb-3 {pageTitle('chung')}">{title}</h1>
   <p class="mb-6 text-lg leading-relaxed text-slate-600">{copy.lead}</p>
 
   <div class="clear-both space-y-8">
-    <nav aria-label={copy.jump}>
-      <ul class="flex flex-wrap gap-2">
-        {#each sections as s (s.grade)}
-          <li>
-            <a
-              href="#lop-{s.grade}"
-              onclick={showAll}
-              class="inline-flex {look(s.grade)
-                .target} items-center rounded-[var(--btn-radius)] border border-slate-300 bg-white px-3 text-indigo-700 underline underline-offset-2 hover:bg-indigo-50 {focusRing}"
-              >{label(s.grade)}</a
-            >
-          </li>
-        {/each}
-      </ul>
-    </nav>
+    {#if sections.length > 1}
+      <nav aria-label={copy.jump}>
+        <ul class="flex flex-wrap gap-2">
+          {#each sections as s (s.id)}
+            <li>
+              <a
+                href="#{s.id}"
+                onclick={showAll}
+                class="inline-flex {look(s.band)
+                  .target} items-center rounded-[var(--btn-radius)] border border-slate-300 bg-white px-3 text-indigo-700 underline underline-offset-2 hover:bg-indigo-50 {focusRing}"
+                >{s.label}</a
+              >
+            </li>
+          {/each}
+        </ul>
+      </nav>
+    {/if}
 
     {#if total === 0}
       <p class="{card} p-4 text-slate-700">{copy.empty}</p>
@@ -106,15 +113,15 @@
       </div>
     {/if}
 
-    {#each visible as s (s.grade)}
+    {#each visible as s (s.id)}
       <section
-        id="lop-{s.grade}"
-        data-band={bandOf(s.grade)}
-        aria-labelledby="glossary-lop-{s.grade}"
-        class="scroll-mt-4 {look(s.grade).text}"
+        id={s.id}
+        data-band={s.band}
+        aria-labelledby="glossary-{s.id}"
+        class="scroll-mt-4 {look(s.band).text}"
       >
-        <h2 id="glossary-lop-{s.grade}" class="mb-3 text-2xl font-bold text-slate-900">
-          {label(s.grade)}
+        <h2 id="glossary-{s.id}" class="mb-3 text-2xl font-bold text-slate-900">
+          {s.label}
           {#if s.entries.length}
             <span class="text-base font-normal text-slate-500"
               >· {copy.count(s.entries.length)}</span
@@ -127,9 +134,9 @@
           <dl class="gl">
             {#each s.entries as e (e.anchor)}
               <div id={e.anchor}>
-                <dt>
+                <dt lang={e.english ? 'en' : undefined}>
                   {e.term}
-                  {#if english.has(e.anchor)}<span lang="en">({e.en})</span>{/if}
+                  {#if named.has(e.anchor)}<span lang={e.english ? 'vi' : 'en'}>({e.en})</span>{/if}
                 </dt>
                 <dd>{e.def}</dd>
                 {#if e.aka.length}
@@ -142,8 +149,19 @@
                 {#if e.see.length}
                   <dd class="see">
                     <span>{copy.seeAlso}</span>
-                    {#each e.see as ref (ref.anchor)}
-                      <a href="#{ref.anchor}" onclick={showAll}>{ref.term}</a>
+                    {#each e.see as ref (`${ref.page ?? ''}#${ref.anchor}`)}
+                      {#if ref.page}
+                        <a
+                          href="{resolve(/** @type {'/'} */ (ref.page))}#{ref.anchor}"
+                          data-sveltekit-reload>{ref.term}</a
+                        >
+                      {:else}
+                        <a
+                          href="#{ref.anchor}"
+                          onclick={showAll}
+                          lang={ref.english ? 'en' : undefined}>{ref.term}</a
+                        >
+                      {/if}
                     {/each}
                   </dd>
                 {/if}
