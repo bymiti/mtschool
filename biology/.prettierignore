@@ -1,7 +1,0 @@
-# Synced from bymiti/mtmath by scripts/sync-core.sh. Do not edit it here; change it in mtmath and sync again.
-build/
-.svelte-kit/
-node_modules/
-package-lock.json
-plans/
-.claude/
