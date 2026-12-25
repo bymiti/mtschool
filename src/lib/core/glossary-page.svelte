@@ -2,6 +2,7 @@
   import { flushSync } from 'svelte';
   import { resolve } from '$app/paths';
   import { t } from '#lib/i18n/index.js';
+  import { subjectPath } from '#lib/curriculum/index.js';
   import SiteShell from './site-shell.svelte';
   import Breadcrumbs from './breadcrumbs.svelte';
   import { glossary as copy, nav } from './copy.vi.js';
@@ -71,7 +72,14 @@
 <SiteShell width="wide" spot {subject}>
   <Breadcrumbs items={trail} />
   <h1 class="mb-3 {pageTitle('chung')}">{title}</h1>
-  <p class="mb-6 text-lg leading-relaxed text-slate-600">{copy.lead}</p>
+  <p class="mb-2 text-lg leading-relaxed text-slate-600">{copy.lead}</p>
+  <p class="mb-6">
+    <a
+      href={resolve(/** @type {'/'} */ (subjectPath(subject)))}
+      class="inline-flex min-h-11 items-center rounded font-semibold text-indigo-700 underline underline-offset-2 hover:text-indigo-900 {focusRing}"
+      >{copy.toSubject(subjectName(subject))}</a
+    >
+  </p>
 
   <div class="clear-both space-y-8">
     {#if sections.length > 1}

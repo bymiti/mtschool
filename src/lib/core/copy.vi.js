@@ -185,6 +185,8 @@ export const glossary = {
   blurb: 'Tra nhanh nghĩa của các thuật ngữ trong từng lớp.',
   /** The page of one subject. @param {string} subject */
   ofSubject: (subject) => `Thuật ngữ ${subject}`,
+  /** The link to the subject itself. @param {string} subject */
+  toSubject: (subject) => `Xem bài học ${subject}`,
   subjects: 'Chọn môn',
   empty: 'Thuật ngữ đang được cập nhật.',
   jump: 'Chọn lớp',

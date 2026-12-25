@@ -251,3 +251,10 @@ describe('lesson glossary block', () => {
     expect(document.body.textContent?.trim()).toBe('');
   });
 });
+
+describe('way to the subject', () => {
+  it.each(SUBJECTS.map((s) => s.slug))('links the glossary of %s to its subject page', (slug) => {
+    renderSubject(slug);
+    expect(document.querySelector(`main a[href="/base/${slug}/"]`)).not.toBeNull();
+  });
+});
