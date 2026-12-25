@@ -1,8 +1,27 @@
 # Changelog
 
-All notable changes to **mtmath** are documented here. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning: 4-digit MAJOR.MINOR.PATCH.MICRO.
+All notable changes to **mtschool** are documented here. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning: 4-digit MAJOR.MINOR.PATCH.MICRO.
 
 ## [Unreleased]
+
+### Changed
+
+- Năm site riêng của Toán, Vật lí, Hoá học, Sinh học và Tin học gộp thành một site, mtschool, tại `https://bymiti.github.io/mtschool/`. Trang đầu cho chọn lớp hoặc môn; mỗi lớp có trang riêng (`/lop-N/`) liệt kê mọi môn của lớp đó; bài học nằm ở `/<môn>/lop-N/<chương>/<bài>/`.
+- Khoa học tự nhiên lớp 6-9 thành một môn theo đúng thứ tự sách, thay vì chia cho ba site. Mười một bài mở đầu từng có hai bản nay còn một.
+- Các bài cấu trúc dữ liệu và thuật toán nằm ở `/tin-hoc/chuyen-sau/`; tiến độ luyện tập của phần này được giữ lại. Tiến độ các môn khác lưu ở site cũ không chuyển sang.
+- Trang "Tìm bài" tìm trong mọi môn và lọc được theo môn; trang "Thuật ngữ" tìm trong mọi môn, mỗi môn có trang riêng.
+
+### Added
+
+- Chương trình Tin học lớp 3-12: 335 bài trong sách, hiện dạng "Sắp ra mắt", có liên kết "Học sâu hơn" tới bài thuật toán liên quan.
+- `npm run stubs -- --strict` so bài chưa soạn với `scripts/allowed-stubs.json`, danh sách chỉ được ngắn lại.
+- `npm run size-report` đo thêm chunk riêng của từng route, bảng widget của từng môn, trang "Tìm bài" và các trang "Thuật ngữ".
+
+### Removed
+
+- Chuyển hướng từ URL bài cũ của các site riêng.
+
+Các mục dưới đây là lịch sử của site Toán, nền của mtschool, trước khi gộp.
 
 ## [0.1.0.0] - 2026-12-22
 

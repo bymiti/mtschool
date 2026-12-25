@@ -1,10 +1,10 @@
-# Runbook — mtmath
+# Runbook — mtschool
 
 ## Deployment
 
 Production deploys from `main` via GitHub Actions (`.github/workflows/deploy.yml`).
 
-- Live URL: `https://bymiti.github.io/mtmath/`
+- Live URL: `https://bymiti.github.io/mtschool/`
 - Build: `npm run build` (SvelteKit static, output to `build/`)
 - Deploy mechanism: `actions/upload-pages-artifact` + `actions/deploy-pages`, phiên bản pin trong `.github/workflows/deploy.yml`
 - Concurrency: `pages-deploy` group, cancel-in-progress disabled (so a force-pushed retry doesn't abort an in-flight rollback)
@@ -22,8 +22,9 @@ If the workflow itself is broken (e.g., bad `deploy.yml` change), use the GitHub
 
 ## CI
 
-- A push to `main` is gated by `.github/workflows/deploy.yml` alone: version files agree, lint, format:check, check, test, `stubs -- --strict`, build, size-report. Any failure stops the deploy, so the live site keeps the previous version.
+- A push to `main` is gated by `.github/workflows/deploy.yml` alone: version files agree, lint, format:check, check, test, `stubs -- --strict` (every unwritten lesson is on `scripts/allowed-stubs.json`), build, size-report. Any failure stops the deploy, so the live site keeps the previous version.
 - `.github/workflows/ci.yml` runs the same steps on pull requests only.
+- The type check, tests and build run with an 8 GB Node heap (`NODE_OPTIONS`) and the job has 45 minutes. Both are starting values: lower them once a few runs show what they need.
 - Local equivalent: `npm ci`, then `npm run lint && npm run format:check && npm run check && npm test && npm run stubs -- --strict && npm run build && npm run size-report`
 
 ## Domain migration trigger
@@ -34,14 +35,14 @@ Per plan, buy a `.vn` / `.com.vn` domain only when ANY of:
 2. **1 organic teacher share** (Facebook group, Zalo, or school chat — verified, not founder-initiated), OR
 3. **≥5 modules shipped** (signals content sustainability and amortizes the domain cost)
 
-If none hit within 90 days of soft launch, stay on `bymiti.github.io/mtmath/`.
+If none hit within 90 days of soft launch, stay on `bymiti.github.io/mtschool/`.
 
 When the trigger fires:
 
 1. Register the domain (VN registration: passport scan + address proof + MIC filing, 7–14 days)
 2. Add `CNAME` file at repo root with the new domain (e.g. `example.com`)
 3. Configure custom domain in GitHub Pages settings (Settings → Pages → Custom domain)
-4. Update `vite.config.js`: change the SvelteKit `paths.base` default from `/mtmath` to `/`, update any hardcoded references. Or update the workflow `env:` block.
+4. Update `vite.config.js`: change the SvelteKit `paths.base` default from `/mtschool` to `/`, update any hardcoded references (the home link in `static/404.html`). Or update the workflow `env:` block.
 5. Set the new host in `paths.origin` in `vite.config.js` (or `SITE_ORIGIN` in the workflow). Canonical links, `og:url` and `/sitemap.xml` all follow it
 6. Wait 24h, then update sitemap submission in Google Search Console
 7. Set up 301 redirects (GitHub Pages handles this automatically once the custom domain is the primary)
@@ -56,7 +57,7 @@ When the trigger fires:
 ## Dependency holds
 
 - `typescript` stays at 6: with TypeScript 7, `svelte-check` needs the experimental `@sveltejs/ts-content-mapper` package and also reports errors inside `node_modules`.
-- `prettier-plugin-svelte` stays at 4.1: version 4.2 lays out about 600 templates differently. Move up in a commit that holds only the reformatting, together with the sites that share this code.
+- `prettier-plugin-svelte` stays at 4.1: version 4.2 lays out about 600 templates differently. Move up in a commit that holds only the reformatting.
 
 ## Bundle notes
 

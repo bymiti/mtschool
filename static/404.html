@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#4f46e5" />
     <meta name="robots" content="noindex" />
-    <title>Không tìm thấy trang — mtmath</title>
+    <title>Không tìm thấy trang — mtschool</title>
     <style>
       body {
         margin: 0;
@@ -60,19 +60,20 @@
     </style>
   </head>
   <body>
-    <header>mtmath</header>
+    <header>mtschool</header>
     <main>
       <h1>Trang này không tồn tại</h1>
       <p>Đường dẫn có thể đã cũ hoặc gõ nhầm. Em quay về trang chủ để chọn lớp và bài học nhé.</p>
-      <a class="home" href="/mtmath/">Về trang chủ mtmath</a>
+      <a class="home" href="/mtschool/">Về trang chủ mtschool</a>
     </main>
     <script>
-      // A bad address under /lop-N/ also gets a button to that grade's page.
+      // A bad address under /lop-N/ or /<mon>/lop-N/ also gets a button to that class's page.
       const home = document.querySelector('a.home');
       const base = home.getAttribute('href');
       const path = location.pathname;
       const grade =
-        path.startsWith(base) && /^lop-([1-9]|1[0-2])(?:\/|$)/.exec(path.slice(base.length));
+        path.startsWith(base) &&
+        /^(?:[a-z-]+\/)?lop-([1-9]|1[0-2])(?:\/|$)/.exec(path.slice(base.length));
       if (grade) {
         const link = home.cloneNode();
         link.href = `${base}lop-${grade[1]}/`;

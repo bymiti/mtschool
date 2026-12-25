@@ -4,14 +4,14 @@
  * `lop-N.json` per grade plus `strands.json`, the ordered strand slugs that the
  * route param matcher reads without loading every grade.
  *
- * Subject-agnostic: every KNTT site runs it with its own manifests and grade range.
+ * Subject-agnostic: run it once per subject, with that subject's manifests and grade range.
  *
- *   node scripts/import-curriculum.js --grades 1-12 a.json b.json c.json
- *   node scripts/import-curriculum.js --grades 6-12 --out src/lib/curriculum physics.json
+ *   node scripts/import-curriculum.js --grades 1-12 --out src/lib/curriculum/toan a.json b.json
+ *   node scripts/import-curriculum.js --grades 10-12 --out src/lib/curriculum/vat-li c.json
  *
  * Options:
  *   --grades A-B       grades to write; each must appear in exactly one manifest
- *   --out DIR          output folder (default src/lib/curriculum)
+ *   --out DIR          output folder, src/lib/curriculum/<mon>
  *   --label-prefix P   label for chapters that carry none: "P <no>" (default "Chủ đề")
  *   --force            overwrite existing lop-N.json; once imported they are hand-edited
  *
@@ -185,12 +185,13 @@ async function main() {
     allowPositionals: true,
     options: {
       grades: { type: 'string' },
-      out: { type: 'string', default: 'src/lib/curriculum' },
+      out: { type: 'string' },
       'label-prefix': { type: 'string', default: 'Chủ đề' },
       force: { type: 'boolean', default: false },
     },
   });
   assert(values.grades !== undefined, '--grades A-B is required');
+  assert(values.out !== undefined, '--out src/lib/curriculum/<mon> is required');
   assert(positionals.length > 0, 'pass at least one manifest path');
   const wanted = parseRange(values.grades);
 

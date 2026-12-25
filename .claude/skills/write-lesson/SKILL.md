@@ -1,28 +1,28 @@
 ---
 name: write-lesson
-description: Write every lesson of one curriculum chapter on a KNTT learning site (mtmath and its sister sites) - content.vi.js, the interactive widget and exercises - then run the batch checks and commit. Use when assigned a chapter such as "lop-6/<chuong-slug>", or asked to write, fill in or replace the stub lessons of a chapter.
+description: Write every lesson of one KNTT textbook chapter on mtschool, for any of its subjects - content.vi.js, the interactive widget and exercises - then run the batch checks and commit. Use when assigned a chapter such as "toan/lop-6/<chuong-slug>" or "tin-hoc/lop-7/<chuong-slug>", or asked to write, fill in or replace the stub lessons of a chapter. For the algorithm lessons under /tin-hoc/chuyen-sau/ use write-dsa-lesson instead.
 ---
 
 # Write the lessons of one chapter
 
-You own one chapter, `lop-N/<chuong-slug>`, of this site. Your job is to turn
+You own one chapter, `<mon>/lop-N/<chuong-slug>`, of this site. `<mon>` is a subject
+slug from `src/lib/core/subjects.js`: `toan`, `khoa-hoc-tu-nhien` (grades 6-9),
+`vat-li`, `hoa-hoc`, `sinh-hoc` (grades 10-12) or `tin-hoc`. Your job is to turn
 every stub lesson in it into a finished lesson: accurate Vietnamese content that
 follows the Kết nối tri thức với cuộc sống (KNTT) book, a real interactive widget,
 worked examples and self-checking exercises. Done means
-`npm run stubs -- lop-N/<chuong-slug>` reports 0 and every check below passes.
+`npm run stubs -- <mon>/lop-N/<chuong-slug>` reports 0 and every check below passes.
 
-The lesson contract is owned by the README section "Adding a lesson" and enforced
-by `src/lib/core/content-schema.js`. This brief summarises it for you; when they
-disagree, the schema and the README win. The skill is the same on every site:
-the subject comes from the curriculum JSON, the site title from
-`src/lib/i18n/site.vi.js`.
+The lesson contract is owned by `docs/soan-bai.md` and enforced by
+`src/lib/core/content-schema.js`. This brief summarises it for you; when they
+disagree, the schema and that document win.
 
 ## 1. Files you own
 
-You may create and edit only `src/lib/lessons/lop-N/<chuong-slug>/`:
+You may create and edit only `src/lib/lessons/<mon>/lop-N/<chuong-slug>/`:
 
 ```
-src/lib/lessons/lop-N/<chuong-slug>/
+src/lib/lessons/<mon>/lop-N/<chuong-slug>/
   <bai-slug>/
     content.vi.js        required: export default the lesson content (pure data)
     widget.svelte        main interactive; required for kind theory
@@ -47,20 +47,28 @@ review sets and measuring drills already live there, so never copy them into
 helper that core lacks, build it in `_shared/` and mention it in your final
 report so a core pass can promote it. Never add dependencies.
 
+**Tin học is the one exception.** Its unwritten lessons are listed in
+`scripts/allowed-stubs.json`, and `npm run stubs -- --strict` fails while a
+written lesson is still on the list. Delete the line of each lesson you write, in
+the same commit; never add a line. The first Tin học lesson of all also needs the
+one-time steps in `docs/soan-bai.md`, "Bài Tin học trong sách" (its `widgets.js`,
+the loader in the lesson route, the glossary): when `src/lib/lessons/tin-hoc/widgets.js`
+does not exist yet, report that before you start.
+
 ## 2. Before writing
 
-1. Read the chapter in `src/lib/curriculum/lop-N.json`: its `title`, `strand`
+1. Read the chapter in `src/lib/curriculum/<mon>/lop-N.json`: its `title`, `strand`
    and, per lesson, `slug`, `title`, `kind`, `keyIdeas` and `interactiveIdea`.
    Lesson folder names are these slugs exactly.
-2. Run `npm run stubs -- lop-N/<chuong-slug>` to see which lessons remain.
-3. Read the README "Adding a lesson" section and `src/lib/core/content-schema.js`.
+2. Run `npm run stubs -- <mon>/lop-N/<chuong-slug>` to see which lessons remain.
+3. Read `docs/soan-bai.md` and `src/lib/core/content-schema.js`.
 4. Read one reference lesson end to end: for grades 1-5 the kid lesson
-   `src/lib/lessons/lop-1/cac-so-tu-0-den-10/bai-1-cac-so-0-1-2-3-4-5/` (on a
-   sister site, its own reference lesson); for grades 6-12 a theory lesson such as
-   `src/lib/lessons/lop-8/tam-giac-dong-dang/bai-35-dinh-li-pythagore-va-ung-dung/`
-   on mtmath, or the reference lesson of the sister site.
-5. List what you can reuse: the core visuals (section 6), `ls src/lib/domain/`
-   on a sister site, and the engines under `src/lib/*-engine/`. Read the JSDoc
+   `src/lib/lessons/toan/lop-1/cac-so-tu-0-den-10/bai-1-cac-so-0-1-2-3-4-5/`; for
+   grades 6-12 a theory lesson such as
+   `src/lib/lessons/toan/lop-8/tam-giac-dong-dang/bai-35-dinh-li-pythagore-va-ung-dung/`,
+   and one written theory lesson of your own subject and grade when it has any.
+5. List what you can reuse: the core visuals (section 6), `ls src/lib/domain/*/`
+   for a science lesson, and the engines under `src/lib/*-engine/`. Read the JSDoc
    header of any component before using it, and run `npm run dev` then open
    `/_gallery/` to see the core visuals working.
 
@@ -598,8 +606,9 @@ Other shared pieces:
   `#lib/stats-engine/index.js` (with `axisFrom` for a cut value axis and
   `iconRow` for picture charts), `#lib/units-engine/index.js` (re-exports
   `formatNumber`).
-- Domain components for the site's subject: `src/lib/domain/` (empty on
-  mtmath). mtphysics has `vector-field`, `force-diagram`, `motion-plot`,
+- Domain components of the sciences: `src/lib/domain/`, imported as
+  `#lib/domain/<physics|chemistry|biology>/<name>`. A Khoa học tự nhiên lesson
+  may use all three. `physics/` has `vector-field`, `force-diagram`, `motion-plot`,
   `circuit-board`, `ray-optics-bench` (pass `unsigned` on grade 9: the
   caption then gives d and d′ as plain distances and no k), `wave-plot`,
   `thermometer`, `meter-dial` (ammeter or voltmeter dial), `boundary-view`
@@ -614,7 +623,7 @@ Other shared pieces:
   an SVG), `current-trace` (current against time, with `pushSample`), `oscillation.js`
   (harmonic motion: `stateAt`, `piTex`, `equationTex`, `phaseRelation`) with `osc-graph` (a signed
   graph against time that can be a time slider) and `spring-mass` (a horizontal spring
-  pendulum), and `renewable-power.js` (solar, wind and hydro power); mtchemistry has `periodic-table`, `atom-model`, `molecule-viewer`,
+  pendulum), and `renewable-power.js` (solar, wind and hydro power); `chemistry/` has `periodic-table`, `atom-model`, `molecule-viewer`,
   `equation-balancer`, `ph-scale`, `lab-glassware`, `equation-line` (a
   book-style equation such as "Zn + 2HCl → ZnCl2 + H2↑" with real subscripts)
   with `reaction.js` (`terms`, `isBalancedText`, which also checks condensed
@@ -625,15 +634,15 @@ Other shared pieces:
   (`BOND_ENERGY`, the book's values), `test-tube`, `sample-bench` (telling unknown samples apart with reagents and a results
   table), `alkane-name.js` (IUPAC names of alkanes from a drawn skeleton, `judgeName`) and
   `curve-plot` (a curve
-  against time or volume with dashed series and a shaded band); mtbiology has
+  against time or volume with dashed series and a shaded band); `biology/` has
   `diagram-hotspots`, `punnett-square`, `pedigree-chart`, `food-web` (`mode`
   opens it in "Loại bỏ" mode), `dna-codon-translator`, `population-chart`,
   `pea` (a garden-pea seed, flower or plant picture for Mendel's traits),
   `frames.js` with `cell-scene` and `phase-player` (mitosis and meiosis stage by
   stage), `trace-chart` (a day-by-day line against a dashed level). Use
-  what `ls src/lib/domain/` actually shows; each component has a
+  what `ls src/lib/domain/*/` actually shows; each component has a
   `<name>.gallery.svelte` demo that `/_gallery/` lists. When two chapters need
-  the same subject helper, it belongs in `src/lib/domain/`, not in two
+  the same subject helper, it belongs in `src/lib/domain/<physics|chemistry|biology>/`, not in two
   `_shared/` folders: report it so a core pass can move it.
 
 Widget rules: every control works by pointer and by keyboard, has a Vietnamese
@@ -642,7 +651,7 @@ where state changes matter. No network, no remote images, no `localStorage`
 writes, no `{@html}` of anything but KaTeX output. Respect
 `prefers-reduced-motion` for animations. Keep a lesson's JS under 30 KB gzip;
 `npm run size-report` fails any lesson chunk over 60 KB. Put non-trivial logic in
-`engine.js` or a `*.svelte.js` module and test it in Node (there is no jsdom).
+`engine.js` or a `*.svelte.js` module and test it in Node (keep it free of the DOM).
 Keep each test well under a second, since the suite runs under load: sample
 fixed seeds and edge cases, and in a loop over many cases collect failures
 into a list checked by one `expect` instead of calling `expect` per case.
@@ -685,18 +694,20 @@ into a list checked by one `expect` instead of calling `expect` per case.
 Run from the repo root once every lesson of the chapter is written. All must pass
 with zero warnings; fix the cause, never weaken a test.
 
-1. `npx vitest run src/lib/lessons/lop-N/<chuong-slug>` and
+1. `npx vitest run src/lib/lessons/<mon>/lop-N/<chuong-slug>` and
    `npx vitest run src/lib/core/content.test.js` while iterating.
 2. `npm run lint`, `npm run format:check` (run `npx prettier --write
-   src/lib/lessons/lop-N/<chuong-slug>` first) and `npm run check`.
+   src/lib/lessons/<mon>/lop-N/<chuong-slug>` first) and `npm run check`.
 3. `npm test`.
 4. `npm run build`, then `npm run size-report` within budget.
-5. `npm run stubs -- lop-N/<chuong-slug>` reports `0 stubs`. When you were
+5. `npm run stubs -- <mon>/lop-N/<chuong-slug>` reports `0 stubs`, and
+   `npm run stubs -- --strict` passes. When you were
    given only some lessons of a chapter that has later parts, the gate is
    checked for your lessons, not the whole chapter: none of them may appear in
    the stub list the command prints, and the later parts' stubs remain.
 6. `git status --short` lists only paths under
-   `src/lib/lessons/lop-N/<chuong-slug>/`.
+   `src/lib/lessons/<mon>/lop-N/<chuong-slug>/`, plus
+   `scripts/allowed-stubs.json` for Tin học.
 7. Spot check one lesson in the browser (`npm run preview`, agent-browser where
    the host has it). `vite preview` caches the file list of `build/` when it
    starts, so stop and restart the preview after every rebuild before any
@@ -708,10 +719,11 @@ with zero warnings; fix the cause, never weaken a test.
 ## 9. Commit
 
 - Work on `main` in the shared checkout: one writer or reviewer per repo at a
-  time, so no worktree or branch is needed. These repos are not production, and
-  verified work goes straight to `main`. Stage only your lesson folders.
+  time, so no worktree or branch is needed. This repo is not production, and
+  verified work goes straight to `main`. Stage only your lesson folders (and the
+  allowed-stubs list for Tin học).
 - Conventional commits, one per lesson or one per chapter, for example
-  `feat(lessons): add the lessons of chapter <chuong-slug> for lop-N`. Describe
+  `feat(lessons): add the lessons of chapter <chuong-slug> for <mon> lop-N`. Describe
   the change itself; no plan names, batch or phase numbers in messages, comments
   or test names.
 - No AI attribution: no `Co-Authored-By` trailer for an agent, no "Generated

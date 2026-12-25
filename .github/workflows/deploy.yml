@@ -16,7 +16,9 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    # Six subjects type-check, test and build as one project, so the time and the heap below
+    # are generous. Lower both once a few runs show what they need.
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v7
 
@@ -41,17 +43,22 @@ jobs:
 
       - name: Type check
         run: npm run check
+        env:
+          NODE_OPTIONS: --max-old-space-size=8192
 
       - name: Test
         run: npm test
+        env:
+          NODE_OPTIONS: --max-old-space-size=8192
 
-      - name: No lesson stubs
+      - name: Lesson stubs match the allowed list
         run: npm run stubs -- --strict
 
       - name: Build
         run: npm run build
         env:
           SITE_BASE: /${{ github.event.repository.name }}
+          NODE_OPTIONS: --max-old-space-size=8192
 
       - name: Chunk sizes
         run: npm run size-report

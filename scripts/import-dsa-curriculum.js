@@ -1,6 +1,6 @@
-// Converts a syllabus manifest into src/lib/curriculum/dsa.json.
+// Converts the syllabus manifest of the algorithm extension into src/lib/dsa/curriculum/dsa.json.
 //
-//   node scripts/import-curriculum.js <manifest.json> [out.json]
+//   node scripts/import-dsa-curriculum.js <manifest.json> [out.json]
 //
 // The manifest's `grades` become `levels`. Only whitelisted fields are kept, slugs longer than
 // 80 characters are trimmed at a hyphen, and the "Level N — " prefix is dropped from level
@@ -64,9 +64,9 @@ function readBlurbs(file) {
 }
 
 async function main() {
-  const [input, output = 'src/lib/curriculum/dsa.json'] = process.argv.slice(2);
+  const [input, output = 'src/lib/dsa/curriculum/dsa.json'] = process.argv.slice(2);
   if (!input) {
-    console.error('usage: node scripts/import-curriculum.js <manifest.json> [out.json]');
+    console.error('usage: node scripts/import-dsa-curriculum.js <manifest.json> [out.json]');
     process.exit(2);
   }
   const out = resolve(output);

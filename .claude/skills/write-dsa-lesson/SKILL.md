@@ -1,29 +1,36 @@
 ---
-name: write-lesson
-description: Write mtinformatics lessons for one curriculum topic (chapter): engine with a step trace, copy, hand-written page with tests, or a quiz page for review lessons. Use when a batch asks you to fill a topic's stubs, for example "write the stacks-queues lessons" or "npm run stubs -- heaps must reach 0".
+name: write-dsa-lesson
+description: Write or rewrite lessons of one topic of the algorithm extension of Tin học (/tin-hoc/chuyen-sau/) - engine with a step trace, copy, hand-written page with tests, or a quiz page for review lessons. Use when asked to add, rewrite or extend algorithm lessons, for example "add a lesson to stacks-queues". For textbook lessons of any subject, Tin học included, use write-lesson.
 ---
 
-# Write mtinformatics lessons for one topic
+# Write algorithm lessons for one topic
 
-You fill every stub of **one topic** (a chapter of `src/lib/curriculum/dsa.json`). You work on
-`main` in the shared checkout, one writer or reviewer at a time, so you stay strictly inside the
-files you own. Done means `npm run stubs -- <topic>` reports 0 and every batch check
-below passes.
+You write the lessons you were given in **one topic** (a chapter of
+`src/lib/dsa/curriculum/dsa.json`) of the algorithm extension at `/tin-hoc/chuyen-sau/`. You
+work on `main` in the shared checkout, one writer or reviewer at a time, so you stay strictly
+inside the files you own. Done means every lesson has its files and every batch check below
+passes.
+
+The extension has no stub pages: all planned lessons are written, and a test fails on a
+curriculum lesson without a page. So a new lesson's entry in `dsa.json` lands in the same commit
+as its files. When you were not given the entry, ask for it: title, slug, kind, key ideas and
+interactive idea.
 
 ## 1. Read first
 
-1. The topic's entry in `src/lib/curriculum/dsa.json`: each lesson's `slug`, `kind`
+1. The topic's entry in `src/lib/dsa/curriculum/dsa.json`: each lesson's `slug`, `kind`
    (`theory`, `practice`, `review`), `keyIdeas` and `interactiveIdea`. Those are the brief.
    Cover every key idea; build the planned interaction or something at least as hands-on.
-2. `npm run stubs -- <topic>` lists the slugs still to write.
+2. `src/lib/dsa/lessons/paths.js`: the only place that writes the prefix `/tin-hoc/chuyen-sau`.
+   Never write it in a page or in copy.
 3. Two reference lessons, end to end (engine, test, copy, page, page test):
    - `bst` (trees): an operations log, an SVG tree, undo/reset, presets, notices.
    - `merge-quick-sort` (sorting): two algorithms behind one toggle, aux row, call stack.
    - Grid lessons (`bfs-grid`, `dfs-grid`, `dijkstra-grid`, `a-star`) share
-     `grid-board.svelte`, `src/lib/player/grid-editor.svelte.js` and
-     `src/lib/lessons/grid-copy.vi.js`. The editor's `reset()` puts back the starting walls,
+     `grid-board.svelte`, `src/lib/dsa/player/grid-editor.svelte.js` and
+     `src/lib/dsa/lessons/grid-copy.vi.js`. The editor's `reset()` puts back the starting walls,
      start and goal (a "Reset grid" button); never rebuild them through its edits.
-4. `README.md` sections Lessons and Architecture.
+4. `docs/chuyen-sau-thuat-toan.md`.
 
 ## 2. Files you own
 
@@ -31,30 +38,31 @@ For each lesson slug `<slug>` in topic `<topic>`, and nothing else:
 
 | File | Kinds |
 | --- | --- |
-| `src/lib/lessons/<slug>/copy.vi.js` | all |
-| `src/lib/algo-engine/<slug>.js` and `<slug>.test.js` | theory, practice (review needs none) |
-| `src/routes/<topic>/<slug>/+page.svelte` | all |
-| `src/routes/<topic>/<slug>/page.test.js` | all (no `+` prefix, so SvelteKit ignores it) |
+| `src/lib/dsa/lessons/<slug>/copy.vi.js` | all |
+| `src/lib/dsa/algo-engine/<slug>.js` and `<slug>.test.js` | theory, practice (review needs none) |
+| `src/routes/tin-hoc/chuyen-sau/<topic>/<slug>/+page.svelte` | all |
+| `src/routes/tin-hoc/chuyen-sau/<topic>/<slug>/page.test.js` | all (no `+` prefix, so SvelteKit ignores it) |
 
-The topic in the route path is the chapter slug, even when it reads oddly (`/structures/...`
+The topic in the route path is the chapter slug, even when it reads oddly (`structures`
 is the hashing chapter). The registry discovers `copy.vi.js` on its own and throws when `slug`
-or `topic` does not match the curriculum; the static route replaces the stub automatically.
+or `topic` does not match the curriculum.
 
-Never edit `src/lib/components/`, `src/lib/player/`, `src/lib/curriculum/`,
-`src/lib/i18n/`, `src/lib/lessons/registry.js` or `static-routes.js`, other lessons, existing
-engines, configs, `package.json`, `README.md` or `CHANGELOG.md`. Import existing engines and
+Never edit `src/lib/dsa/components/`, `src/lib/dsa/player/`, `src/lib/dsa/curriculum/`,
+`src/lib/dsa/i18n/`, `src/lib/dsa/lessons/registry.js` or `static-routes.js`, other lessons, existing
+engines, anything outside `src/lib/dsa/` and your route folders, configs, `package.json`,
+`README.md` or `CHANGELOG.md`. The one exception is the `dsa.json` entry of a lesson you add. Import existing engines and
 components read-only. If a lesson truly needs a change to a shared file, work around it inside
 your page or engine and report it under Concerns; shared helpers are promoted between batches.
 
 A lesson never imports from another lesson's route, engine or copy (`../<other-slug>/...`,
-`$lib/algo-engine/<other-slug>.js` that another lesson owns): lessons are independent and
-may be rewritten. Use a shared component from `src/lib/components/`, or, when two of your
+`#lib/dsa/algo-engine/<other-slug>.js` that another lesson owns): lessons are independent and
+may be rewritten. Use a shared component from `src/lib/dsa/components/`, or, when two of your
 lessons need the same helper, put it in one engine and report it under Concerns so it can
 be promoted.
 
 ## 3. Engine and trace contract
 
-`src/lib/algo-engine/<slug>.js` is pure and DOM-free, JSDoc typed (`checkJs` + `strict`).
+`src/lib/dsa/algo-engine/<slug>.js` is pure and DOM-free, JSDoc typed (`checkJs` + `strict`).
 
 - The algorithm runs **once** on the input and returns a trace: an array of frames. The page
   only renders frames, so rewinding is showing an earlier frame. Never re-run the algorithm per
@@ -78,7 +86,7 @@ be promoted.
 
 - correctness against an independent oracle on several inputs, including edge cases (empty,
   one element, duplicates, sorted, reversed, disconnected, ...); use a local seeded LCG for
-  random cases, copied from `src/lib/algo-engine/sorting.test.js`;
+  random cases, copied from `src/lib/dsa/algo-engine/sorting.test.js`;
 - the cost counters on inputs with a known count (for example insertion sort on sorted input
   does `n - 1` comparisons);
 - frames do not alias (mutate one frame's array, the next is unchanged);
@@ -88,7 +96,7 @@ be promoted.
 ## 4. Player, step controls and code panel
 
 ```js
-import { createPlayer } from '$lib/player/player.svelte.js';
+import { createPlayer } from '#lib/dsa/player/player.svelte.js';
 const player = createPlayer(someTrace(INITIAL_INPUT));
 const frame = $derived(player.frame);
 ```
@@ -99,7 +107,7 @@ const frame = $derived(player.frame);
   `player.seek(...)` to a useful frame). Never mutate frames.
 - Start from a **fixed** initial input so prerendered and hydrated HTML match. `Math.random`
   only inside user-triggered handlers.
-- `<StepControls {player} />` (from `$lib/components/step-controls.svelte`) gives play/pause,
+- `<StepControls {player} />` (from `#lib/dsa/components/step-controls.svelte`) gives play/pause,
   step, rewind, scrub, speed, the arrow-key and Space shortcuts, and stops playback on unmount.
   Put it in a `sticky bottom-2 z-10 print:hidden lg:static` wrapper as the reference pages do.
 - `<CodePanel lines={xPseudocode} active={frame.lines} />` highlights the executing lines.
@@ -110,7 +118,7 @@ const frame = $derived(player.frame);
 ## 5. Copy (`copy.vi.js`)
 
 Start with `@typedef` imports of the engine's frame types, then `export const vi = { ... }`
-with every `LessonCopy` field from `src/lib/lessons/registry.js`:
+with every `LessonCopy` field from `src/lib/dsa/lessons/registry.js`:
 
 | Field | Notes |
 | --- | --- |
@@ -130,16 +138,15 @@ and `describe(frame, ...)` returning the narration for every frame `kind`. No us
 string lives in the page or the engine. Vietnamese, addressing the reader as "em" (never
 "bạn", "các em", "tôi" or "mình") and narrating the algorithm with "ta", short sentences,
 Unicode symbols (`≤`, `→`, `log₂ n`) and Vietnamese quotes “…”. The data-structure and
-algorithm names in `english` of `src/lib/i18n/glossary.js` are written in English, lower case
+algorithm names in `english` of `src/lib/dsa/i18n/glossary.js` are written in English, lower case
 mid-sentence, with no plural "s" ("hai stack", "hash table rỗng"); the first use in a lesson's
 running text adds the Vietnamese meaning once in parentheses ("stack (ngăn xếp)"), never in
 titles, labels or `summary`. Every other term stays Vietnamese, with the English in parentheses
 on its first use ("chốt (pivot)"); `glosses` there lists the English the copy may keep.
 `vietnamese-copy.test.js` checks every `copy.vi.js`, and flags "bạn" and the Vietnamese form
-of an English term outside parentheses once the topic leaves `pendingTopics` in
-`src/lib/i18n/pending-voice.js`. A lesson's terms appear on the `/thuat-ngu/` glossary from
-`src/lib/glossary/`; its "Thuật ngữ trong bài" block needs no page change. Vietnamese text uses the new tone-mark style: in an open syllable ending in `oa`, `oe` or `uy` the mark sits on the last vowel (hoá,
-khoẻ, thuỷ, never hóa, khỏe, thủy); `src/lib/components/tone-marks.test.js` rejects the old
+of an English term outside parentheses. A lesson's terms appear on the `/thuat-ngu/tin-hoc/` page from
+`src/lib/dsa/glossary/`; its "Thuật ngữ trong bài" block needs no page change. Vietnamese text uses the new tone-mark style: in an open syllable ending in `oa`, `oe` or `uy` the mark sits on the last vowel (hoá,
+khoẻ, thuỷ, never hóa, khỏe, thủy); `src/lib/dsa/components/tone-marks.test.js` rejects the old
 style.
 
 ## 6. Page (`+page.svelte`)
@@ -148,7 +155,7 @@ style.
 <LessonLayout lesson={m}> ... </LessonLayout>
 ```
 
-with `import { en as m } from '$lib/lessons/<slug>/copy.vi.js'`. `lesson-layout.svelte` renders
+with `import { vi as m } from '#lib/dsa/lessons/<slug>/copy.vi.js'`. `lesson-layout.svelte` renders
 the back link, title, intro, the Try it box, takeaways, the complexity table and
 previous/next links; your page renders only the interactive part as its children.
 
@@ -184,7 +191,7 @@ House rules:
 
 ## 7. Shared components
 
-All in `src/lib/components/`. Read the JSDoc on each `$props()` before use; states are the
+All in `src/lib/dsa/components/`. Read the JSDoc on each `$props()` before use; states are the
 `VisualState` strings from `visual-state.js` (`''`, `compare`, `swap`, `sorted`, `active`,
 `frontier`, `visited`, `path`). Every visualizer is SVG, names itself to screen readers
 (`ariaLabel`, per-element titles, overridable with `labelOf`), and, when given `onselect`,
@@ -192,7 +199,7 @@ turns its elements into a roving-focus set of buttons (arrows move, Enter or Spa
 Those buttons are `role="button"` cells, and `step-controls` leaves arrow keys pressed on them
 (or already handled with `preventDefault`) to the visualizer, so a custom roving widget should
 use `role="button"` cells or call `preventDefault` on the arrows it handles. Previous and next
-lesson links follow the curriculum order, stubs included, so `nextTeaser` must describe the
+lesson links follow the curriculum order, so `nextTeaser` must describe the
 very next curriculum lesson and name it by its title (`lesson-content.test.js` checks this).
 
 | Component | Use it for | Key props |
@@ -225,33 +232,33 @@ in the array layout: `leftOf`, `rightOf`, `parentOf`, `depthOf`, `filled`, `chil
 Engines read a typed list of whole numbers with `parse-values.js` (`parseValueList`), never a
 copy. Balanced trees share `balanced-core.js` (`rotateLeft`, `rotateRight`, `refreshHeight`,
 `balanceFactor`, and the skip list's `rollHeight` and `MAX_TOWER`), and segment trees
-`segment-spans.js` (`treeSpans`). Rooted-tree lessons share `src/lib/algo-engine/rooted-tree.js`,
+`segment-spans.js` (`treeSpans`). Rooted-tree lessons share `src/lib/dsa/algo-engine/rooted-tree.js`,
 the editable parent-list model (`RootedTree`, `MAX_NODES`, `isRootedTree`, `childrenOf`,
 `depthsOf`, `addLeaf`, `removeSubtree`, `randomParents`, `lettered`, `nextLabel`), and
 `heavy-light-core.js` (`decompose`, `sumTree` with visit counts, `pathNodes`, `pathRanges`).
 `tree-view` keeps a readable minimum width and scrolls inside
 its card, so a wide tree never shrinks its labels.
-Edge-list shortest-path engines share `src/lib/algo-engine/weighted-edges.js`: `indexEdges(ids,
+Edge-list shortest-path engines share `src/lib/dsa/algo-engine/weighted-edges.js`: `indexEdges(ids,
 edges)` numbers the vertices and lists the edges by index, and `cycleFrom(parent, start, n)`
 reads a negative cycle out of the parent links. Unweighted engines that only need which vertices
 are joined take `indexPairs(ids, edges)` (`{ n, pairs }`, no loops, unknown ids or repeats) from
-`src/lib/algo-engine/plain-edges.js`. Graph engines build adjacency with
-`src/lib/algo-engine/graph-adjacency.js`: `arcLists(ids, edges, directed)` gives
+`src/lib/dsa/algo-engine/plain-edges.js`. Graph engines build adjacency with
+`src/lib/dsa/algo-engine/graph-adjacency.js`: `arcLists(ids, edges, directed)` gives
 `{ n, out, inn }`, each list of `{ to, edge }` sorted by the other end, and
 `neighbourLists(lists)` keeps only the ends. Strongly connected components go through
-`src/lib/algo-engine/tarjan.js`: `tarjanScc(out, hooks, sccState(n))` runs Tarjan's
+`src/lib/dsa/algo-engine/tarjan.js`: `tarjanScc(out, hooks, sccState(n))` runs Tarjan's
 algorithm and calls `enter`, `edge` (`tree`, `stack` or `done`), `back`, `root` and `keep`
 so a trace records its frames from the live `tin`, `low`, `stack` and `comp`. Use these
 instead of writing your own copy in an engine or page.
 String lessons read a typed word with `parseLetters(text, max)` and measure the plain matcher
-with `naiveComparisons(text, pattern)`, both from `src/lib/algo-engine/text-match.js`. Number
-theory engines take `gcd`, `isPrime` and `powMod` from `src/lib/algo-engine/number-theory.js`;
+with `naiveComparisons(text, pattern)`, both from `src/lib/dsa/algo-engine/text-match.js`. Number
+theory engines take `gcd`, `isPrime` and `powMod` from `src/lib/dsa/algo-engine/number-theory.js`;
 never redefine them in an engine, copy or page. Exact fractions (`Frac`, `frac`, `fadd`, `fsub`,
-`fmul`, `fdiv`, `isZero`, `fcmp`, `fabs`, `fvalue`) come from `src/lib/algo-engine/rational.js`.
-Seeded random input and coin flips use `lcg(seed)` from `src/lib/algo-engine/seeded-random.js`,
+`fmul`, `fdiv`, `isZero`, `fcmp`, `fabs`, `fvalue`) come from `src/lib/dsa/algo-engine/rational.js`.
+Seeded random input and coin flips use `lcg(seed)` from `src/lib/dsa/algo-engine/seeded-random.js`,
 never a copy of the generator.
 Geometry engines take `sub`, `dot`, `cross`, `orient`, `turnOf`, `inBox`, `samePoint`, `dist2`
-and `hullOf` (Andrew's monotone chain) from `src/lib/algo-engine/plane-geometry.js`.
+and `hullOf` (Andrew's monotone chain) from `src/lib/dsa/algo-engine/plane-geometry.js`.
 
 ## 8. Practice block and lesson kinds
 
@@ -260,7 +267,7 @@ and `hullOf` (Andrew's monotone chain) from `src/lib/algo-engine/plane-geometry.
 keeps a per-viewer "Solved" tick in localStorage (it works without storage).
 
 ```js
-/** @type {import('$lib/components/answer-check.js').Exercise[]} */
+/** @type {import('#lib/dsa/components/answer-check.js').Exercise[]} */
 practice: [
   { type: 'number', prompt, answer: 7, unit: 'comparisons', tolerance: 0, hints: [...], solution },
   { type: 'choice', prompt, options: [...], answer: 1, hints, solution },
@@ -274,7 +281,7 @@ practice: [
   9700, and `9.700` or `9,700` is accepted for 9700 when that is the answer, else read as 9.7. A
   unit is optional when the learner leaves it out.
 - Write decimals in the copy with a comma (`3,96`), and format every number a label shows with
-  `src/lib/components/number-format.js`; the point stays in pseudocode and in `accept` lists.
+  `src/lib/dsa/components/number-format.js`; the point stays in pseudocode and in `accept` lists.
   `vietnamese-copy.test.js` rejects a decimal point in prose.
 - `text` ignores case, accents, extra spaces, spaces around brackets and operators, `²` vs
   `^2` and trailing punctuation, so `O( N² )` matches `O(n^2)`. List every other accepted
@@ -295,18 +302,19 @@ Per kind:
   the level's key costs (`complexityHead: ['Structure or algorithm', 'Cost', 'Why']`).
 
 Put the questions in `copy.vi.js` as `practice` and pass `exercises={m.practice}` to the
-block. `src/lib/lessons/lesson-content.test.js` checks every written lesson on its own: the
+block. `src/lib/dsa/lessons/lesson-content.test.js` checks every written lesson on its own: the
 curriculum title, the layout copy, `step-controls` on theory pages, and, for practice and review
 lessons (or any lesson with `practice`), the minimums above and `exerciseProblems` over every
 question, so a malformed or short quiz fails `npm test` whatever the page test does.
 
-The shared tests (`registry.test.js`, `curriculum.test.js`, `lesson-pages.test.js`, the stub
-route test) derive their expectations from the curriculum and the written routes, so adding a
-lesson never needs an edit there. If one fails, your lesson broke an invariant: fix the lesson.
+The shared tests (`registry.test.js`, `curriculum.test.js`, `lesson-pages.test.js`) derive their
+expectations from the curriculum and the written routes, so adding a lesson never needs an edit
+there. Only `vietnamese-copy.test.js` states the number of lessons, to prove that it reads them
+all: raise it when you add one. If another one fails, your lesson broke an invariant: fix the lesson.
 
 ## 9. Page test (`page.test.js`)
 
-Start with the harness copied from `src/routes/trees/bst/page.test.js` (`// @vitest-environment
+Start with the harness copied from `src/routes/tin-hoc/chuyen-sau/trees/bst/page.test.js` (`// @vitest-environment
 jsdom`, `mount`/`unmount`, `flushSync`, `button`, `buttonByText`, `click`, `commit`, `text`);
 keep only the helpers the file uses (ESLint fails on unused ones). Test what a learner does:
 
@@ -336,19 +344,15 @@ keep only the helpers the file uses (ESLint fails on unused ones). Test what a l
 Run from the repo root. All must pass before you commit:
 
 ```sh
-npx vitest run src/lib/algo-engine/<slug>.test.js src/routes/<topic>/   # while iterating
+npx vitest run src/lib/dsa/algo-engine/<slug>.test.js src/routes/tin-hoc/chuyen-sau/<topic>/
 npm run lint
 npm run format:check            # npm run format fixes it
 npm run check                   # zero errors and zero warnings
 npm test
 npm run build
-npm run stubs -- <topic>        # must report 0 stubs
+npm run size-report             # no chunk of the extension over 60 KB gzip
 git status --short              # only your owned paths (section 2)
 ```
-
-When you were given only some lessons of a topic that has later parts, the stubs gate is
-checked for your lessons, not the whole topic: none of your slugs may appear in the list
-`npm run stubs -- <topic>` prints, and the later parts' stubs remain.
 
 Serve the build with `npm run preview`. `vite preview` caches the file list of `build/` when
 it starts, so stop and restart it after every rebuild before any browser check; otherwise it
